@@ -25,10 +25,10 @@ export function AdoptPet() {
       <PetAvatar mood="happy" stage="baby" size={190} />
       <View style={styles.texts}>
         <Text variant="title" align="center">
-          Adopten un perrito
+          Adopten una perrita
         </Text>
         <Text tone="muted" align="center">
-          Es de los dos. Aliméntenlo, mímenlo y jueguen con él para que crezca y evolucione.
+          Es de los dos. Aliméntenla, mímenla y jueguen con ella para que crezca y evolucione.
         </Text>
       </View>
       <Card style={styles.card}>

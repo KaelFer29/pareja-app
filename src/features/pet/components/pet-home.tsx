@@ -14,6 +14,7 @@ import { getPetStats, MOOD_MESSAGES } from '../stats';
 import type { Pet } from '../types';
 import { PetActions, useCare } from './pet-actions';
 import { PetAvatar, type PetAvatarHandle } from './pet-avatar';
+import { PetScene } from './pet-scene';
 import { OutingProposal } from './outing-proposal';
 import { LevelBadge, StreakBadge, StreakHint } from './streak-badge';
 
@@ -35,10 +36,10 @@ function AdoptInvite() {
       <PetAvatar mood="happy" stage="baby" size={150} />
       <View style={styles.texts}>
         <Text variant="heading" align="center">
-          Un perrito los espera
+          Una perrita los espera
         </Text>
         <Text variant="caption" tone="muted" align="center">
-          Adóptenlo y cuídenlo entre los dos para que crezca.
+          Adóptenla y cuídenla entre los dos para que crezca.
         </Text>
       </View>
       <Button title="Adoptar" size="sm" onPress={() => router.push('/pet')} />
@@ -67,7 +68,7 @@ function PetCorner({ pet }: { pet: Pet }) {
         accessibilityLabel={`Hacerle mimos a ${pet.name}`}
         onPress={() => act('pet')}
       >
-        <PetAvatar ref={avatar} mood={stats.mood} stage={stats.stage} size={170} />
+        <PetScene ref={avatar} mood={stats.mood} stage={stats.stage} size={170} now={now} />
       </Pressable>
 
       <Pressable

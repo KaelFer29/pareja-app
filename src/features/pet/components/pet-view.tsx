@@ -15,7 +15,8 @@ import { useNow, useRenamePet } from '../hooks';
 import { describeLastCare, getPetStats, isPetAction, MOOD_MESSAGES, stageLabel } from '../stats';
 import type { Pet } from '../types';
 import { PetActions, useCare } from './pet-actions';
-import { PetAvatar, type PetAvatarHandle } from './pet-avatar';
+import { type PetAvatarHandle } from './pet-avatar';
+import { PetScene } from './pet-scene';
 import { OutingProposal } from './outing-proposal';
 import { LevelBadge, OUTING_EVERY, StreakBadge, streakHint } from './streak-badge';
 
@@ -73,7 +74,7 @@ export function PetView({ pet, userId, names }: PetViewProps) {
           accessibilityLabel={`Hacerle mimos a ${pet.name}`}
           onPress={() => act('pet')}
         >
-          <PetAvatar ref={avatar} mood={stats.mood} stage={stats.stage} size={210} />
+          <PetScene ref={avatar} mood={stats.mood} stage={stats.stage} size={210} now={now} />
         </Pressable>
         {editing ? (
           <View style={styles.rename}>
@@ -131,7 +132,7 @@ export function PetView({ pet, userId, names }: PetViewProps) {
           text={
             stats.nextStageLevel
               ? `Evoluciona en el nivel ${stats.nextStageLevel}.`
-              : 'Ya es un perrito adulto. ¡Lo lograron!'
+              : 'Ya es una perrita adulta. ¡Lo lograron!'
           }
         />
         <Stat label="Pancita" value={stats.fullness} color={colors.accent} />

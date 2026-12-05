@@ -2,13 +2,19 @@ import { useEffect, useImperativeHandle, useState, type Ref } from 'react';
 import { Animated, Easing, Image, StyleSheet, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
-import { PET_ART, PET_SCALE } from '@/shared/lib/pet-art';
+import { PET_SCALE, petArt } from '@/shared/lib/pet-art';
 import { colors, fonts } from '@/shared/theme';
 
 import type { PetMood, PetStage } from '../types';
 
 const HEART =
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21 C11 20 2 14 2 8 C2 5 4.5 3 7 3 C9 3 11 4 12 6 C13 4 15 3 17 3 C19.5 3 22 5 22 8 C22 14 13 20 12 21 Z" fill="#E0668C"/></svg>';
+
+const GROUND_SHADOW = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20" preserveAspectRatio="none"><defs><radialGradient id="petShadow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${colors.shadow}" stop-opacity="0.32"/><stop offset="0.6" stop-color="${colors.shadow}" stop-opacity="0.14"/><stop offset="1" stop-color="${colors.shadow}" stop-opacity="0"/></radialGradient></defs><ellipse cx="50" cy="10" rx="50" ry="10" fill="url(#petShadow)"/></svg>`;
+
+const SHADOW_WIDTH = 0.78;
+const SHADOW_HEIGHT = 0.11;
+const PAWS_LINE = 0.02;
 
 const HEARTS = [
   { x: 0.62, y: 0.14, drift: 0.06, delay: 0, scale: 1 },
@@ -25,6 +31,7 @@ type PetAvatarProps = {
   stage?: PetStage;
   size?: number;
   animated?: boolean;
+  now?: Date;
   ref?: Ref<PetAvatarHandle>;
 };
 
@@ -53,6 +60,7 @@ export function PetAvatar({
   stage = 'baby',
   size = 180,
   animated = true,
+  now,
   ref,
 }: PetAvatarProps) {
   const [breath] = useState(() => new Animated.Value(0));
@@ -150,23 +158,27 @@ export function PetAvatar({
     outputRange: [`-${tilt}deg`, `${tilt}deg`],
   });
   const shadowScale = hop.interpolate({ inputRange: [0, 1], outputRange: [1, 0.7] });
+  const shadowWidth = art * SHADOW_WIDTH;
+  const shadowHeight = art * SHADOW_HEIGHT;
   const heartSize = size * 0.16;
 
   return (
     <View style={{ width: size, height: size }}>
       <Animated.View
+        pointerEvents="none"
         style={[
           styles.shadow,
           {
-            width: art * 0.62,
-            height: art * 0.08,
-            left: (size - art * 0.62) / 2,
-            bottom: size * 0.01,
-            borderRadius: art,
+            width: shadowWidth,
+            height: shadowHeight,
+            left: (size - shadowWidth) / 2,
+            bottom: art * PAWS_LINE - shadowHeight / 2,
             transform: [{ scaleX: shadowScale }],
           },
         ]}
-      />
+      >
+        <SvgXml xml={GROUND_SHADOW} width={shadowWidth} height={shadowHeight} />
+      </Animated.View>
       <Animated.View
         style={{
           position: 'absolute',
@@ -179,7 +191,7 @@ export function PetAvatar({
         }}
       >
         <Image
-          source={PET_ART[stage][mood]}
+          source={petArt(stage, mood, now)}
           style={{ width: art, height: art }}
           resizeMode="contain"
           fadeDuration={0}
@@ -281,7 +293,6 @@ export function PetAvatar({
 const styles = StyleSheet.create({
   shadow: {
     position: 'absolute',
-    backgroundColor: 'rgba(58, 42, 35, 0.12)',
   },
   heart: {
     position: 'absolute',

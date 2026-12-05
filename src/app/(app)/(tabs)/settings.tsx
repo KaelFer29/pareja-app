@@ -92,8 +92,8 @@ export default function SettingsScreen() {
             />
             <ListRow
               icon={PawPrint}
-              title="Perrito"
-              description="Cuídenlo entre los dos"
+              title="Perrita"
+              description="Cuídenla entre los dos"
               onPress={() => router.push('/pet')}
             />
           </Card>

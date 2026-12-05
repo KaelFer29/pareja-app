@@ -1,6 +1,6 @@
 import type { Tables } from '@/shared/lib/database.types';
 
-import { addDays, toDay } from './date';
+import { addDays, chileMonth, toDay } from './date';
 
 export type PetMood = 'happy' | 'calm' | 'hungry' | 'lonely' | 'sleepy';
 
@@ -23,9 +23,9 @@ const HAPPINESS_PER_HOUR = 3;
 const XP_PER_LEVEL = 100;
 
 export const STAGES: { stage: PetStage; fromLevel: number; label: string }[] = [
-  { stage: 'baby', fromLevel: 1, label: 'Perrito recién nacido' },
-  { stage: 'puppy', fromLevel: 4, label: 'Cachorro' },
-  { stage: 'adult', fromLevel: 8, label: 'Perrito adulto' },
+  { stage: 'baby', fromLevel: 1, label: 'Perrita recién nacida' },
+  { stage: 'puppy', fromLevel: 4, label: 'Cachorrita' },
+  { stage: 'adult', fromLevel: 8, label: 'Perrita adulta' },
 ];
 
 function stageFor(level: number) {
@@ -37,7 +37,13 @@ function stageFor(level: number) {
 }
 
 export function stageLabel(stage: PetStage) {
-  return STAGES.find((item) => item.stage === stage)?.label ?? 'Perrito';
+  return STAGES.find((item) => item.stage === stage)?.label ?? 'Perrita';
+}
+
+const DECEMBER = 12;
+
+export function isChristmasSeason(now = new Date()) {
+  return chileMonth(now) === DECEMBER;
 }
 
 function clamp(value: number) {
@@ -80,7 +86,7 @@ export function getPetStats(pet: Tables<'pets'>, now = new Date()): PetStats {
 
 export const MOOD_MESSAGES: Record<PetMood, (name: string) => string> = {
   happy: (name) => `${name} está feliz de tenerlos.`,
-  calm: (name) => `${name} está tranquilo. Un mimo nunca está de más.`,
+  calm: (name) => `${name} está tranquila. Un mimo nunca está de más.`,
   hungry: (name) => `${name} tiene hambre. Denle algo rico.`,
   lonely: (name) => `${name} los extraña. Jueguen un rato juntos.`,
   sleepy: (name) => `${name} está durmiendo. Shhh.`,
@@ -88,7 +94,7 @@ export const MOOD_MESSAGES: Record<PetMood, (name: string) => string> = {
 
 export const MOOD_SHORT: Record<PetMood, string> = {
   happy: 'Feliz',
-  calm: 'Tranquilo',
+  calm: 'Tranquila',
   hungry: 'Con hambre',
   lonely: 'Los extraña',
   sleepy: 'Durmiendo',
