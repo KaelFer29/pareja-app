@@ -1,6 +1,6 @@
 import { FlexWidget, ImageWidget, TextWidget } from 'react-native-android-widget';
 
-import { PET_ART } from '@/shared/lib/pet-art';
+import { petArt } from '@/shared/lib/pet-art';
 import { colors, fonts } from '@/shared/theme';
 import { MOOD_SHORT } from '@/shared/utils/pet';
 
@@ -46,7 +46,7 @@ function StreakChip({ pet }: { pet: WidgetPet }) {
 function PetImage({ pet, size }: { pet: WidgetPet | null; size: number }) {
   return (
     <ImageWidget
-      image={PET_ART[pet?.stage ?? 'baby'][pet?.mood ?? 'happy']}
+      image={petArt(pet?.stage ?? 'baby', pet?.mood ?? 'happy')}
       imageWidth={size}
       imageHeight={size}
     />
@@ -74,7 +74,7 @@ export function PetWidget({ pet, width, height }: PetWidgetProps) {
       >
         <PetImage pet={null} size={size} />
         <TextWidget
-          text="Adopten un perrito"
+          text="Adopten una perrita"
           maxLines={1}
           truncate="END"
           style={{ marginTop: 4, fontSize: 13, fontFamily: fonts.bold, color: color(colors.text) }}

@@ -48,8 +48,8 @@ export function StreakBadge({ streak, caredToday }: StreakProps) {
 }
 
 export function streakHint({ streak, caredToday }: StreakProps) {
-  if (streak === 0) return 'Cuídenlo hoy para empezar una racha.';
-  if (!caredToday) return `Cuídenlo hoy para no perder la racha de ${days(streak)}.`;
+  if (streak === 0) return 'Cuídenla hoy para empezar una racha.';
+  if (!caredToday) return `Cuídenla hoy para no perder la racha de ${days(streak)}.`;
   const left = OUTING_EVERY - (streak % OUTING_EVERY);
   if (left === OUTING_EVERY) return `¡Cumplieron ${days(streak)} de racha!`;
   return left === 1

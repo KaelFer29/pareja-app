@@ -34,7 +34,7 @@ export const NOTIFICATION_PREF_LABELS: Record<
   edits: { title: 'Ediciones', description: 'Cambios en fotos, notas, planes o lugares' },
   events: { title: 'Planes', description: 'Planes nuevos en el calendario' },
   places: { title: 'Lugares', description: 'Lugares nuevos en el mapa' },
-  pet: { title: 'Perrito', description: 'Propuestas de salida por la racha' },
+  pet: { title: 'Perrita', description: 'Propuestas de salida por la racha' },
   reactions: { title: 'Reacciones', description: 'Emojis en tus fotos y notas' },
 };
 

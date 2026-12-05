@@ -161,7 +161,7 @@
             {
               "name": "Pet",
               "label": "Mascota",
-              "description": "Su perrito y cómo se siente.",
+              "description": "Su perrita y cómo se siente.",
               "minWidth": "110dp",
               "minHeight": "110dp",
               "targetCellWidth": 2,
