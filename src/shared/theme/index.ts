@@ -100,6 +100,10 @@ export const typography = {
     fontSize: 19,
     lineHeight: 26,
   },
+  headerTitle: {
+    fontFamily: fonts.bold,
+    fontSize: 18,
+  },
   body: {
     fontFamily: fonts.regular,
     fontSize: 16,

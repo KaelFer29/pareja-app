@@ -1,4 +1,5 @@
 import { Stack } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useAuth } from '@/features/auth/auth-provider';
 import { useEvents } from '@/features/calendar/hooks';
@@ -16,9 +17,12 @@ import { usePhotosRealtime } from '@/features/photos/realtime';
 import { usePlacesRealtime } from '@/features/places/realtime';
 import { useReactionsRealtime } from '@/features/reactions/realtime';
 import { useWidgetsSync } from '@/features/widget/hooks';
-import { colors, fonts } from '@/shared/theme';
+import { colors, typography } from '@/shared/theme';
+
+const CONTENT_WITHOUT_BOTTOM_INSET = { backgroundColor: colors.background };
 
 export default function AppLayout() {
+  const insets = useSafeAreaInsets();
   const { session } = useAuth();
   const { couple, partner } = useCouple();
   usePhotosRealtime(couple?.id);
@@ -53,14 +57,20 @@ export default function AppLayout() {
           headerShadowVisible: false,
           headerStyle: { backgroundColor: colors.background },
           headerTintColor: colors.accent,
-          headerTitleStyle: { color: colors.text, fontFamily: fonts.bold, fontSize: 18 },
+          headerTitleStyle: { color: colors.text, ...typography.headerTitle },
           headerBackButtonDisplayMode: 'minimal',
-          contentStyle: { backgroundColor: colors.background },
+          contentStyle: { backgroundColor: colors.background, paddingBottom: insets.bottom },
         }}
       >
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen
+          name="(tabs)"
+          options={{ headerShown: false, contentStyle: CONTENT_WITHOUT_BOTTOM_INSET }}
+        />
         <Stack.Screen name="photos/new" options={{ title: 'Nueva foto', presentation: 'modal' }} />
-        <Stack.Screen name="photos/[id]" options={{ title: '' }} />
+        <Stack.Screen
+          name="photos/[id]"
+          options={{ title: '', contentStyle: CONTENT_WITHOUT_BOTTOM_INSET }}
+        />
         <Stack.Screen name="notes/new" options={{ title: 'Nueva nota' }} />
         <Stack.Screen name="notes/[id]" options={{ title: 'Nota' }} />
         <Stack.Screen name="dates/index" options={{ title: 'Fechas importantes' }} />
