@@ -15,6 +15,12 @@ import type {
 
 const AGENDA_DAYS = 60;
 
+async function getSessionUserId() {
+  const { data, error } = await supabase.auth.getSession();
+  if (error) throw error;
+  return data.session?.user.id ?? null;
+}
+
 type CoupleMembers = {
   userId: string;
   startedOn: string | null;
@@ -22,8 +28,7 @@ type CoupleMembers = {
 };
 
 async function getCoupleMembers(): Promise<CoupleMembers | null> {
-  const { data: auth } = await supabase.auth.getSession();
-  const userId = auth.session?.user.id;
+  const userId = await getSessionUserId();
   if (!userId) return null;
 
   const { data, error } = await supabase
@@ -78,8 +83,7 @@ export async function getLatestPhotoForWidget(): Promise<WidgetPhoto | null> {
 }
 
 export async function getPetForWidget(): Promise<WidgetPet | null> {
-  const { data: auth } = await supabase.auth.getSession();
-  if (!auth.session) return null;
+  if (!(await getSessionUserId())) return null;
 
   const { data, error } = await supabase.from('pets').select('*').maybeSingle();
   if (error) throw error;
@@ -97,8 +101,7 @@ export async function getPetForWidget(): Promise<WidgetPet | null> {
 }
 
 export async function getNextDateForWidget(): Promise<WidgetNextDate | null> {
-  const { data: auth } = await supabase.auth.getSession();
-  if (!auth.session) return null;
+  if (!(await getSessionUserId())) return null;
 
   const { data, error } = await supabase
     .from('important_dates')
@@ -118,8 +121,7 @@ export async function getNextDateForWidget(): Promise<WidgetNextDate | null> {
 }
 
 export async function getUpcomingAgendaForWidget(limit: number): Promise<WidgetAgendaItem[]> {
-  const { data: auth } = await supabase.auth.getSession();
-  if (!auth.session) return [];
+  if (!(await getSessionUserId())) return [];
 
   const today = startOfToday();
   const until = addDays(today, AGENDA_DAYS);

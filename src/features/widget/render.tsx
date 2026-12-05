@@ -14,23 +14,23 @@ import { NextDateWidget } from './next-date-widget';
 import { PetWidget } from './pet-widget';
 import { PLAN_ROW_HEIGHT, PLANS_HEADER_HEIGHT, UpcomingPlansWidget } from './upcoming-plans-widget';
 
-type WidgetRenderer = (info: WidgetInfo) => Promise<React.JSX.Element>;
+export type WidgetRenderer = (info: WidgetInfo) => Promise<React.JSX.Element>;
 
 export const widgetRenderers: Record<WidgetName, WidgetRenderer> = {
   [WIDGET_NAMES.latestPhoto]: async ({ width, height }) => {
-    const photo = await getLatestPhotoForWidget().catch(() => null);
+    const photo = await getLatestPhotoForWidget();
     return <LatestPhotoWidget photo={photo} width={width} height={height} />;
   },
   [WIDGET_NAMES.daysTogether]: async ({ width }) => {
-    const couple = await getCoupleForWidget().catch(() => null);
+    const couple = await getCoupleForWidget();
     return <DaysTogetherWidget couple={couple} width={width} />;
   },
   [WIDGET_NAMES.nextDate]: async ({ height }) => {
-    const next = await getNextDateForWidget().catch(() => null);
+    const next = await getNextDateForWidget();
     return <NextDateWidget next={next} height={height} />;
   },
   [WIDGET_NAMES.pet]: async ({ width, height }) => {
-    const pet = await getPetForWidget().catch(() => null);
+    const pet = await getPetForWidget();
     return <PetWidget pet={pet} width={width} height={height} />;
   },
   [WIDGET_NAMES.upcomingPlans]: async ({ height }) => {
@@ -38,7 +38,7 @@ export const widgetRenderers: Record<WidgetName, WidgetRenderer> = {
       Math.max(Math.floor((height - PLANS_HEADER_HEIGHT) / PLAN_ROW_HEIGHT), 1),
       6,
     );
-    const items = await getUpcomingAgendaForWidget(rows).catch(() => []);
+    const items = await getUpcomingAgendaForWidget(rows);
     return <UpcomingPlansWidget items={items} />;
   },
 };
