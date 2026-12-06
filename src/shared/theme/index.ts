@@ -5,6 +5,7 @@ export const colors = {
   primary: '#D0668A',
   primaryPressed: '#B9557A',
   primarySoft: '#FBE9EF',
+  heart: '#E0668C',
   primaryText: '#FFFFFF',
   accent: '#7A5242',
   accentSoft: '#F2E7E0',

@@ -1,19 +1,22 @@
 import type { Ref } from 'react';
 import { Image, StyleSheet, useWindowDimensions, View } from 'react-native';
 
-import { CHRISTMAS_HOUSE, CHRISTMAS_HOUSE_ASPECT, PET_SCALE } from '@/shared/lib/pet-art';
+import {
+  CHRISTMAS_ASLEEP_SCENE,
+  CHRISTMAS_ASLEEP_SCENE_ASPECT,
+  CHRISTMAS_AWAKE_SET,
+  CHRISTMAS_AWAKE_SET_ASPECT,
+} from '@/shared/lib/pet-art';
 import { colors, spacing } from '@/shared/theme';
 import { isChristmasSeason } from '@/shared/utils/pet';
 
 import type { PetMood, PetStage } from '../types';
 import { PetAvatar, type PetAvatarHandle } from './pet-avatar';
+import { PetEffects } from './pet-effects';
 
-const AWAKE = { width: 1.72, height: 1.16, house: 0.98, houseLift: 0.12, petLeft: 0.78 };
-const ASLEEP_HOUSE = 1.42;
-const DOOR = { left: 0.473, right: 0.737, top: 0.64, bottom: 0.905 };
-const DOOR_SINK = 0.06;
-const DOOR_SHADE = 0.18;
-const SLEEP_FIT: Record<PetStage, number> = { baby: 1, puppy: 0.98, adult: 1.3 };
+const SCENE_WIDTH = 1.7;
+const AWAKE = { setLift: 0.26, petShift: 0.36 };
+const ASLEEP_EFFECTS = { left: 0.37, top: 0.4, size: 0.5 };
 const SCREEN_MARGIN = spacing.xl * 2;
 
 type PetSceneProps = {
@@ -31,10 +34,10 @@ export function PetScene({ mood, stage, size, now, ref }: PetSceneProps) {
     return <PetAvatar ref={ref} mood={mood} stage={stage} size={size} now={now} />;
   }
 
-  const fitted = Math.min(size, (window.width - SCREEN_MARGIN) / AWAKE.width);
+  const fitted = Math.min(size, (window.width - SCREEN_MARGIN) / SCENE_WIDTH);
 
   if (mood === 'sleepy') {
-    return <AsleepScene ref={ref} stage={stage} size={fitted} now={now} />;
+    return <AsleepScene ref={ref} stage={stage} size={fitted} />;
   }
   return <AwakeScene ref={ref} mood={mood} stage={stage} size={fitted} now={now} />;
 }
@@ -48,24 +51,21 @@ type AwakeSceneProps = {
 };
 
 function AwakeScene({ mood, stage, size, now, ref }: AwakeSceneProps) {
-  const houseHeight = size * AWAKE.house;
+  const width = size * SCENE_WIDTH;
+  const setHeight = width / CHRISTMAS_AWAKE_SET_ASPECT;
+  const lift = size * AWAKE.setLift;
 
   return (
-    <View style={{ width: size * AWAKE.width, height: size * AWAKE.height }}>
+    <View style={{ width, height: Math.max(size, setHeight + lift) }}>
       <Image
-        source={CHRISTMAS_HOUSE}
-        style={[
-          styles.absolute,
-          {
-            width: houseHeight * CHRISTMAS_HOUSE_ASPECT,
-            height: houseHeight,
-            left: 0,
-            bottom: size * AWAKE.houseLift,
-          },
-        ]}
+        source={CHRISTMAS_AWAKE_SET}
+        style={[styles.absolute, { width, height: setHeight, left: 0, bottom: lift }]}
         fadeDuration={0}
+        accessibilityIgnoresInvertColors
       />
-      <View style={[styles.absolute, { left: size * AWAKE.petLeft, bottom: 0 }]}>
+      <View
+        style={[styles.absolute, { left: (width - size) / 2 + size * AWAKE.petShift, bottom: 0 }]}
+      >
         <PetAvatar ref={ref} mood={mood} stage={stage} size={size} now={now} />
       </View>
     </View>
@@ -75,42 +75,35 @@ function AwakeScene({ mood, stage, size, now, ref }: AwakeSceneProps) {
 type AsleepSceneProps = {
   stage: PetStage;
   size: number;
-  now?: Date;
   ref?: Ref<PetAvatarHandle>;
 };
 
-function AsleepScene({ stage, size, now, ref }: AsleepSceneProps) {
-  const height = size * ASLEEP_HOUSE;
-  const width = height * CHRISTMAS_HOUSE_ASPECT;
-  const doorWidth = width * (DOOR.right - DOOR.left);
-  const doorHeight = height * (DOOR.bottom - DOOR.top);
-  const petSize = (doorWidth * SLEEP_FIT[stage]) / PET_SCALE[stage];
+function AsleepScene({ stage, size, ref }: AsleepSceneProps) {
+  const width = size * SCENE_WIDTH;
+  const height = width / CHRISTMAS_ASLEEP_SCENE_ASPECT;
+  const effectsSize = width * ASLEEP_EFFECTS.size;
 
   return (
     <View style={{ width, height }}>
-      <Image source={CHRISTMAS_HOUSE} style={{ width, height }} fadeDuration={0} />
+      <Image
+        source={CHRISTMAS_ASLEEP_SCENE[stage]}
+        style={{ width, height }}
+        fadeDuration={0}
+        accessibilityIgnoresInvertColors
+      />
       <View
+        pointerEvents="none"
         style={[
-          styles.door,
+          styles.absolute,
           {
-            left: width * DOOR.left,
-            top: height * DOOR.top,
-            width: doorWidth,
-            height: doorHeight,
-            borderTopLeftRadius: doorWidth / 2,
-            borderTopRightRadius: doorWidth / 2,
+            left: width * ASLEEP_EFFECTS.left,
+            top: height * ASLEEP_EFFECTS.top,
+            width: effectsSize,
+            height: effectsSize,
           },
         ]}
       >
-        <View
-          style={[
-            styles.absolute,
-            { left: (doorWidth - petSize) / 2, bottom: -doorHeight * DOOR_SINK },
-          ]}
-        >
-          <PetAvatar ref={ref} mood="sleepy" stage={stage} size={petSize} now={now} />
-        </View>
-        <View pointerEvents="none" style={styles.shade} />
+        <PetEffects ref={ref} size={effectsSize} sleepy snoreColor={colors.surface} />
       </View>
     </View>
   );
@@ -119,14 +112,5 @@ function AsleepScene({ stage, size, now, ref }: AsleepSceneProps) {
 const styles = StyleSheet.create({
   absolute: {
     position: 'absolute',
-  },
-  door: {
-    position: 'absolute',
-    overflow: 'hidden',
-  },
-  shade: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: colors.text,
-    opacity: DOOR_SHADE,
   },
 });

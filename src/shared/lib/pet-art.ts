@@ -52,9 +52,17 @@ const CHRISTMAS_PET_ART: PetArt = {
   },
 };
 
-export const CHRISTMAS_HOUSE: ImageRequireSource = require('../../../assets/pet/christmas/house-outside.webp');
+export const CHRISTMAS_AWAKE_SET: ImageRequireSource = require('../../../assets/pet/christmas/scene-awake.webp');
 
-export const CHRISTMAS_HOUSE_ASPECT = 407 / 368;
+export const CHRISTMAS_AWAKE_SET_ASPECT = 1024 / 613;
+
+export const CHRISTMAS_ASLEEP_SCENE: Record<PetStage, ImageRequireSource> = {
+  baby: require('../../../assets/pet/christmas/scene-asleep-baby.webp'),
+  puppy: require('../../../assets/pet/christmas/scene-asleep-puppy.webp'),
+  adult: require('../../../assets/pet/christmas/scene-asleep-adult.webp'),
+};
+
+export const CHRISTMAS_ASLEEP_SCENE_ASPECT = 1024 / 742;
 
 export function petArt(stage: PetStage, mood: PetMood, now = new Date()) {
   const art = isChristmasSeason(now) ? CHRISTMAS_PET_ART : PET_ART;
