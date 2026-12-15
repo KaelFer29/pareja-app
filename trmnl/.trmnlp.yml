@@ -1,0 +1,46 @@
+---
+watch:
+  - .trmnlp.yml
+  - src
+
+time_zone: America/Santiago
+
+custom_fields:
+  trmnl_token: "{{ env.TRMNL_TOKEN }}"
+
+asset_overrides:
+  https://apbjqfkereibpanqppdu.supabase.co/functions/v1/trmnl-feed/art/: ../supabase/functions/trmnl-feed/art
+
+variables:
+  generated_at: '2026-12-14T15:42:00-03:00'
+  couple:
+    names: Kael y Ana
+    started_on: '2023-02-14'
+    days_together: 1399
+  pet:
+    name: Mili
+    stage: adult
+    stage_label: Perrita adulta
+    level: 9
+    mood: happy
+    mood_label: Feliz
+    fullness: 82
+    happiness: 76
+    streak: 12
+    cared_today: true
+    image_url: https://apbjqfkereibpanqppdu.supabase.co/functions/v1/trmnl-feed/art/christmas-adult-happy.png
+    last_care:
+      actor: Ana
+      action: feed
+      at: '2026-12-14T13:20:00-03:00'
+      days_ago: 0
+  next_dates:
+    - title: Cumpleaños de Ana
+      date: '2026-12-22'
+      days_left: 8
+    - title: Navidad
+      date: '2026-12-25'
+      days_left: 11
+    - title: Aniversario
+      date: '2027-02-14'
+      days_left: 62

@@ -1,0 +1,173 @@
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  .mp-root { position: absolute; inset: 0; display: flex; flex-direction: column; background: #fff; color: #000; font-family: 'Inter', 'Inter Variable', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .mp-body { flex: 1; display: flex; min-height: 0; }
+  .mp-main { flex: 1; min-width: 0; box-sizing: border-box; padding: 36px 40px 30px; display: flex; flex-direction: column; justify-content: space-between; }
+  .mp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 22px; }
+  .mp-name-block { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+  .mp-name { margin: 0; font-size: 71px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .mp-sub { font-size: 20px; color: #555; }
+  .mp-mood { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex-shrink: 0; }
+  .mp-mood-value { font-size: 44px; font-weight: 800; line-height: 1.1; }
+  .mp-pet { width: 456px; height: 456px; object-fit: contain; align-self: center; }
+  .mp-pet-empty { align-self: center; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+  .mp-care { display: flex; flex-direction: column; gap: 4px; border-top: 2px solid #000; padding-top: 13px; }
+  .mp-care-line { display: flex; align-items: baseline; gap: 11px; min-width: 0; }
+  .mp-care-text { font-size: 24px; font-weight: 700; }
+  .mp-muted { font-size: 18px; color: #555; flex-shrink: 0; }
+  .mp-side { width: 390px; flex-shrink: 0; box-sizing: border-box; border-left: 2px solid #000; padding: 33px 31px 30px; display: flex; flex-direction: column; gap: 20px; }
+  .mp-label { font-size: 14px; font-weight: 600; color: #555; text-transform: uppercase; letter-spacing: 0.06em; }
+  .mp-label-ruled { padding-bottom: 7px; border-bottom: 2px solid #000; }
+  .mp-stack { display: flex; flex-direction: column; gap: 13px; }
+  .mp-meter { display: flex; flex-direction: column; gap: 7px; }
+  .mp-meter-row { display: flex; justify-content: space-between; font-size: 18px; }
+  .mp-meter-row span:first-child { color: #555; }
+  .mp-meter-row span:last-child { font-weight: 700; }
+  .mp-bar { height: 11px; background: #ddd; position: relative; }
+  .mp-bar-fill { position: absolute; left: 0; top: 0; bottom: 0; background: #000; }
+  .mp-stat { display: flex; flex-direction: column; gap: 4px; border-top: 2px solid #000; padding-top: 16px; }
+  .mp-side > .mp-stat:first-child { border-top: 0; padding-top: 0; }
+  .mp-stat-line { display: flex; align-items: baseline; gap: 11px; }
+  .mp-big { font-size: 71px; font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+  .mp-unit { font-size: 22px; font-weight: 700; }
+  .mp-note { font-size: 18px; color: #555; }
+  .mp-dates { display: flex; flex-direction: column; margin-top: auto; }
+  .mp-dates .mp-label { margin-bottom: 4px; }
+  .mp-date { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; font-size: 18px; border-bottom: 1px dotted #999; }
+  .mp-date:last-child { border-bottom: 0; }
+  .mp-date-title { font-weight: 600; }
+  .mp-date-when { color: #555; flex-shrink: 0; }
+  .mp-ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .mp-bar-bottom { display: flex; align-items: center; gap: 11px; height: 48px; flex-shrink: 0; box-sizing: border-box; border-top: 2px solid #000; padding: 0 31px; }
+  .mp-brand { font-size: 17px; font-weight: 700; }
+  .mp-couple { font-size: 16px; color: #555; }
+  .mp-updated { margin-left: auto; font-size: 14px; color: #555; flex-shrink: 0; }
+</style>
+
+{% assign months = "ene,feb,mar,abr,may,jun,jul,ago,sep,oct,nov,dic" | split: "," %}
+
+<div class="mp-root">
+  <div class="mp-body">
+    <div class="mp-main">
+      {% if pet %}
+        <div class="mp-head">
+          <div class="mp-name-block">
+            <h1 class="mp-name mp-ellipsis">{{ pet.name }}</h1>
+            <span class="mp-sub mp-ellipsis">{{ pet.stage_label }} · Nivel {{ pet.level }}</span>
+          </div>
+          <div class="mp-mood">
+            <span class="mp-label">Ánimo</span>
+            <span class="mp-mood-value">{{ pet.mood_label }}</span>
+          </div>
+        </div>
+
+        {% if pet.image_url %}
+          <img class="mp-pet" src="{{ pet.image_url }}" alt="{{ pet.name }}">
+        {% endif %}
+
+        <div class="mp-care">
+          <span class="mp-label">Último cuidado</span>
+          {% if pet.last_care %}
+            {% case pet.last_care.action %}
+              {% when "feed" %}{% assign care_verb = "le dio de comer a" %}
+              {% when "pet" %}{% assign care_verb = "le hizo mimos a" %}
+              {% else %}{% assign care_verb = "jugó con" %}
+            {% endcase %}
+            {% assign care_time = pet.last_care.at | slice: 11, 5 %}
+            {% if pet.last_care.days_ago == 0 %}
+              {% assign care_when = "hoy a las " | append: care_time %}
+            {% elsif pet.last_care.days_ago == 1 %}
+              {% assign care_when = "ayer a las " | append: care_time %}
+            {% else %}
+              {% assign care_day = pet.last_care.at | slice: 8, 2 | plus: 0 %}
+              {% assign care_month = pet.last_care.at | slice: 5, 2 | plus: 0 | minus: 1 %}
+              {% assign care_when = "el " | append: care_day | append: " " | append: months[care_month] | append: " a las " | append: care_time %}
+            {% endif %}
+            <div class="mp-care-line">
+              <span class="mp-care-text mp-ellipsis">{{ pet.last_care.actor }} {{ care_verb }} {{ pet.name }}</span>
+              <span class="mp-muted">{{ care_when }}</span>
+            </div>
+          {% else %}
+            <div class="mp-care-line">
+              <span class="mp-care-text mp-ellipsis">{{ pet.name }} espera su primer cuidado</span>
+            </div>
+          {% endif %}
+        </div>
+      {% else %}
+        <div></div>
+        <div class="mp-pet-empty">
+          <span class="mp-name">Sin mascota</span>
+          <span class="mp-sub">Abre Pareja para conocerla.</span>
+        </div>
+        <div></div>
+      {% endif %}
+    </div>
+
+    <div class="mp-side">
+      {% if pet %}
+        <div class="mp-stack">
+          <span class="mp-label mp-label-ruled">Cómo está</span>
+          <div class="mp-meter">
+            <div class="mp-meter-row"><span>Llenura</span><span>{{ pet.fullness }}%</span></div>
+            <div class="mp-bar"><div class="mp-bar-fill" style="width: {{ pet.fullness }}%"></div></div>
+          </div>
+          <div class="mp-meter">
+            <div class="mp-meter-row"><span>Felicidad</span><span>{{ pet.happiness }}%</span></div>
+            <div class="mp-bar"><div class="mp-bar-fill" style="width: {{ pet.happiness }}%"></div></div>
+          </div>
+        </div>
+
+        <div class="mp-stat">
+          <span class="mp-label">Racha</span>
+          <div class="mp-stat-line">
+            <span class="mp-big">{{ pet.streak }}</span>
+            <span class="mp-unit">{% if pet.streak == 1 %}día seguido{% else %}días seguidos{% endif %}</span>
+          </div>
+        </div>
+      {% endif %}
+
+      <div class="mp-stat">
+        <span class="mp-label">Juntos</span>
+        {% if couple.days_together != nil %}
+          <div class="mp-stat-line">
+            <span class="mp-big">{{ couple.days_together | number_with_delimiter: ".", "," }}</span>
+            <span class="mp-unit">{% if couple.days_together == 1 %}día{% else %}días{% endif %}</span>
+          </div>
+        {% else %}
+          <span class="mp-note">Elige la fecha en Pareja.</span>
+        {% endif %}
+      </div>
+
+      <div class="mp-dates">
+        <span class="mp-label mp-label-ruled">Próximas fechas</span>
+        {% if next_dates.size > 0 %}
+          {% for item in next_dates limit: 3 %}
+            {% assign date_parts = item.date | split: "-" %}
+            {% assign date_day = date_parts[2] | plus: 0 %}
+            {% assign date_month = date_parts[1] | plus: 0 | minus: 1 %}
+            {% if item.days_left == 0 %}
+              {% assign date_left = "hoy" %}
+            {% elsif item.days_left == 1 %}
+              {% assign date_left = "mañana" %}
+            {% else %}
+              {% assign date_left = item.days_left | append: " días" %}
+            {% endif %}
+            <div class="mp-date">
+              <span class="mp-date-title mp-ellipsis">{{ item.title }}</span>
+              <span class="mp-date-when">{{ date_day }} {{ months[date_month] }} · {{ date_left }}</span>
+            </div>
+          {% endfor %}
+        {% else %}
+          <div class="mp-date"><span class="mp-date-when">Sin fechas próximas</span></div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="mp-bar-bottom">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"></path></svg>
+    <span class="mp-brand">Pareja</span>
+    {% if couple.names %}<span class="mp-couple mp-ellipsis">{{ couple.names }}</span>{% endif %}
+    {% if generated_at %}<span class="mp-updated">actualizado {{ generated_at | slice: 11, 5 }}</span>{% endif %}
+  </div>
+</div>

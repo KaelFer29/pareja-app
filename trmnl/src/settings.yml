@@ -1,0 +1,18 @@
+---
+strategy: polling
+no_screen_padding: 'yes'
+dark_mode: 'no'
+static_data: ''
+polling_verb: get
+framework_version: latest
+polling_url: https://apbjqfkereibpanqppdu.supabase.co/functions/v1/trmnl-feed
+polling_headers: authorization=Bearer {{ trmnl_token }}
+name: Pareja
+description: Mili, la racha y sus fechas
+refresh_interval: 60
+custom_fields:
+- keyname: trmnl_token
+  field_type: password
+  name: Token de Pareja
+  description: El valor del secreto TRMNL_TOKEN de la Edge Function trmnl-feed.
+  placeholder: 64 caracteres hexadecimales
