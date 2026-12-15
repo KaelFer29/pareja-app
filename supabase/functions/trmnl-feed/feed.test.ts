@@ -1,0 +1,156 @@
+import { assertEquals } from 'jsr:@std/assert@1';
+
+import { ART_FILES, buildFeed, type FeedInput } from './feed.ts';
+import type { PetRow } from './pet.ts';
+
+const ART_BASE = 'https://example.supabase.co/functions/v1/trmnl-feed/art';
+const KAEL = 'user-kael';
+const ANA = 'user-ana';
+
+function petRow(overrides: Partial<PetRow> = {}): PetRow {
+  return {
+    name: 'Mili',
+    fullness: 90,
+    happiness: 82,
+    xp: 850,
+    streak: 12,
+    last_care_on: '2026-12-14',
+    updated_at: '2026-12-14T16:42:00Z',
+    last_actor: ANA,
+    last_action: 'feed',
+    ...overrides,
+  };
+}
+
+function input(overrides: Partial<FeedInput> = {}): FeedInput {
+  return {
+    now: new Date('2026-12-14T18:42:00Z'),
+    artBaseUrl: ART_BASE,
+    startedOn: '2023-02-14',
+    members: [
+      { userId: KAEL, name: 'Kael' },
+      { userId: ANA, name: 'Ana' },
+    ],
+    pet: petRow(),
+    dates: [],
+    ...overrides,
+  };
+}
+
+Deno.test('generated_at uses the Santiago offset', () => {
+  assertEquals(buildFeed(input()).generated_at, '2026-12-14T15:42:00-03:00');
+});
+
+Deno.test('couple counts days together and joins both names', () => {
+  assertEquals(buildFeed(input()).couple, {
+    names: 'Kael y Ana',
+    started_on: '2023-02-14',
+    days_together: 1399,
+  });
+});
+
+Deno.test('the day changes at Santiago midnight, not at UTC midnight', () => {
+  const feed = buildFeed(input({ now: new Date('2026-12-15T02:30:00Z') }));
+  assertEquals(feed.couple.days_together, 1399);
+  assertEquals(feed.pet?.cared_today, true);
+  assertEquals(feed.pet?.mood, 'sleepy');
+  assertEquals(feed.pet?.mood_label, 'Durmiendo');
+});
+
+Deno.test('pet stats decay from updated_at like the app', () => {
+  const pet = buildFeed(input()).pet;
+  assertEquals(pet?.fullness, 82);
+  assertEquals(pet?.happiness, 76);
+  assertEquals(pet?.level, 9);
+  assertEquals(pet?.stage, 'adult');
+  assertEquals(pet?.stage_label, 'Perrita adulta');
+  assertEquals(pet?.mood, 'happy');
+  assertEquals(pet?.mood_label, 'Feliz');
+  assertEquals(pet?.streak, 12);
+  assertEquals(pet?.cared_today, true);
+});
+
+Deno.test('a streak without care yesterday or today shows zero', () => {
+  const pet = buildFeed(input({ pet: petRow({ last_care_on: '2026-12-12' }) })).pet;
+  assertEquals(pet?.streak, 0);
+  assertEquals(pet?.cared_today, false);
+});
+
+Deno.test('the image is the Christmas art in December and the base art otherwise', () => {
+  assertEquals(buildFeed(input()).pet?.image_url, `${ART_BASE}/christmas-adult-happy.png`);
+  const november = buildFeed(
+    input({
+      now: new Date('2026-11-14T18:42:00Z'),
+      pet: petRow({ last_care_on: '2026-11-14', updated_at: '2026-11-14T16:42:00Z' }),
+    }),
+  );
+  assertEquals(november.pet?.image_url, `${ART_BASE}/adult-happy.png`);
+});
+
+Deno.test('last care names who cared, what they did and when in Santiago time', () => {
+  assertEquals(buildFeed(input()).pet?.last_care, {
+    actor: 'Ana',
+    action: 'feed',
+    at: '2026-12-14T13:42:00-03:00',
+    days_ago: 0,
+  });
+});
+
+Deno.test('last care from yesterday reports one day ago', () => {
+  const pet = buildFeed(input({ pet: petRow({ updated_at: '2026-12-14T01:05:00Z' }) })).pet;
+  assertEquals(pet?.last_care?.at, '2026-12-13T22:05:00-03:00');
+  assertEquals(pet?.last_care?.days_ago, 1);
+});
+
+Deno.test('last care falls back to Alguien for an unknown actor', () => {
+  const pet = buildFeed(input({ pet: petRow({ last_actor: 'user-gone' }) })).pet;
+  assertEquals(pet?.last_care?.actor, 'Alguien');
+});
+
+Deno.test('last care is null without an actor or with an unknown action', () => {
+  assertEquals(buildFeed(input({ pet: petRow({ last_actor: null }) })).pet?.last_care, null);
+  assertEquals(buildFeed(input({ pet: petRow({ last_action: 'rename' }) })).pet?.last_care, null);
+});
+
+Deno.test('next dates keep the three closest upcoming ones', () => {
+  const feed = buildFeed(
+    input({
+      dates: [
+        { title: 'Aniversario', date: '2023-02-14', repeats_yearly: true },
+        { title: 'Navidad', date: '2020-12-25', repeats_yearly: true },
+        { title: 'Viaje pasado', date: '2026-12-01', repeats_yearly: false },
+        { title: 'Cumpleaños de Ana', date: '1999-12-22', repeats_yearly: true },
+        { title: 'Concierto', date: '2027-03-10', repeats_yearly: false },
+        { title: 'Hoy', date: '2026-12-14', repeats_yearly: false },
+      ],
+    }),
+  );
+  assertEquals(feed.next_dates, [
+    { title: 'Hoy', date: '2026-12-14', days_left: 0 },
+    { title: 'Cumpleaños de Ana', date: '2026-12-22', days_left: 8 },
+    { title: 'Navidad', date: '2026-12-25', days_left: 11 },
+  ]);
+});
+
+Deno.test('a yearly date on February 29 falls on February 28 in other years', () => {
+  const feed = buildFeed(
+    input({
+      now: new Date('2027-02-01T15:00:00Z'),
+      dates: [{ title: 'Bisiesto', date: '2024-02-29', repeats_yearly: true }],
+    }),
+  );
+  assertEquals(feed.next_dates, [{ title: 'Bisiesto', date: '2027-02-28', days_left: 27 }]);
+});
+
+Deno.test('missing data comes back as null or empty', () => {
+  const feed = buildFeed(input({ startedOn: null, members: [], pet: null, dates: [] }));
+  assertEquals(feed.couple, { names: null, started_on: null, days_together: null });
+  assertEquals(feed.pet, null);
+  assertEquals(feed.next_dates, []);
+});
+
+Deno.test('art files cover every stage and mood in both seasons', () => {
+  assertEquals(ART_FILES.size, 30);
+  assertEquals(ART_FILES.has('christmas-baby-sleepy.png'), true);
+  assertEquals(ART_FILES.has('puppy-calm.png'), true);
+});

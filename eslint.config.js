@@ -12,6 +12,12 @@ module.exports = defineConfig([
     },
   },
   {
+    files: ['supabase/functions/**/*.ts'],
+    rules: {
+      'import/no-unresolved': ['error', { ignore: ['^npm:', '^jsr:'] }],
+    },
+  },
+  {
     ignores: ['dist/*', 'src/shared/lib/database.types.ts'],
   },
 ]);

@@ -7,7 +7,7 @@ Este archivo solo guarda reglas estables. Las funcionalidades, planes e historia
 ## Stack
 
 - Expo SDK 57 con Expo Router y TypeScript estricto.
-- Supabase: Auth, Postgres con RLS, Storage, Realtime y una Edge Function (`auth-redirect`).
+- Supabase: Auth, Postgres con RLS, Storage, Realtime y Edge Functions (`auth-redirect` y `trmnl-feed`).
 - TanStack Query para el estado del servidor.
 - StyleSheet de React Native con tokens de `src/shared/theme`.
 
@@ -146,6 +146,7 @@ Nunca editar ni borrar una migración ya aplicada. Las tablas nuevas con `couple
 - Calendario con vista de mes propia. No se usa `react-native-calendars` porque sus dependencias son antiguas.
 - Mapa con MapLibre y OpenFreeMap, búsqueda con Nominatim. Sin cuenta de Google.
 - El desgaste de la mascota se calcula desde `updated_at`, en la app y en `care_for_pet`, sin `pg_cron`. La lógica compartida con el widget vive en `src/shared/utils/pet.ts`.
+- El plugin de TRMNL (`trmnl/` y la Edge Function `trmnl-feed`) repite en Deno el desgaste, la etapa y el ánimo de `src/shared/utils/pet.ts` y las fechas de `occurrence.ts`, porque Deno no puede importar `src/`. Si cambia esa lógica o el arte de `assets/pet`, se actualiza la función y se corre `python3 scripts/build-trmnl-art.py`.
 - Fotos comprimidas a 1600 px y avatares a 512 px para cuidar el 1 GB gratis de Supabase.
 - Todo debe caber en planes gratuitos.
 
