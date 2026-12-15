@@ -10,6 +10,7 @@ function deps(overrides: Partial<HandlerDeps> = {}): HandlerDeps {
     token: TOKEN,
     coupleId: 'couple-1',
     loadFeed: (coupleId) => Promise.resolve({ ...FEED, coupleId }),
+    loadNotesPhotos: (coupleId) => Promise.resolve({ notes: coupleId }),
     readArt: (name) => Promise.resolve(new TextEncoder().encode(name)),
     ...overrides,
   };
@@ -74,4 +75,23 @@ Deno.test('only GET is allowed', async () => {
   const response = await createHandler(deps())(request);
   assertEquals(response.status, 405);
   await response.body?.cancel();
+});
+
+Deno.test('notes and photos have their own path behind the same token', async () => {
+  const handler = createHandler(deps());
+  const allowed = await handler(get('/notes-photos', `Bearer ${TOKEN}`));
+  assertEquals(allowed.status, 200);
+  assertEquals(allowed.headers.get('cache-control'), 'no-store');
+  assertEquals(await allowed.json(), { notes: 'couple-1' });
+
+  const refused = await handler(get('/notes-photos'));
+  assertEquals(refused.status, 401);
+  assertEquals(await refused.json(), { error: 'unauthorized' });
+});
+
+Deno.test('a notes and photos failure is reported without details', async () => {
+  const failing = deps({ loadNotesPhotos: () => Promise.reject(new Error('storage down')) });
+  const response = await createHandler(failing)(get('/notes-photos', `Bearer ${TOKEN}`));
+  assertEquals(response.status, 502);
+  assertEquals(await response.json(), { error: 'unavailable' });
 });

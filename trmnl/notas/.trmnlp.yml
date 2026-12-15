@@ -1,0 +1,42 @@
+---
+watch:
+  - .trmnlp.yml
+  - src
+
+time_zone: America/Santiago
+
+custom_fields:
+  trmnl_token: "{{ env.TRMNL_TOKEN }}"
+
+asset_overrides:
+  https://fotos.pareja.local/: ../fotos/photos
+
+variables:
+  generated_at: '2026-12-15T14:00:00-03:00'
+  names: Kael y Ana
+  note:
+    title: Buenos días
+    content: Que tengas un día muy lindo. Nos vemos en la tarde para ir por un helado.
+    author: Ana
+    at: '2026-12-15T08:37:00-03:00'
+    days_ago: 0
+    title_size: 96
+    text_size: 32
+    centered: true
+    more_in_app: false
+    reply_count: 1
+    last_reply:
+      author: Kael
+      content: Yo invito
+      at: '2026-12-15T08:45:00-03:00'
+      days_ago: 0
+  photos:
+    - url: https://fotos.pareja.local/cerro.jpg
+      caption: En el cerro San Cristobal
+      date: '2026-12-14'
+    - url: https://fotos.pareja.local/sala.jpg
+      caption: Sala de estudio
+      date: '2026-12-13'
+    - url: https://fotos.pareja.local/mall.jpg
+      caption: null
+      date: '2026-12-10'

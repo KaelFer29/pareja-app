@@ -1,0 +1,18 @@
+---
+strategy: polling
+no_screen_padding: 'yes'
+dark_mode: 'no'
+static_data: ''
+polling_verb: get
+framework_version: latest
+polling_url: https://apbjqfkereibpanqppdu.supabase.co/functions/v1/trmnl-feed/notes-photos
+polling_headers: authorization=Bearer {{ trmnl_token }}
+name: Notas y fotos
+description: La última nota y las últimas fotos de Pareja
+refresh_interval: 15
+custom_fields:
+- keyname: trmnl_token
+  field_type: password
+  name: Token de Pareja
+  description: El valor del secreto TRMNL_TOKEN de la Edge Function trmnl-feed.
+  placeholder: 64 caracteres hexadecimales
