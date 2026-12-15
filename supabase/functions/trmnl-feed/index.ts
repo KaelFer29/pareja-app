@@ -1,6 +1,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
-import type { ImportantDateRow } from './dates.ts';
+import { addDays, toLocal } from './clock.ts';
+import { AGENDA_DAYS, type EventRow, type ImportantDateRow } from './dates.ts';
 import { buildFeed, type Member } from './feed.ts';
 import { createHandler } from './handler.ts';
 import type { PetRow } from './pet.ts';
@@ -43,7 +44,10 @@ async function loadFeed(coupleId: string) {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  const [couple, pet, dates] = await Promise.all([
+  const now = new Date();
+  const today = toLocal(now).day;
+
+  const [couple, pet, dates, events] = await Promise.all([
     supabase
       .from('couples')
       .select('started_on, members:couple_members(user_id, profile:profiles(display_name))')
@@ -62,10 +66,20 @@ async function loadFeed(coupleId: string) {
       .select('title, date, repeats_yearly')
       .eq('couple_id', coupleId)
       .overrideTypes<ImportantDateRow[], { merge: false }>(),
+    supabase
+      .from('events')
+      .select('title, starts_on, ends_on, start_time')
+      .eq('couple_id', coupleId)
+      .or(`ends_on.gte.${today},starts_on.gte.${today}`)
+      .lte('starts_on', addDays(today, AGENDA_DAYS))
+      .order('starts_on')
+      .order('created_at')
+      .overrideTypes<EventRow[], { merge: false }>(),
   ]);
   if (couple.error) throw couple.error;
   if (pet.error) throw pet.error;
   if (dates.error) throw dates.error;
+  if (events.error) throw events.error;
 
   const members: Member[] = couple.data.members.map((member) => ({
     userId: member.user_id,
@@ -73,12 +87,13 @@ async function loadFeed(coupleId: string) {
   }));
 
   return buildFeed({
-    now: new Date(),
+    now,
     artBaseUrl: `${supabaseUrl}${FUNCTION_PATH}/art`,
     startedOn: couple.data.started_on,
     members,
     pet: pet.data,
     dates: dates.data ?? [],
+    events: events.data ?? [],
   });
 }
 

@@ -1,6 +1,6 @@
 # Plugin de Pareja para TRMNL X
 
-Muestra a la mascota, la racha, los días juntos y las 3 próximas fechas en un TRMNL X.
+Muestra a la mascota, la racha, los días juntos y los 3 próximos planes del calendario en un TRMNL X.
 
 ## Cómo funciona
 
@@ -30,9 +30,9 @@ Muestra a la mascota, la racha, los días juntos y las 3 próximas fechas en un 
     "last_care": { "actor": "Ana", "action": "feed", "at": "2026-12-14T13:20:00-03:00", "days_ago": 0 }
   },
   "next_dates": [
-    { "title": "Cumpleaños de Ana", "date": "2026-12-22", "days_left": 8 },
-    { "title": "Navidad", "date": "2026-12-25", "days_left": 11 },
-    { "title": "Aniversario", "date": "2027-02-14", "days_left": 62 }
+    { "title": "4 meses juntos", "date": "2026-12-14", "days_left": 0 },
+    { "title": "Salir por un helado", "date": "2026-12-14", "days_left": 0 },
+    { "title": "Cumpleaños de Ana", "date": "2026-12-22", "days_left": 8 }
   ]
 }
 ```
@@ -40,7 +40,7 @@ Muestra a la mascota, la racha, los días juntos y las 3 próximas fechas en un 
 - `couple.names`, `couple.started_on` y `couple.days_together` pueden venir en `null`.
 - `pet` es `null` si la pareja no tiene mascota. `pet.last_care` es `null` si nadie la ha cuidado.
 - `last_care.action` es `feed`, `pet` o `play`.
-- `next_dates` puede venir vacío.
+- `next_dates` trae hasta 3 entradas de la agenda de los próximos 60 días: planes del calendario (`events`) y fechas importantes, en el mismo orden que el widget "Próximos planes". Un plan de varios días que ya empezó aparece con la fecha de hoy. Puede venir vacío.
 - Errores: `401 {"error":"unauthorized"}` con un token incorrecto, `500 {"error":"not_configured"}` sin secretos y `502 {"error":"unavailable"}` si falla la lectura.
 
 ## 1. Desplegar la función

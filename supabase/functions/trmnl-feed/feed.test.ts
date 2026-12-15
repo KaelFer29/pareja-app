@@ -1,6 +1,7 @@
 import { assertEquals } from 'jsr:@std/assert@1';
 
 import { ART_FILES, buildFeed, type FeedInput } from './feed.ts';
+import type { EventRow } from './dates.ts';
 import type { PetRow } from './pet.ts';
 
 const ART_BASE = 'https://example.supabase.co/functions/v1/trmnl-feed/art';
@@ -33,6 +34,7 @@ function input(overrides: Partial<FeedInput> = {}): FeedInput {
     ],
     pet: petRow(),
     dates: [],
+    events: [],
     ...overrides,
   };
 }
@@ -140,6 +142,68 @@ Deno.test('a yearly date on February 29 falls on February 28 in other years', ()
     }),
   );
   assertEquals(feed.next_dates, [{ title: 'Bisiesto', date: '2027-02-28', days_left: 27 }]);
+});
+
+function plan(title: string, startsOn: string, overrides: Partial<EventRow> = {}): EventRow {
+  return { title, starts_on: startsOn, ends_on: null, start_time: null, ...overrides };
+}
+
+Deno.test('next dates show the closest calendar plans before later important dates', () => {
+  const feed = buildFeed(
+    input({
+      events: [
+        plan('4 meses con mi papota', '2026-12-14'),
+        plan('Salir por un helado', '2026-12-14'),
+        plan('Licenciatura Elii', '2026-12-16'),
+        plan('Ir al cine', '2026-12-17'),
+      ],
+      dates: [
+        { title: 'Navidad', date: '2020-12-25', repeats_yearly: true },
+        { title: 'Cumple Elii', date: '2000-02-13', repeats_yearly: true },
+      ],
+    }),
+  );
+  assertEquals(feed.next_dates, [
+    { title: '4 meses con mi papota', date: '2026-12-14', days_left: 0 },
+    { title: 'Salir por un helado', date: '2026-12-14', days_left: 0 },
+    { title: 'Licenciatura Elii', date: '2026-12-16', days_left: 2 },
+  ]);
+});
+
+Deno.test('on the same day an important date goes first and plans follow their start time', () => {
+  const feed = buildFeed(
+    input({
+      events: [
+        plan('Cena', '2026-12-15', { start_time: '20:00:00' }),
+        plan('Desayuno', '2026-12-15', { start_time: '09:00:00' }),
+      ],
+      dates: [{ title: 'Cumple', date: '1999-12-15', repeats_yearly: true }],
+    }),
+  );
+  assertEquals(
+    feed.next_dates.map((item) => item.title),
+    ['Cumple', 'Desayuno', 'Cena'],
+  );
+});
+
+Deno.test('a plan that started before today and is still going shows today', () => {
+  const feed = buildFeed(
+    input({ events: [plan('Vacaciones', '2026-12-12', { ends_on: '2026-12-16' })] }),
+  );
+  assertEquals(feed.next_dates, [{ title: 'Vacaciones', date: '2026-12-14', days_left: 0 }]);
+});
+
+Deno.test('plans and dates that ended or come after 60 days are left out', () => {
+  const feed = buildFeed(
+    input({
+      events: [
+        plan('Ya pasó', '2026-12-08', { ends_on: '2026-12-10' }),
+        plan('Muy lejos', '2027-02-20'),
+      ],
+      dates: [{ title: 'Cumple Elii', date: '2000-02-13', repeats_yearly: true }],
+    }),
+  );
+  assertEquals(feed.next_dates, []);
 });
 
 Deno.test('missing data comes back as null or empty', () => {

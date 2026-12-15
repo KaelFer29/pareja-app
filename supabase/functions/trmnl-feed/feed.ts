@@ -1,5 +1,5 @@
 import { daysBetween, toLocal, type LocalMoment } from './clock.ts';
-import { type ImportantDateRow, type UpcomingDate, upcomingDates } from './dates.ts';
+import { type EventRow, type ImportantDateRow, type UpcomingDate, upcomingDates } from './dates.ts';
 import {
   getPetStats,
   isPetAction,
@@ -28,6 +28,7 @@ export type FeedInput = {
   members: Member[];
   pet: PetRow | null;
   dates: ImportantDateRow[];
+  events: EventRow[];
 };
 
 export type LastCare = {
@@ -116,6 +117,6 @@ export function buildFeed(input: FeedInput): Feed {
       days_together: input.startedOn ? daysBetween(input.startedOn, local.day) : null,
     },
     pet: input.pet ? feedPet(input, input.pet, local) : null,
-    next_dates: upcomingDates(input.dates, local.day, NEXT_DATES_LIMIT),
+    next_dates: upcomingDates(input.events, input.dates, local.day, NEXT_DATES_LIMIT),
   };
 }
