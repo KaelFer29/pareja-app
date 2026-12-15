@@ -1,0 +1,7 @@
+---
+watch:
+  - .trmnlp.yml
+  - src
+
+asset_overrides:
+  https://fotos.pareja.local/: photos

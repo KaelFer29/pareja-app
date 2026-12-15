@@ -1,0 +1,52 @@
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  .fc-root { position: absolute; inset: 0; display: flex; flex-direction: column; background: #fff; color: #000; font-family: 'Inter', 'Inter Variable', system-ui, sans-serif; }
+  .fc-body { flex: 1; min-height: 0; box-sizing: border-box; padding: 22px 31px 20px; display: flex; flex-direction: column; gap: 13px; }
+  .fc-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 7px; border-bottom: 2px solid #000; }
+  .fc-label { font-size: 14px; font-weight: 600; color: #555; text-transform: uppercase; letter-spacing: 0.06em; }
+  .fc-range { font-size: 17px; font-weight: 700; }
+  .fc-row { flex: 1; min-height: 0; display: flex; gap: 16px; }
+  .fc-cell { flex: 1; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 7px; }
+  .fc-photo { width: 100%; flex: 1; min-height: 0; object-fit: cover; display: block; }
+  .fc-caption { display: flex; justify-content: space-between; gap: 9px; font-size: 14px; border-top: 1px dotted #999; padding-top: 6px; }
+  .fc-title { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .fc-date { color: #555; flex-shrink: 0; }
+  .fc-bar { display: flex; align-items: center; gap: 11px; height: 48px; flex-shrink: 0; box-sizing: border-box; border-top: 2px solid #000; padding: 0 31px; }
+  .fc-brand { font-size: 17px; font-weight: 700; }
+  .fc-sub { font-size: 16px; color: #555; }
+</style>
+
+<div class="fc-root">
+  <div class="fc-body">
+    <div class="fc-head"><span class="fc-label">Nuestros recuerdos</span><span class="fc-range">Junio a septiembre 2026</span></div>
+    <div class="fc-row">
+    <figure class="fc-cell">
+      <img class="fc-photo" src="https://fotos.pareja.local/cafe.jpg" alt="Nuestra primera foto" style="object-position: 55% 30%">
+      <figcaption class="fc-caption"><span class="fc-title">Nuestra primera foto</span><span class="fc-date">26 jun</span></figcaption>
+    </figure>
+    <figure class="fc-cell">
+      <img class="fc-photo" src="https://fotos.pareja.local/cerro.jpg" alt="En el cerro San Cristobal" style="object-position: 50% 30%">
+      <figcaption class="fc-caption"><span class="fc-title">En el cerro San Cristobal</span><span class="fc-date">12 sep</span></figcaption>
+    </figure>
+    </div>
+    <div class="fc-row">
+    <figure class="fc-cell">
+      <img class="fc-photo" src="https://fotos.pareja.local/mall.jpg" alt="En el mall" style="object-position: 60% 35%">
+      <figcaption class="fc-caption"><span class="fc-title">En el mall del pueblucho de Elii</span><span class="fc-date">27 jul</span></figcaption>
+    </figure>
+    <figure class="fc-cell">
+      <img class="fc-photo" src="https://fotos.pareja.local/sala.jpg" alt="Sala de estudio de la universidad" style="object-position: 55% 30%">
+      <figcaption class="fc-caption"><span class="fc-title">Sala de estudio de la universidad</span><span class="fc-date">18 ago</span></figcaption>
+    </figure>
+    <figure class="fc-cell">
+      <img class="fc-photo" src="https://fotos.pareja.local/chiapanecos.jpg" alt="Fotito de chiapanecos" style="object-position: 50% 30%">
+      <figcaption class="fc-caption"><span class="fc-title">Fotito de chiapanecos</span><span class="fc-date">11 ago</span></figcaption>
+    </figure>
+    </div>
+  </div>
+  <div class="fc-bar">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
+    <span class="fc-brand">Fotos</span>
+    <span class="fc-sub">Kael y Elii · 5 recuerdos</span>
+  </div>
+</div>
