@@ -1,0 +1,141 @@
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  .np-root { position: absolute; inset: 0; display: flex; flex-direction: column; background: #fff; color: #000; font-family: 'Inter', 'Inter Variable', system-ui, sans-serif; -webkit-font-smoothing: antialiased; filter: grayscale(1); }
+  .np-body { flex: 1; display: flex; min-height: 0; }
+  .np-main { flex: 1; min-width: 0; box-sizing: border-box; padding: 33px 40px 30px; display: flex; flex-direction: column; gap: 26px; }
+  .np-side { width: 390px; flex-shrink: 0; box-sizing: border-box; border-left: 2px solid #000; padding: 33px 31px 24px; display: flex; flex-direction: column; gap: 14px; }
+  .np-label { font-size: 14px; font-weight: 600; color: #555; text-transform: uppercase; letter-spacing: 0.06em; flex-shrink: 0; }
+  .np-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; line-height: 21px; flex-shrink: 0; }
+  .np-ruled { padding-bottom: 7px; border-bottom: 2px solid #000; }
+  .np-by { font-size: 17px; min-width: 0; }
+  .np-by-small { font-size: 16px; }
+  .np-by span { color: #555; }
+  .np-ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .np-note { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 20px; }
+  .np-note.np-centered { justify-content: center; text-align: center; }
+  .np-title { margin: 0; font-weight: 800; letter-spacing: -0.04em; line-height: 1.15; flex-shrink: 0; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .np-text { margin: 0; line-height: 1.42; white-space: pre-line; overflow-wrap: anywhere; }
+  .np-centered .np-text { text-wrap: balance; }
+  .np-foot { border-top: 2px solid #000; padding-top: 13px; display: flex; flex-direction: column; gap: 7px; flex-shrink: 0; }
+  .np-reply { margin: 0; font-size: 21px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .np-foot-centered .np-reply { text-align: center; }
+  .np-more { font-size: 20px; font-weight: 700; }
+  .np-muted { font-size: 16px; color: #555; flex-shrink: 0; }
+  .np-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; }
+  .np-empty-title { font-size: 44px; font-weight: 800; letter-spacing: -0.03em; }
+  .np-empty-small { font-size: 20px; font-weight: 700; }
+  .np-empty-text { font-size: 18px; color: #555; }
+  .np-figure { margin: 0; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 7px; }
+  .np-photo { display: block; width: 100%; flex: 1; min-height: 0; object-fit: cover; object-position: 50% 45%; filter: contrast(1.1); }
+  .np-caption { display: flex; justify-content: space-between; gap: 9px; font-size: 15px; border-top: 1px dotted #999; padding-top: 6px; }
+  .np-caption-title { font-weight: 700; }
+  .np-caption-date { color: #555; flex-shrink: 0; margin-left: auto; }
+  .np-thumbs { display: flex; gap: 14px; height: 176px; flex-shrink: 0; }
+  .np-thumb { flex: 1; min-width: 0; width: 0; height: 100%; object-fit: cover; object-position: 50% 45%; filter: contrast(1.1); }
+  .np-bar { display: flex; align-items: center; gap: 11px; height: 48px; flex-shrink: 0; box-sizing: border-box; border-top: 2px solid #000; padding: 0 31px; }
+  .np-brand { font-size: 17px; font-weight: 700; }
+  .np-names { font-size: 16px; color: #555; }
+  .np-updated { margin-left: auto; font-size: 14px; color: #555; flex-shrink: 0; }
+</style>
+
+{% assign months = "ene,feb,mar,abr,may,jun,jul,ago,sep,oct,nov,dic" | split: "," %}
+
+{% if note %}
+  {% assign note_time = note.at | slice: 11, 5 %}
+  {% if note.days_ago == 0 %}
+    {% assign note_when = "hoy a las " | append: note_time %}
+  {% elsif note.days_ago == 1 %}
+    {% assign note_when = "ayer a las " | append: note_time %}
+  {% else %}
+    {% assign note_day = note.at | slice: 8, 2 | plus: 0 %}
+    {% assign note_month = note.at | slice: 5, 2 | plus: 0 | minus: 1 %}
+    {% assign note_when = note_day | append: " " | append: months[note_month] | append: " a las " | append: note_time %}
+  {% endif %}
+{% endif %}
+
+{% if note.last_reply %}
+  {% assign reply_time = note.last_reply.at | slice: 11, 5 %}
+  {% if note.last_reply.days_ago == 0 %}
+    {% assign reply_when = "hoy a las " | append: reply_time %}
+  {% elsif note.last_reply.days_ago == 1 %}
+    {% assign reply_when = "ayer a las " | append: reply_time %}
+  {% else %}
+    {% assign reply_day = note.last_reply.at | slice: 8, 2 | plus: 0 %}
+    {% assign reply_month = note.last_reply.at | slice: 5, 2 | plus: 0 | minus: 1 %}
+    {% assign reply_when = reply_day | append: " " | append: months[reply_month] | append: " a las " | append: reply_time %}
+  {% endif %}
+{% endif %}
+
+<div class="np-root">
+  <div class="np-body">
+    <div class="np-main">
+      <div class="np-row np-ruled">
+        <span class="np-label">Última nota</span>
+        {% if note %}<span class="np-by np-ellipsis"><strong>{{ note.author | escape }}</strong> <span>· {{ note_when }}</span></span>{% endif %}
+      </div>
+
+      {% if note %}
+        <div class="np-note{% if note.centered %} np-centered{% endif %}">
+          {% if note.title != "" %}<h1 class="np-title" style="font-size: {{ note.title_size }}px">{{ note.title | escape }}</h1>{% endif %}
+          {% if note.content != "" %}<p class="np-text" style="font-size: {{ note.text_size }}px">{{ note.content | escape }}</p>{% endif %}
+        </div>
+
+        {% if note.more_in_app %}
+          <div class="np-foot">
+            <div class="np-row">
+              <span class="np-more">Sigue en la app</span>
+              {% if note.reply_count > 0 %}<span class="np-muted">{{ note.reply_count }} {% if note.reply_count == 1 %}respuesta{% else %}respuestas{% endif %}</span>{% endif %}
+            </div>
+          </div>
+        {% elsif note.last_reply %}
+          <div class="np-foot{% if note.centered %} np-foot-centered{% endif %}">
+            <div class="np-row">
+              <span class="np-label">Última respuesta</span>
+              <span class="np-by np-by-small np-ellipsis"><strong>{{ note.last_reply.author | escape }}</strong> <span>· {{ reply_when }}</span></span>
+            </div>
+            <p class="np-reply">{{ note.last_reply.content | escape }}</p>
+          </div>
+        {% endif %}
+      {% else %}
+        <div class="np-empty">
+          <span class="np-empty-title">Sin notas</span>
+          <span class="np-empty-text">Escribe la primera en Pareja.</span>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="np-side">
+      <div class="np-row np-ruled"><span class="np-label">Últimas fotos</span></div>
+      {% if photos.size > 0 %}
+        {% assign latest = photos[0] %}
+        {% assign photo_parts = latest.date | split: "-" %}
+        {% assign photo_day = photo_parts[2] | plus: 0 %}
+        {% assign photo_month = photo_parts[1] | plus: 0 | minus: 1 %}
+        <figure class="np-figure">
+          <img class="np-photo" src="{{ latest.url | escape }}" alt="">
+          <figcaption class="np-caption">
+            {% if latest.caption %}<span class="np-caption-title np-ellipsis">{{ latest.caption | escape }}</span>{% endif %}
+            <span class="np-caption-date">{{ photo_day }} {{ months[photo_month] }}</span>
+          </figcaption>
+        </figure>
+        {% if photos.size > 1 %}
+          <div class="np-thumbs">
+            {% for photo in photos offset: 1 limit: 2 %}<img class="np-thumb" src="{{ photo.url | escape }}" alt="">{% endfor %}
+          </div>
+        {% endif %}
+      {% else %}
+        <div class="np-empty">
+          <span class="np-empty-small">Sin fotos</span>
+          <span class="np-empty-text">Sube la primera en Pareja.</span>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="np-bar">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v10l-6 6H5z"></path><path d="M19 14h-6v6"></path><path d="M9 9h6"></path></svg>
+    <span class="np-brand">Notas y fotos</span>
+    {% if names %}<span class="np-names np-ellipsis">{{ names | escape }}</span>{% endif %}
+    {% if generated_at %}<span class="np-updated">actualizado {{ generated_at | slice: 11, 5 }}</span>{% endif %}
+  </div>
+</div>

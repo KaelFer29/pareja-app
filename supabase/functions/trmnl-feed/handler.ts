@@ -2,11 +2,13 @@ import { ART_FILES } from './feed.ts';
 
 const MIN_TOKEN_LENGTH = 32;
 const ART_PATH = /\/art\/([^/]+)$/;
+const NOTES_PHOTOS_PATH = /\/notes-photos\/?$/;
 
 export type HandlerDeps = {
   token: string | undefined;
   coupleId: string | undefined;
   loadFeed: (coupleId: string) => Promise<unknown>;
+  loadNotesPhotos: (coupleId: string) => Promise<unknown>;
   readArt: (name: string) => Promise<Uint8Array<ArrayBuffer>>;
 };
 
@@ -44,7 +46,8 @@ export function createHandler(deps: HandlerDeps) {
   return async function handle(request: Request) {
     if (request.method !== 'GET') return json({ error: 'method_not_allowed' }, 405);
 
-    const art = new URL(request.url).pathname.match(ART_PATH);
+    const { pathname } = new URL(request.url);
+    const art = pathname.match(ART_PATH);
     if (art) return serveArt(art[1], deps.readArt);
 
     const { token, coupleId } = deps;
@@ -55,8 +58,9 @@ export function createHandler(deps: HandlerDeps) {
       return json({ error: 'unauthorized' }, 401);
     }
 
+    const load = NOTES_PHOTOS_PATH.test(pathname) ? deps.loadNotesPhotos : deps.loadFeed;
     try {
-      return json(await deps.loadFeed(coupleId), 200);
+      return json(await load(coupleId), 200);
     } catch (error) {
       console.error('trmnl-feed could not load the feed', error);
       return json({ error: 'unavailable' }, 502);

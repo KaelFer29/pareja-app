@@ -14,7 +14,7 @@ import {
 
 const NEXT_DATES_LIMIT = 3;
 const DECEMBER = 12;
-const UNKNOWN_ACTOR = 'Alguien';
+export const UNKNOWN_ACTOR = 'Alguien';
 
 export type Member = {
   userId: string;
