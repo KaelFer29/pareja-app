@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   getProfile,
   updateAvatar,
+  updateColor,
   updateMood,
   updateNotificationPrefs,
   updateProfile,
@@ -66,6 +67,16 @@ export function useUpdateNotificationPrefs() {
         profile ? { ...profile, notification_prefs: prefs } : profile,
       );
     },
+    onSettled: (_data, _error, { userId }) =>
+      queryClient.invalidateQueries({ queryKey: profileKeys.detail(userId) }),
+  });
+}
+
+export function useUpdateColor() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: updateColor,
     onSettled: (_data, _error, { userId }) =>
       queryClient.invalidateQueries({ queryKey: profileKeys.detail(userId) }),
   });

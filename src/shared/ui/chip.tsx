@@ -1,18 +1,28 @@
-import { Pressable, StyleSheet } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
-import { colors, radius, spacing } from '@/shared/theme';
+import { colors, radius, spacing, typography } from '@/shared/theme';
 
 import { Text } from './text';
+
+const DOT_SIZE = 8;
 
 type ChipProps = {
   label: string;
   emoji?: string;
+  dotColor?: string;
   selected?: boolean;
   disabled?: boolean;
   onPress: () => void;
 };
 
-export function Chip({ label, emoji, selected = false, disabled = false, onPress }: ChipProps) {
+export function Chip({
+  label,
+  emoji,
+  dotColor,
+  selected = false,
+  disabled = false,
+  onPress,
+}: ChipProps) {
   return (
     <Pressable
       accessibilityRole="button"
@@ -22,6 +32,7 @@ export function Chip({ label, emoji, selected = false, disabled = false, onPress
       style={({ pressed }) => [styles.chip, selected && styles.selected, pressed && styles.pressed]}
     >
       {emoji && <Text style={styles.emoji}>{emoji}</Text>}
+      {dotColor && <View style={[styles.dot, { backgroundColor: dotColor }]} />}
       <Text variant="caption" style={selected ? styles.selectedLabel : styles.label}>
         {label}
       </Text>
@@ -48,9 +59,13 @@ const styles = StyleSheet.create({
   pressed: {
     opacity: 0.75,
   },
+  dot: {
+    width: DOT_SIZE,
+    height: DOT_SIZE,
+    borderRadius: radius.pill,
+  },
   emoji: {
-    fontSize: 16,
-    lineHeight: 20,
+    ...typography.emojiSmall,
   },
   label: {
     color: colors.accent,

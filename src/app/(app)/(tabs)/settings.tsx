@@ -5,12 +5,14 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { useAuth } from '@/features/auth/auth-provider';
 import { AccountSecurityCard } from '@/features/auth/components/account-security-card';
 import { useSignOut } from '@/features/auth/hooks';
+import { useEventPeople } from '@/features/calendar/people';
 import { StartedOnField } from '@/features/couple/components/started-on-field';
 import { StorageUsageCard } from '@/features/couple/components/storage-usage-card';
 import { useCouple } from '@/features/couple/couple-provider';
 import { unregisterThisDevice } from '@/features/notifications/hooks';
 import { AvatarPicker } from '@/features/profile/components/avatar-picker';
 import { NotificationPrefsCard } from '@/features/profile/components/notification-prefs-card';
+import { PersonColorCard } from '@/features/profile/components/person-color-card';
 import { ProfileForm } from '@/features/profile/components/profile-form';
 import { useProfile } from '@/features/profile/hooks';
 import { colors, spacing } from '@/shared/theme';
@@ -25,8 +27,9 @@ export default function SettingsScreen() {
   const { session } = useAuth();
   const userId = session?.user.id ?? '';
   const profile = useProfile(userId);
-  const { couple, partner } = useCouple();
+  const { couple, partner, refetch: refetchCouple } = useCouple();
   const signOut = useSignOut();
+  const people = useEventPeople(couple?.members, partner?.user_id);
   const partnerName = partner?.profile?.display_name || 'Sin nombre';
 
   return (
@@ -80,6 +83,16 @@ export default function SettingsScreen() {
             )}
           </Card>
         </View>
+
+        {people.me && (
+          <PersonColorCard
+            userId={userId}
+            value={people.me.color}
+            partnerColor={people.partner?.color ?? null}
+            partnerName={people.partner?.name ?? partnerName}
+            onSaved={refetchCouple}
+          />
+        )}
 
         <View style={styles.section}>
           <SectionHeader title="General" />

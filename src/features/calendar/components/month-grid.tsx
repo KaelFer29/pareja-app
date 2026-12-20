@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight, Flame } from 'lucide-react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { colors, fonts, radius, spacing } from '@/shared/theme';
+import { colors, fonts, radius, spacing, typography } from '@/shared/theme';
 import { Card } from '@/shared/ui/card';
 import { Icon } from '@/shared/ui/icon';
 import { IconButton } from '@/shared/ui/icon-button';
@@ -9,12 +9,16 @@ import { Text } from '@/shared/ui/text';
 import type { AgendaItem } from '@/shared/utils/agenda';
 import { addDays, addMonths, formatMonthYear, startOfToday, toDay } from '@/shared/utils/date';
 
+import { ownerSwatch, type EventPeople } from '../people';
+
 const WEEKDAYS = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+const MAX_DOTS = 3;
 
 type MonthGridProps = {
   month: Date;
   selectedDay: string;
   itemsByDay: Map<string, AgendaItem[]>;
+  people: EventPeople;
   onSelectDay: (day: string) => void;
   onChangeMonth: (month: Date) => void;
 };
@@ -29,6 +33,7 @@ export function MonthGrid({
   month,
   selectedDay,
   itemsByDay,
+  people,
   onSelectDay,
   onChangeMonth,
 }: MonthGridProps) {
@@ -75,7 +80,8 @@ export function MonthGrid({
             const isToday = day === today;
             const isOutside = date.getMonth() !== month.getMonth();
             const hasSpecial = items.some((item) => item.kind === 'special');
-            const plans = items.filter((item) => item.kind === 'plan').slice(0, 3);
+            const plans = items.filter((item) => item.kind === 'plan');
+            const hiddenPlans = plans.length - MAX_DOTS;
 
             return (
               <Pressable
@@ -110,7 +116,7 @@ export function MonthGrid({
                   </Text>
                 </View>
                 <View style={styles.dots}>
-                  {plans.map((item) =>
+                  {plans.slice(0, MAX_DOTS).map((item) =>
                     item.outingStreak ? (
                       <Icon
                         key={item.key}
@@ -120,8 +126,20 @@ export function MonthGrid({
                         fill={colors.streak}
                       />
                     ) : (
-                      <View key={item.key} style={[styles.dot, isOutside && styles.outsideDot]} />
+                      <View
+                        key={item.key}
+                        style={[
+                          styles.dot,
+                          {
+                            backgroundColor: ownerSwatch(people, item.ownerId).strong,
+                          },
+                          isOutside && styles.outsideDot,
+                        ]}
+                      />
                     ),
+                  )}
+                  {hiddenPlans > 0 && (
+                    <Text style={[styles.more, isOutside && styles.outsideDot]}>+</Text>
                   )}
                 </View>
               </Pressable>
@@ -131,12 +149,6 @@ export function MonthGrid({
       ))}
 
       <View style={styles.legend}>
-        <View style={styles.legendItem}>
-          <View style={styles.dot} />
-          <Text variant="caption" tone="muted">
-            Planes
-          </Text>
-        </View>
         <View style={styles.legendItem}>
           <View style={styles.legendRing} />
           <Text variant="caption" tone="muted">
@@ -155,6 +167,10 @@ export function MonthGrid({
 }
 
 const DAY_SIZE = 36;
+const DOT_SIZE = 5;
+const DOTS_GAP = 3;
+const DOTS_HEIGHT = 8;
+const LEGEND_RING_SIZE = 10;
 
 const styles = StyleSheet.create({
   card: {
@@ -195,9 +211,7 @@ const styles = StyleSheet.create({
     borderColor: colors.accent,
   },
   number: {
-    fontFamily: fonts.semibold,
-    fontSize: 15,
-    lineHeight: 20,
+    ...typography.dayNumber,
     color: colors.text,
   },
   outside: {
@@ -214,15 +228,19 @@ const styles = StyleSheet.create({
   },
   dots: {
     flexDirection: 'row',
-    gap: 3,
-    height: 8,
-    paddingTop: 3,
+    alignItems: 'center',
+    gap: DOTS_GAP,
+    height: DOTS_HEIGHT,
+    paddingTop: DOTS_GAP,
   },
   dot: {
-    width: 5,
-    height: 5,
+    width: DOT_SIZE,
+    height: DOT_SIZE,
     borderRadius: radius.pill,
-    backgroundColor: colors.primary,
+  },
+  more: {
+    ...typography.tag,
+    color: colors.textMuted,
   },
   outsideDot: {
     opacity: 0.4,
@@ -239,8 +257,8 @@ const styles = StyleSheet.create({
     gap: spacing.xs + spacing.xxs,
   },
   legendRing: {
-    width: 10,
-    height: 10,
+    width: LEGEND_RING_SIZE,
+    height: LEGEND_RING_SIZE,
     borderRadius: radius.pill,
     borderWidth: 1.5,
     borderColor: colors.accent,

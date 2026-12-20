@@ -10,6 +10,7 @@ function toColumns(draft: EventDraft) {
     ends_on: draft.endsOn && draft.endsOn !== draft.startsOn ? draft.endsOn : null,
     start_time: draft.startTime,
     end_time: draft.startTime ? draft.endTime : null,
+    owner_id: draft.ownerId,
   };
 }
 

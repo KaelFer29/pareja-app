@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Flame, Heart } from 'lucide-react-native';
+import { Flame, Heart, type LucideIcon } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 
 import { colors, radius, spacing, typography } from '@/shared/theme';
@@ -10,16 +10,19 @@ import type { AgendaItem } from '@/shared/utils/agenda';
 import { formatTime, formatWeekday, parseDay } from '@/shared/utils/date';
 import { formatYears } from '@/shared/utils/occurrence';
 
+import { ownerPerson, ownerSwatch, type EventPeople } from '../people';
+
 type AgendaListProps = {
   items: AgendaItem[];
+  people: EventPeople;
   showDay?: boolean;
 };
 
-export function AgendaList({ items, showDay = false }: AgendaListProps) {
+export function AgendaList({ items, people, showDay = false }: AgendaListProps) {
   return (
     <View style={styles.list}>
       {items.map((item) => (
-        <AgendaRow key={item.key} item={item} showDay={showDay} />
+        <AgendaRow key={item.key} item={item} showDay={showDay} people={people} />
       ))}
     </View>
   );
@@ -34,8 +37,16 @@ function describe(item: AgendaItem) {
   return null;
 }
 
-function AgendaRow({ item, showDay }: { item: AgendaItem; showDay: boolean }) {
+type AgendaRowProps = {
+  item: AgendaItem;
+  showDay: boolean;
+  people: EventPeople;
+};
+
+function AgendaRow({ item, showDay, people }: AgendaRowProps) {
   const detail = describe(item);
+  const tone = ownerSwatch(people, item.ownerId);
+  const owner = ownerPerson(people, item.ownerId);
   const subtitle = [showDay ? formatWeekday(parseDay(item.day)) : null, detail]
     .filter(Boolean)
     .join(' · ');
@@ -55,9 +66,14 @@ function AgendaRow({ item, showDay }: { item: AgendaItem; showDay: boolean }) {
           <Icon icon={Heart} size={18} color={colors.accent} fill={colors.accent} />
         </View>
       ) : (
-        <View style={[styles.marker, item.outingStreak ? styles.streakMarker : styles.planMarker]}>
+        <View
+          style={[
+            styles.marker,
+            item.outingStreak ? styles.streakMarker : { backgroundColor: tone.soft },
+          ]}
+        >
           <Text
-            style={[styles.time, item.outingStreak ? styles.streakTime : null]}
+            style={[styles.time, item.outingStreak ? styles.streakTime : { color: tone.strong }]}
             numberOfLines={2}
           >
             {item.startTime ? formatTime(item.startTime) : 'Todo\nel día'}
@@ -69,7 +85,17 @@ function AgendaRow({ item, showDay }: { item: AgendaItem; showDay: boolean }) {
           <Text variant="bodyStrong" numberOfLines={1} style={styles.title}>
             {item.title}
           </Text>
-          {item.outingStreak ? <StreakTag streak={item.outingStreak} /> : null}
+          {item.outingStreak ? (
+            <Tag
+              label={`Racha de ${item.outingStreak} días`}
+              color={colors.streak}
+              background={colors.streakSoft}
+              icon={Flame}
+            />
+          ) : null}
+          {owner && (
+            <Tag label={owner.name} color={owner.swatch.strong} background={owner.swatch.soft} />
+          )}
         </View>
         {subtitle !== '' && (
           <Text variant="caption" tone="muted" numberOfLines={1}>
@@ -81,29 +107,38 @@ function AgendaRow({ item, showDay }: { item: AgendaItem; showDay: boolean }) {
   );
 }
 
-export function StreakTag({ streak }: { streak: number }) {
+type TagProps = {
+  label: string;
+  color: string;
+  background: string;
+  icon?: LucideIcon;
+};
+
+function Tag({ label, color, background, icon }: TagProps) {
   return (
-    <View style={styles.streakTag}>
-      <Icon icon={Flame} size={12} color={colors.streak} fill={colors.streak} />
-      <Text style={styles.streakText}>Racha de {streak} días</Text>
+    <View style={[styles.tag, { backgroundColor: background }]}>
+      {icon && <Icon icon={icon} size={12} color={color} fill={color} />}
+      <Text numberOfLines={1} style={[styles.tagText, { color }]}>
+        {label}
+      </Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  streakTag: {
+  tag: {
     flexDirection: 'row',
     alignItems: 'center',
     flexShrink: 0,
+    maxWidth: '45%',
     gap: spacing.xxs,
     paddingHorizontal: spacing.sm,
     paddingVertical: spacing.xxs,
     borderRadius: radius.pill,
-    backgroundColor: colors.streakSoft,
   },
-  streakText: {
+  tagText: {
     ...typography.tag,
-    color: colors.streak,
+    flexShrink: 1,
   },
   streakMarker: {
     backgroundColor: colors.streakSoft,
@@ -127,15 +162,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  planMarker: {
-    backgroundColor: colors.primarySoft,
-  },
   specialMarker: {
     backgroundColor: colors.accentSoft,
   },
   time: {
     ...typography.marker,
-    color: colors.primary,
     textAlign: 'center',
   },
   texts: {
@@ -148,6 +179,6 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   title: {
-    flexShrink: 1,
+    flex: 1,
   },
 });
