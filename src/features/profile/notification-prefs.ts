@@ -7,6 +7,7 @@ export const NOTIFICATION_PREF_KEYS = [
   'places',
   'pet',
   'reactions',
+  'todos',
 ] as const;
 
 export type NotificationPrefKey = (typeof NOTIFICATION_PREF_KEYS)[number];
@@ -22,6 +23,7 @@ export const DEFAULT_NOTIFICATION_PREFS: NotificationPrefs = {
   places: true,
   pet: true,
   reactions: true,
+  todos: true,
 };
 
 export const NOTIFICATION_PREF_LABELS: Record<
@@ -36,6 +38,7 @@ export const NOTIFICATION_PREF_LABELS: Record<
   places: { title: 'Lugares', description: 'Lugares nuevos en el mapa' },
   pet: { title: 'Perrita', description: 'Propuestas de salida por la racha' },
   reactions: { title: 'Reacciones', description: 'Emojis en tus fotos y notas' },
+  todos: { title: 'Pendientes', description: 'Pendientes nuevos y los que tacha tu pareja' },
 };
 
 export function parseNotificationPrefs(value: unknown): NotificationPrefs {

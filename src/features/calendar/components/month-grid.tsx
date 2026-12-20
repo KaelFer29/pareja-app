@@ -1,15 +1,14 @@
-import { ChevronLeft, ChevronRight, Flame } from 'lucide-react-native';
+import { Flame } from 'lucide-react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { colors, fonts, radius, spacing, typography } from '@/shared/theme';
 import { Card } from '@/shared/ui/card';
 import { Icon } from '@/shared/ui/icon';
-import { IconButton } from '@/shared/ui/icon-button';
+import { MonthStepper } from '@/shared/ui/month-stepper';
 import { Text } from '@/shared/ui/text';
 import type { AgendaItem } from '@/shared/utils/agenda';
-import { addDays, addMonths, formatMonthYear, startOfToday, toDay } from '@/shared/utils/date';
-
-import { ownerSwatch, type EventPeople } from '../people';
+import { ownerSwatch, type CouplePeople } from '@/shared/utils/couple-people';
+import { addDays, startOfToday, toDay } from '@/shared/utils/date';
 
 const WEEKDAYS = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
 const MAX_DOTS = 3;
@@ -18,7 +17,7 @@ type MonthGridProps = {
   month: Date;
   selectedDay: string;
   itemsByDay: Map<string, AgendaItem[]>;
-  people: EventPeople;
+  people: CouplePeople;
   onSelectDay: (day: string) => void;
   onChangeMonth: (month: Date) => void;
 };
@@ -46,21 +45,7 @@ export function MonthGrid({
   return (
     <Card style={styles.card}>
       <View style={styles.header}>
-        <IconButton
-          icon={ChevronLeft}
-          size={36}
-          accessibilityLabel="Mes anterior"
-          onPress={() => onChangeMonth(addMonths(month, -1))}
-        />
-        <Text variant="heading" align="center" style={styles.month}>
-          {formatMonthYear(month)}
-        </Text>
-        <IconButton
-          icon={ChevronRight}
-          size={36}
-          accessibilityLabel="Mes siguiente"
-          onPress={() => onChangeMonth(addMonths(month, 1))}
-        />
+        <MonthStepper month={month} onChange={onChangeMonth} />
       </View>
 
       <View style={styles.row}>
@@ -178,12 +163,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm + spacing.xs,
   },
   header: {
-    flexDirection: 'row',
-    alignItems: 'center',
     marginBottom: spacing.sm,
-  },
-  month: {
-    flex: 1,
   },
   row: {
     flexDirection: 'row',

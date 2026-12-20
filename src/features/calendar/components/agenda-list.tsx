@@ -7,14 +7,13 @@ import { Card } from '@/shared/ui/card';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
 import type { AgendaItem } from '@/shared/utils/agenda';
+import { ownerPerson, ownerSwatch, type CouplePeople } from '@/shared/utils/couple-people';
 import { formatTime, formatWeekday, parseDay } from '@/shared/utils/date';
 import { describeSpecial } from '@/shared/utils/occurrence';
 
-import { ownerPerson, ownerSwatch, type EventPeople } from '../people';
-
 type AgendaListProps = {
   items: AgendaItem[];
-  people: EventPeople;
+  people: CouplePeople;
   showDay?: boolean;
 };
 
@@ -40,7 +39,7 @@ function describe(item: AgendaItem) {
 type AgendaRowProps = {
   item: AgendaItem;
   showDay: boolean;
-  people: EventPeople;
+  people: CouplePeople;
 };
 
 function AgendaRow({ item, showDay, people }: AgendaRowProps) {

@@ -1,46 +1,32 @@
-import { ChevronDown, ChevronUp } from 'lucide-react-native';
-import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { usePagedItems } from '@/shared/hooks/use-paged-items';
 import { spacing } from '@/shared/theme';
-import { Button } from '@/shared/ui/button';
+import { ShowMoreToggle } from '@/shared/ui/show-more-toggle';
 import type { AgendaItem } from '@/shared/utils/agenda';
+import type { CouplePeople } from '@/shared/utils/couple-people';
 
-import type { EventPeople } from '../people';
 import { AgendaList } from './agenda-list';
 
 type PagedAgendaListProps = {
   items: AgendaItem[];
-  people: EventPeople;
+  people: CouplePeople;
   pageSize: number;
 };
 
 export function PagedAgendaList({ items, people, pageSize }: PagedAgendaListProps) {
-  const [visible, setVisible] = useState(pageSize);
-  const remaining = items.length - visible;
+  const page = usePagedItems(items, pageSize);
 
   return (
     <View style={styles.list}>
-      <AgendaList items={items.slice(0, visible)} people={people} showDay />
-      {remaining > 0 ? (
-        <Button
-          title={`Ver ${Math.min(remaining, pageSize)} más`}
-          variant="ghost"
-          size="sm"
-          icon={ChevronDown}
-          onPress={() => setVisible(visible + pageSize)}
-        />
-      ) : (
-        visible > pageSize && (
-          <Button
-            title="Ver menos"
-            variant="ghost"
-            size="sm"
-            icon={ChevronUp}
-            onPress={() => setVisible(pageSize)}
-          />
-        )
-      )}
+      <AgendaList items={page.visible} people={people} showDay />
+      <ShowMoreToggle
+        remaining={page.remaining}
+        pageSize={pageSize}
+        expanded={page.expanded}
+        onShowMore={page.showMore}
+        onShowLess={page.showLess}
+      />
     </View>
   );
 }

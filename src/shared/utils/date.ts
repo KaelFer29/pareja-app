@@ -41,6 +41,14 @@ export function formatChileDateTime(isoDate: string) {
   return new Date(isoDate).toLocaleString('es-CL', CHILE_DATE_TIME);
 }
 
+export function formatChileWeekdayDay(isoDate: string) {
+  return new Date(isoDate).toLocaleDateString('es', {
+    timeZone: CHILE_TZ,
+    weekday: 'long',
+    day: 'numeric',
+  });
+}
+
 export function formatChileDateTimeShort(isoDate: string) {
   return new Date(isoDate).toLocaleString('es-CL', CHILE_DATE_TIME_SHORT).replace('.', '');
 }

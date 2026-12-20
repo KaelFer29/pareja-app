@@ -7,8 +7,8 @@ import { Button } from '@/shared/ui/button';
 import { Card } from '@/shared/ui/card';
 import { Text } from '@/shared/ui/text';
 import type { AgendaEvent, AgendaSpecial } from '@/shared/utils/agenda';
+import type { CouplePeople } from '@/shared/utils/couple-people';
 
-import type { EventPeople } from '../people';
 import { buildUpcoming } from '../upcoming';
 import { PagedAgendaList } from './paged-agenda-list';
 
@@ -17,7 +17,7 @@ const PAGE_SIZE = 3;
 type UpcomingPlansProps = {
   events: AgendaEvent[];
   specials: AgendaSpecial[];
-  people: EventPeople;
+  people: CouplePeople;
 };
 
 export function UpcomingPlans({ events, specials, people }: UpcomingPlansProps) {
