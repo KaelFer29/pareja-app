@@ -12,14 +12,17 @@ export type AgendaEvent = {
   owner_id?: string | null;
 };
 
+export type SpecialKind = 'special' | 'pet';
+
 export type AgendaSpecial = Recurring & {
   id: string;
   title: string;
+  kind?: SpecialKind;
 };
 
 export type AgendaItem = {
   key: string;
-  kind: 'plan' | 'special';
+  kind: 'plan' | SpecialKind;
   id: string;
   title: string;
   day: string;
@@ -77,7 +80,7 @@ function specialItems(special: AgendaSpecial, from: Date, to: Date): AgendaItem[
     return [
       {
         key: `special-${special.id}-${day}`,
-        kind: 'special' as const,
+        kind: special.kind ?? 'special',
         id: special.id,
         title: special.title,
         day,
@@ -94,7 +97,7 @@ function specialItems(special: AgendaSpecial, from: Date, to: Date): AgendaItem[
 
 function compareItems(a: AgendaItem, b: AgendaItem) {
   if (a.day !== b.day) return a.day.localeCompare(b.day);
-  if (a.kind !== b.kind) return a.kind === 'special' ? -1 : 1;
+  if (a.kind !== b.kind) return a.kind === 'plan' ? 1 : b.kind === 'plan' ? -1 : 0;
   return (a.startTime ?? '').localeCompare(b.startTime ?? '');
 }
 

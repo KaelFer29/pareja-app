@@ -1,3 +1,4 @@
+import type { SpecialKind } from './agenda';
 import { daysBetween, parseDay } from './date';
 
 export type Recurring = {
@@ -55,6 +56,12 @@ export function formatDaysLeft(daysLeft: number) {
   if (daysLeft === 0) return 'Hoy';
   if (daysLeft === 1) return 'Mañana';
   return `En ${daysLeft} días`;
+}
+
+export function describeSpecial(kind: SpecialKind, years: number | null) {
+  const elapsed = formatYears(years);
+  if (kind === 'pet') return elapsed ? `Cumple ${elapsed}` : 'Día de adopción';
+  return elapsed ?? 'Fecha importante';
 }
 
 export function formatYears(years: number | null) {

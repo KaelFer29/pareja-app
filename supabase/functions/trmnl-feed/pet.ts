@@ -1,4 +1,5 @@
-import { addDays, type LocalMoment } from './clock.ts';
+import { addDays, type LocalMoment, toLocal } from './clock.ts';
+import type { ImportantDateRow } from './dates.ts';
 
 export type PetMood = 'happy' | 'calm' | 'hungry' | 'lonely' | 'sleepy';
 
@@ -13,6 +14,7 @@ export type PetRow = {
   xp: number;
   streak: number;
   last_care_on: string | null;
+  created_at: string;
   updated_at: string;
   last_actor: string | null;
   last_action: string | null;
@@ -54,6 +56,17 @@ function moodFor(fullness: number, happiness: number, hour: number): PetMood {
   if (hour >= 23 || hour < 7) return 'sleepy';
   if (fullness >= 70 && happiness >= 70) return 'happy';
   return 'calm';
+}
+
+export function petBirthdays(pet: PetRow | null): ImportantDateRow[] {
+  if (!pet) return [];
+  return [
+    {
+      title: `Cumpleaños de ${pet.name}`,
+      date: toLocal(new Date(pet.created_at)).day,
+      repeats_yearly: true,
+    },
+  ];
 }
 
 export function isPetAction(value: string | null): value is PetAction {

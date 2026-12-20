@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Flame, Heart, type LucideIcon } from 'lucide-react-native';
+import { Flame, Heart, PawPrint, type LucideIcon } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 
 import { colors, radius, spacing, typography } from '@/shared/theme';
@@ -8,7 +8,7 @@ import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
 import type { AgendaItem } from '@/shared/utils/agenda';
 import { formatTime, formatWeekday, parseDay } from '@/shared/utils/date';
-import { formatYears } from '@/shared/utils/occurrence';
+import { describeSpecial } from '@/shared/utils/occurrence';
 
 import { ownerPerson, ownerSwatch, type EventPeople } from '../people';
 
@@ -29,7 +29,7 @@ export function AgendaList({ items, people, showDay = false }: AgendaListProps) 
 }
 
 function describe(item: AgendaItem) {
-  if (item.kind === 'special') return formatYears(item.years) ?? 'Fecha importante';
+  if (item.kind !== 'plan') return describeSpecial(item.kind, item.years);
   if (item.span) return `Día ${item.span.index + 1} de ${item.span.total}`;
   if (item.startTime && item.endTime) {
     return `${formatTime(item.startTime)} a ${formatTime(item.endTime)}`;
@@ -52,7 +52,9 @@ function AgendaRow({ item, showDay, people }: AgendaRowProps) {
     .join(' · ');
 
   function open() {
-    if (item.kind === 'special') {
+    if (item.kind === 'pet') {
+      router.push('/pet');
+    } else if (item.kind === 'special') {
       router.push({ pathname: '/dates/[id]', params: { id: item.id } });
     } else {
       router.push({ pathname: '/calendar/[id]', params: { id: item.id } });
@@ -61,9 +63,14 @@ function AgendaRow({ item, showDay, people }: AgendaRowProps) {
 
   return (
     <Card onPress={open} style={styles.row} accessibilityLabel={item.title}>
-      {item.kind === 'special' ? (
+      {item.kind !== 'plan' ? (
         <View style={[styles.marker, styles.specialMarker]}>
-          <Icon icon={Heart} size={18} color={colors.accent} fill={colors.accent} />
+          <Icon
+            icon={item.kind === 'pet' ? PawPrint : Heart}
+            size={18}
+            color={colors.accent}
+            fill={colors.accent}
+          />
         </View>
       ) : (
         <View

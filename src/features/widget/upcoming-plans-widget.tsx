@@ -2,7 +2,7 @@ import { FlexWidget, TextWidget } from 'react-native-android-widget';
 
 import { colors, fonts } from '@/shared/theme';
 import { formatMonthShort, formatTime } from '@/shared/utils/date';
-import { formatYears } from '@/shared/utils/occurrence';
+import { describeSpecial } from '@/shared/utils/occurrence';
 
 import type { WidgetAgendaItem } from './types';
 import { color, HeartsMark, WIDGET_RADIUS, WidgetRowMessage } from './widget-ui';
@@ -23,7 +23,7 @@ function dayLabel(item: WidgetAgendaItem) {
 }
 
 function detailLabel(item: WidgetAgendaItem) {
-  if (item.kind === 'special') return formatYears(item.years) ?? 'Fecha importante';
+  if (item.kind !== 'plan') return describeSpecial(item.kind, item.years);
   if (item.outingStreak) return `🔥 Racha de ${item.outingStreak} días`;
   if (!item.startTime) return 'Todo el día';
   return item.endTime
@@ -31,10 +31,16 @@ function detailLabel(item: WidgetAgendaItem) {
     : formatTime(item.startTime);
 }
 
+function planUri(item: WidgetAgendaItem) {
+  if (item.kind === 'pet') return 'pareja://pet';
+  if (item.kind === 'special') return `pareja://dates/${item.id}`;
+  return `pareja://calendar/${item.id}`;
+}
+
 function PlanRow({ item }: { item: WidgetAgendaItem }) {
   const isToday = item.daysLeft === 0;
-  const isSpecial = item.kind === 'special';
-  const uri = isSpecial ? `pareja://dates/${item.id}` : `pareja://calendar/${item.id}`;
+  const isSpecial = item.kind !== 'plan';
+  const uri = planUri(item);
 
   return (
     <FlexWidget

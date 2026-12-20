@@ -16,6 +16,7 @@ function petRow(overrides: Partial<PetRow> = {}): PetRow {
     xp: 850,
     streak: 12,
     last_care_on: '2026-12-14',
+    created_at: '2025-06-10T15:00:00Z',
     updated_at: '2026-12-14T16:42:00Z',
     last_actor: ANA,
     last_action: 'feed',
@@ -217,4 +218,15 @@ Deno.test('art files cover every stage and mood in both seasons', () => {
   assertEquals(ART_FILES.size, 30);
   assertEquals(ART_FILES.has('christmas-baby-sleepy.png'), true);
   assertEquals(ART_FILES.has('puppy-calm.png'), true);
+});
+
+Deno.test('the pet birthday repeats every year on its Santiago adoption day', () => {
+  const feed = buildFeed(input({ pet: petRow({ created_at: '2025-12-20T02:30:00Z' }) }));
+  assertEquals(feed.next_dates, [
+    { title: 'Cumpleaños de Mili', date: '2026-12-19', days_left: 5 },
+  ]);
+});
+
+Deno.test('without a pet there is no birthday', () => {
+  assertEquals(buildFeed(input({ pet: null })).next_dates, []);
 });

@@ -1,3 +1,4 @@
+import type { AgendaItem } from '@/shared/utils/agenda';
 import type { PetMood, PetStage } from '@/shared/utils/pet';
 
 export type WidgetPhoto = {
@@ -16,7 +17,7 @@ export type WidgetCouple = {
 
 export type WidgetAgendaItem = {
   key: string;
-  kind: 'plan' | 'special';
+  kind: AgendaItem['kind'];
   id: string;
   title: string;
   date: Date;
