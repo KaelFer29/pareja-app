@@ -1,16 +1,25 @@
+import { useMemo } from 'react';
+
 import { useCouple } from '@/features/couple/couple-provider';
 import { CalendarView } from '@/features/calendar/components/calendar-view';
 import { useEvents } from '@/features/calendar/hooks';
 import { useEventPeople } from '@/features/calendar/people';
 import { useImportantDates } from '@/features/dates/hooks';
+import { usePet } from '@/features/pet/hooks';
 import { Screen } from '@/shared/ui/screen';
 import { ErrorState, LoadingState } from '@/shared/ui/states';
+import { petBirthdays } from '@/shared/utils/pet';
 
 export default function CalendarScreen() {
   const { couple, partner } = useCouple();
   const people = useEventPeople(couple?.members, partner?.user_id);
   const events = useEvents(couple?.id);
   const dates = useImportantDates(couple?.id);
+  const pet = usePet(couple?.id);
+  const specials = useMemo(
+    () => [...(dates.data ?? []), ...petBirthdays(pet.data)],
+    [dates.data, pet.data],
+  );
 
   function refresh() {
     events.refetch();
@@ -26,7 +35,7 @@ export default function CalendarScreen() {
       ) : (
         <CalendarView
           events={events.data}
-          specials={dates.data ?? []}
+          specials={specials}
           people={people}
           refreshing={events.isRefetching || dates.isRefetching}
           onRefresh={refresh}

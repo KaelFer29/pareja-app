@@ -79,7 +79,7 @@ export function MonthGrid({
             const isSelected = day === selectedDay;
             const isToday = day === today;
             const isOutside = date.getMonth() !== month.getMonth();
-            const hasSpecial = items.some((item) => item.kind === 'special');
+            const hasSpecial = items.some((item) => item.kind !== 'plan');
             const plans = items.filter((item) => item.kind === 'plan');
             const hiddenPlans = plans.length - MAX_DOTS;
 

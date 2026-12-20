@@ -6,6 +6,7 @@ import {
   MOOD_LABELS,
   PET_MOODS,
   PET_STAGES,
+  petBirthdays,
   type PetAction,
   type PetMood,
   type PetRow,
@@ -117,6 +118,11 @@ export function buildFeed(input: FeedInput): Feed {
       days_together: input.startedOn ? daysBetween(input.startedOn, local.day) : null,
     },
     pet: input.pet ? feedPet(input, input.pet, local) : null,
-    next_dates: upcomingDates(input.events, input.dates, local.day, NEXT_DATES_LIMIT),
+    next_dates: upcomingDates(
+      input.events,
+      [...input.dates, ...petBirthdays(input.pet)],
+      local.day,
+      NEXT_DATES_LIMIT,
+    ),
   };
 }

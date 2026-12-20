@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 
 import { useAuth } from '@/features/auth/auth-provider';
@@ -13,6 +13,7 @@ import { useImportantDates } from '@/features/dates/hooks';
 import { useDismissNotificationsForPath } from '@/features/notifications/hooks';
 import { NudgeCard } from '@/features/nudges/components/nudge-card';
 import { PetHome } from '@/features/pet/components/pet-home';
+import { usePet } from '@/features/pet/hooks';
 import { MoodBadge } from '@/features/profile/components/mood-badge';
 import { MoodEmoji } from '@/features/profile/components/mood-emoji';
 import { MoodSheet } from '@/features/profile/components/mood-sheet';
@@ -21,6 +22,7 @@ import { colors, spacing } from '@/shared/theme';
 import { Screen, ScreenHeader } from '@/shared/ui/screen';
 import { SectionHeader } from '@/shared/ui/section-header';
 import { formatWeekday } from '@/shared/utils/date';
+import { petBirthdays } from '@/shared/utils/pet';
 
 export default function HomeScreen() {
   useDismissNotificationsForPath('/');
@@ -31,6 +33,11 @@ export default function HomeScreen() {
   const people = useEventPeople(couple?.members, partner?.user_id);
   const events = useEvents(couple?.id);
   const dates = useImportantDates(couple?.id);
+  const pet = usePet(couple?.id);
+  const specials = useMemo(
+    () => [...(dates.data ?? []), ...petBirthdays(pet.data)],
+    [dates.data, pet.data],
+  );
   const [moodOpen, setMoodOpen] = useState(false);
   const myName = profile.data?.display_name || 'Tú';
   const partnerName = partner?.profile?.display_name || 'Tu pareja';
@@ -112,7 +119,7 @@ export default function HomeScreen() {
             actionLabel="Ver calendario"
             onAction={() => router.push('/calendar')}
           />
-          <UpcomingPlans events={events.data ?? []} specials={dates.data ?? []} people={people} />
+          <UpcomingPlans events={events.data ?? []} specials={specials} people={people} />
         </View>
       </ScrollView>
 

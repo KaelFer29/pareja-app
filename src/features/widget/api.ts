@@ -3,7 +3,7 @@ import { supabase } from '@/shared/lib/supabase';
 import { buildAgenda } from '@/shared/utils/agenda';
 import { addDays, daysBetween, parseDay, startOfToday, toDay } from '@/shared/utils/date';
 import { sortByUpcoming } from '@/shared/utils/occurrence';
-import { getPetStats } from '@/shared/utils/pet';
+import { getPetStats, petBirthdays } from '@/shared/utils/pet';
 
 import type {
   WidgetAgendaItem,
@@ -126,21 +126,25 @@ export async function getUpcomingAgendaForWidget(limit: number): Promise<WidgetA
   const today = startOfToday();
   const until = addDays(today, AGENDA_DAYS);
 
-  const [events, specials] = await Promise.all([
+  const [events, specials, pet] = await Promise.all([
     supabase
       .from('events')
       .select('id, title, starts_on, ends_on, start_time, end_time, outing_streak')
       .or(`ends_on.gte.${toDay(today)},starts_on.gte.${toDay(today)}`)
       .lte('starts_on', toDay(until)),
     supabase.from('important_dates').select('id, title, date, repeats_yearly'),
+    supabase.from('pets').select('couple_id, name, created_at').maybeSingle(),
   ]);
   if (events.error) throw events.error;
   if (specials.error) throw specials.error;
+  if (pet.error) throw pet.error;
+
+  const allSpecials = [...specials.data, ...petBirthdays(pet.data)];
 
   const seen = new Set<string>();
   const items: WidgetAgendaItem[] = [];
 
-  for (const item of buildAgenda(events.data, specials.data, today, until)) {
+  for (const item of buildAgenda(events.data, allSpecials, today, until)) {
     if (item.kind === 'plan' && seen.has(item.id)) continue;
     seen.add(item.id);
     const date = parseDay(item.day);

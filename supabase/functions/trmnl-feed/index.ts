@@ -90,7 +90,7 @@ async function loadFeed(coupleId: string) {
     supabase
       .from('pets')
       .select(
-        'name, fullness, happiness, xp, streak, last_care_on, updated_at, last_actor, last_action',
+        'name, fullness, happiness, xp, streak, last_care_on, created_at, updated_at, last_actor, last_action',
       )
       .eq('couple_id', coupleId)
       .maybeSingle<PetRow>(),

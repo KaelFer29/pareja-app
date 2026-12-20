@@ -68,6 +68,17 @@ export function toDay(date: Date) {
   return `${date.getFullYear()}-${month}-${day}`;
 }
 
+const CHILE_DAY = new Intl.DateTimeFormat('en-CA', {
+  timeZone: CHILE_TZ,
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+
+export function toChileDay(isoDate: string) {
+  return CHILE_DAY.format(new Date(isoDate));
+}
+
 export function chileMonth(date: Date) {
   return Number(date.toLocaleString('en-US', { timeZone: CHILE_TZ, month: 'numeric' }));
 }
