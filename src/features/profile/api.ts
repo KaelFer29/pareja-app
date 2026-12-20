@@ -7,6 +7,7 @@ import { supabase } from '@/shared/lib/supabase';
 import type {
   Profile,
   UpdateAvatarInput,
+  UpdateColorInput,
   UpdateMoodInput,
   UpdateNotificationPrefsInput,
   UpdateProfileInput,
@@ -44,6 +45,11 @@ export async function updateNotificationPrefs({ userId, prefs }: UpdateNotificat
     .from('profiles')
     .update({ notification_prefs: prefs })
     .eq('id', userId);
+  if (error) throw error;
+}
+
+export async function updateColor({ userId, color }: UpdateColorInput) {
+  const { error } = await supabase.from('profiles').update({ color }).eq('id', userId);
   if (error) throw error;
 }
 

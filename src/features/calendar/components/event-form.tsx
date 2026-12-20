@@ -17,15 +17,18 @@ import { formatTime, parseDay } from '@/shared/utils/date';
 
 import { addToDeviceCalendar } from '../device-calendar';
 import { useCreateEvent, useDeleteEvent, useUpdateEvent } from '../hooks';
+import type { EventPeople } from '../people';
 import type { CalendarEvent } from '../types';
+import { OwnerPicker } from './owner-picker';
 
 type EventFormProps = {
   coupleId: string;
+  people: EventPeople;
   event?: CalendarEvent;
   initialDay?: string;
 };
 
-export function EventForm({ coupleId, event, initialDay }: EventFormProps) {
+export function EventForm({ coupleId, people, event, initialDay }: EventFormProps) {
   const [title, setTitle] = useState(event?.title ?? '');
   const [details, setDetails] = useState(event?.details ?? '');
   const [startsOn, setStartsOn] = useState<string | null>(event?.starts_on ?? initialDay ?? null);
@@ -37,6 +40,7 @@ export function EventForm({ coupleId, event, initialDay }: EventFormProps) {
   const [endTime, setEndTime] = useState<string | null>(
     event?.end_time ? formatTime(event.end_time) : null,
   );
+  const [ownerId, setOwnerId] = useState<string | null>(event?.owner_id ?? null);
   const createEvent = useCreateEvent();
   const updateEvent = useUpdateEvent();
   const deleteEvent = useDeleteEvent();
@@ -63,6 +67,7 @@ export function EventForm({ coupleId, event, initialDay }: EventFormProps) {
       endsOn: effectiveEnd,
       startTime,
       endTime: startTime ? endTime : null,
+      ownerId,
     };
     const onSuccess = () => router.back();
     if (event) {
@@ -135,6 +140,7 @@ export function EventForm({ coupleId, event, initialDay }: EventFormProps) {
           onChangeText={setTitle}
           autoFocus={!event}
         />
+        <OwnerPicker people={people} value={ownerId} onChange={setOwnerId} />
         <DateField
           label={multiDay ? 'Desde' : 'Fecha'}
           value={startsOn}

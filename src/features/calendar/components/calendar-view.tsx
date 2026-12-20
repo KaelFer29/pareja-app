@@ -14,45 +14,52 @@ import {
   type AgendaEvent,
   type AgendaSpecial,
 } from '@/shared/utils/agenda';
-import {
-  addDays,
-  formatWeekday,
-  parseDay,
-  startOfMonth,
-  startOfToday,
-  toDay,
-} from '@/shared/utils/date';
+import { formatWeekday, parseDay, startOfMonth, startOfToday, toDay } from '@/shared/utils/date';
 
+import {
+  matchesOwnerFilter,
+  type EventPeople,
+  type OwnerFilter as OwnerFilterValue,
+} from '../people';
+import { buildUpcoming } from '../upcoming';
 import { AgendaList } from './agenda-list';
 import { gridRange, MonthGrid } from './month-grid';
+import { OwnerFilter } from './owner-filter';
+import { PagedAgendaList } from './paged-agenda-list';
 
-const UPCOMING_DAYS = 90;
-const UPCOMING_LIMIT = 5;
+const UPCOMING_PAGE_SIZE = 5;
 
 type CalendarViewProps = {
   events: AgendaEvent[];
   specials: AgendaSpecial[];
+  people: EventPeople;
   refreshing: boolean;
   onRefresh: () => void;
 };
 
-export function CalendarView({ events, specials, refreshing, onRefresh }: CalendarViewProps) {
+export function CalendarView({
+  events,
+  specials,
+  people,
+  refreshing,
+  onRefresh,
+}: CalendarViewProps) {
   const today = startOfToday();
   const [month, setMonth] = useState(() => startOfMonth(today));
   const [selectedDay, setSelectedDay] = useState(() => toDay(today));
+  const [filter, setFilter] = useState<OwnerFilterValue>('all');
+
+  const visibleEvents = useMemo(
+    () => events.filter((event) => matchesOwnerFilter(filter, people, event.owner_id)),
+    [events, filter, people],
+  );
 
   const itemsByDay = useMemo(() => {
     const { start, end } = gridRange(month);
-    return groupByDay(buildAgenda(events, specials, start, end));
-  }, [events, specials, month]);
+    return groupByDay(buildAgenda(visibleEvents, specials, start, end));
+  }, [visibleEvents, specials, month]);
 
-  const upcoming = useMemo(() => {
-    const from = startOfToday();
-    return buildAgenda(events, specials, from, addDays(from, UPCOMING_DAYS)).slice(
-      0,
-      UPCOMING_LIMIT,
-    );
-  }, [events, specials]);
+  const upcoming = useMemo(() => buildUpcoming(visibleEvents, specials), [visibleEvents, specials]);
 
   const dayItems = itemsByDay.get(selectedDay) ?? [];
 
@@ -87,10 +94,13 @@ export function CalendarView({ events, specials, refreshing, onRefresh }: Calend
           />
         }
       >
+        <OwnerFilter people={people} value={filter} onChange={setFilter} />
+
         <MonthGrid
           month={month}
           selectedDay={selectedDay}
           itemsByDay={itemsByDay}
+          people={people}
           onSelectDay={selectDay}
           onChangeMonth={changeMonth}
         />
@@ -98,7 +108,7 @@ export function CalendarView({ events, specials, refreshing, onRefresh }: Calend
         <View style={styles.section}>
           <SectionHeader title={formatWeekday(parseDay(selectedDay))} />
           {dayItems.length > 0 ? (
-            <AgendaList items={dayItems} />
+            <AgendaList items={dayItems} people={people} />
           ) : (
             <Card tone="muted" style={styles.empty}>
               <Text tone="muted" align="center">
@@ -112,7 +122,12 @@ export function CalendarView({ events, specials, refreshing, onRefresh }: Calend
         {upcoming.length > 0 && (
           <View style={styles.section}>
             <SectionHeader title="Próximamente" />
-            <AgendaList items={upcoming} showDay />
+            <PagedAgendaList
+              key={filter}
+              items={upcoming}
+              people={people}
+              pageSize={UPCOMING_PAGE_SIZE}
+            />
           </View>
         )}
       </ScrollView>

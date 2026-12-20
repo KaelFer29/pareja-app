@@ -9,6 +9,7 @@ export type AgendaEvent = {
   start_time: string | null;
   end_time: string | null;
   outing_streak?: number | null;
+  owner_id?: string | null;
 };
 
 export type AgendaSpecial = Recurring & {
@@ -27,6 +28,7 @@ export type AgendaItem = {
   years: number | null;
   span: { index: number; total: number } | null;
   outingStreak: number | null;
+  ownerId: string | null;
 };
 
 function eventItems(event: AgendaEvent, from: Date, to: Date): AgendaItem[] {
@@ -50,6 +52,7 @@ function eventItems(event: AgendaEvent, from: Date, to: Date): AgendaItem[] {
       years: null,
       span: total > 1 ? { index, total } : null,
       outingStreak: event.outing_streak ?? null,
+      ownerId: event.owner_id ?? null,
     });
   }
 
@@ -83,6 +86,7 @@ function specialItems(special: AgendaSpecial, from: Date, to: Date): AgendaItem[
         years: special.repeats_yearly ? year - original.getFullYear() || null : null,
         span: null,
         outingStreak: null,
+        ownerId: null,
       },
     ];
   });

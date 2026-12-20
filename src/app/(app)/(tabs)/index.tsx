@@ -5,6 +5,7 @@ import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { useAuth } from '@/features/auth/auth-provider';
 import { UpcomingPlans } from '@/features/calendar/components/upcoming-plans';
 import { useEvents } from '@/features/calendar/hooks';
+import { useEventPeople } from '@/features/calendar/people';
 import { CoupleAvatars } from '@/features/couple/components/couple-avatars';
 import { DaysTogetherCard } from '@/features/couple/components/days-together-card';
 import { useCouple } from '@/features/couple/couple-provider';
@@ -27,6 +28,7 @@ export default function HomeScreen() {
   const userId = session?.user.id ?? '';
   const profile = useProfile(userId);
   const { couple, partner } = useCouple();
+  const people = useEventPeople(couple?.members, partner?.user_id);
   const events = useEvents(couple?.id);
   const dates = useImportantDates(couple?.id);
   const [moodOpen, setMoodOpen] = useState(false);
@@ -110,7 +112,7 @@ export default function HomeScreen() {
             actionLabel="Ver calendario"
             onAction={() => router.push('/calendar')}
           />
-          <UpcomingPlans events={events.data ?? []} specials={dates.data ?? []} />
+          <UpcomingPlans events={events.data ?? []} specials={dates.data ?? []} people={people} />
         </View>
       </ScrollView>
 

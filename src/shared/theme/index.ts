@@ -42,6 +42,19 @@ export const noteColors = {
 
 export type NoteColor = keyof typeof noteColors;
 
+export type Swatch = { strong: string; soft: string };
+
+export const personColors = {
+  brown: { strong: colors.accent, soft: colors.accentSoft },
+  pink: { strong: colors.primary, soft: colors.primarySoft },
+  sage: { strong: '#6E9B78', soft: '#E4F0E6' },
+  sky: { strong: '#5B8CC0', soft: '#E3EDF8' },
+  lilac: { strong: '#8C6CC0', soft: '#EEE7F8' },
+  mustard: { strong: '#B98A1E', soft: '#F8EFD6' },
+} as const satisfies Record<string, Swatch>;
+
+export type PersonColor = keyof typeof personColors;
+
 export const spacing = {
   xxs: 2,
   xs: 4,
@@ -130,6 +143,15 @@ export const typography = {
   emoji: {
     fontSize: 26,
     lineHeight: 32,
+  },
+  emojiSmall: {
+    fontSize: 16,
+    lineHeight: 20,
+  },
+  dayNumber: {
+    fontFamily: fonts.semibold,
+    fontSize: 15,
+    lineHeight: 20,
   },
   tag: {
     fontFamily: fonts.extrabold,

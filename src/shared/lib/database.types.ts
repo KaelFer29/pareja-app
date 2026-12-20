@@ -45,6 +45,7 @@ export type Database = {
           joined_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           couple_id: string
           joined_at?: string
@@ -79,6 +80,7 @@ export type Database = {
           invite_code: string
           started_on: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -103,11 +105,13 @@ export type Database = {
           ends_on: string | null
           id: string
           outing_streak: number | null
+          owner_id: string | null
           start_time: string | null
           starts_on: string
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           couple_id: string
           created_at?: string
@@ -117,6 +121,7 @@ export type Database = {
           ends_on?: string | null
           id?: string
           outing_streak?: number | null
+          owner_id?: string | null
           start_time?: string | null
           starts_on: string
           title: string
@@ -131,6 +136,7 @@ export type Database = {
           ends_on?: string | null
           id?: string
           outing_streak?: number | null
+          owner_id?: string | null
           start_time?: string | null
           starts_on?: string
           title?: string
@@ -151,6 +157,13 @@ export type Database = {
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "events_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
         ]
       }
       important_dates: {
@@ -162,6 +175,7 @@ export type Database = {
           repeats_yearly: boolean
           title: string
         }
+        ComputedFields: never
         Insert: {
           couple_id: string
           created_at?: string
@@ -198,6 +212,7 @@ export type Database = {
           note_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           content: string
@@ -253,6 +268,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           color?: string
@@ -302,6 +318,7 @@ export type Database = {
           kind: string
           sender_id: string | null
         }
+        ComputedFields: never
         Insert: {
           couple_id: string
           created_at?: string
@@ -339,6 +356,7 @@ export type Database = {
           key: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           emoji: string
           key: string
@@ -363,6 +381,7 @@ export type Database = {
           status: string
           streak: number
         }
+        ComputedFields: never
         Insert: {
           couple_id: string
           created_at?: string
@@ -431,6 +450,7 @@ export type Database = {
           updated_at: string
           xp: number
         }
+        ComputedFields: never
         Insert: {
           best_streak?: number
           couple_id: string
@@ -488,6 +508,7 @@ export type Database = {
           uploaded_by: string | null
           width: number
         }
+        ComputedFields: never
         Insert: {
           caption?: string | null
           couple_id: string
@@ -540,6 +561,7 @@ export type Database = {
           photo_id: string | null
           visited_on: string | null
         }
+        ComputedFields: never
         Insert: {
           couple_id: string
           created_at?: string
@@ -591,29 +613,33 @@ export type Database = {
       profiles: {
         Row: {
           avatar_path: string | null
+          color: string | null
           display_name: string
           id: string
           mood_emoji: string | null
           mood_text: string | null
-          notification_prefs: Json
+          notification_prefs: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_path?: string | null
+          color?: string | null
           display_name?: string
           id: string
           mood_emoji?: string | null
           mood_text?: string | null
-          notification_prefs?: Json
+          notification_prefs?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
           avatar_path?: string | null
+          color?: string | null
           display_name?: string
           id?: string
           mood_emoji?: string | null
           mood_text?: string | null
-          notification_prefs?: Json
+          notification_prefs?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: []
@@ -625,6 +651,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           platform: string
           token: string
@@ -657,6 +684,7 @@ export type Database = {
           photo_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           couple_id: string
           created_at?: string
@@ -758,7 +786,7 @@ export type Database = {
         }
       }
       create_couple: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           created_at: string
           id: string
@@ -807,6 +835,7 @@ export type Database = {
           ends_on: string | null
           id: string
           outing_streak: number | null
+          owner_id: string | null
           start_time: string | null
           starts_on: string
           title: string
@@ -819,7 +848,7 @@ export type Database = {
           isSetofReturn: false
         }
       }
-      storage_usage: { Args: never; Returns: number }
+      storage_usage: { Args: Record<PropertyKey, never>; Returns: number }
     }
     Enums: {
       [_ in never]: never

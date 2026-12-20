@@ -9,6 +9,7 @@ export type EventDraft = {
   endsOn: string | null;
   startTime: string | null;
   endTime: string | null;
+  ownerId: string | null;
 };
 
 export type NewEventInput = EventDraft & {

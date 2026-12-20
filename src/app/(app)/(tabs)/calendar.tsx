@@ -1,12 +1,14 @@
 import { useCouple } from '@/features/couple/couple-provider';
 import { CalendarView } from '@/features/calendar/components/calendar-view';
 import { useEvents } from '@/features/calendar/hooks';
+import { useEventPeople } from '@/features/calendar/people';
 import { useImportantDates } from '@/features/dates/hooks';
 import { Screen } from '@/shared/ui/screen';
 import { ErrorState, LoadingState } from '@/shared/ui/states';
 
 export default function CalendarScreen() {
-  const { couple } = useCouple();
+  const { couple, partner } = useCouple();
+  const people = useEventPeople(couple?.members, partner?.user_id);
   const events = useEvents(couple?.id);
   const dates = useImportantDates(couple?.id);
 
@@ -25,6 +27,7 @@ export default function CalendarScreen() {
         <CalendarView
           events={events.data}
           specials={dates.data ?? []}
+          people={people}
           refreshing={events.isRefetching || dates.isRefetching}
           onRefresh={refresh}
         />

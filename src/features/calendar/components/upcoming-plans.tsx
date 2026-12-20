@@ -6,31 +6,22 @@ import { spacing } from '@/shared/theme';
 import { Button } from '@/shared/ui/button';
 import { Card } from '@/shared/ui/card';
 import { Text } from '@/shared/ui/text';
-import { buildAgenda, type AgendaEvent, type AgendaSpecial } from '@/shared/utils/agenda';
-import { addDays, startOfToday } from '@/shared/utils/date';
+import type { AgendaEvent, AgendaSpecial } from '@/shared/utils/agenda';
 
-import { AgendaList } from './agenda-list';
+import type { EventPeople } from '../people';
+import { buildUpcoming } from '../upcoming';
+import { PagedAgendaList } from './paged-agenda-list';
 
-const UPCOMING_DAYS = 60;
+const PAGE_SIZE = 3;
 
 type UpcomingPlansProps = {
   events: AgendaEvent[];
   specials: AgendaSpecial[];
-  limit?: number;
+  people: EventPeople;
 };
 
-export function UpcomingPlans({ events, specials, limit = 3 }: UpcomingPlansProps) {
-  const items = useMemo(() => {
-    const from = startOfToday();
-    const seen = new Set<string>();
-    return buildAgenda(events, specials, from, addDays(from, UPCOMING_DAYS))
-      .filter((item) => {
-        if (seen.has(item.id)) return false;
-        seen.add(item.id);
-        return true;
-      })
-      .slice(0, limit);
-  }, [events, specials, limit]);
+export function UpcomingPlans({ events, specials, people }: UpcomingPlansProps) {
+  const items = useMemo(() => buildUpcoming(events, specials), [events, specials]);
 
   if (items.length === 0) {
     return (
@@ -48,7 +39,7 @@ export function UpcomingPlans({ events, specials, limit = 3 }: UpcomingPlansProp
     );
   }
 
-  return <AgendaList items={items} showDay />;
+  return <PagedAgendaList items={items} people={people} pageSize={PAGE_SIZE} />;
 }
 
 const styles = StyleSheet.create({
