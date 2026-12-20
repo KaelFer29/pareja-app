@@ -16,6 +16,7 @@ import { useLatestPhoto } from '@/features/photos/hooks';
 import { usePhotosRealtime } from '@/features/photos/realtime';
 import { usePlacesRealtime } from '@/features/places/realtime';
 import { useReactionsRealtime } from '@/features/reactions/realtime';
+import { useTodosRealtime } from '@/features/todos/realtime';
 import { useWidgetsSync } from '@/features/widget/hooks';
 import { colors, typography } from '@/shared/theme';
 
@@ -32,6 +33,7 @@ export default function AppLayout() {
   useReactionsRealtime(couple?.id);
   usePlacesRealtime(couple?.id);
   usePetRealtime(couple?.id);
+  useTodosRealtime(couple?.id);
   usePushRegistration(session?.user.id);
   useNotificationNavigation();
   const latestPhoto = useLatestPhoto(couple?.id);
@@ -81,6 +83,9 @@ export default function AppLayout() {
         <Stack.Screen name="places/new" options={{ title: 'Nuevo lugar' }} />
         <Stack.Screen name="places/[id]" options={{ title: 'Lugar' }} />
         <Stack.Screen name="pet" options={{ title: 'Mascota' }} />
+        <Stack.Screen name="settings" options={{ title: 'Ajustes' }} />
+        <Stack.Screen name="todos/new" options={{ title: 'Nuevo pendiente' }} />
+        <Stack.Screen name="todos/[id]" options={{ title: 'Pendiente' }} />
       </Stack>
       <NudgeToast
         coupleId={couple?.id}

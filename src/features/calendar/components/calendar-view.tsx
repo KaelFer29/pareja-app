@@ -14,13 +14,13 @@ import {
   type AgendaEvent,
   type AgendaSpecial,
 } from '@/shared/utils/agenda';
-import { formatWeekday, parseDay, startOfMonth, startOfToday, toDay } from '@/shared/utils/date';
-
 import {
   matchesOwnerFilter,
-  type EventPeople,
+  type CouplePeople,
   type OwnerFilter as OwnerFilterValue,
-} from '../people';
+} from '@/shared/utils/couple-people';
+import { formatWeekday, parseDay, startOfMonth, startOfToday, toDay } from '@/shared/utils/date';
+
 import { buildUpcoming } from '../upcoming';
 import { AgendaList } from './agenda-list';
 import { gridRange, MonthGrid } from './month-grid';
@@ -32,7 +32,7 @@ const UPCOMING_PAGE_SIZE = 5;
 type CalendarViewProps = {
   events: AgendaEvent[];
   specials: AgendaSpecial[];
-  people: EventPeople;
+  people: CouplePeople;
   refreshing: boolean;
   onRefresh: () => void;
 };

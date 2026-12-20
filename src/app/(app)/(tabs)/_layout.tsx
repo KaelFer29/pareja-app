@@ -3,9 +3,9 @@ import {
   CalendarDays,
   House,
   Images,
+  ListChecks,
   MapPinned,
   NotebookPen,
-  Settings,
   type LucideIcon,
 } from 'lucide-react-native';
 import type { ColorValue } from 'react-native';
@@ -33,11 +33,14 @@ export default function TabsLayout() {
       <Tabs.Screen name="photos" options={{ title: 'Fotos', tabBarIcon: tabIcon(Images) }} />
       <Tabs.Screen name="notes" options={{ title: 'Notas', tabBarIcon: tabIcon(NotebookPen) }} />
       <Tabs.Screen
+        name="todos"
+        options={{ title: 'Pendientes', tabBarIcon: tabIcon(ListChecks) }}
+      />
+      <Tabs.Screen
         name="calendar"
         options={{ title: 'Calendario', tabBarIcon: tabIcon(CalendarDays) }}
       />
       <Tabs.Screen name="places" options={{ title: 'Lugares', tabBarIcon: tabIcon(MapPinned) }} />
-      <Tabs.Screen name="settings" options={{ title: 'Ajustes', tabBarIcon: tabIcon(Settings) }} />
     </Tabs>
   );
 }

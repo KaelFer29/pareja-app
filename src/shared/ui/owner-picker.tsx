@@ -4,10 +4,10 @@ import { spacing } from '@/shared/theme';
 import { Chip } from '@/shared/ui/chip';
 import { Text } from '@/shared/ui/text';
 
-import type { EventPeople } from '../people';
+import type { CouplePeople } from '@/shared/utils/couple-people';
 
 type OwnerPickerProps = {
-  people: EventPeople;
+  people: CouplePeople;
   value: string | null;
   onChange: (ownerId: string | null) => void;
 };

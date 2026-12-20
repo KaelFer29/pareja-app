@@ -1,21 +1,19 @@
-import { useMemo } from 'react';
-
 import { colors, personColors, type PersonColor, type Swatch } from '@/shared/theme';
 import { mixSwatches } from '@/shared/utils/color-mix';
 import { resolvePersonColors } from '@/shared/utils/person-color';
 
 export type OwnerFilter = 'all' | 'mine' | 'partner' | 'shared';
 
-export type EventPerson = {
+export type CouplePerson = {
   id: string;
   name: string;
   color: PersonColor;
   swatch: Swatch;
 };
 
-export type EventPeople = {
-  me: EventPerson | null;
-  partner: EventPerson | null;
+export type CouplePeople = {
+  me: CouplePerson | null;
+  partner: CouplePerson | null;
   shared: Swatch;
 };
 
@@ -29,10 +27,10 @@ const MY_FALLBACK_NAME = 'Tú';
 const PARTNER_FALLBACK_NAME = 'Tu pareja';
 const SOLO_SHARED: Swatch = { strong: colors.primary, soft: colors.primarySoft };
 
-export function buildEventPeople(
+export function buildCouplePeople(
   members: PeopleMember[],
   partnerId: string | null | undefined,
-): EventPeople {
+): CouplePeople {
   const colored = resolvePersonColors(
     members.map((member) => ({
       userId: member.user_id,
@@ -60,27 +58,20 @@ export function buildEventPeople(
   };
 }
 
-export function useEventPeople(
-  members: PeopleMember[] | undefined,
-  partnerId: string | null | undefined,
-) {
-  return useMemo(() => buildEventPeople(members ?? [], partnerId), [members, partnerId]);
-}
-
-export function ownerPerson(people: EventPeople, ownerId: string | null): EventPerson | null {
+export function ownerPerson(people: CouplePeople, ownerId: string | null): CouplePerson | null {
   if (!ownerId) return null;
   if (ownerId === people.me?.id) return people.me;
   if (ownerId === people.partner?.id) return people.partner;
   return null;
 }
 
-export function ownerSwatch(people: EventPeople, ownerId: string | null): Swatch {
+export function ownerSwatch(people: CouplePeople, ownerId: string | null): Swatch {
   return ownerPerson(people, ownerId)?.swatch ?? people.shared;
 }
 
 export function matchesOwnerFilter(
   filter: OwnerFilter,
-  people: EventPeople,
+  people: CouplePeople,
   ownerId: string | null | undefined,
 ) {
   if (filter === 'all') return true;

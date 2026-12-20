@@ -2,11 +2,10 @@ import { StyleSheet, View } from 'react-native';
 
 import { spacing } from '@/shared/theme';
 import { Chip } from '@/shared/ui/chip';
-
-import type { EventPeople, OwnerFilter as OwnerFilterValue } from '../people';
+import type { CouplePeople, OwnerFilter as OwnerFilterValue } from '@/shared/utils/couple-people';
 
 type OwnerFilterProps = {
-  people: EventPeople;
+  people: CouplePeople;
   value: OwnerFilterValue;
   onChange: (filter: OwnerFilterValue) => void;
 };

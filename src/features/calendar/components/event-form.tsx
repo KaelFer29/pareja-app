@@ -9,21 +9,21 @@ import { Card } from '@/shared/ui/card';
 import { DateField } from '@/shared/ui/date-field';
 import { Icon } from '@/shared/ui/icon';
 import { Notice } from '@/shared/ui/notice';
+import { OwnerPicker } from '@/shared/ui/owner-picker';
 import { SCREEN_PADDING } from '@/shared/ui/screen';
 import { Text } from '@/shared/ui/text';
 import { TextField } from '@/shared/ui/text-field';
 import { TimeField } from '@/shared/ui/time-field';
+import type { CouplePeople } from '@/shared/utils/couple-people';
 import { formatTime, parseDay } from '@/shared/utils/date';
 
 import { addToDeviceCalendar } from '../device-calendar';
 import { useCreateEvent, useDeleteEvent, useUpdateEvent } from '../hooks';
-import type { EventPeople } from '../people';
 import type { CalendarEvent } from '../types';
-import { OwnerPicker } from './owner-picker';
 
 type EventFormProps = {
   coupleId: string;
-  people: EventPeople;
+  people: CouplePeople;
   event?: CalendarEvent;
   initialDay?: string;
 };

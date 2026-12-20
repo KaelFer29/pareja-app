@@ -5,7 +5,6 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { useAuth } from '@/features/auth/auth-provider';
 import { AccountSecurityCard } from '@/features/auth/components/account-security-card';
 import { useSignOut } from '@/features/auth/hooks';
-import { useEventPeople } from '@/features/calendar/people';
 import { StartedOnField } from '@/features/couple/components/started-on-field';
 import { StorageUsageCard } from '@/features/couple/components/storage-usage-card';
 import { useCouple } from '@/features/couple/couple-provider';
@@ -15,6 +14,7 @@ import { NotificationPrefsCard } from '@/features/profile/components/notificatio
 import { PersonColorCard } from '@/features/profile/components/person-color-card';
 import { ProfileForm } from '@/features/profile/components/profile-form';
 import { useProfile } from '@/features/profile/hooks';
+import { useCouplePeople } from '@/shared/hooks/use-couple-people';
 import { colors, spacing } from '@/shared/theme';
 import { ViewableAvatar } from '@/shared/ui/avatar-viewer';
 import { Card } from '@/shared/ui/card';
@@ -29,20 +29,16 @@ export default function SettingsScreen() {
   const profile = useProfile(userId);
   const { couple, partner, refetch: refetchCouple } = useCouple();
   const signOut = useSignOut();
-  const people = useEventPeople(couple?.members, partner?.user_id);
+  const people = useCouplePeople(couple?.members, partner?.user_id);
   const partnerName = partner?.profile?.display_name || 'Sin nombre';
 
   return (
-    <Screen avoidKeyboard>
+    <Screen avoidKeyboard withTopInset={false}>
       <ScrollView
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        <Text variant="title" accessibilityRole="header" style={styles.title}>
-          Ajustes
-        </Text>
-
         <Card style={styles.profile}>
           {profile.data && (
             <>
@@ -140,10 +136,6 @@ const styles = StyleSheet.create({
   content: {
     gap: spacing.lg,
     paddingBottom: spacing.xl,
-  },
-  title: {
-    paddingTop: spacing.sm,
-    marginBottom: -spacing.xs,
   },
   flex: {
     flex: 1,

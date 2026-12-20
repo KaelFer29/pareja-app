@@ -1,11 +1,11 @@
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
+import { Settings } from 'lucide-react-native';
 import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 
 import { useAuth } from '@/features/auth/auth-provider';
 import { UpcomingPlans } from '@/features/calendar/components/upcoming-plans';
 import { useEvents } from '@/features/calendar/hooks';
-import { useEventPeople } from '@/features/calendar/people';
 import { CoupleAvatars } from '@/features/couple/components/couple-avatars';
 import { DaysTogetherCard } from '@/features/couple/components/days-together-card';
 import { useCouple } from '@/features/couple/couple-provider';
@@ -18,7 +18,9 @@ import { MoodBadge } from '@/features/profile/components/mood-badge';
 import { MoodEmoji } from '@/features/profile/components/mood-emoji';
 import { MoodSheet } from '@/features/profile/components/mood-sheet';
 import { useProfile } from '@/features/profile/hooks';
+import { useCouplePeople } from '@/shared/hooks/use-couple-people';
 import { colors, spacing } from '@/shared/theme';
+import { IconButton } from '@/shared/ui/icon-button';
 import { Screen, ScreenHeader } from '@/shared/ui/screen';
 import { SectionHeader } from '@/shared/ui/section-header';
 import { formatWeekday } from '@/shared/utils/date';
@@ -30,7 +32,7 @@ export default function HomeScreen() {
   const userId = session?.user.id ?? '';
   const profile = useProfile(userId);
   const { couple, partner } = useCouple();
-  const people = useEventPeople(couple?.members, partner?.user_id);
+  const people = useCouplePeople(couple?.members, partner?.user_id);
   const events = useEvents(couple?.id);
   const dates = useImportantDates(couple?.id);
   const pet = usePet(couple?.id);
@@ -69,6 +71,13 @@ export default function HomeScreen() {
         <ScreenHeader
           title={profile.data?.display_name ? `Hola, ${profile.data.display_name}` : 'Hola'}
           subtitle={formatWeekday(new Date())}
+          action={
+            <IconButton
+              icon={Settings}
+              accessibilityLabel="Ajustes"
+              onPress={() => router.push('/settings')}
+            />
+          }
         />
         <DaysTogetherCard
           coupleId={couple.id}

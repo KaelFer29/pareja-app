@@ -6,7 +6,7 @@ import { colors, fonts, shadows, spacing } from '@/shared/theme';
 
 import { Text } from './text';
 
-const VISIBLE_TABS = 5;
+const VISIBLE_TABS = 6;
 const MIN_TAB_WIDTH = 72;
 
 export function ScrollableTabBar({ state, descriptors, navigation, insets }: BottomTabBarProps) {
