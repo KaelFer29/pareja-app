@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
+import { setTodoDone } from '@/shared/lib/todo-completion';
 import { toDay } from '@/shared/utils/date';
 
 import {
@@ -9,7 +10,6 @@ import {
   getTodo,
   listDoneTodos,
   listPendingTodos,
-  setTodoDone,
   updateTodo,
 } from './api';
 import type { Todo } from './types';

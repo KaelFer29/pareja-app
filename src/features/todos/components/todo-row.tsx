@@ -1,9 +1,9 @@
 import { StyleSheet, View } from 'react-native';
 
-import { colors, radius, spacing, typography, type Swatch } from '@/shared/theme';
+import { radius, spacing, typography, type Swatch } from '@/shared/theme';
 import { Text } from '@/shared/ui/text';
+import { describeDue, DUE_TONES } from '@/shared/utils/due-label';
 
-import { describeDue, type DueStatus } from '../due-label';
 import { openTodo } from '../open-todo';
 import type { Todo } from '../types';
 import { TodoCheck } from './todo-check';
@@ -14,12 +14,6 @@ type TodoRowProps = {
   swatch: Swatch;
   today: Date;
   onToggle: (todo: Todo) => void;
-};
-
-const DUE_COLORS: Record<DueStatus, { color: string; background: string }> = {
-  overdue: { color: colors.danger, background: colors.dangerSoft },
-  soon: { color: colors.primaryPressed, background: colors.primarySoft },
-  later: { color: colors.accent, background: colors.accentSoft },
 };
 
 export function TodoRow({ todo, swatch, today, onToggle }: TodoRowProps) {
@@ -35,8 +29,8 @@ export function TodoRow({ todo, swatch, today, onToggle }: TodoRowProps) {
       />
       <TodoText content={todo.content} onLongPress={() => openTodo(todo)} />
       {due && (
-        <View style={[styles.due, { backgroundColor: DUE_COLORS[due.status].background }]}>
-          <Text style={[styles.dueText, { color: DUE_COLORS[due.status].color }]}>{due.label}</Text>
+        <View style={[styles.due, { backgroundColor: DUE_TONES[due.status].soft }]}>
+          <Text style={[styles.dueText, { color: DUE_TONES[due.status].strong }]}>{due.label}</Text>
         </View>
       )}
     </View>
