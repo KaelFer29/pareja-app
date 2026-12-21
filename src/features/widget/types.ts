@@ -1,3 +1,4 @@
+import type { Swatch } from '@/shared/theme';
 import type { AgendaItem } from '@/shared/utils/agenda';
 import type { PetMood, PetStage } from '@/shared/utils/pet';
 
@@ -43,4 +44,18 @@ export type WidgetNextDate = {
   date: Date;
   daysLeft: number;
   years: number | null;
+};
+
+export type WidgetTodo = {
+  id: string;
+  content: string;
+  swatch: Swatch;
+  due: { label: string; tone: Swatch } | null;
+};
+
+export type WidgetTodos = {
+  stage: PetStage;
+  total: number;
+  todos: WidgetTodo[];
+  doneThisMonth: number;
 };

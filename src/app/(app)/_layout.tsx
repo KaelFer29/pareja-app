@@ -16,6 +16,7 @@ import { useLatestPhoto } from '@/features/photos/hooks';
 import { usePhotosRealtime } from '@/features/photos/realtime';
 import { usePlacesRealtime } from '@/features/places/realtime';
 import { useReactionsRealtime } from '@/features/reactions/realtime';
+import { usePendingTodos } from '@/features/todos/hooks';
 import { useTodosRealtime } from '@/features/todos/realtime';
 import { useWidgetsSync } from '@/features/widget/hooks';
 import { colors, typography } from '@/shared/theme';
@@ -40,6 +41,7 @@ export default function AppLayout() {
   const dates = useImportantDates(couple?.id);
   const events = useEvents(couple?.id);
   const pet = usePet(couple?.id);
+  const todos = usePendingTodos(couple?.id);
   useWidgetsSync(
     [
       latestPhoto.data?.id,
@@ -49,6 +51,7 @@ export default function AppLayout() {
       events.dataUpdatedAt,
       pet.data?.updated_at,
       pet.data?.name,
+      todos.dataUpdatedAt,
     ].join('|'),
   );
 

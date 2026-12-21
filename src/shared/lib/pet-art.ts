@@ -64,6 +64,25 @@ export const CHRISTMAS_ASLEEP_SCENE: Record<PetStage, ImageRequireSource> = {
 
 export const CHRISTMAS_ASLEEP_SCENE_ASPECT = 1024 / 742;
 
+const TODO_ART: Record<PetStage, Record<'pending' | 'done', ImageRequireSource>> = {
+  baby: {
+    pending: require('../../../assets/pet/baby-todo.webp'),
+    done: require('../../../assets/pet/baby-todo-done.webp'),
+  },
+  puppy: {
+    pending: require('../../../assets/pet/puppy-todo.webp'),
+    done: require('../../../assets/pet/puppy-todo-done.webp'),
+  },
+  adult: {
+    pending: require('../../../assets/pet/adult-todo.webp'),
+    done: require('../../../assets/pet/adult-todo-done.webp'),
+  },
+};
+
+export function petTodoArt(stage: PetStage, hasPending: boolean) {
+  return TODO_ART[stage][hasPending ? 'pending' : 'done'];
+}
+
 export function petArt(stage: PetStage, mood: PetMood, now = new Date()) {
   const art = isChristmasSeason(now) ? CHRISTMAS_PET_ART : PET_ART;
   return art[stage][mood];

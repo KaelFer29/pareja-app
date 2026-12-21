@@ -169,6 +169,18 @@
               "resizeMode": "horizontal|vertical",
               "previewImage": "./assets/widgets/widget-pet.png",
               "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "Todos",
+              "label": "Pendientes",
+              "description": "Sus pendientes con la mascota. Táchalos desde aquí.",
+              "minWidth": "250dp",
+              "minHeight": "110dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widgets/widget-todos.png",
+              "updatePeriodMillis": 1800000
             }
           ]
         }

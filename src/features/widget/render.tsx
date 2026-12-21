@@ -5,6 +5,7 @@ import {
   getLatestPhotoForWidget,
   getNextDateForWidget,
   getPetForWidget,
+  getTodosForWidget,
   getUpcomingAgendaForWidget,
 } from './api';
 import { DaysTogetherWidget } from './days-together-widget';
@@ -12,6 +13,7 @@ import { LatestPhotoWidget } from './latest-photo-widget';
 import { WIDGET_NAMES, type WidgetName } from './names';
 import { NextDateWidget } from './next-date-widget';
 import { PetWidget } from './pet-widget';
+import { TodosWidget } from './todos-widget';
 import { PLAN_ROW_HEIGHT, PLANS_HEADER_HEIGHT, UpcomingPlansWidget } from './upcoming-plans-widget';
 
 export type WidgetRenderer = (info: WidgetInfo) => Promise<React.JSX.Element>;
@@ -40,6 +42,10 @@ export const widgetRenderers: Record<WidgetName, WidgetRenderer> = {
     );
     const items = await getUpcomingAgendaForWidget(rows);
     return <UpcomingPlansWidget items={items} />;
+  },
+  [WIDGET_NAMES.todos]: async ({ width, height }) => {
+    const data = await getTodosForWidget();
+    return <TodosWidget data={data} width={width} height={height} />;
   },
 };
 

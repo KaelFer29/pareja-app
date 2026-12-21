@@ -1,7 +1,17 @@
 import { createSignedUrl } from '@/shared/lib/storage';
 import { supabase } from '@/shared/lib/supabase';
+import { setTodoDone } from '@/shared/lib/todo-completion';
 import { buildAgenda } from '@/shared/utils/agenda';
-import { addDays, daysBetween, parseDay, startOfToday, toDay } from '@/shared/utils/date';
+import { buildCouplePeople, ownerSwatch } from '@/shared/utils/couple-people';
+import {
+  addDays,
+  daysBetween,
+  parseDay,
+  startOfMonth,
+  startOfToday,
+  toDay,
+} from '@/shared/utils/date';
+import { describeDue, DUE_TONES } from '@/shared/utils/due-label';
 import { sortByUpcoming } from '@/shared/utils/occurrence';
 import { getPetStats, petBirthdays } from '@/shared/utils/pet';
 
@@ -11,9 +21,11 @@ import type {
   WidgetNextDate,
   WidgetPet,
   WidgetPhoto,
+  WidgetTodos,
 } from './types';
 
 const AGENDA_DAYS = 60;
+const TODOS_LIMIT = 30;
 
 async function getSessionUserId() {
   const { data, error } = await supabase.auth.getSession();
@@ -164,4 +176,59 @@ export async function getUpcomingAgendaForWidget(limit: number): Promise<WidgetA
   }
 
   return items;
+}
+
+async function getTodoPeople(userId: string) {
+  const { data, error } = await supabase
+    .from('couple_members')
+    .select('user_id, joined_at, profile:profiles(display_name, color)');
+  if (error) throw error;
+  const partnerId = data.find((member) => member.user_id !== userId)?.user_id;
+  return buildCouplePeople(data, partnerId);
+}
+
+export async function getTodosForWidget(): Promise<WidgetTodos | null> {
+  const userId = await getSessionUserId();
+  if (!userId) return null;
+
+  const today = startOfToday();
+  const [people, pending, pet, done] = await Promise.all([
+    getTodoPeople(userId),
+    supabase
+      .from('todos')
+      .select('id, content, owner_id, due_on', { count: 'exact' })
+      .eq('done', false)
+      .order('due_on', { nullsFirst: false })
+      .order('created_at')
+      .limit(TODOS_LIMIT),
+    supabase.from('pets').select('*').maybeSingle(),
+    supabase
+      .from('todos')
+      .select('id', { count: 'exact', head: true })
+      .eq('done', true)
+      .gte('done_at', startOfMonth(today).toISOString()),
+  ]);
+  if (pending.error) throw pending.error;
+  if (pet.error) throw pet.error;
+  if (done.error) throw done.error;
+
+  return {
+    stage: pet.data ? getPetStats(pet.data).stage : 'baby',
+    total: pending.count ?? pending.data.length,
+    doneThisMonth: done.count ?? 0,
+    todos: pending.data.map((todo) => {
+      const due = todo.due_on ? describeDue(todo.due_on, today) : null;
+      return {
+        id: todo.id,
+        content: todo.content.replace(/\s+/g, ' ').trim(),
+        swatch: ownerSwatch(people, todo.owner_id),
+        due: due ? { label: due.label, tone: DUE_TONES[due.status] } : null,
+      };
+    }),
+  };
+}
+
+export async function completeTodoFromWidget(id: string) {
+  if (!(await getSessionUserId())) return;
+  await setTodoDone({ id, done: true });
 }
