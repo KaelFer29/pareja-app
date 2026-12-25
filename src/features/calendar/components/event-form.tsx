@@ -11,7 +11,7 @@ import { copyToPhone } from '../copy-to-phone';
 import { checkFields, draftOf, fieldsOf, type EventFields } from '../event-fields';
 import { useCreateEvent, useDeleteEvent, useUpdateEvent } from '../hooks';
 import type { CalendarEvent } from '../types';
-import { EventDaysCard } from './event-days-card';
+import { EventPlanCard } from './event-plan-card';
 import { EventDetailsCard } from './event-details-card';
 import { StreakBanner } from './streak-banner';
 
@@ -63,7 +63,7 @@ export function EventForm({ coupleId, people, event, initialDay }: EventFormProp
       }
     >
       {event?.outing_streak ? <StreakBanner streak={event.outing_streak} /> : null}
-      <EventDaysCard fields={fields} people={people} isNew={!event} onChange={change} />
+      <EventPlanCard fields={fields} people={people} isNew={!event} onChange={change} />
       <EventDetailsCard fields={fields} onChange={change} />
       {endsBeforeFirstDay && <Notice message="El último día no puede ser antes del primero." />}
       {endsBeforeStartTime && (

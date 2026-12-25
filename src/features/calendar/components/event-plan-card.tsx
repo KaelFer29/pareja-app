@@ -12,14 +12,14 @@ import { parseDay } from '@/shared/utils/date';
 
 import type { EventFields } from '../event-fields';
 
-type EventDaysCardProps = {
+type EventPlanCardProps = {
   fields: EventFields;
   people: CouplePeople;
   isNew: boolean;
   onChange: (changes: Partial<EventFields>) => void;
 };
 
-export function EventDaysCard({ fields, people, isNew, onChange }: EventDaysCardProps) {
+export function EventPlanCard({ fields, people, isNew, onChange }: EventPlanCardProps) {
   const { title, ownerId, startsOn, endsOn, isMultiDay } = fields;
 
   return (
