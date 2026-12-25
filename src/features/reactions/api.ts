@@ -53,7 +53,9 @@ export function subscribeToReactions(coupleId: string, onChange: () => void) {
       onChange,
     )
     .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'reactions' }, onChange)
-    .subscribe();
+    .subscribe((status) => {
+      if (status === 'SUBSCRIBED') onChange();
+    });
 
   return () => {
     supabase.removeChannel(channel);

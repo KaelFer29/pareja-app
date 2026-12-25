@@ -40,7 +40,7 @@ const SUBSCRIPTIONS: { hook: RealtimeHook; tables: string[]; key: string[] }[] =
   { hook: useImportantDatesRealtime, tables: ['important_dates'], key: ['important-dates'] },
   { hook: useNotesRealtime, tables: ['notes', 'note_replies'], key: ['notes'] },
   { hook: usePetRealtime, tables: ['pets', 'pet_outings'], key: ['pet'] },
-  { hook: usePhotosRealtime, tables: ['photos'], key: ['photos', 'list', COUPLE_ID] },
+  { hook: usePhotosRealtime, tables: ['photos'], key: ['photos'] },
   { hook: usePlacesRealtime, tables: ['places'], key: ['places'] },
   { hook: useReactionsRealtime, tables: ['reactions'], key: ['reactions'] },
   { hook: useTodosRealtime, tables: ['todos'], key: ['todos'] },
@@ -73,7 +73,7 @@ test('deleted rows refresh every list', () => {
       return refreshedKeys().length === 0;
     }),
   );
-  expect(missed).toEqual(['note_replies', 'pet_outings']);
+  expect(missed).toEqual([]);
 });
 
 test('confirming the subscription recovers what was missed', () => {
@@ -83,7 +83,7 @@ test('confirming the subscription recovers what was missed', () => {
     unmount();
     return refreshedKeys().length === 0;
   });
-  expect(forgotten.map(({ hook }) => hook.name)).toEqual(['useReactionsRealtime']);
+  expect(forgotten.map(({ hook }) => hook.name)).toEqual([]);
 });
 
 describe('useCoupleRealtime', () => {

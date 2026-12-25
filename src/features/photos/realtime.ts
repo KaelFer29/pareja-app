@@ -11,7 +11,7 @@ export function usePhotosRealtime(coupleId: string | undefined) {
     if (!coupleId) return;
 
     return subscribeToPhotos(coupleId, () => {
-      queryClient.invalidateQueries({ queryKey: photoKeys.list(coupleId) });
+      queryClient.invalidateQueries({ queryKey: photoKeys.all });
     });
   }, [coupleId, queryClient]);
 }

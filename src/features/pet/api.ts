@@ -76,6 +76,7 @@ export function subscribeToPet(coupleId: string, onChange: () => void) {
       { event: '*', schema: 'public', table: 'pet_outings', filter },
       onChange,
     )
+    .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'pet_outings' }, onChange)
     .subscribe((status) => {
       if (status === 'SUBSCRIBED') onChange();
     });

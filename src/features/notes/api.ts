@@ -114,9 +114,15 @@ export function subscribeToNotes(coupleId: string, onChange: () => void) {
     .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'notes' }, onChange)
     .on(
       'postgres_changes',
-      { event: '*', schema: 'public', table: 'note_replies', filter },
+      { event: 'INSERT', schema: 'public', table: 'note_replies', filter },
       onChange,
     )
+    .on(
+      'postgres_changes',
+      { event: 'UPDATE', schema: 'public', table: 'note_replies', filter },
+      onChange,
+    )
+    .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'note_replies' }, onChange)
     .subscribe((status) => {
       if (status === 'SUBSCRIBED') onChange();
     });
