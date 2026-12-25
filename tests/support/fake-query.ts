@@ -2,6 +2,12 @@ import { MY_ID, NOW, type FakeDatabase, type Row } from './database';
 
 type QueryResult = { data: unknown; error: Error | null; count: number | null };
 
+type Respond = (
+  call: string,
+  succeed: () => QueryResult,
+  fail: (error: Error) => QueryResult,
+) => Promise<QueryResult>;
+
 type OrderOptions = { ascending?: boolean; nullsFirst?: boolean };
 
 type Order = Required<OrderOptions> & { column: string };
@@ -50,7 +56,7 @@ export class FakeQuery implements PromiseLike<QueryResult> {
   constructor(
     private readonly table: string,
     private readonly database: FakeDatabase,
-    private readonly record: (call: string) => Error | null,
+    private readonly respond: Respond,
   ) {}
 
   select(columns?: string, options?: { count?: string; head?: boolean }) {
@@ -122,7 +128,11 @@ export class FakeQuery implements PromiseLike<QueryResult> {
     onFulfilled?: ((result: QueryResult) => Fulfilled | PromiseLike<Fulfilled>) | null,
     onRejected?: ((reason: unknown) => Rejected | PromiseLike<Rejected>) | null,
   ): PromiseLike<Fulfilled | Rejected> {
-    return Promise.resolve(this.run()).then(onFulfilled, onRejected);
+    return this.respond(
+      `${this.table}.${this.steps.join('.')}`,
+      () => this.run(),
+      (error) => ({ data: null, error, count: null }),
+    ).then(onFulfilled, onRejected);
   }
 
   private step(name: string, ...options: unknown[]) {
@@ -144,9 +154,6 @@ export class FakeQuery implements PromiseLike<QueryResult> {
   }
 
   private run(): QueryResult {
-    const error = this.record(`${this.table}.${this.steps.join('.')}`);
-    if (error) return { data: null, error, count: null };
-
     const rows = this.write ? this.applyWrite(this.write) : this.readRows();
     const visible = rows.slice(0, this.maximum);
     if (this.isHead) return { data: null, error: null, count: rows.length };

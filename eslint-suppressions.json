@@ -65,17 +65,6 @@
       "count": 1
     }
   },
-  "src/features/photos/components/photo-viewer.tsx": {
-    "complexity": {
-      "count": 1
-    },
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "src/features/places/components/place-form.tsx": {
     "complexity": {
       "count": 1
