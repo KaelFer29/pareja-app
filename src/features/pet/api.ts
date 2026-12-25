@@ -1,70 +1,46 @@
 import { subscribeToCoupleTables } from '@/shared/lib/realtime';
 import { supabase } from '@/shared/lib/supabase';
+import { unwrap } from '@/shared/lib/unwrap';
 import { toDay } from '@/shared/utils/date';
 
-import type { Pet, PetAction, PetOuting } from './types';
+import type { PetAction } from './types';
 
-export async function getPet(coupleId: string): Promise<Pet | null> {
-  const { data, error } = await supabase
-    .from('pets')
-    .select('*')
-    .eq('couple_id', coupleId)
-    .maybeSingle();
-  if (error) throw error;
-  return data;
+export function getPet(coupleId: string) {
+  return unwrap(supabase.from('pets').select('*').eq('couple_id', coupleId).maybeSingle());
 }
 
-export async function adoptPet(name: string): Promise<Pet> {
-  const { data, error } = await supabase.rpc('adopt_pet', { pet_name: name.trim() });
-  if (error) throw error;
-  return data;
+export function adoptPet(name: string) {
+  return unwrap(supabase.rpc('adopt_pet', { pet_name: name.trim() }));
 }
 
-export async function careForPet(action: PetAction): Promise<Pet> {
-  const { data, error } = await supabase.rpc('care_for_pet', {
-    action,
-    local_day: toDay(new Date()),
-  });
-  if (error) throw error;
-  return data;
+export function careForPet(action: PetAction) {
+  return unwrap(supabase.rpc('care_for_pet', { action, local_day: toDay(new Date()) }));
 }
 
-export async function renamePet({ coupleId, name }: { coupleId: string; name: string }) {
-  const { data, error } = await supabase
-    .from('pets')
-    .update({ name: name.trim() })
-    .eq('couple_id', coupleId)
-    .select()
-    .single();
-  if (error) throw error;
-  return data;
+export function renamePet({ coupleId, name }: { coupleId: string; name: string }) {
+  const columns = { name: name.trim() };
+  return unwrap(supabase.from('pets').update(columns).eq('couple_id', coupleId).select().single());
 }
 
-export async function getPendingOuting(coupleId: string): Promise<PetOuting | null> {
-  const { data, error } = await supabase
-    .from('pet_outings')
-    .select('*, idea:outing_ideas(*)')
-    .eq('couple_id', coupleId)
-    .eq('status', 'pending')
-    .order('created_at', { ascending: false })
-    .limit(1)
-    .maybeSingle();
-  if (error) throw error;
-  return data;
+export function getPendingOuting(coupleId: string) {
+  return unwrap(
+    supabase
+      .from('pet_outings')
+      .select('*, idea:outing_ideas(*)')
+      .eq('couple_id', coupleId)
+      .eq('status', 'pending')
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle(),
+  );
 }
 
-export async function scheduleOuting({ outingId, day }: { outingId: string; day: string }) {
-  const { data, error } = await supabase.rpc('schedule_outing', {
-    outing_id: outingId,
-    outing_day: day,
-  });
-  if (error) throw error;
-  return data;
+export function scheduleOuting({ outingId, day }: { outingId: string; day: string }) {
+  return unwrap(supabase.rpc('schedule_outing', { outing_id: outingId, outing_day: day }));
 }
 
-export async function dismissOuting(outingId: string) {
-  const { error } = await supabase.rpc('dismiss_outing', { outing_id: outingId });
-  if (error) throw error;
+export function dismissOuting(outingId: string) {
+  return unwrap(supabase.rpc('dismiss_outing', { outing_id: outingId }));
 }
 
 export function subscribeToPet(coupleId: string, onChange: () => void) {

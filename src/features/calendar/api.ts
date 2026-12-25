@@ -1,7 +1,8 @@
 import { subscribeToCoupleTables } from '@/shared/lib/realtime';
 import { supabase } from '@/shared/lib/supabase';
+import { unwrap } from '@/shared/lib/unwrap';
 
-import type { CalendarEvent, EventChanges, EventDraft, NewEventInput } from './types';
+import type { EventChanges, EventDraft, NewEventInput } from './types';
 
 function toColumns(draft: EventDraft) {
   return {
@@ -15,47 +16,32 @@ function toColumns(draft: EventDraft) {
   };
 }
 
-export async function listEvents(coupleId: string): Promise<CalendarEvent[]> {
-  const { data, error } = await supabase
-    .from('events')
-    .select('*')
-    .eq('couple_id', coupleId)
-    .order('starts_on')
-    .order('start_time', { nullsFirst: true });
-  if (error) throw error;
-  return data;
+export function listEvents(coupleId: string) {
+  return unwrap(
+    supabase
+      .from('events')
+      .select('*')
+      .eq('couple_id', coupleId)
+      .order('starts_on')
+      .order('start_time', { nullsFirst: true }),
+  );
 }
 
-export async function getEvent(id: string): Promise<CalendarEvent | null> {
-  const { data, error } = await supabase.from('events').select('*').eq('id', id).maybeSingle();
-  if (error) throw error;
-  return data;
+export function getEvent(id: string) {
+  return unwrap(supabase.from('events').select('*').eq('id', id).maybeSingle());
 }
 
-export async function createEvent({ coupleId, ...draft }: NewEventInput): Promise<CalendarEvent> {
-  const { data, error } = await supabase
-    .from('events')
-    .insert({ couple_id: coupleId, ...toColumns(draft) })
-    .select()
-    .single();
-  if (error) throw error;
-  return data;
+export function createEvent({ coupleId, ...draft }: NewEventInput) {
+  const columns = { couple_id: coupleId, ...toColumns(draft) };
+  return unwrap(supabase.from('events').insert(columns).select().single());
 }
 
-export async function updateEvent({ id, ...draft }: EventChanges): Promise<CalendarEvent> {
-  const { data, error } = await supabase
-    .from('events')
-    .update(toColumns(draft))
-    .eq('id', id)
-    .select()
-    .single();
-  if (error) throw error;
-  return data;
+export function updateEvent({ id, ...draft }: EventChanges) {
+  return unwrap(supabase.from('events').update(toColumns(draft)).eq('id', id).select().single());
 }
 
-export async function deleteEvent(id: string) {
-  const { error } = await supabase.from('events').delete().eq('id', id);
-  if (error) throw error;
+export function deleteEvent(id: string) {
+  return unwrap(supabase.from('events').delete().eq('id', id));
 }
 
 export function subscribeToEvents(coupleId: string, onChange: () => void) {

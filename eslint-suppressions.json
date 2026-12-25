@@ -26,11 +26,6 @@
       "count": 1
     }
   },
-  "src/features/auth/session-from-url.ts": {
-    "no-restricted-imports": {
-      "count": 1
-    }
-  },
   "src/features/calendar/components/event-form.tsx": {
     "complexity": {
       "count": 1

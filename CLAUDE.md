@@ -78,10 +78,12 @@ Antes de crear un componente, un hook o una función, buscar con `rg` en `src/sh
 | Lista por páginas y tirar para refrescar | `usePagedItems`, `ShowMoreToggle`, `pullToRefresh` |
 | Cambiar de mes, progreso y pestañas | `MonthStepper`, `ProgressBar`, `ScrollableTabBar` |
 | Foto de perfil | `Avatar`, `ViewableAvatar` |
-| Elegir, comprimir, subir y mostrar imágenes | `requestImage`, `compressImage`, `uploadImage`, `useSignedUrl` |
+| Elegir, comprimir, subir y mostrar imágenes | `requestImage`, `compressImage`, `uploadAndSave`, `useSignedUrl` |
 | Fechas y horas | `parseDay`, `toDay`, `formatDay` y el resto de `utils/date` |
 | Fechas que se repiten, agenda y vencimientos | `getOccurrence`, `buildAgenda`, `describeDue` |
 | Quién es quién en la pareja y su color | `useCouplePeople`, `buildCouplePeople`, `resolvePersonColors`, `mixSwatches` |
+| Pedir algo a Supabase y lanzar su error | `unwrap` |
+| Consultar y cambiar elementos de la pareja con caché | `createItemKeys`, `useCoupleQuery`, `useItem`, `useSaveItem`, `useRemoveItem`, `useRefreshingMutation` |
 | Escuchar cambios de la pareja | `subscribeToCoupleTables`, `subscribeToChanges`, `useRealtimeRefresh` |
 | Mascota | `getPetStats`, `petArt` |
 | Tachar un pendiente | `setTodoDone` |

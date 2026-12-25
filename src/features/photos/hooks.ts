@@ -1,17 +1,26 @@
-import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import {
+  infiniteQueryOptions,
+  useInfiniteQuery,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from '@tanstack/react-query';
 
+import {
+  createItemKeys,
+  useRefreshingMutation,
+  useSaveItem,
+} from '@/shared/hooks/use-couple-items';
 import { SIGNED_URL_STALE_MS } from '@/shared/lib/storage';
 
 import { deletePhoto, getPhoto, listPhotos, updatePhotoCaption, uploadPhoto } from './api';
 
-export const photoKeys = {
-  all: ['photos'] as const,
-  list: (coupleId: string) => [...photoKeys.all, 'list', coupleId] as const,
-  detail: (id: string) => [...photoKeys.all, 'detail', id] as const,
-};
+export const photoKeys = createItemKeys('photos');
 
-export function usePhotos(coupleId: string) {
-  return useInfiniteQuery({
+const everything = () => photoKeys.all;
+
+function albumQuery(coupleId: string) {
+  return infiniteQueryOptions({
     queryKey: photoKeys.list(coupleId),
     queryFn: ({ pageParam }) => listPhotos(coupleId, pageParam),
     initialPageParam: null as string | null,
@@ -20,13 +29,13 @@ export function usePhotos(coupleId: string) {
   });
 }
 
+export function usePhotos(coupleId: string) {
+  return useInfiniteQuery(albumQuery(coupleId));
+}
+
 export function useLatestPhoto(coupleId: string | undefined) {
   return useInfiniteQuery({
-    queryKey: photoKeys.list(coupleId ?? ''),
-    queryFn: ({ pageParam }) => listPhotos(coupleId ?? '', pageParam),
-    initialPageParam: null as string | null,
-    getNextPageParam: (lastPage) => lastPage.nextCursor,
-    staleTime: SIGNED_URL_STALE_MS,
+    ...albumQuery(coupleId ?? ''),
     enabled: !!coupleId,
     select: (data) => data.pages[0]?.photos[0] ?? null,
   });
@@ -41,25 +50,11 @@ export function usePhoto(id: string) {
 }
 
 export function useUploadPhoto() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: uploadPhoto,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: photoKeys.all }),
-  });
+  return useRefreshingMutation(uploadPhoto, everything);
 }
 
 export function useUpdatePhotoCaption() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: ({ id, caption }: { id: string; caption: string }) =>
-      updatePhotoCaption(id, caption),
-    onSuccess: (photo) => {
-      queryClient.setQueryData(photoKeys.detail(photo.id), photo);
-      queryClient.invalidateQueries({ queryKey: photoKeys.all });
-    },
-  });
+  return useSaveItem(updatePhotoCaption, photoKeys, everything);
 }
 
 export function useDeletePhoto() {

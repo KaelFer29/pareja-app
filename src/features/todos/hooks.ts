@@ -1,5 +1,11 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 
+import {
+  useCoupleQuery,
+  useItem,
+  useRemoveItem,
+  useSaveItem,
+} from '@/shared/hooks/use-couple-items';
 import { setTodoDone } from '@/shared/lib/todo-completion';
 import { toDay } from '@/shared/utils/date';
 
@@ -22,59 +28,39 @@ export const todoKeys = {
   detail: (id: string) => [...todoKeys.all, 'detail', id] as const,
 };
 
+const pendingOf = (todo: Todo) => todoKeys.pending(todo.couple_id);
+const everything = () => todoKeys.all;
+
 export function usePendingTodos(coupleId: string | undefined) {
-  return useQuery({
-    queryKey: todoKeys.pending(coupleId ?? ''),
-    queryFn: () => listPendingTodos(coupleId as string),
-    enabled: !!coupleId,
-  });
+  return useCoupleQuery(coupleId, todoKeys.pending, listPendingTodos);
 }
 
 export function useDoneTodos(coupleId: string | undefined, month: Date) {
-  return useQuery({
-    queryKey: todoKeys.done(coupleId ?? '', toDay(month)),
-    queryFn: () => listDoneTodos(coupleId as string, month),
-    enabled: !!coupleId,
-  });
+  return useCoupleQuery(
+    coupleId,
+    (id) => todoKeys.done(id, toDay(month)),
+    (id) => listDoneTodos(id, month),
+  );
 }
 
 export function useFirstDoneAt(coupleId: string | undefined) {
-  return useQuery({
-    queryKey: todoKeys.firstDone(coupleId ?? ''),
-    queryFn: () => getFirstDoneAt(coupleId as string),
-    enabled: !!coupleId,
-  });
+  return useCoupleQuery(coupleId, todoKeys.firstDone, getFirstDoneAt);
 }
 
 export function useTodo(id: string) {
-  return useQuery({
-    queryKey: todoKeys.detail(id),
-    queryFn: () => getTodo(id),
-  });
+  return useItem(id, todoKeys, getTodo);
 }
 
 export function useCreateTodo() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: createTodo,
-    onSuccess: (todo) => {
-      queryClient.setQueryData(todoKeys.detail(todo.id), todo);
-      queryClient.invalidateQueries({ queryKey: todoKeys.pending(todo.couple_id) });
-    },
-  });
+  return useSaveItem(createTodo, todoKeys, pendingOf);
 }
 
 export function useUpdateTodo() {
-  const queryClient = useQueryClient();
+  return useSaveItem(updateTodo, todoKeys, everything);
+}
 
-  return useMutation({
-    mutationFn: updateTodo,
-    onSuccess: (todo) => {
-      queryClient.setQueryData(todoKeys.detail(todo.id), todo);
-      queryClient.invalidateQueries({ queryKey: todoKeys.all });
-    },
-  });
+export function useDeleteTodo() {
+  return useRemoveItem(deleteTodo, todoKeys);
 }
 
 export function useToggleTodo(coupleId: string) {
@@ -96,18 +82,6 @@ export function useToggleTodo(coupleId: string) {
       if (context?.previous) queryClient.setQueryData(pendingKey, context.previous);
     },
     onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: todoKeys.all });
-    },
-  });
-}
-
-export function useDeleteTodo() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: deleteTodo,
-    onSuccess: (_data, id) => {
-      queryClient.removeQueries({ queryKey: todoKeys.detail(id) });
       queryClient.invalidateQueries({ queryKey: todoKeys.all });
     },
   });

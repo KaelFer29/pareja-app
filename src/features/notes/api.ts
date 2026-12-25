@@ -1,109 +1,68 @@
 import { subscribeToCoupleTables } from '@/shared/lib/realtime';
 import { supabase } from '@/shared/lib/supabase';
+import { unwrap } from '@/shared/lib/unwrap';
 
-import type { NewNoteInput, Note, NoteChanges, NoteReply } from './types';
+import type { NewNoteInput, NewNoteReplyInput, NoteChanges, NoteReplyChanges } from './types';
 
-export async function listNotes(coupleId: string): Promise<Note[]> {
-  const { data, error } = await supabase
-    .from('notes')
-    .select('*')
-    .eq('couple_id', coupleId)
-    .order('pinned', { ascending: false })
-    .order('position', { ascending: true })
-    .order('updated_at', { ascending: false });
-  if (error) throw error;
-  return data;
+export function listNotes(coupleId: string) {
+  return unwrap(
+    supabase
+      .from('notes')
+      .select('*')
+      .eq('couple_id', coupleId)
+      .order('pinned', { ascending: false })
+      .order('position', { ascending: true })
+      .order('updated_at', { ascending: false }),
+  );
 }
 
-export async function getNote(id: string): Promise<Note | null> {
-  const { data, error } = await supabase.from('notes').select('*').eq('id', id).maybeSingle();
-  if (error) throw error;
-  return data;
+export function getNote(id: string) {
+  return unwrap(supabase.from('notes').select('*').eq('id', id).maybeSingle());
 }
 
-export async function createNote({ coupleId, title, content, color }: NewNoteInput): Promise<Note> {
-  const { data, error } = await supabase
-    .from('notes')
-    .insert({ couple_id: coupleId, title: title.trim(), content: content.trim(), color })
-    .select()
-    .single();
-  if (error) throw error;
-  return data;
+export function createNote({ coupleId, title, content, color }: NewNoteInput) {
+  const columns = { couple_id: coupleId, title: title.trim(), content: content.trim(), color };
+  return unwrap(supabase.from('notes').insert(columns).select().single());
 }
 
-export async function updateNote({
-  id,
-  title,
-  content,
-  color,
-  pinned,
-}: NoteChanges): Promise<Note> {
-  const { data, error } = await supabase
-    .from('notes')
-    .update({ title: title?.trim(), content: content?.trim(), color, pinned })
-    .eq('id', id)
-    .select()
-    .single();
-  if (error) throw error;
-  return data;
+export function updateNote({ id, title, content, color, pinned }: NoteChanges) {
+  const columns = { title: title?.trim(), content: content?.trim(), color, pinned };
+  return unwrap(supabase.from('notes').update(columns).eq('id', id).select().single());
 }
 
-export async function deleteNote(id: string) {
-  const { error } = await supabase.from('notes').delete().eq('id', id);
-  if (error) throw error;
+export function deleteNote(id: string) {
+  return unwrap(supabase.from('notes').delete().eq('id', id));
 }
 
-export async function reorderNotes(coupleId: string, orderedIds: string[]) {
-  const { error } = await supabase.rpc('reorder_notes', {
-    target_couple_id: coupleId,
-    ordered_ids: orderedIds,
-  });
-  if (error) throw error;
+export function reorderNotes(coupleId: string, orderedIds: string[]) {
+  return unwrap(
+    supabase.rpc('reorder_notes', { target_couple_id: coupleId, ordered_ids: orderedIds }),
+  );
 }
 
-export async function listNoteReplies(noteId: string): Promise<NoteReply[]> {
-  const { data, error } = await supabase
-    .from('note_replies')
-    .select('*')
-    .eq('note_id', noteId)
-    .order('created_at', { ascending: true })
-    .order('id', { ascending: true });
-  if (error) throw error;
-  return data;
+export function listNoteReplies(noteId: string) {
+  return unwrap(
+    supabase
+      .from('note_replies')
+      .select('*')
+      .eq('note_id', noteId)
+      .order('created_at', { ascending: true })
+      .order('id', { ascending: true }),
+  );
 }
 
-export async function createNoteReply(input: {
-  coupleId: string;
-  noteId: string;
-  content: string;
-}): Promise<NoteReply> {
-  const { data, error } = await supabase
-    .from('note_replies')
-    .insert({
-      couple_id: input.coupleId,
-      note_id: input.noteId,
-      content: input.content.trim(),
-    })
-    .select()
-    .single();
-  if (error) throw error;
-  return data;
+export function createNoteReply({ coupleId, noteId, content }: NewNoteReplyInput) {
+  const columns = { couple_id: coupleId, note_id: noteId, content: content.trim() };
+  return unwrap(supabase.from('note_replies').insert(columns).select().single());
 }
 
-export async function updateNoteReply(id: string, content: string): Promise<NoteReply> {
-  const { data, error } = await supabase
-    .from('note_replies')
-    .update({ content: content.trim() })
-    .eq('id', id)
-    .select()
-    .single();
-  if (error) throw error;
-  return data;
+export function updateNoteReply({ id, content }: NoteReplyChanges) {
+  const columns = { content: content.trim() };
+  return unwrap(supabase.from('note_replies').update(columns).eq('id', id).select().single());
 }
 
-export async function deleteNoteReply(id: string) {
-  const { error } = await supabase.from('note_replies').delete().eq('id', id);
-  if (error) throw error;
+export function deleteNoteReply(id: string) {
+  return unwrap(supabase.from('note_replies').delete().eq('id', id));
 }
 
 export function subscribeToNotes(coupleId: string, onChange: () => void) {

@@ -1,7 +1,8 @@
 import { subscribeToCoupleTables } from '@/shared/lib/realtime';
 import { supabase } from '@/shared/lib/supabase';
+import { unwrap } from '@/shared/lib/unwrap';
 
-import type { NewPlaceInput, Place, PlaceChanges, PlaceDraft } from './types';
+import type { NewPlaceInput, PlaceChanges, PlaceDraft } from './types';
 
 function toColumns(draft: PlaceDraft) {
   return {
@@ -13,47 +14,32 @@ function toColumns(draft: PlaceDraft) {
   };
 }
 
-export async function listPlaces(coupleId: string): Promise<Place[]> {
-  const { data, error } = await supabase
-    .from('places')
-    .select('*')
-    .eq('couple_id', coupleId)
-    .order('visited_on', { ascending: false, nullsFirst: false })
-    .order('created_at', { ascending: false });
-  if (error) throw error;
-  return data;
+export function listPlaces(coupleId: string) {
+  return unwrap(
+    supabase
+      .from('places')
+      .select('*')
+      .eq('couple_id', coupleId)
+      .order('visited_on', { ascending: false, nullsFirst: false })
+      .order('created_at', { ascending: false }),
+  );
 }
 
-export async function getPlace(id: string): Promise<Place | null> {
-  const { data, error } = await supabase.from('places').select('*').eq('id', id).maybeSingle();
-  if (error) throw error;
-  return data;
+export function getPlace(id: string) {
+  return unwrap(supabase.from('places').select('*').eq('id', id).maybeSingle());
 }
 
-export async function createPlace({ coupleId, ...draft }: NewPlaceInput): Promise<Place> {
-  const { data, error } = await supabase
-    .from('places')
-    .insert({ couple_id: coupleId, ...toColumns(draft) })
-    .select()
-    .single();
-  if (error) throw error;
-  return data;
+export function createPlace({ coupleId, ...draft }: NewPlaceInput) {
+  const columns = { couple_id: coupleId, ...toColumns(draft) };
+  return unwrap(supabase.from('places').insert(columns).select().single());
 }
 
-export async function updatePlace({ id, ...draft }: PlaceChanges): Promise<Place> {
-  const { data, error } = await supabase
-    .from('places')
-    .update(toColumns(draft))
-    .eq('id', id)
-    .select()
-    .single();
-  if (error) throw error;
-  return data;
+export function updatePlace({ id, ...draft }: PlaceChanges) {
+  return unwrap(supabase.from('places').update(toColumns(draft)).eq('id', id).select().single());
 }
 
-export async function deletePlace(id: string) {
-  const { error } = await supabase.from('places').delete().eq('id', id);
-  if (error) throw error;
+export function deletePlace(id: string) {
+  return unwrap(supabase.from('places').delete().eq('id', id));
 }
 
 export function subscribeToPlaces(coupleId: string, onChange: () => void) {

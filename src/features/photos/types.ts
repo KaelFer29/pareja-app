@@ -17,3 +17,8 @@ export type NewPhotoInput = {
   image: LocalImage;
   caption: string;
 };
+
+export type PhotoCaptionChange = {
+  id: string;
+  caption: string;
+};

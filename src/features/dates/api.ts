@@ -1,62 +1,36 @@
 import { subscribeToCoupleTables } from '@/shared/lib/realtime';
 import { supabase } from '@/shared/lib/supabase';
+import { unwrap } from '@/shared/lib/unwrap';
 
-import type { ImportantDate, ImportantDateChanges, NewImportantDateInput } from './types';
+import type { ImportantDateChanges, ImportantDateDraft, NewImportantDateInput } from './types';
 
-export async function listImportantDates(coupleId: string): Promise<ImportantDate[]> {
-  const { data, error } = await supabase
-    .from('important_dates')
-    .select('*')
-    .eq('couple_id', coupleId)
-    .order('date');
-  if (error) throw error;
-  return data;
+function toColumns({ title, date, repeatsYearly }: ImportantDateDraft) {
+  return { title: title.trim(), date, repeats_yearly: repeatsYearly };
 }
 
-export async function getImportantDate(id: string): Promise<ImportantDate | null> {
-  const { data, error } = await supabase
-    .from('important_dates')
-    .select('*')
-    .eq('id', id)
-    .maybeSingle();
-  if (error) throw error;
-  return data;
+export function listImportantDates(coupleId: string) {
+  return unwrap(
+    supabase.from('important_dates').select('*').eq('couple_id', coupleId).order('date'),
+  );
 }
 
-export async function createImportantDate({
-  coupleId,
-  title,
-  date,
-  repeatsYearly,
-}: NewImportantDateInput): Promise<ImportantDate> {
-  const { data, error } = await supabase
-    .from('important_dates')
-    .insert({ couple_id: coupleId, title: title.trim(), date, repeats_yearly: repeatsYearly })
-    .select()
-    .single();
-  if (error) throw error;
-  return data;
+export function getImportantDate(id: string) {
+  return unwrap(supabase.from('important_dates').select('*').eq('id', id).maybeSingle());
 }
 
-export async function updateImportantDate({
-  id,
-  title,
-  date,
-  repeatsYearly,
-}: ImportantDateChanges): Promise<ImportantDate> {
-  const { data, error } = await supabase
-    .from('important_dates')
-    .update({ title: title.trim(), date, repeats_yearly: repeatsYearly })
-    .eq('id', id)
-    .select()
-    .single();
-  if (error) throw error;
-  return data;
+export function createImportantDate({ coupleId, ...draft }: NewImportantDateInput) {
+  const columns = { couple_id: coupleId, ...toColumns(draft) };
+  return unwrap(supabase.from('important_dates').insert(columns).select().single());
 }
 
-export async function deleteImportantDate(id: string) {
-  const { error } = await supabase.from('important_dates').delete().eq('id', id);
-  if (error) throw error;
+export function updateImportantDate({ id, ...draft }: ImportantDateChanges) {
+  return unwrap(
+    supabase.from('important_dates').update(toColumns(draft)).eq('id', id).select().single(),
+  );
+}
+
+export function deleteImportantDate(id: string) {
+  return unwrap(supabase.from('important_dates').delete().eq('id', id));
 }
 
 export function subscribeToImportantDates(coupleId: string, onChange: () => void) {

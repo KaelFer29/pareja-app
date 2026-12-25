@@ -17,3 +17,14 @@ export type NewNoteInput = NoteDraft & {
 export type NoteChanges = Partial<NoteDraft & { pinned: boolean }> & {
   id: string;
 };
+
+export type NewNoteReplyInput = {
+  coupleId: string;
+  noteId: string;
+  content: string;
+};
+
+export type NoteReplyChanges = {
+  id: string;
+  content: string;
+};

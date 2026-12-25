@@ -1,4 +1,6 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
+
+import { useRefreshingMutation } from '@/shared/hooks/use-couple-items';
 
 import { createCouple, getMyCouple, joinCouple, updateStartedOn } from './api';
 
@@ -6,6 +8,8 @@ export const coupleKeys = {
   all: ['couple'] as const,
   mine: (userId: string) => [...coupleKeys.all, userId] as const,
 };
+
+const everything = () => coupleKeys.all;
 
 export function useMyCouple(userId: string | null) {
   return useQuery({
@@ -16,28 +20,13 @@ export function useMyCouple(userId: string | null) {
 }
 
 export function useCreateCouple() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: createCouple,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: coupleKeys.all }),
-  });
+  return useRefreshingMutation(createCouple, everything);
 }
 
 export function useUpdateStartedOn() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: updateStartedOn,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: coupleKeys.all }),
-  });
+  return useRefreshingMutation(updateStartedOn, everything);
 }
 
 export function useJoinCouple() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: joinCouple,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: coupleKeys.all }),
-  });
+  return useRefreshingMutation(joinCouple, everything);
 }

@@ -1,11 +1,12 @@
 import { randomUUID } from 'expo-crypto';
 
+import type { TablesUpdate } from '@/shared/lib/database.types';
 import { compressImage } from '@/shared/lib/image';
-import { removeFiles, uploadImage } from '@/shared/lib/storage';
+import { removeFiles, uploadAndSave } from '@/shared/lib/storage';
 import { supabase } from '@/shared/lib/supabase';
+import { unwrap } from '@/shared/lib/unwrap';
 
 import type {
-  Profile,
   UpdateAvatarInput,
   UpdateColorInput,
   UpdateMoodInput,
@@ -15,55 +16,37 @@ import type {
 
 const AVATAR_MAX_SIDE = 512;
 
-export async function getProfile(userId: string): Promise<Profile> {
-  const { data, error } = await supabase.from('profiles').select('*').eq('id', userId).single();
-  if (error) throw error;
-  return data;
+export function getProfile(userId: string) {
+  return unwrap(supabase.from('profiles').select('*').eq('id', userId).single());
 }
 
-export async function updateProfile({ userId, displayName }: UpdateProfileInput) {
-  const { error } = await supabase
-    .from('profiles')
-    .update({ display_name: displayName })
-    .eq('id', userId);
-  if (error) throw error;
+function saveColumns(userId: string, columns: TablesUpdate<'profiles'>) {
+  return unwrap(supabase.from('profiles').update(columns).eq('id', userId));
 }
 
-export async function updateMood({ userId, emoji, text }: UpdateMoodInput) {
-  const { error } = await supabase
-    .from('profiles')
-    .update({
-      mood_emoji: emoji,
-      mood_text: text?.trim() || null,
-    })
-    .eq('id', userId);
-  if (error) throw error;
+export function updateProfile({ userId, displayName }: UpdateProfileInput) {
+  return saveColumns(userId, { display_name: displayName });
 }
 
-export async function updateNotificationPrefs({ userId, prefs }: UpdateNotificationPrefsInput) {
-  const { error } = await supabase
-    .from('profiles')
-    .update({ notification_prefs: prefs })
-    .eq('id', userId);
-  if (error) throw error;
+export function updateMood({ userId, emoji, text }: UpdateMoodInput) {
+  return saveColumns(userId, { mood_emoji: emoji, mood_text: text?.trim() || null });
 }
 
-export async function updateColor({ userId, color }: UpdateColorInput) {
-  const { error } = await supabase.from('profiles').update({ color }).eq('id', userId);
-  if (error) throw error;
+export function updateNotificationPrefs({ userId, prefs }: UpdateNotificationPrefsInput) {
+  return saveColumns(userId, { notification_prefs: prefs });
+}
+
+export function updateColor({ userId, color }: UpdateColorInput) {
+  return saveColumns(userId, { color });
 }
 
 export async function updateAvatar({ userId, image, previousPath }: UpdateAvatarInput) {
   const compressed = await compressImage(image, AVATAR_MAX_SIDE);
   const path = `${userId}/${randomUUID().toLowerCase()}.jpg`;
 
-  await uploadImage('avatars', path, compressed.uri);
-
-  const { error } = await supabase.from('profiles').update({ avatar_path: path }).eq('id', userId);
-  if (error) {
-    await removeFiles('avatars', [path]).catch(() => undefined);
-    throw error;
-  }
+  await uploadAndSave('avatars', path, compressed.uri, () =>
+    saveColumns(userId, { avatar_path: path }),
+  );
 
   if (previousPath) {
     await removeFiles('avatars', [previousPath]).catch(() => undefined);

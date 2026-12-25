@@ -1,6 +1,7 @@
 import { createSignedUrl } from '@/shared/lib/storage';
 import { supabase } from '@/shared/lib/supabase';
 import { setTodoDone } from '@/shared/lib/todo-completion';
+import { unwrap } from '@/shared/lib/unwrap';
 import { buildAgenda } from '@/shared/utils/agenda';
 import { buildCouplePeople, ownerSwatch } from '@/shared/utils/couple-people';
 import {
@@ -28,9 +29,8 @@ const AGENDA_DAYS = 60;
 const TODOS_LIMIT = 30;
 
 async function getSessionUserId() {
-  const { data, error } = await supabase.auth.getSession();
-  if (error) throw error;
-  return data.session?.user.id ?? null;
+  const { session } = await unwrap(supabase.auth.getSession());
+  return session?.user.id ?? null;
 }
 
 type CoupleMembers = {
@@ -43,18 +43,19 @@ async function getCoupleMembers(): Promise<CoupleMembers | null> {
   const userId = await getSessionUserId();
   if (!userId) return null;
 
-  const { data, error } = await supabase
-    .from('couples')
-    .select('started_on, members:couple_members(user_id, profile:profiles(display_name))')
-    .maybeSingle();
-  if (error) throw error;
-  if (!data) return null;
+  const couple = await unwrap(
+    supabase
+      .from('couples')
+      .select('started_on, members:couple_members(user_id, profile:profiles(display_name))')
+      .maybeSingle(),
+  );
+  if (!couple) return null;
 
   const names = new Map<string, string>();
-  for (const member of data.members) {
+  for (const member of couple.members) {
     if (member.profile?.display_name) names.set(member.user_id, member.profile.display_name);
   }
-  return { userId, startedOn: data.started_on, names };
+  return { userId, startedOn: couple.started_on, names };
 }
 
 export async function getCoupleForWidget(): Promise<WidgetCouple | null> {
@@ -73,37 +74,37 @@ export async function getLatestPhotoForWidget(): Promise<WidgetPhoto | null> {
   const couple = await getCoupleMembers();
   if (!couple) return null;
 
-  const { data, error } = await supabase
-    .from('photos')
-    .select('id, storage_path, caption, created_at, uploaded_by')
-    .order('created_at', { ascending: false })
-    .limit(1)
-    .maybeSingle();
-  if (error) throw error;
-  if (!data) return null;
+  const photo = await unwrap(
+    supabase
+      .from('photos')
+      .select('id, storage_path, caption, created_at, uploaded_by')
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle(),
+  );
+  if (!photo) return null;
 
-  const url = await createSignedUrl('photos', data.storage_path);
+  const url = await createSignedUrl('photos', photo.storage_path);
   if (!url) return null;
 
   return {
-    id: data.id,
+    id: photo.id,
     url,
-    caption: data.caption,
-    authorName: data.uploaded_by ? (couple.names.get(data.uploaded_by) ?? null) : null,
-    createdAt: data.created_at,
+    caption: photo.caption,
+    authorName: photo.uploaded_by ? (couple.names.get(photo.uploaded_by) ?? null) : null,
+    createdAt: photo.created_at,
   };
 }
 
 export async function getPetForWidget(): Promise<WidgetPet | null> {
   if (!(await getSessionUserId())) return null;
 
-  const { data, error } = await supabase.from('pets').select('*').maybeSingle();
-  if (error) throw error;
-  if (!data) return null;
+  const pet = await unwrap(supabase.from('pets').select('*').maybeSingle());
+  if (!pet) return null;
 
-  const stats = getPetStats(data);
+  const stats = getPetStats(pet);
   return {
-    name: data.name,
+    name: pet.name,
     mood: stats.mood,
     stage: stats.stage,
     level: stats.level,
@@ -115,12 +116,10 @@ export async function getPetForWidget(): Promise<WidgetPet | null> {
 export async function getNextDateForWidget(): Promise<WidgetNextDate | null> {
   if (!(await getSessionUserId())) return null;
 
-  const { data, error } = await supabase
-    .from('important_dates')
-    .select('id, title, date, repeats_yearly');
-  if (error) throw error;
-
-  const [next] = sortByUpcoming(data, startOfToday());
+  const dates = await unwrap(
+    supabase.from('important_dates').select('id, title, date, repeats_yearly'),
+  );
+  const [next] = sortByUpcoming(dates, startOfToday());
   if (!next?.occurrence) return null;
 
   return {
@@ -139,24 +138,23 @@ export async function getUpcomingAgendaForWidget(limit: number): Promise<WidgetA
   const until = addDays(today, AGENDA_DAYS);
 
   const [events, specials, pet] = await Promise.all([
-    supabase
-      .from('events')
-      .select('id, title, starts_on, ends_on, start_time, end_time, outing_streak')
-      .or(`ends_on.gte.${toDay(today)},starts_on.gte.${toDay(today)}`)
-      .lte('starts_on', toDay(until)),
-    supabase.from('important_dates').select('id, title, date, repeats_yearly'),
-    supabase.from('pets').select('couple_id, name, created_at').maybeSingle(),
+    unwrap(
+      supabase
+        .from('events')
+        .select('id, title, starts_on, ends_on, start_time, end_time, outing_streak')
+        .or(`ends_on.gte.${toDay(today)},starts_on.gte.${toDay(today)}`)
+        .lte('starts_on', toDay(until)),
+    ),
+    unwrap(supabase.from('important_dates').select('id, title, date, repeats_yearly')),
+    unwrap(supabase.from('pets').select('couple_id, name, created_at').maybeSingle()),
   ]);
-  if (events.error) throw events.error;
-  if (specials.error) throw specials.error;
-  if (pet.error) throw pet.error;
 
-  const allSpecials = [...specials.data, ...petBirthdays(pet.data)];
+  const allSpecials = [...specials, ...petBirthdays(pet)];
 
   const seen = new Set<string>();
   const items: WidgetAgendaItem[] = [];
 
-  for (const item of buildAgenda(events.data, allSpecials, today, until)) {
+  for (const item of buildAgenda(events, allSpecials, today, until)) {
     if (item.kind === 'plan' && seen.has(item.id)) continue;
     seen.add(item.id);
     const date = parseDay(item.day);
@@ -179,12 +177,13 @@ export async function getUpcomingAgendaForWidget(limit: number): Promise<WidgetA
 }
 
 async function getTodoPeople(userId: string) {
-  const { data, error } = await supabase
-    .from('couple_members')
-    .select('user_id, joined_at, profile:profiles(display_name, color)');
-  if (error) throw error;
-  const partnerId = data.find((member) => member.user_id !== userId)?.user_id;
-  return buildCouplePeople(data, partnerId);
+  const members = await unwrap(
+    supabase
+      .from('couple_members')
+      .select('user_id, joined_at, profile:profiles(display_name, color)'),
+  );
+  const partnerId = members.find((member) => member.user_id !== userId)?.user_id;
+  return buildCouplePeople(members, partnerId);
 }
 
 export async function getTodosForWidget(): Promise<WidgetTodos | null> {
