@@ -121,7 +121,7 @@ export function buildFeed(input: FeedInput): Feed {
     next_dates: upcomingDates(
       input.events,
       [...input.dates, ...petBirthdays(input.pet)],
-      local.day,
+      local,
       NEXT_DATES_LIMIT,
     ),
   };

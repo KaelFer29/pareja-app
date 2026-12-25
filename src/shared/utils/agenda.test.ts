@@ -1,6 +1,6 @@
 import {
   buildAgenda,
-  firstDayOfEach,
+  buildUpcomingAgenda,
   groupByDay,
   type AgendaEvent,
   type AgendaSpecial,
@@ -8,6 +8,7 @@ import {
 
 const FROM = new Date(2026, 11, 24);
 const TO = new Date(2027, 1, 28);
+const UPCOMING_DAYS = 60;
 
 function plan(changes: Partial<AgendaEvent>): AgendaEvent {
   return {
@@ -94,13 +95,35 @@ test('groupByDay keeps the order inside each day', () => {
   ]);
 });
 
-test('firstDayOfEach names a plan of several days once', () => {
+test('the upcoming agenda names a plan of several days once', () => {
   const trip = plan({ id: 'trip', ends_on: '2026-12-26' });
   const dinner = plan({ id: 'dinner', starts_on: '2026-12-25' });
-  const items = firstDayOfEach(buildAgenda([trip, dinner], [special({})], FROM, TO));
+  const items = buildUpcomingAgenda([trip, dinner], [special({})], FROM, UPCOMING_DAYS);
   expect(items.map(({ id, day }) => [id, day])).toEqual([
     ['trip', '2026-12-24'],
     ['dinner', '2026-12-25'],
     ['special', '2026-12-31'],
   ]);
+});
+
+const SAME_DAY = { start_time: '16:00:00', end_time: '18:00:00' };
+const WITHOUT_END = { start_time: '16:00:00' };
+const LAST_DAY = { starts_on: '2026-12-22', ends_on: '2026-12-24', start_time: '16:00:00' };
+const FIRST_DAY = { ends_on: '2026-12-26', start_time: '08:00:00', end_time: '09:00:00' };
+
+test.each([
+  ['before its end time', SAME_DAY, 17, 59, true],
+  ['at its end time', SAME_DAY, 18, 0, false],
+  ['without end time, before it starts', WITHOUT_END, 15, 59, true],
+  ['without end time, once it starts', WITHOUT_END, 16, 0, false],
+  ['of the whole day, at night', {}, 23, 59, true],
+  ['on its last day, before its end time', { ...LAST_DAY, end_time: '18:00:00' }, 17, 59, true],
+  ['on its last day, after its end time', { ...LAST_DAY, end_time: '18:00:00' }, 18, 1, false],
+  ['on its last day, without end time', LAST_DAY, 23, 59, true],
+  ['of several days, after the hours of its first day', FIRST_DAY, 20, 0, true],
+])('a plan %s', (_moment, changes, hour, minute, isShown) => {
+  const now = new Date(2026, 11, 24, hour, minute);
+  expect(buildUpcomingAgenda([plan(changes)], [], now, UPCOMING_DAYS)).toHaveLength(
+    isShown ? 1 : 0,
+  );
 });

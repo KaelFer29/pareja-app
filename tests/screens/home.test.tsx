@@ -39,6 +39,13 @@ test('the pet birthday shows among the next plans', async () => {
   expect(view.getByText('Cumpleaños de Mili')).toBeOnTheScreen();
 });
 
+test('a plan of today leaves the next plans when it ends', async () => {
+  jest.setSystemTime(new Date('2026-12-24T23:30:00-03:00'));
+  const view = await renderScreen(HomeScreen);
+  expect(view.queryByText('Cena de Navidad')).toBeNull();
+  expect(view.getByText('Salir por un helado')).toBeOnTheScreen();
+});
+
 test('pulling down asks for plans, dates and my profile again', async () => {
   await renderScreen(HomeScreen);
   await pullToRefresh();

@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
+import { useNow } from '@/shared/hooks/use-now';
 import { spacing } from '@/shared/theme';
 import { Button } from '@/shared/ui/button';
 import { Card } from '@/shared/ui/card';
@@ -47,6 +48,7 @@ export function CalendarView({
   refreshing,
   onRefresh,
 }: CalendarViewProps) {
+  const now = useNow();
   const { month, selectedDay, selectDay, changeMonth } = useMonthSelection();
   const [filter, setFilter] = useState<OwnerFilterValue>('all');
 
@@ -60,7 +62,10 @@ export function CalendarView({
     return groupByDay(buildAgenda(visibleEvents, specials, start, end));
   }, [visibleEvents, specials, month]);
 
-  const upcoming = useMemo(() => buildUpcoming(visibleEvents, specials), [visibleEvents, specials]);
+  const upcoming = useMemo(
+    () => buildUpcoming(visibleEvents, specials, now),
+    [visibleEvents, specials, now],
+  );
 
   const dayItems = itemsByDay.get(selectedDay) ?? [];
 

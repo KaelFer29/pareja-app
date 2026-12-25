@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useMemo } from 'react';
 import { StyleSheet } from 'react-native';
 
+import { useNow } from '@/shared/hooks/use-now';
 import { spacing } from '@/shared/theme';
 import { Button } from '@/shared/ui/button';
 import { Card } from '@/shared/ui/card';
@@ -21,7 +22,8 @@ type UpcomingPlansProps = {
 };
 
 export function UpcomingPlans({ events, specials, people }: UpcomingPlansProps) {
-  const items = useMemo(() => buildUpcoming(events, specials), [events, specials]);
+  const now = useNow();
+  const items = useMemo(() => buildUpcoming(events, specials, now), [events, specials, now]);
 
   if (items.length === 0) {
     return (

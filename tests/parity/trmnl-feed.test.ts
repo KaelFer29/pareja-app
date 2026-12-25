@@ -15,6 +15,7 @@ import { eventRow, importantDateRow, petRow } from '../support/database';
 const HOUR_MS = 3_600_000;
 const HOURS_CHECKED = 24 * 40;
 const DAYS_CHECKED = 400;
+const CHECKS_PER_DAY = 8;
 const SHOWN_DATES = 3;
 
 function petAt(now: Date, hour: number, xp: number): Tables<'pets'> {
@@ -57,8 +58,16 @@ test('the next plans are the same for more than a year', () => {
   const events: AgendaEvent[] = [
     eventRow(),
     eventRow({ id: 'trip', title: 'Viaje', starts_on: '2026-12-28', ends_on: '2027-01-03' }),
-    eventRow({ id: 'early', title: 'Desayuno', start_time: '09:00:00' }),
-    eventRow({ id: 'all-day', title: 'Feriado', start_time: null }),
+    eventRow({ id: 'early', title: 'Desayuno', start_time: '09:00:00', end_time: '10:30:00' }),
+    eventRow({ id: 'open', title: 'Paseo', start_time: '12:00:00', end_time: null }),
+    eventRow({
+      id: 'camp',
+      title: 'Campamento',
+      starts_on: '2026-12-20',
+      ends_on: '2026-12-24',
+      end_time: '15:00:00',
+    }),
+    eventRow({ id: 'all-day', title: 'Feriado', start_time: null, end_time: null }),
     eventRow({ id: 'winter', title: 'Nieve', starts_on: '2027-07-15' }),
   ];
   const pet = petRow();
@@ -70,18 +79,18 @@ test('the next plans are the same for more than a year', () => {
   ];
   const specials = withPetBirthday(dates, pet);
 
-  for (let day = 0; day < DAYS_CHECKED; day++) {
-    const now = new Date(2026, 9, 1 + day, 15);
+  for (let step = 0; step < DAYS_CHECKED * CHECKS_PER_DAY; step++) {
+    const now = new Date(2026, 9, 1, step * (24 / CHECKS_PER_DAY));
     jest.setSystemTime(now);
-    const today = toLocal(now).day;
-    const app = buildUpcoming(events, specials)
-      .filter((item) => daysBetween(parseDay(today), parseDay(item.day)) <= AGENDA_DAYS)
+    const local = toLocal(now);
+    const app = buildUpcoming(events, specials, now)
+      .filter((item) => daysBetween(parseDay(local.day), parseDay(item.day)) <= AGENDA_DAYS)
       .slice(0, SHOWN_DATES)
       .map(({ title, day: date }) => ({ title, date }));
     const feed = upcomingDates(
       events as Tables<'events'>[],
       [...dates, ...getFeedPetBirthdays(pet)],
-      today,
+      local,
       SHOWN_DATES,
     ).map(({ title, date }) => ({ title, date }));
     expect(feed).toEqual(app);

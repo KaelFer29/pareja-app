@@ -1,4 +1,4 @@
-import { addDays, daysBetween, parseDay, toDay } from './date';
+import { addDays, dateToTime, daysBetween, formatTime, parseDay, toDay } from './date';
 import type { Recurring } from './occurrence';
 
 export type AgendaEvent = {
@@ -113,13 +113,29 @@ export function buildAgenda(
   ].sort(compareItems);
 }
 
-export function firstDayOfEach(items: AgendaItem[]) {
+function firstDayOfEach(items: AgendaItem[]) {
   const seen = new Set<string>();
   return items.filter(({ id }) => {
     if (seen.has(id)) return false;
     seen.add(id);
     return true;
   });
+}
+
+function hasEnded(item: AgendaItem, now: Date) {
+  const closingTime = item.endTime ?? (item.span ? null : item.startTime);
+  if (!closingTime || item.day !== toDay(now)) return false;
+  return formatTime(closingTime) <= dateToTime(now);
+}
+
+export function buildUpcomingAgenda(
+  events: AgendaEvent[],
+  specials: AgendaSpecial[],
+  now: Date,
+  days: number,
+) {
+  const agenda = buildAgenda(events, specials, now, addDays(now, days));
+  return firstDayOfEach(agenda.filter((item) => !hasEnded(item, now)));
 }
 
 export function groupByDay(items: AgendaItem[]) {

@@ -1,6 +1,6 @@
 import { supabase } from '@/shared/lib/supabase';
 import { unwrap } from '@/shared/lib/unwrap';
-import { buildAgenda, firstDayOfEach } from '@/shared/utils/agenda';
+import { buildUpcomingAgenda } from '@/shared/utils/agenda';
 import { addDays, daysBetween, parseDay, startOfToday, toDay } from '@/shared/utils/date';
 import { sortByUpcoming } from '@/shared/utils/occurrence';
 import { withPetBirthday } from '@/shared/utils/pet';
@@ -25,6 +25,7 @@ export function getNextDateForWidget() {
 
 export function getUpcomingAgendaForWidget(limit: number) {
   return whenSignedIn(async (): Promise<WidgetAgendaItem[]> => {
+    const now = new Date();
     const today = startOfToday();
     const until = addDays(today, AGENDA_DAYS);
 
@@ -40,7 +41,7 @@ export function getUpcomingAgendaForWidget(limit: number) {
       unwrap(supabase.from('pets').select('couple_id, name, created_at').maybeSingle()),
     ]);
 
-    return firstDayOfEach(buildAgenda(events, withPetBirthday(dates, pet), today, until))
+    return buildUpcomingAgenda(events, withPetBirthday(dates, pet), now, AGENDA_DAYS)
       .slice(0, limit)
       .map((item) => {
         const date = parseDay(item.day);

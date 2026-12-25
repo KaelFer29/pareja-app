@@ -1,14 +1,7 @@
-import {
-  buildAgenda,
-  firstDayOfEach,
-  type AgendaEvent,
-  type AgendaSpecial,
-} from '@/shared/utils/agenda';
-import { addDays, startOfToday } from '@/shared/utils/date';
+import { buildUpcomingAgenda, type AgendaEvent, type AgendaSpecial } from '@/shared/utils/agenda';
 
 const UPCOMING_DAYS = 90;
 
-export function buildUpcoming(events: AgendaEvent[], specials: AgendaSpecial[]) {
-  const from = startOfToday();
-  return firstDayOfEach(buildAgenda(events, specials, from, addDays(from, UPCOMING_DAYS)));
+export function buildUpcoming(events: AgendaEvent[], specials: AgendaSpecial[], now: Date) {
+  return buildUpcomingAgenda(events, specials, now, UPCOMING_DAYS);
 }

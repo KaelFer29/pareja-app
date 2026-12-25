@@ -28,6 +28,16 @@ describe('month view', () => {
     expect(view.outline()).toMatchSnapshot();
   });
 
+  test('a plan that ended stays in its day but leaves what comes next', async () => {
+    jest.setSystemTime(new Date('2026-12-24T23:29:00-03:00'));
+    const before = await renderScreen(CalendarScreen);
+    expect(before.getAllByText('Cena de Navidad')).toHaveLength(2);
+    before.unmount();
+    jest.setSystemTime(new Date('2026-12-24T23:30:00-03:00'));
+    const after = await renderScreen(CalendarScreen);
+    expect(after.getAllByText('Cena de Navidad')).toHaveLength(1);
+  });
+
   test('shows only the plans of the chosen owner', async () => {
     const view = await renderScreen(CalendarScreen);
     await press('De Beto');
