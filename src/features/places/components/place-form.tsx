@@ -1,23 +1,19 @@
-import { LocateFixed } from 'lucide-react-native';
-import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, StyleSheet, View } from 'react-native';
+import { useState } from 'react';
+import { StyleSheet } from 'react-native';
 
 import { useSaveDraft } from '@/shared/hooks/use-save-draft';
-import { colors, radius, spacing } from '@/shared/theme';
-import { Button } from '@/shared/ui/button';
+import { spacing } from '@/shared/theme';
 import { Card } from '@/shared/ui/card';
 import { DateField } from '@/shared/ui/date-field';
 import { EditForm } from '@/shared/ui/edit-form';
-import { Text } from '@/shared/ui/text';
 import { TextArea } from '@/shared/ui/text-area';
 import { TextField } from '@/shared/ui/text-field';
 import { startOfToday } from '@/shared/utils/date';
 
 import { useCreatePlace, useDeletePlace, useUpdatePlace } from '../hooks';
-import { getCurrentLocation, suggestPlaceName } from '../location';
 import type { Coordinates, Place } from '../types';
-import { PlaceMap } from './place-map';
-import { PlaceSearch } from './place-search';
+import { usePlaceLocation } from '../use-place-location';
+import { LocationCard } from './location-card';
 
 type PlaceFormProps = {
   coupleId: string;
@@ -27,13 +23,13 @@ type PlaceFormProps = {
 };
 
 export function PlaceForm({ coupleId, place, initialCoordinates, initialName }: PlaceFormProps) {
-  const [name, setName] = useState(place?.name ?? initialName ?? '');
   const [note, setNote] = useState(place?.note ?? '');
   const [visitedOn, setVisitedOn] = useState<string | null>(place?.visited_on ?? null);
-  const [coordinates, setCoordinates] = useState<Coordinates | null>(
-    place ? { latitude: place.latitude, longitude: place.longitude } : (initialCoordinates ?? null),
-  );
-  const [locating, setLocating] = useState(false);
+  const { name, setName, coordinates, isLocating, locateMe, selectAddress } = usePlaceLocation({
+    place,
+    initialCoordinates,
+    initialName,
+  });
   const deletePlace = useDeletePlace();
   const { save, isSaving, saveFailed } = useSaveDraft({
     coupleId,
@@ -41,37 +37,6 @@ export function PlaceForm({ coupleId, place, initialCoordinates, initialName }: 
     create: useCreatePlace(),
     update: useUpdatePlace(),
   });
-
-  useEffect(() => {
-    if (place || !initialCoordinates || initialName) return;
-    suggestPlaceName(initialCoordinates).then((suggestion) => {
-      if (suggestion) setName((current) => current || suggestion);
-    });
-  }, [place, initialCoordinates, initialName]);
-
-  async function locateMe() {
-    setLocating(true);
-    try {
-      const result = await getCurrentLocation();
-      if (result.status === 'denied') {
-        Alert.alert(
-          'Sin acceso a tu ubicación',
-          'Permite el acceso a la ubicación en los ajustes del teléfono o marca el lugar en el mapa.',
-        );
-        return;
-      }
-      setCoordinates(result.coordinates);
-      const suggestion = await suggestPlaceName(result.coordinates);
-      if (suggestion) setName((current) => current || suggestion);
-    } catch {
-      Alert.alert(
-        'No se pudo obtener tu ubicación',
-        'Revisa que el GPS esté activo e inténtalo de nuevo.',
-      );
-    } finally {
-      setLocating(false);
-    }
-  }
 
   return (
     <EditForm
@@ -83,41 +48,13 @@ export function PlaceForm({ coupleId, place, initialCoordinates, initialName }: 
       onRemove={place && ((callbacks) => deletePlace.mutate(place.id, callbacks))}
       isRemoving={deletePlace.isPending}
     >
-      <Card style={styles.card}>
-        <PlaceSearch
-          onSelect={(result) => {
-            setCoordinates({ latitude: result.latitude, longitude: result.longitude });
-            setName((current) => (place ? current || result.name : result.name));
-          }}
-        />
-        {coordinates ? (
-          <PlaceMap
-            key={`${coordinates.latitude},${coordinates.longitude}`}
-            points={[{ id: 'draft', name: name || 'Nuevo lugar', ...coordinates }]}
-            interactive={false}
-            style={styles.preview}
-          />
-        ) : (
-          <View style={[styles.preview, styles.noLocation]}>
-            {locating ? (
-              <ActivityIndicator color={colors.primary} />
-            ) : (
-              <Text tone="muted" align="center">
-                Busca una dirección o usa tu ubicación actual.
-              </Text>
-            )}
-          </View>
-        )}
-        <Button
-          title={coordinates ? 'Usar mi ubicación actual' : 'Usar mi ubicación'}
-          variant="secondary"
-          size="sm"
-          icon={LocateFixed}
-          onPress={locateMe}
-          loading={locating}
-        />
-      </Card>
-
+      <LocationCard
+        name={name}
+        coordinates={coordinates}
+        isLocating={isLocating}
+        onLocate={locateMe}
+        onSelectAddress={selectAddress}
+      />
       <Card style={styles.card}>
         <TextField
           label="Nombre"
@@ -148,15 +85,5 @@ export function PlaceForm({ coupleId, place, initialCoordinates, initialName }: 
 const styles = StyleSheet.create({
   card: {
     gap: spacing.md,
-  },
-  preview: {
-    height: 180,
-  },
-  noLocation: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: spacing.lg,
-    borderRadius: radius.md,
-    backgroundColor: colors.surfaceMuted,
   },
 });
