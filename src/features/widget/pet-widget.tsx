@@ -1,11 +1,17 @@
-import { FlexWidget, ImageWidget, TextWidget } from 'react-native-android-widget';
+import { FlexWidget, ImageWidget } from 'react-native-android-widget';
 
 import { petArt } from '@/shared/lib/pet-art';
-import { colors, fonts } from '@/shared/theme';
+import { colors } from '@/shared/theme';
+import { widgetSpacing } from '@/shared/theme/widget';
 import { MOOD_SHORT } from '@/shared/utils/pet';
 
+import { OPEN_PET } from './links';
 import type { WidgetPet } from './types';
-import { color, WIDGET_RADIUS } from './widget-ui';
+import { WidgetChip } from './widget-chip';
+import { TitleAndDetail, WidgetFrame, WidgetText } from './widget-ui';
+
+const WIDE_WIDTH = 250;
+const WIDE_RATIO = 1.4;
 
 type PetWidgetProps = {
   pet: WidgetPet | null;
@@ -13,137 +19,75 @@ type PetWidgetProps = {
   height: number;
 };
 
-const background = {
-  from: color(colors.primarySoft),
-  to: color(colors.accentSoft),
-  orientation: 'TL_BR',
-} as const;
-
-function StreakChip({ pet }: { pet: WidgetPet }) {
-  return (
-    <FlexWidget
-      style={{
-        flexDirection: 'row',
-        alignItems: 'center',
-        paddingHorizontal: 8,
-        paddingVertical: 3,
-        borderRadius: 10,
-        backgroundColor: color(pet.caredToday ? colors.primary : colors.surface),
-      }}
-    >
-      <TextWidget
-        text={`🔥 ${pet.streak}`}
-        style={{
-          fontSize: 12,
-          fontFamily: fonts.bold,
-          color: color(pet.caredToday ? colors.primaryText : colors.textMuted),
-        }}
-      />
-    </FlexWidget>
-  );
-}
-
-function PetImage({ pet, size }: { pet: WidgetPet | null; size: number }) {
-  return (
-    <ImageWidget
-      image={petArt(pet?.stage ?? 'baby', pet?.mood ?? 'happy')}
-      imageWidth={size}
-      imageHeight={size}
-    />
-  );
-}
-
 export function PetWidget({ pet, width, height }: PetWidgetProps) {
-  const wide = width >= 250 && width > height * 1.4;
-
   if (!pet) {
-    const size = Math.max(48, Math.min(width - 24, height - 56));
-    return (
-      <FlexWidget
-        clickAction="OPEN_URI"
-        clickActionData={{ uri: 'pareja://pet' }}
-        style={{
-          height: 'match_parent',
-          width: 'match_parent',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: 10,
-          borderRadius: WIDGET_RADIUS,
-          backgroundGradient: background,
-        }}
-      >
-        <PetImage pet={null} size={size} />
-        <TextWidget
-          text="Adopten una perrita"
-          maxLines={1}
-          truncate="END"
-          style={{ marginTop: 4, fontSize: 13, fontFamily: fonts.bold, color: color(colors.text) }}
-        />
-      </FlexWidget>
-    );
+    return <AdoptPrompt imageSize={Math.max(48, Math.min(width - 24, height - 56))} />;
   }
-
-  if (wide) {
-    const size = Math.max(56, Math.min(height - 16, width * 0.45));
-    return (
-      <FlexWidget
-        clickAction="OPEN_URI"
-        clickActionData={{ uri: 'pareja://pet' }}
-        style={{
-          height: 'match_parent',
-          width: 'match_parent',
-          flexDirection: 'row',
-          alignItems: 'center',
-          paddingHorizontal: 12,
-          borderRadius: WIDGET_RADIUS,
-          backgroundGradient: background,
-        }}
-      >
-        <PetImage pet={pet} size={size} />
-        <FlexWidget style={{ flex: 1, marginLeft: 10 }}>
-          <TextWidget
-            text={pet.name}
-            maxLines={1}
-            truncate="END"
-            style={{ fontSize: 18, fontFamily: fonts.extrabold, color: color(colors.text) }}
-          />
-          <TextWidget
-            text={MOOD_SHORT[pet.mood]}
-            maxLines={1}
-            truncate="END"
-            style={{ fontSize: 13, fontFamily: fonts.semibold, color: color(colors.textMuted) }}
-          />
-          <FlexWidget style={{ flexDirection: 'row', alignItems: 'center', marginTop: 8 }}>
-            <StreakChip pet={pet} />
-            <TextWidget
-              text={`Nivel ${pet.level}`}
-              style={{
-                marginLeft: 8,
-                fontSize: 12,
-                fontFamily: fonts.bold,
-                color: color(colors.accent),
-              }}
-            />
-          </FlexWidget>
-        </FlexWidget>
-      </FlexWidget>
-    );
+  if (width >= WIDE_WIDTH && width > height * WIDE_RATIO) {
+    return <WidePet pet={pet} imageSize={Math.max(56, Math.min(height - 16, width * 0.45))} />;
   }
+  return <TallPet pet={pet} imageSize={Math.max(48, Math.min(width - 20, height - 64))} />;
+}
 
-  const size = Math.max(48, Math.min(width - 20, height - 64));
+function AdoptPrompt({ imageSize }: { imageSize: number }) {
   return (
-    <FlexWidget
-      clickAction="OPEN_URI"
-      clickActionData={{ uri: 'pareja://pet' }}
-      style={{
-        height: 'match_parent',
-        width: 'match_parent',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        padding: 10,
-        borderRadius: WIDGET_RADIUS,
-        backgroundGradient: background,
-      }}
+    <WidgetFrame
+      background="diagonal"
+      action={OPEN_PET}
+      style={{ alignItems: 'center', justifyContent: 'center', padding: widgetSpacing.lg }}
+    >
+      <ImageWidget image={petArt('baby', 'happy')} imageWidth={imageSize} imageHeight={imageSize} />
+      <WidgetText
+        text="Adopten una perrita"
+        variant="item"
+        lines={1}
+        style={{ marginTop: widgetSpacing.xs }}
+      />
+    </WidgetFrame>
+  );
+}
+
+type PetLayoutProps = {
+  pet: WidgetPet;
+  imageSize: number;
+};
+
+function WidePet({ pet, imageSize }: PetLayoutProps) {
+  return (
+    <WidgetFrame
+      background="diagonal"
+      action={OPEN_PET}
+      style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: widgetSpacing.xl }}
+    >
+      <PetImage pet={pet} imageSize={imageSize} />
+      <TitleAndDetail
+        title={pet.name}
+        detail={MOOD_SHORT[pet.mood]}
+        titleVariant="name"
+        detailVariant="bodyLarge"
+      >
+        <FlexWidget
+          style={{ flexDirection: 'row', alignItems: 'center', marginTop: widgetSpacing.md }}
+        >
+          <StreakChip pet={pet} />
+          <WidgetText
+            text={`Nivel ${pet.level}`}
+            variant="label"
+            ink={colors.accent}
+            style={{ marginLeft: widgetSpacing.md }}
+          />
+        </FlexWidget>
+      </TitleAndDetail>
+    </WidgetFrame>
+  );
+}
+
+function TallPet({ pet, imageSize }: PetLayoutProps) {
+  return (
+    <WidgetFrame
+      background="diagonal"
+      action={OPEN_PET}
+      style={{ alignItems: 'center', justifyContent: 'space-between', padding: widgetSpacing.lg }}
     >
       <FlexWidget
         style={{
@@ -153,21 +97,33 @@ export function PetWidget({ pet, width, height }: PetWidgetProps) {
           justifyContent: 'space-between',
         }}
       >
-        <TextWidget
-          text={pet.name}
-          maxLines={1}
-          truncate="END"
-          style={{ fontSize: 14, fontFamily: fonts.extrabold, color: color(colors.text) }}
-        />
+        <WidgetText text={pet.name} variant="heading" lines={1} />
         <StreakChip pet={pet} />
       </FlexWidget>
-      <PetImage pet={pet} size={size} />
-      <TextWidget
-        text={MOOD_SHORT[pet.mood]}
-        maxLines={1}
-        truncate="END"
-        style={{ fontSize: 12, fontFamily: fonts.semibold, color: color(colors.textMuted) }}
-      />
-    </FlexWidget>
+      <PetImage pet={pet} imageSize={imageSize} />
+      <WidgetText text={MOOD_SHORT[pet.mood]} variant="body" ink={colors.textMuted} lines={1} />
+    </WidgetFrame>
+  );
+}
+
+function PetImage({ pet, imageSize }: PetLayoutProps) {
+  return (
+    <ImageWidget
+      image={petArt(pet.stage, pet.mood)}
+      imageWidth={imageSize}
+      imageHeight={imageSize}
+    />
+  );
+}
+
+function StreakChip({ pet }: { pet: WidgetPet }) {
+  return (
+    <WidgetChip
+      shape="count"
+      text={`🔥 ${pet.streak}`}
+      ink={pet.caredToday ? colors.primaryText : colors.textMuted}
+      fill={pet.caredToday ? colors.primary : colors.surface}
+      style={{ flexDirection: 'row', alignItems: 'center' }}
+    />
   );
 }

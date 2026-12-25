@@ -1,10 +1,18 @@
 import { FlexWidget, TextWidget } from 'react-native-android-widget';
 
 import { colors, fonts } from '@/shared/theme';
+import { widgetSpacing } from '@/shared/theme/widget';
 import { daysBetween, parseDay, startOfToday } from '@/shared/utils/date';
 
+import { HeartsMark } from './hearts-mark';
+import { OPEN_APP } from './links';
 import type { WidgetCouple } from './types';
-import { color, HeartsMark, WIDGET_RADIUS, WidgetMessage } from './widget-ui';
+import { WidgetMessage } from './widget-message';
+import { color, WidgetFrame, WidgetText } from './widget-ui';
+
+const SMALLEST_NUMBER = 30;
+const BIGGEST_NUMBER = 52;
+const NUMBER_SHARE = 0.28;
 
 type DaysTogetherWidgetProps = {
   couple: WidgetCouple | null;
@@ -23,23 +31,13 @@ export function DaysTogetherWidget({ couple, width }: DaysTogetherWidgetProps) {
   }
 
   const days = daysBetween(parseDay(couple.startedOn), startOfToday());
-  const numberSize = Math.max(30, Math.min(52, Math.round(width * 0.28)));
+  const numberSize = Math.round(width * NUMBER_SHARE);
 
   return (
-    <FlexWidget
-      clickAction="OPEN_APP"
-      style={{
-        height: 'match_parent',
-        width: 'match_parent',
-        padding: 14,
-        justifyContent: 'space-between',
-        borderRadius: WIDGET_RADIUS,
-        backgroundGradient: {
-          from: color(colors.primarySoft),
-          to: color(colors.accentSoft),
-          orientation: 'TL_BR',
-        },
-      }}
+    <WidgetFrame
+      background="diagonal"
+      action={OPEN_APP}
+      style={{ padding: widgetSpacing.xxl, justifyContent: 'space-between' }}
     >
       <FlexWidget
         style={{
@@ -49,38 +47,31 @@ export function DaysTogetherWidget({ couple, width }: DaysTogetherWidgetProps) {
           justifyContent: 'space-between',
         }}
       >
-        <TextWidget
-          text="JUNTOS"
-          style={{
-            fontSize: 11,
-            fontFamily: fonts.bold,
-            letterSpacing: 0.1,
-            color: color(colors.textMuted),
-          }}
-        />
-        <HeartsMark size={30} cutColor={colors.primarySoft} />
+        <WidgetText text="JUNTOS" variant="overline" ink={colors.textMuted} />
+        <HeartsMark width={30} cutColor={colors.primarySoft} />
       </FlexWidget>
       <FlexWidget style={{ width: 'match_parent' }}>
         <TextWidget
           text={days.toLocaleString('es')}
           maxLines={1}
           style={{
-            fontSize: numberSize,
+            fontSize: Math.max(SMALLEST_NUMBER, Math.min(BIGGEST_NUMBER, numberSize)),
             fontFamily: fonts.extrabold,
             color: color(colors.accent),
           }}
         />
-        <TextWidget
+        <WidgetText
           text={days === 1 ? 'día juntos' : 'días juntos'}
-          style={{ fontSize: 14, fontFamily: fonts.bold, color: color(colors.primary) }}
+          variant="title"
+          ink={colors.primary}
         />
       </FlexWidget>
-      <TextWidget
+      <WidgetText
         text={`${couple.myName} y ${couple.partnerName}`}
-        maxLines={1}
-        truncate="END"
-        style={{ fontSize: 12, fontFamily: fonts.semibold, color: color(colors.textMuted) }}
+        variant="body"
+        ink={colors.textMuted}
+        lines={1}
       />
-    </FlexWidget>
+    </WidgetFrame>
   );
 }

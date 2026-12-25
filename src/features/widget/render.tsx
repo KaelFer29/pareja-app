@@ -1,20 +1,16 @@
 import type { WidgetInfo } from 'react-native-android-widget';
 
-import {
-  getCoupleForWidget,
-  getLatestPhotoForWidget,
-  getNextDateForWidget,
-  getPetForWidget,
-  getTodosForWidget,
-  getUpcomingAgendaForWidget,
-} from './api';
+import { getNextDateForWidget, getUpcomingAgendaForWidget } from './agenda-api';
+import { getCoupleForWidget, getLatestPhotoForWidget } from './couple-api';
 import { DaysTogetherWidget } from './days-together-widget';
 import { LatestPhotoWidget } from './latest-photo-widget';
 import { WIDGET_NAMES, type WidgetName } from './names';
 import { NextDateWidget } from './next-date-widget';
+import { getPetForWidget } from './pet-api';
 import { PetWidget } from './pet-widget';
+import { getTodosForWidget } from './todos-api';
 import { TodosWidget } from './todos-widget';
-import { PLAN_ROW_HEIGHT, PLANS_HEADER_HEIGHT, UpcomingPlansWidget } from './upcoming-plans-widget';
+import { plansThatFit, UpcomingPlansWidget } from './upcoming-plans-widget';
 
 export type WidgetRenderer = (info: WidgetInfo) => Promise<React.JSX.Element>;
 
@@ -36,12 +32,8 @@ export const widgetRenderers: Record<WidgetName, WidgetRenderer> = {
     return <PetWidget pet={pet} width={width} height={height} />;
   },
   [WIDGET_NAMES.upcomingPlans]: async ({ height }) => {
-    const rows = Math.min(
-      Math.max(Math.floor((height - PLANS_HEADER_HEIGHT) / PLAN_ROW_HEIGHT), 1),
-      6,
-    );
-    const items = await getUpcomingAgendaForWidget(rows);
-    return <UpcomingPlansWidget items={items} />;
+    const items = await getUpcomingAgendaForWidget(plansThatFit(height));
+    return <UpcomingPlansWidget items={items ?? []} />;
   },
   [WIDGET_NAMES.todos]: async ({ width, height }) => {
     const data = await getTodosForWidget();

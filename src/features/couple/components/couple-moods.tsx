@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 
 import { spacing } from '@/shared/theme';
+import { MY_FALLBACK_NAME } from '@/shared/utils/couple-people';
 
 import type { MemberProfile } from '../types';
 import { CoupleAvatars } from './couple-avatars';
@@ -24,7 +25,7 @@ export function CoupleMoods({ me, partner, partnerName, onPressMe }: CoupleMoods
     <View style={styles.container}>
       <CoupleAvatars
         me={{
-          name: me?.display_name || 'Tú',
+          name: me?.display_name || MY_FALLBACK_NAME,
           avatarPath: me?.avatar_path,
           badge: <MoodEmoji mood={me} editable />,
         }}

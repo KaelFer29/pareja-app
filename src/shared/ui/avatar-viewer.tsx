@@ -87,7 +87,7 @@ export function ViewableAvatar(props: ViewableAvatarProps) {
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(30, 20, 16, 0.92)',
+    backgroundColor: colors.viewerBackdrop,
   },
   content: {
     flex: 1,

@@ -23,10 +23,10 @@ export type PeopleMember = {
   profile: { display_name: string | null; color: string | null } | null;
 };
 
+export const MY_FALLBACK_NAME = 'Tú';
 export const PARTNER_FALLBACK_NAME = 'Tu pareja';
 export const UNKNOWN_PERSON = 'Alguien';
 
-const MY_FALLBACK_NAME = 'Tú';
 const SOLO_SHARED: Swatch = { strong: colors.primary, soft: colors.primarySoft };
 
 export function buildCouplePeople(

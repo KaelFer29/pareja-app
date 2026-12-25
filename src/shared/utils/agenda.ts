@@ -113,6 +113,15 @@ export function buildAgenda(
   ].sort(compareItems);
 }
 
+export function firstDayOfEach(items: AgendaItem[]) {
+  const seen = new Set<string>();
+  return items.filter(({ id }) => {
+    if (seen.has(id)) return false;
+    seen.add(id);
+    return true;
+  });
+}
+
 export function groupByDay(items: AgendaItem[]) {
   const groups = new Map<string, AgendaItem[]>();
   for (const item of items) {
