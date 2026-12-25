@@ -39,6 +39,39 @@ export type Database = {
   }
   public: {
     Tables: {
+      collage_photos: {
+        Row: {
+          couple_id: string
+          id: string
+          photo_id: string
+          position: number
+          storage_path: string
+        }
+        ComputedFields: never
+        Insert: {
+          couple_id: string
+          id: string
+          photo_id: string
+          position: number
+          storage_path: string
+        }
+        Update: {
+          couple_id?: string
+          id?: string
+          photo_id?: string
+          position?: number
+          storage_path?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "collage_photos_photo_fkey"
+            columns: ["photo_id", "couple_id"]
+            isOneToOne: false
+            referencedRelation: "photos"
+            referencedColumns: ["id", "couple_id"]
+          },
+        ]
+      }
       couple_members: {
         Row: {
           couple_id: string
@@ -919,6 +952,16 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      share_photos: {
+        Args: {
+          cover_height: number
+          cover_width: number
+          photo_caption: string
+          photo_ids: string[]
+          target_couple_id: string
+        }
+        Returns: undefined
       }
       storage_usage: { Args: Record<PropertyKey, never>; Returns: number }
     }

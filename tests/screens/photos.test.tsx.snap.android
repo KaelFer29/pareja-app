@@ -5,7 +5,7 @@ exports[`adding a photo explains a missing permission 1`] = `"Falta un permiso |
 exports[`adding a photo removes the uploaded file when the row could not be saved 1`] = `
 [
   "storage.photos.upload("couple-1/new-file.jpg")",
-  "photos.insert({"id":"new-file","couple_id":"couple-1","storage_path":"couple-1/new-file.jpg","caption":null,"width":1600,"height":1200})",
+  "rpc.share_photos({"target_couple_id":"couple-1","photo_ids":["new-file"],"photo_caption":"","cover_width":1600,"cover_height":1200})",
   "storage.photos.remove(["couple-1/new-file.jpg"])",
 ]
 `;
@@ -57,13 +57,13 @@ RNCSafeAreaProvider {"style":{"flex":1}}
 exports[`adding a photo uploads the file before saving the row 2`] = `
 [
   "storage.photos.upload("couple-1/new-file.jpg")",
-  "photos.insert({"id":"new-file","couple_id":"couple-1","storage_path":"couple-1/new-file.jpg","caption":"En el sur","width":1600,"height":1200})",
+  "rpc.share_photos({"target_couple_id":"couple-1","photo_ids":["new-file"],"photo_caption":"En el sur","cover_width":1600,"cover_height":1200})",
 ]
 `;
 
 exports[`album asks for the next page when the list reaches its end 1`] = `
 [
-  "photos.select("*").eq("couple_id", "couple-1").order("created_at", {"ascending":false}).order("id", {"ascending":false}).limit(30).lt("created_at", "2026-12-20T12:31:00.000Z")",
+  "photos.select("*, collage:collage_photos(id, storage_path, position)").eq("couple_id", "couple-1").order("created_at", {"ascending":false}).order("id", {"ascending":false}).limit(30).lt("created_at", "2026-12-20T12:31:00.000Z")",
 ]
 `;
 
@@ -89,7 +89,7 @@ RNCSafeAreaProvider {"style":{"flex":1}}
           View {"accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":true},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderColor":"#D0668A","borderRadius":999,"borderWidth":1.5,"flexDirection":"row","gap":6,"paddingHorizontal":14,"paddingVertical":8}}
             Text {"style":{"color":"#D0668A","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
               "De mi pareja"
-        RCTScrollView {"contentContainerStyle":{"gap":16,"paddingBottom":96},"data":[{"key":"2026-11","kind":"month","label":"Diciembre de 2026"},{"key":"photo-beach","kind":"row","photos":[{"caption":"En la playa","couple_id":"couple-1","created_at":"2026-12-20T20:00:00Z","height":1200,"id":"photo-beach","storage_path":"couple-1/photo-beach.jpg","updated_at":"2026-12-20T20:00:00Z","uploaded_by":"user-beto","url":"https://example.supabase.co/couple-1/photo-beach.jpg","width":1600}]}],"ListEmptyComponent":{"description":"Sube la primera con el botón + y tu pareja la verá al instante.","icon":{},"title":"Aún no hay fotos"},"ListFooterComponent":null,"onEndReachedThreshold":0.5,"refreshControl":{"colors":["#D0668A"],"refreshing":false,"tintColor":"#D0668A"},"removeClippedSubviews":true,"scrollEventThrottle":0.0001,"showsVerticalScrollIndicator":false}
+        RCTScrollView {"contentContainerStyle":{"gap":16,"paddingBottom":96},"data":[{"key":"2026-11","kind":"month","label":"Diciembre de 2026"},{"key":"photo-beach","kind":"row","photos":[{"caption":"En la playa","couple_id":"couple-1","created_at":"2026-12-20T20:00:00Z","height":1200,"id":"photo-beach","images":[{"id":"photo-beach","storage_path":"couple-1/photo-beach.jpg","url":"https://example.supabase.co/couple-1/photo-beach.jpg"}],"storage_path":"couple-1/photo-beach.jpg","updated_at":"2026-12-20T20:00:00Z","uploaded_by":"user-beto","width":1600}]}],"ListEmptyComponent":{"description":"Sube la primera con el botón + y tu pareja la verá al instante.","icon":{},"title":"Aún no hay fotos"},"ListFooterComponent":null,"onEndReachedThreshold":0.5,"refreshControl":{"colors":["#D0668A"],"refreshing":false,"tintColor":"#D0668A"},"removeClippedSubviews":true,"scrollEventThrottle":0.0001,"showsVerticalScrollIndicator":false}
           RCTRefreshControl
           View
             View
@@ -130,7 +130,7 @@ RNCSafeAreaProvider {"style":{"flex":1}}
           View {"accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":999,"borderWidth":1.5,"flexDirection":"row","gap":6,"paddingHorizontal":14,"paddingVertical":8}}
             Text {"style":{"color":"#7A5242","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
               "De mi pareja"
-        RCTScrollView {"contentContainerStyle":{"gap":16,"paddingBottom":96},"data":[{"key":"2026-11","kind":"month","label":"Diciembre de 2026"},{"key":"photo-beach","kind":"row","photos":[{"caption":"En la playa","couple_id":"couple-1","created_at":"2026-12-20T20:00:00Z","height":1200,"id":"photo-beach","storage_path":"couple-1/photo-beach.jpg","updated_at":"2026-12-20T20:00:00Z","uploaded_by":"user-beto","url":"https://example.supabase.co/couple-1/photo-beach.jpg","width":1600},{"caption":"Foto 2","couple_id":"couple-1","created_at":"2026-12-20T20:00:00Z","height":1200,"id":"photo-2","storage_path":"couple-1/photo-beach.jpg","updated_at":"2026-12-20T20:00:00Z","uploaded_by":"user-beto","url":"https://example.supabase.co/couple-1/photo-beach.jpg","width":1600}]},{"key":"photo-1","kind":"row","photos":[{"caption":"Foto 1","couple_id":"couple-1","created_at":"2026-12-20T20:00:00Z","height":1200,"id":"photo-1","storage_path":"couple-1/photo-beach.jpg","updated_at":"2026-12-20T20:00:00Z","uploaded_by":"user-beto","url":"https://example.supabase.co/couple-1/photo-beach.jpg","width":1600}]},{"key":"2026-10","kind":"month","label":"Noviembre de 2026"},{"key":"photo-plain","kind":"row","photos":[{"caption":null,"couple_id":"couple-1","created_at":"2026-11-18T20:00:00Z","height":1600,"id":"photo-plain","storage_path":"couple-1/photo-plain.jpg","updated_at":"2026-11-19T20:00:00Z","uploaded_by":"user-ana","url":"https://example.supabase.co/couple-1/photo-plain.jpg","width":900}]}],"ListEmptyComponent":{"description":"Sube la primera con el botón + y tu pareja la verá al instante.","icon":{},"title":"Aún no hay fotos"},"ListFooterComponent":null,"onEndReachedThreshold":0.5,"refreshControl":{"colors":["#D0668A"],"refreshing":false,"tintColor":"#D0668A"},"removeClippedSubviews":true,"scrollEventThrottle":0.0001,"showsVerticalScrollIndicator":false}
+        RCTScrollView {"contentContainerStyle":{"gap":16,"paddingBottom":96},"data":[{"key":"2026-11","kind":"month","label":"Diciembre de 2026"},{"key":"photo-beach","kind":"row","photos":[{"caption":"En la playa","couple_id":"couple-1","created_at":"2026-12-20T20:00:00Z","height":1200,"id":"photo-beach","images":[{"id":"photo-beach","storage_path":"couple-1/photo-beach.jpg","url":"https://example.supabase.co/couple-1/photo-beach.jpg"}],"storage_path":"couple-1/photo-beach.jpg","updated_at":"2026-12-20T20:00:00Z","uploaded_by":"user-beto","width":1600},{"caption":"Foto 2","couple_id":"couple-1","created_at":"2026-12-20T20:00:00Z","height":1200,"id":"photo-2","images":[{"id":"photo-2","storage_path":"couple-1/photo-beach.jpg","url":"https://example.supabase.co/couple-1/photo-beach.jpg"}],"storage_path":"couple-1/photo-beach.jpg","updated_at":"2026-12-20T20:00:00Z","uploaded_by":"user-beto","width":1600}]},{"key":"photo-1","kind":"row","photos":[{"caption":"Foto 1","couple_id":"couple-1","created_at":"2026-12-20T20:00:00Z","height":1200,"id":"photo-1","images":[{"id":"photo-1","storage_path":"couple-1/photo-beach.jpg","url":"https://example.supabase.co/couple-1/photo-beach.jpg"}],"storage_path":"couple-1/photo-beach.jpg","updated_at":"2026-12-20T20:00:00Z","uploaded_by":"user-beto","width":1600}]},{"key":"2026-10","kind":"month","label":"Noviembre de 2026"},{"key":"photo-plain","kind":"row","photos":[{"caption":null,"couple_id":"couple-1","created_at":"2026-11-18T20:00:00Z","height":1600,"id":"photo-plain","images":[{"id":"photo-plain","storage_path":"couple-1/photo-plain.jpg","url":"https://example.supabase.co/couple-1/photo-plain.jpg"}],"storage_path":"couple-1/photo-plain.jpg","updated_at":"2026-11-19T20:00:00Z","uploaded_by":"user-ana","width":900}]}],"ListEmptyComponent":{"description":"Sube la primera con el botón + y tu pareja la verá al instante.","icon":{},"title":"Aún no hay fotos"},"ListFooterComponent":null,"onEndReachedThreshold":0.5,"refreshControl":{"colors":["#D0668A"],"refreshing":false,"tintColor":"#D0668A"},"removeClippedSubviews":true,"scrollEventThrottle":0.0001,"showsVerticalScrollIndicator":false}
           RCTRefreshControl
           View
             View
@@ -210,7 +210,7 @@ RNCSafeAreaProvider {"style":{"flex":1}}
 
 exports[`album pulling down asks for the photos again 1`] = `
 [
-  "photos.select("*").eq("couple_id", "couple-1").order("created_at", {"ascending":false}).order("id", {"ascending":false}).limit(30)",
+  "photos.select("*, collage:collage_photos(id, storage_path, position)").eq("couple_id", "couple-1").order("created_at", {"ascending":false}).order("id", {"ascending":false}).limit(30)",
 ]
 `;
 
@@ -303,7 +303,7 @@ RNCSafeAreaProvider {"style":{"flex":1}}
 
 exports[`photo viewer edits the description 2`] = `
 [
-  "photos.update({"caption":"Atardecer"}).eq("id", "photo-beach").select("*").single()",
+  "photos.update({"caption":"Atardecer"}).eq("id", "photo-beach").select("*, collage:collage_photos(id, storage_path, position)").single()",
 ]
 `;
 

@@ -12,6 +12,7 @@ import { formatChileDateTime } from '@/shared/utils/date';
 import { withEditedMark } from '@/shared/utils/edited-mark';
 import { failureMessage } from '@/shared/utils/failure-message';
 
+import { captionPlaceholder, photoWording } from '../photo-wording';
 import type { Photo } from '../types';
 import { useCaptionEditor } from '../use-caption-editor';
 import { PhotoActions } from './photo-actions';
@@ -26,7 +27,14 @@ type PhotoViewerProps = {
 
 export function PhotoViewer({ photo, authorName, footer }: PhotoViewerProps) {
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [shownIndex, setShownIndex] = useState(0);
+  const shownImage = photo.images[shownIndex] ?? photo.images[0];
   const editor = useCaptionEditor(photo);
+
+  function openImage(index: number) {
+    setShownIndex(index);
+    setIsFullscreen(true);
+  }
 
   return (
     <SafeAreaView style={styles.container} edges={['bottom', 'left', 'right']}>
@@ -36,15 +44,11 @@ export function PhotoViewer({ photo, authorName, footer }: PhotoViewerProps) {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          <PhotoFrame
-            photo={photo}
-            showsCaption={!editor.isEditing}
-            onPress={() => setIsFullscreen(true)}
-          />
+          <PhotoFrame photo={photo} showsCaption={!editor.isEditing} onPressImage={openImage} />
 
           <View style={styles.meta}>
             <Text variant="caption" tone="muted">
-              Compartida por {authorName}
+              {photoWording(photo).shared} por {authorName}
             </Text>
             <Text variant="caption" tone="muted">
               {withEditedMark(formatChileDateTime(photo.created_at), photo)}
@@ -57,7 +61,7 @@ export function PhotoViewer({ photo, authorName, footer }: PhotoViewerProps) {
             <View style={styles.editor}>
               <TextArea
                 label="Descripción"
-                placeholder="Cuéntale algo sobre esta foto (opcional)"
+                placeholder={captionPlaceholder(photo.images.length)}
                 maxLength={300}
                 value={editor.draft}
                 onChangeText={editor.change}
@@ -73,8 +77,8 @@ export function PhotoViewer({ photo, authorName, footer }: PhotoViewerProps) {
         </ScrollView>
       </FormKeyboardAvoiding>
       <PhotoLightbox
-        uri={photo.url}
-        cacheKey={photo.storage_path}
+        uri={shownImage.url}
+        cacheKey={shownImage.storage_path}
         visible={isFullscreen}
         onClose={() => setIsFullscreen(false)}
       />

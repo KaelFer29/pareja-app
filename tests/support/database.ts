@@ -87,7 +87,11 @@ function replyRow(changes: Partial<Tables<'note_replies'>> = {}): Tables<'note_r
   };
 }
 
-export function photoRow(changes: Partial<Tables<'photos'>> = {}): Tables<'photos'> {
+type PhotoWithCollage = Tables<'photos'> & {
+  collage: Pick<Tables<'collage_photos'>, 'id' | 'storage_path' | 'position'>[];
+};
+
+export function photoRow(changes: Partial<PhotoWithCollage> = {}): PhotoWithCollage {
   return {
     id: 'photo-beach',
     couple_id: COUPLE_ID,
@@ -98,8 +102,23 @@ export function photoRow(changes: Partial<Tables<'photos'>> = {}): Tables<'photo
     uploaded_by: PARTNER_ID,
     created_at: '2026-12-20T20:00:00Z',
     updated_at: '2026-12-20T20:00:00Z',
+    collage: [],
     ...changes,
   };
+}
+
+export function collageRow(photoCount: number) {
+  const extras = Array.from({ length: photoCount - 1 }, (_, index) => ({
+    id: `photo-hill-${index + 2}`,
+    storage_path: `couple-1/photo-hill-${index + 2}.jpg`,
+    position: index + 1,
+  }));
+  return photoRow({
+    id: 'photo-hill',
+    storage_path: 'couple-1/photo-hill.jpg',
+    caption: 'Salida al cerro',
+    collage: extras.reverse(),
+  });
 }
 
 function placeRow(changes: Partial<Tables<'places'>> = {}): Tables<'places'> {

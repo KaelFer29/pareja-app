@@ -44,7 +44,7 @@ export async function updateAvatar({ userId, image, previousPath }: UpdateAvatar
   const compressed = await compressImage(image, AVATAR_MAX_SIDE);
   const path = `${userId}/${randomUUID().toLowerCase()}.jpg`;
 
-  await uploadAndSave('avatars', path, compressed.uri, () =>
+  await uploadAndSave('avatars', [{ path, uri: compressed.uri }], () =>
     saveColumns(userId, { avatar_path: path }),
   );
 

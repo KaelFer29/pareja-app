@@ -13,12 +13,13 @@ export class PermissionDeniedError extends Error {}
 
 type PickOptions = {
   square?: boolean;
+  limit?: number;
 };
 
-export async function pickImage(
+export async function pickImages(
   source: ImageSource,
-  { square = false }: PickOptions = {},
-): Promise<LocalImage | null> {
+  { square = false, limit = 1 }: PickOptions = {},
+): Promise<LocalImage[]> {
   const permission =
     source === 'camera'
       ? await ImagePicker.requestCameraPermissionsAsync()
@@ -33,6 +34,11 @@ export async function pickImage(
     quality: 1,
     allowsEditing: square,
     aspect: square ? [1, 1] : undefined,
+    ...(limit > 1 && {
+      allowsMultipleSelection: true,
+      selectionLimit: limit,
+      orderedSelection: true,
+    }),
   };
 
   const result =
@@ -40,10 +46,9 @@ export async function pickImage(
       ? await ImagePicker.launchCameraAsync(options)
       : await ImagePicker.launchImageLibraryAsync(options);
 
-  if (result.canceled) return null;
+  if (result.canceled) return [];
 
-  const [asset] = result.assets;
-  return { uri: asset.uri, width: asset.width, height: asset.height };
+  return result.assets.slice(0, limit).map(({ uri, width, height }) => ({ uri, width, height }));
 }
 
 export async function compressImage(image: LocalImage, maxSide: number): Promise<LocalImage> {

@@ -9,6 +9,7 @@ import { IconButton } from '@/shared/ui/icon-button';
 import { SCREEN_PADDING } from '@/shared/ui/screen';
 
 import { useDeletePhoto } from '../hooks';
+import { photoWording } from '../photo-wording';
 import type { Photo } from '../types';
 import type { CaptionEditor } from '../use-caption-editor';
 import { usePhotoDownload } from '../use-photo-download';
@@ -20,11 +21,12 @@ type PhotoActionsProps = {
 
 export function PhotoActions({ photo, editor }: PhotoActionsProps) {
   const deletePhoto = useDeletePhoto();
-  const { isDownloading, download } = usePhotoDownload(photo.url);
+  const { isDownloading, download } = usePhotoDownload(photo.images);
+  const { item, download: downloadLabel } = photoWording(photo);
 
   function askToDelete() {
     confirmDelete({
-      item: { article: 'la', noun: 'foto' },
+      item,
       remove: (callbacks) => deletePhoto.mutate(photo, callbacks),
       onDeleted: () => router.back(),
     });
@@ -47,14 +49,14 @@ export function PhotoActions({ photo, editor }: PhotoActionsProps) {
       )}
       <ActionButton
         icon={Download}
-        accessibilityLabel="Descargar foto"
+        accessibilityLabel={downloadLabel}
         onPress={download}
         isBusy={isDownloading}
       />
       <ActionButton
         icon={Trash2}
         tone="danger"
-        accessibilityLabel="Eliminar foto"
+        accessibilityLabel={`Eliminar ${item.noun}`}
         onPress={askToDelete}
         isBusy={deletePhoto.isPending}
       />

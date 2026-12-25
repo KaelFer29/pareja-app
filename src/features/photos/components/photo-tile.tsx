@@ -8,7 +8,11 @@ import { formatDayWithoutYear, toChileDate } from '@/shared/utils/date';
 import { withGlyphRoom } from '@/shared/utils/handwriting';
 import { tiltFor } from '@/shared/utils/tilt';
 
+import { isCollage } from '../collage';
+import { photoSource } from '../photo-source';
+import { albumLabel } from '../photo-wording';
 import type { Photo } from '../types';
+import { PhotoMosaic } from './photo-mosaic';
 
 const FRAME = spacing.sm;
 
@@ -24,7 +28,7 @@ export function PhotoTile({ photo, width }: PhotoTileProps) {
   return (
     <Pressable
       accessibilityRole="imagebutton"
-      accessibilityLabel={photo.caption || 'Foto'}
+      accessibilityLabel={albumLabel(photo)}
       onPress={() => router.push({ pathname: '/photos/[id]', params: { id: photo.id } })}
       style={({ pressed }) => [
         styles.polaroid,
@@ -32,13 +36,17 @@ export function PhotoTile({ photo, width }: PhotoTileProps) {
         pressed && styles.pressed,
       ]}
     >
-      <Image
-        source={photo.url ? { uri: photo.url, cacheKey: photo.storage_path } : null}
-        style={[styles.image, { width: imageSize, height: imageSize }]}
-        contentFit="cover"
-        transition={150}
-        recyclingKey={photo.id}
-      />
+      {isCollage(photo) ? (
+        <PhotoMosaic sources={photo.images.map(photoSource)} size={imageSize} />
+      ) : (
+        <Image
+          source={photoSource(photo.images[0])}
+          style={[styles.image, { width: imageSize, height: imageSize }]}
+          contentFit="cover"
+          transition={150}
+          recyclingKey={photo.id}
+        />
+      )}
       <Text style={styles.caption} numberOfLines={1}>
         {withGlyphRoom(label)}
       </Text>

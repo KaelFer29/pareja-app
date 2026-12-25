@@ -182,7 +182,7 @@ exports[`delete todo: what it saves and what it refreshes 1`] = `
 
 exports[`describe photo: what it saves and what it refreshes 1`] = `
 [
-  "photos.update({"caption":null}).eq("id", "photo-beach").select("*").single()",
+  "photos.update({"caption":null}).eq("id", "photo-beach").select("*, collage:collage_photos(id, storage_path, position)").single()",
   "storage.photos.createSignedUrls(["couple-1/photo-beach.jpg"])",
   "set ["photos","detail","photo-beach"]",
   "refresh ["photos"]",
@@ -334,7 +334,7 @@ exports[`update todo: what it saves and what it refreshes 1`] = `
 exports[`upload photo: what it saves and what it refreshes 1`] = `
 [
   "storage.photos.upload("couple-1/new-file.jpg")",
-  "photos.insert({"id":"new-file","couple_id":"couple-1","storage_path":"couple-1/new-file.jpg","caption":null,"width":1600,"height":1200})",
+  "rpc.share_photos({"target_couple_id":"couple-1","photo_ids":["new-file"],"photo_caption":"","cover_width":1600,"cover_height":1200})",
   "refresh ["photos"]",
 ]
 `;
