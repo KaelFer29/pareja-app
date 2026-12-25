@@ -29,6 +29,7 @@ Agregar algo es sobre todo elegir piezas. Lo que se escribe es lo propio de la f
 
 - Una fila de ejemplo en `tests/support/database.ts`.
 - `tests/screens/<feature>.test.tsx`: lista con datos y vacía, falla al cargar, crear, editar, eliminar y falla al guardar.
+- El formulario nuevo en `tests/screens/double-tap.test.tsx`. Si un widget, un aviso o un correo abre la pantalla, su enlace en `tests/navigation/opening-link.test.tsx`.
 - La suscripción en `tests/realtime/subscriptions.test.tsx` y las mutaciones en `tests/cache/mutations.test.tsx`.
 
 ## Está lista cuando
