@@ -1,8 +1,8 @@
 import { buildUpcoming } from '@/features/calendar/upcoming';
 import type { Tables } from '@/shared/lib/database.types';
-import type { AgendaEvent, AgendaSpecial } from '@/shared/utils/agenda';
+import type { AgendaEvent } from '@/shared/utils/agenda';
 import { daysBetween, parseDay } from '@/shared/utils/date';
-import { getPetStats, isChristmasSeason, petBirthdays, stageLabel } from '@/shared/utils/pet';
+import { getPetStats, isChristmasSeason, stageLabel, withPetBirthday } from '@/shared/utils/pet';
 
 import { toLocal } from '../../supabase/functions/trmnl-feed/clock';
 import { AGENDA_DAYS, upcomingDates } from '../../supabase/functions/trmnl-feed/dates';
@@ -68,7 +68,7 @@ test('the next plans are the same for more than a year', () => {
     importantDateRow({ id: 'once', title: 'Mudanza', date: '2027-03-01', repeats_yearly: false }),
     importantDateRow({ id: 'christmas', title: 'Navidad', date: '2020-12-24' }),
   ];
-  const specials: AgendaSpecial[] = [...dates, ...petBirthdays(pet)];
+  const specials = withPetBirthday(dates, pet);
 
   for (let day = 0; day < DAYS_CHECKED; day++) {
     const now = new Date(2026, 9, 1 + day, 15);

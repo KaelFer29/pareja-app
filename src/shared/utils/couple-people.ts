@@ -4,7 +4,7 @@ import { resolvePersonColors } from '@/shared/utils/person-color';
 
 export type OwnerFilter = 'all' | 'mine' | 'partner' | 'shared';
 
-export type CouplePerson = {
+type CouplePerson = {
   id: string;
   name: string;
   color: PersonColor;
@@ -23,8 +23,10 @@ export type PeopleMember = {
   profile: { display_name: string | null; color: string | null } | null;
 };
 
+export const PARTNER_FALLBACK_NAME = 'Tu pareja';
+export const UNKNOWN_PERSON = 'Alguien';
+
 const MY_FALLBACK_NAME = 'Tú';
-const PARTNER_FALLBACK_NAME = 'Tu pareja';
 const SOLO_SHARED: Swatch = { strong: colors.primary, soft: colors.primarySoft };
 
 export function buildCouplePeople(

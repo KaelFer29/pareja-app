@@ -1,6 +1,6 @@
 import type { Tables } from '@/shared/lib/database.types';
 
-import { getPetStats, isChristmasSeason, petBirthdays, stageLabel } from './pet';
+import { getPetStats, isChristmasSeason, stageLabel, withPetBirthday } from './pet';
 
 const NOW = new Date(2026, 11, 24, 15);
 
@@ -64,7 +64,14 @@ test.each([
 });
 
 test('the birthday is the Chilean day of the adoption', () => {
-  expect(petBirthdays(pet())).toEqual([
+  const anniversary = {
+    id: 'date',
+    title: 'Aniversario',
+    date: '2025-02-14',
+    repeats_yearly: true,
+  };
+  expect(withPetBirthday([anniversary], pet())).toEqual([
+    anniversary,
     {
       id: 'couple',
       kind: 'pet',
@@ -73,7 +80,8 @@ test('the birthday is the Chilean day of the adoption', () => {
       repeats_yearly: true,
     },
   ]);
-  expect(petBirthdays(null)).toEqual([]);
+  expect(withPetBirthday([anniversary], null)).toEqual([anniversary]);
+  expect(withPetBirthday(undefined, null)).toEqual([]);
 });
 
 test('Christmas lasts all December in Chile', () => {

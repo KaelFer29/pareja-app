@@ -11,7 +11,7 @@ import { setPendingPhoto } from '@/features/photos/pending-photo';
 import { deleteFile } from '../__mocks__/expo-file-system';
 import { resize } from '../__mocks__/expo-image-manipulator';
 import { lastAlertText, pressAlertButton } from '../support/alerts';
-import { photoRow } from '../support/database';
+import { PARTNER_ID, photoRow } from '../support/database';
 import {
   arrangeDatabase,
   failNext,
@@ -149,6 +149,18 @@ describe('adding a photo', () => {
 });
 
 describe('photo viewer', () => {
+  test.each([
+    ['has no name', PARTNER_ID],
+    ['is unknown', null],
+  ])('a photo whose author %s is from somebody', async (_reason, uploaded_by) => {
+    arrangeDatabase(({ photos, profiles }) => {
+      profiles.forEach((profile) => Object.assign(profile, { display_name: '' }));
+      photos.push(photoRow({ id: 'photo-orphan', uploaded_by }));
+    });
+    const view = await renderScreen(PhotoScreen, { id: 'photo-orphan' });
+    expect(view.getByText(/Compartida por Alguien/)).toBeOnTheScreen();
+  });
+
   test.each([
     ['a photo of my partner', 'photo-beach'],
     ['an edited photo of mine without description', 'photo-plain'],

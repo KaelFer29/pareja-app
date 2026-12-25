@@ -7,7 +7,9 @@ function refreshWidgets() {
   widgetRuntime?.refreshWidgets().catch(() => undefined);
 }
 
-export function useWidgetsSync(signature: string) {
+export function useWidgetsSync(versions: unknown[]) {
+  const signature = versions.join('|');
+
   useEffect(() => {
     refreshWidgets();
   }, [signature]);

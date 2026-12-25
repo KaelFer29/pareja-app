@@ -4,6 +4,7 @@ import { ScrollView, StyleSheet } from 'react-native';
 import { spacing } from '@/shared/theme';
 import { Card } from '@/shared/ui/card';
 import { Text } from '@/shared/ui/text';
+import type { CouplePeople } from '@/shared/utils/couple-people';
 import { getPetStats, MOOD_MESSAGES, stageLabel } from '@/shared/utils/pet';
 
 import { useNow } from '../hooks';
@@ -20,16 +21,15 @@ const PET_SIZE = 210;
 
 type PetViewProps = {
   pet: Pet;
-  userId: string;
-  names: Record<string, string>;
+  people: CouplePeople;
 };
 
-export function PetView({ pet, userId, names }: PetViewProps) {
+export function PetView({ pet, people }: PetViewProps) {
   const now = useNow();
   const stats = getPetStats(pet, now);
   const avatar = useRef<PetAvatarHandle>(null);
   const cheer = () => avatar.current?.cheer();
-  const lastCare = describeLastCare(pet, userId, names, now);
+  const lastCare = describeLastCare(pet, people, now);
 
   return (
     <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>

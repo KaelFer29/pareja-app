@@ -1,36 +1,4 @@
 {
-  "src/app/(app)/(tabs)/index.tsx": {
-    "complexity": {
-      "count": 1
-    },
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/app/(app)/_layout.tsx": {
-    "complexity": {
-      "count": 1
-    }
-  },
-  "src/app/(app)/settings.tsx": {
-    "complexity": {
-      "count": 1
-    },
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/features/profile/components/notification-prefs-card.tsx": {
-    "no-restricted-imports": {
-      "count": 1
-    }
-  },
   "src/features/widget/latest-photo-widget.tsx": {
     "max-lines-per-function": {
       "count": 1

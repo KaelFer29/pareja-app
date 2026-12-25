@@ -5,15 +5,13 @@ import { EventForm } from '@/features/calendar/components/event-form';
 import { useEvent } from '@/features/calendar/hooks';
 import { useCouple } from '@/features/couple/couple-provider';
 import { useDismissNotificationsForPath } from '@/features/notifications/hooks';
-import { useCouplePeople } from '@/shared/hooks/use-couple-people';
 import { FormKeyboardAvoiding } from '@/shared/ui/form-keyboard-avoiding';
 import { ItemState } from '@/shared/ui/query-state';
 
 export default function EventScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   useDismissNotificationsForPath(id ? `/calendar/${id}` : undefined);
-  const { couple, partner } = useCouple();
-  const people = useCouplePeople(couple?.members, partner?.user_id);
+  const { people } = useCouple();
   const query = useEvent(id);
 
   return (

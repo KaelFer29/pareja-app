@@ -81,8 +81,8 @@ Antes de crear un componente, un hook o una función, buscar con `rg` en `src/sh
 | Elegir, comprimir, subir y mostrar imágenes | `requestImage`, `compressImage`, `uploadAndSave`, `useSignedUrl` |
 | Fechas y horas | `parseDay`, `toDay`, `formatDay` y el resto de `utils/date` |
 | Días que faltan o que se cuentan | `formatDays`, `formatDaysLeft`, `formatNearDay`, `nameNearDay` |
-| Fechas que se repiten, agenda y vencimientos | `getOccurrence`, `buildAgenda`, `describeDue` |
-| Quién es quién en la pareja y su color | `useCouplePeople`, `buildCouplePeople`, `resolvePersonColors`, `mixSwatches` |
+| Fechas que se repiten, agenda y vencimientos | `getOccurrence`, `buildAgenda`, `withPetBirthday`, `describeDue` |
+| Quién es quién en la pareja y su color | `buildCouplePeople`, `ownerPerson`, `UNKNOWN_PERSON`, `resolvePersonColors`, `mixSwatches` |
 | Pedir algo a Supabase y lanzar su error | `unwrap` |
 | Consultar y cambiar elementos de la pareja con caché | `createItemKeys`, `useCoupleQuery`, `useItem`, `useSaveItem`, `useRemoveItem`, `useRefreshingMutation` |
 | Escuchar cambios de la pareja | `subscribeToCoupleTables`, `subscribeToChanges`, `useRealtimeRefresh` |

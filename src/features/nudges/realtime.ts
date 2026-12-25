@@ -7,7 +7,7 @@ import type { Nudge } from './types';
 
 export function useNudgesRealtime(
   coupleId: string | undefined,
-  userId: string | undefined,
+  userId: string,
   onReceive: (nudge: Nudge) => void,
 ) {
   const queryClient = useQueryClient();
@@ -18,7 +18,7 @@ export function useNudgesRealtime(
   }, [onReceive]);
 
   useEffect(() => {
-    if (!coupleId || !userId) return;
+    if (!coupleId) return;
 
     const refresh = () => queryClient.invalidateQueries({ queryKey: nudgeKeys.all });
 

@@ -5,21 +5,16 @@ import { CalendarView } from '@/features/calendar/components/calendar-view';
 import { useEvents } from '@/features/calendar/hooks';
 import { useImportantDates } from '@/features/dates/hooks';
 import { usePet } from '@/features/pet/hooks';
-import { useCouplePeople } from '@/shared/hooks/use-couple-people';
 import { QueryState } from '@/shared/ui/query-state';
 import { Screen } from '@/shared/ui/screen';
-import { petBirthdays } from '@/shared/utils/pet';
+import { withPetBirthday } from '@/shared/utils/pet';
 
 export default function CalendarScreen() {
-  const { couple, partner } = useCouple();
-  const people = useCouplePeople(couple?.members, partner?.user_id);
+  const { couple, people } = useCouple();
   const events = useEvents(couple?.id);
   const dates = useImportantDates(couple?.id);
-  const pet = usePet(couple?.id);
-  const specials = useMemo(
-    () => [...(dates.data ?? []), ...petBirthdays(pet.data)],
-    [dates.data, pet.data],
-  );
+  const { data: pet } = usePet(couple?.id);
+  const specials = useMemo(() => withPetBirthday(dates.data, pet), [dates.data, pet]);
 
   function refresh() {
     events.refetch();
