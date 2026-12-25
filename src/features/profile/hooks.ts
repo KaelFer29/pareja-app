@@ -22,62 +22,68 @@ export function useProfile(userId: string) {
   });
 }
 
-export function useUpdateProfile() {
+function useRefreshProfile() {
   const queryClient = useQueryClient();
+  return ({ userId }: { userId: string }) =>
+    queryClient.invalidateQueries({ queryKey: profileKeys.detail(userId) });
+}
+
+function usePreviewProfile() {
+  const queryClient = useQueryClient();
+  return (userId: string, changes: Partial<Profile>) => {
+    queryClient.setQueryData<Profile>(
+      profileKeys.detail(userId),
+      (profile) => profile && { ...profile, ...changes },
+    );
+  };
+}
+
+export function useUpdateProfile() {
+  const refresh = useRefreshProfile();
 
   return useMutation({
     mutationFn: updateProfile,
-    onSuccess: (_data, { userId }) =>
-      queryClient.invalidateQueries({ queryKey: profileKeys.detail(userId) }),
+    onSuccess: (_data, input) => refresh(input),
   });
 }
 
 export function useUpdateMood() {
-  const queryClient = useQueryClient();
+  const refresh = useRefreshProfile();
+  const preview = usePreviewProfile();
 
   return useMutation({
     mutationFn: updateMood,
-    onMutate: ({ userId, emoji, text }) => {
-      queryClient.setQueryData<Profile>(profileKeys.detail(userId), (profile) =>
-        profile ? { ...profile, mood_emoji: emoji, mood_text: text?.trim() || null } : profile,
-      );
-    },
-    onSettled: (_data, _error, { userId }) =>
-      queryClient.invalidateQueries({ queryKey: profileKeys.detail(userId) }),
+    onMutate: ({ userId, emoji, text }) =>
+      preview(userId, { mood_emoji: emoji, mood_text: text?.trim() || null }),
+    onSettled: (_data, _error, input) => refresh(input),
   });
 }
 
 export function useUpdateAvatar() {
-  const queryClient = useQueryClient();
+  const refresh = useRefreshProfile();
 
   return useMutation({
     mutationFn: updateAvatar,
-    onSuccess: (_data, { userId }) =>
-      queryClient.invalidateQueries({ queryKey: profileKeys.detail(userId) }),
+    onSuccess: (_data, input) => refresh(input),
   });
 }
 
 export function useUpdateNotificationPrefs() {
-  const queryClient = useQueryClient();
+  const refresh = useRefreshProfile();
+  const preview = usePreviewProfile();
 
   return useMutation({
     mutationFn: updateNotificationPrefs,
-    onMutate: ({ userId, prefs }) => {
-      queryClient.setQueryData<Profile>(profileKeys.detail(userId), (profile) =>
-        profile ? { ...profile, notification_prefs: prefs } : profile,
-      );
-    },
-    onSettled: (_data, _error, { userId }) =>
-      queryClient.invalidateQueries({ queryKey: profileKeys.detail(userId) }),
+    onMutate: ({ userId, prefs }) => preview(userId, { notification_prefs: prefs }),
+    onSettled: (_data, _error, input) => refresh(input),
   });
 }
 
 export function useUpdateColor() {
-  const queryClient = useQueryClient();
+  const refresh = useRefreshProfile();
 
   return useMutation({
     mutationFn: updateColor,
-    onSettled: (_data, _error, { userId }) =>
-      queryClient.invalidateQueries({ queryKey: profileKeys.detail(userId) }),
+    onSettled: (_data, _error, input) => refresh(input),
   });
 }

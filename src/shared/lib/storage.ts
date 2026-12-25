@@ -2,24 +2,36 @@ import { File } from 'expo-file-system';
 import { Image } from 'expo-image';
 
 import { supabase } from './supabase';
+import { unwrap } from './unwrap';
 
 export type Bucket = 'photos' | 'avatars';
 
 const SIGNED_URL_SECONDS = 60 * 60;
 
-export async function uploadImage(bucket: Bucket, path: string, localUri: string) {
+async function uploadImage(bucket: Bucket, path: string, localUri: string) {
   const body = await new File(localUri).arrayBuffer();
-  const { error } = await supabase.storage
-    .from(bucket)
-    .upload(path, body, { contentType: 'image/jpeg' });
-  if (error) throw error;
+  await unwrap(supabase.storage.from(bucket).upload(path, body, { contentType: 'image/jpeg' }));
   await Image.writeToCacheAsync(localUri, path).catch(() => undefined);
+}
+
+export async function uploadAndSave(
+  bucket: Bucket,
+  path: string,
+  localUri: string,
+  saveRow: () => Promise<unknown>,
+) {
+  await uploadImage(bucket, path, localUri);
+  try {
+    await saveRow();
+  } catch (error) {
+    await removeFiles(bucket, [path]).catch(() => undefined);
+    throw error;
+  }
 }
 
 export async function removeFiles(bucket: Bucket, paths: string[]) {
   if (paths.length === 0) return;
-  const { error } = await supabase.storage.from(bucket).remove(paths);
-  if (error) throw error;
+  await unwrap(supabase.storage.from(bucket).remove(paths));
 }
 
 export async function createSignedUrls(
@@ -27,13 +39,12 @@ export async function createSignedUrls(
   paths: string[],
 ): Promise<Record<string, string>> {
   if (paths.length === 0) return {};
-  const { data, error } = await supabase.storage
-    .from(bucket)
-    .createSignedUrls(paths, SIGNED_URL_SECONDS);
-  if (error) throw error;
+  const signed = await unwrap(
+    supabase.storage.from(bucket).createSignedUrls(paths, SIGNED_URL_SECONDS),
+  );
 
   const urls: Record<string, string> = {};
-  for (const item of data) {
+  for (const item of signed) {
     if (item.path && item.signedUrl) urls[item.path] = item.signedUrl;
   }
   return urls;

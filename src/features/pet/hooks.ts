@@ -1,5 +1,7 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
+
+import { useCoupleQuery } from '@/shared/hooks/use-couple-items';
 
 import {
   adoptPet,
@@ -21,11 +23,7 @@ export const petKeys = {
 const EVENTS_KEY = ['events'];
 
 export function usePendingOuting(coupleId: string | undefined) {
-  return useQuery({
-    queryKey: petKeys.outing(coupleId ?? ''),
-    queryFn: () => getPendingOuting(coupleId as string),
-    enabled: !!coupleId,
-  });
+  return useCoupleQuery(coupleId, petKeys.outing, getPendingOuting);
 }
 
 export function useScheduleOuting(coupleId: string) {
@@ -48,11 +46,7 @@ export function useDismissOuting(coupleId: string) {
 }
 
 export function usePet(coupleId: string | undefined) {
-  return useQuery({
-    queryKey: petKeys.detail(coupleId ?? ''),
-    queryFn: () => getPet(coupleId as string),
-    enabled: !!coupleId,
-  });
+  return useCoupleQuery(coupleId, petKeys.detail, getPet);
 }
 
 function useSetPet() {

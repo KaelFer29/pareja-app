@@ -1,4 +1,10 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import {
+  createItemKeys,
+  useCoupleQuery,
+  useItem,
+  useRemoveItem,
+  useSaveItem,
+} from '@/shared/hooks/use-couple-items';
 
 import {
   createImportantDate,
@@ -7,60 +13,28 @@ import {
   listImportantDates,
   updateImportantDate,
 } from './api';
+import type { ImportantDate } from './types';
 
-export const dateKeys = {
-  all: ['important-dates'] as const,
-  list: (coupleId: string) => [...dateKeys.all, 'list', coupleId] as const,
-  detail: (id: string) => [...dateKeys.all, 'detail', id] as const,
-};
+export const dateKeys = createItemKeys('important-dates');
+
+const listOf = (item: ImportantDate) => dateKeys.list(item.couple_id);
 
 export function useImportantDates(coupleId: string | undefined) {
-  return useQuery({
-    queryKey: dateKeys.list(coupleId ?? ''),
-    queryFn: () => listImportantDates(coupleId ?? ''),
-    enabled: !!coupleId,
-  });
+  return useCoupleQuery(coupleId, dateKeys.list, listImportantDates);
 }
 
 export function useImportantDate(id: string) {
-  return useQuery({
-    queryKey: dateKeys.detail(id),
-    queryFn: () => getImportantDate(id),
-  });
+  return useItem(id, dateKeys, getImportantDate);
 }
 
 export function useCreateImportantDate() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: createImportantDate,
-    onSuccess: (item) => {
-      queryClient.setQueryData(dateKeys.detail(item.id), item);
-      queryClient.invalidateQueries({ queryKey: dateKeys.list(item.couple_id) });
-    },
-  });
+  return useSaveItem(createImportantDate, dateKeys, listOf);
 }
 
 export function useUpdateImportantDate() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: updateImportantDate,
-    onSuccess: (item) => {
-      queryClient.setQueryData(dateKeys.detail(item.id), item);
-      queryClient.invalidateQueries({ queryKey: dateKeys.list(item.couple_id) });
-    },
-  });
+  return useSaveItem(updateImportantDate, dateKeys, listOf);
 }
 
 export function useDeleteImportantDate() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: deleteImportantDate,
-    onSuccess: (_data, id) => {
-      queryClient.removeQueries({ queryKey: dateKeys.detail(id) });
-      queryClient.invalidateQueries({ queryKey: dateKeys.all });
-    },
-  });
+  return useRemoveItem(deleteImportantDate, dateKeys);
 }

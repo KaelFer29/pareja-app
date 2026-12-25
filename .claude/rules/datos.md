@@ -13,15 +13,15 @@ paths:
 
 ## api.ts
 
-- Funciones `async` con parámetros tipados. Si Supabase devuelve un error, se lanza.
+- Cada función envuelve su consulta en `unwrap`, que lanza el error de Supabase y devuelve los datos con su tipo.
 - Los textos se guardan sin espacios al inicio ni al final. Las reglas que protegen los datos van aquí, aunque el formulario también las aplique.
 - Las columnas de crear y editar salen de una misma función (`toColumns`).
 - Un valor que se busca por id y puede no existir usa `maybeSingle` y devuelve `null`.
 
 ## Caché
 
-- Cada feature tiene su objeto `<feature>Keys` con `all`, `list` y `detail`.
-- Al crear o editar: guardar el detalle con `setQueryData` e invalidar la lista. Al eliminar: olvidar el detalle e invalidar `all`.
+- Cada feature tiene su objeto `<feature>Keys`, creado con `createItemKeys` y ampliado si necesita más claves.
+- Los hooks salen de `shared/hooks/use-couple-items`: `useSaveItem` guarda el detalle y refresca la lista, `useRemoveItem` olvida el detalle y refresca todo, `useRefreshingMutation` solo refresca.
 - Un cambio optimista cancela la consulta, guarda lo anterior, lo repone si falla e invalida al terminar.
 - `tests/cache/mutations.test.tsx` fija qué guarda y qué refresca cada mutación. Una mutación nueva se agrega ahí.
 
@@ -35,8 +35,8 @@ paths:
 
 ## Imágenes
 
-- Elegir con `requestImage`, comprimir con `compressImage` y subir con `uploadImage`. Fotos a 1600 px y avatares a 512 px, para cuidar el 1 GB gratis.
-- Se sube el archivo y después se guarda la fila. Si la fila falla, se borra el archivo. Al eliminar, primero el archivo y luego la fila.
+- Elegir con `requestImage`, comprimir con `compressImage` y guardar con `uploadAndSave`. Fotos a 1600 px y avatares a 512 px, para cuidar el 1 GB gratis.
+- `uploadAndSave` sube el archivo, guarda la fila y borra el archivo si la fila falla. Al eliminar, primero el archivo y luego la fila.
 - Mostrarlas con `expo-image` usando la ruta de Storage como `cacheKey`.
 
 ## Fechas

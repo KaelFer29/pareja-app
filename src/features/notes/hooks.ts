@@ -1,6 +1,15 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import {
+  createItemKeys,
+  useCoupleQuery,
+  useItem,
+  useRefreshingMutation,
+  useRemoveItem,
+  useSaveItem,
+} from '@/shared/hooks/use-couple-items';
+
+import {
   createNote,
   createNoteReply,
   deleteNote,
@@ -12,133 +21,82 @@ import {
   updateNote,
   updateNoteReply,
 } from './api';
-import type { Note } from './types';
+import type { Note, NoteReply } from './types';
+
+const noteItemKeys = createItemKeys('notes');
 
 export const noteKeys = {
-  all: ['notes'] as const,
-  list: (coupleId: string) => [...noteKeys.all, 'list', coupleId] as const,
-  detail: (id: string) => [...noteKeys.all, 'detail', id] as const,
-  replies: (noteId: string) => [...noteKeys.all, 'replies', noteId] as const,
+  ...noteItemKeys,
+  replies: (noteId: string) => [...noteItemKeys.all, 'replies', noteId] as const,
 };
 
+const listOf = (note: Note) => noteKeys.list(note.couple_id);
+const repliesOf = (reply: NoteReply) => noteKeys.replies(reply.note_id);
+
 export function useNotes(coupleId: string) {
-  return useQuery({
-    queryKey: noteKeys.list(coupleId),
-    queryFn: () => listNotes(coupleId),
-  });
+  return useCoupleQuery(coupleId, noteKeys.list, listNotes);
 }
 
 export function useNote(id: string) {
-  return useQuery({
-    queryKey: noteKeys.detail(id),
-    queryFn: () => getNote(id),
-  });
+  return useItem(id, noteKeys, getNote);
 }
 
 export function useCreateNote() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: createNote,
-    onSuccess: (note) => {
-      queryClient.setQueryData(noteKeys.detail(note.id), note);
-      queryClient.invalidateQueries({ queryKey: noteKeys.list(note.couple_id) });
-    },
-  });
+  return useSaveItem(createNote, noteKeys, listOf);
 }
 
 export function useUpdateNote() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: updateNote,
-    onSuccess: (note) => {
-      queryClient.setQueryData(noteKeys.detail(note.id), note);
-      queryClient.invalidateQueries({ queryKey: noteKeys.list(note.couple_id) });
-    },
-  });
+  return useSaveItem(updateNote, noteKeys, listOf);
 }
 
 export function useDeleteNote() {
-  const queryClient = useQueryClient();
+  return useRemoveItem(deleteNote, noteKeys);
+}
 
-  return useMutation({
-    mutationFn: deleteNote,
-    onSuccess: (_data, id) => {
-      queryClient.removeQueries({ queryKey: noteKeys.detail(id) });
-      queryClient.invalidateQueries({ queryKey: noteKeys.all });
-    },
+function inOrder(notes: Note[], orderedIds: string[]) {
+  const byId = new Map(notes.map((note) => [note.id, note]));
+  return orderedIds.flatMap((id, index) => {
+    const note = byId.get(id);
+    return note ? [{ ...note, position: index + 1 }] : [];
   });
 }
 
 export function useReorderNotes(coupleId: string) {
   const queryClient = useQueryClient();
+  const listKey = noteKeys.list(coupleId);
 
   return useMutation({
     mutationFn: (orderedIds: string[]) => reorderNotes(coupleId, orderedIds),
     onMutate: async (orderedIds) => {
-      await queryClient.cancelQueries({ queryKey: noteKeys.list(coupleId) });
-      const previous = queryClient.getQueryData<Note[]>(noteKeys.list(coupleId));
-      if (previous) {
-        const byId = new Map(previous.map((note) => [note.id, note]));
-        const next = orderedIds
-          .map((id, index) => {
-            const note = byId.get(id);
-            return note ? { ...note, position: index + 1 } : null;
-          })
-          .filter((note): note is Note => note !== null);
-        queryClient.setQueryData(noteKeys.list(coupleId), next);
-      }
+      await queryClient.cancelQueries({ queryKey: listKey });
+      const previous = queryClient.getQueryData<Note[]>(listKey);
+      if (previous) queryClient.setQueryData(listKey, inOrder(previous, orderedIds));
       return { previous };
     },
     onError: (_error, _orderedIds, context) => {
-      if (context?.previous) {
-        queryClient.setQueryData(noteKeys.list(coupleId), context.previous);
-      }
+      if (context?.previous) queryClient.setQueryData(listKey, context.previous);
     },
     onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: noteKeys.list(coupleId) });
+      queryClient.invalidateQueries({ queryKey: listKey });
     },
   });
 }
 
-export function useNoteReplies(noteId: string | undefined) {
+export function useNoteReplies(noteId: string) {
   return useQuery({
-    queryKey: noteKeys.replies(noteId ?? ''),
-    queryFn: () => listNoteReplies(noteId ?? ''),
-    enabled: !!noteId,
+    queryKey: noteKeys.replies(noteId),
+    queryFn: () => listNoteReplies(noteId),
   });
 }
 
 export function useCreateNoteReply() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: createNoteReply,
-    onSuccess: (reply) => {
-      queryClient.invalidateQueries({ queryKey: noteKeys.replies(reply.note_id) });
-    },
-  });
+  return useRefreshingMutation(createNoteReply, repliesOf);
 }
 
 export function useUpdateNoteReply() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: ({ id, content }: { id: string; content: string }) => updateNoteReply(id, content),
-    onSuccess: (reply) => {
-      queryClient.invalidateQueries({ queryKey: noteKeys.replies(reply.note_id) });
-    },
-  });
+  return useRefreshingMutation(updateNoteReply, repliesOf);
 }
 
 export function useDeleteNoteReply(noteId: string) {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: deleteNoteReply,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: noteKeys.replies(noteId) });
-    },
-  });
+  return useRefreshingMutation(deleteNoteReply, () => noteKeys.replies(noteId));
 }

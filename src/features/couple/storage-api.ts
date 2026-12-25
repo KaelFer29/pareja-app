@@ -1,12 +1,12 @@
 import { supabase } from '@/shared/lib/supabase';
+import { unwrap } from '@/shared/lib/unwrap';
 
 export const STORAGE_LIMIT_BYTES = 1024 * 1024 * 1024;
 export const STORAGE_WARN_RATIO = 0.8;
 
-export async function getStorageUsage(): Promise<number> {
-  const { data, error } = await supabase.rpc('storage_usage');
-  if (error) throw error;
-  return data ?? 0;
+export async function getStorageUsage() {
+  const bytes = await unwrap(supabase.rpc('storage_usage'));
+  return bytes ?? 0;
 }
 
 export function formatStorageBytes(bytes: number) {

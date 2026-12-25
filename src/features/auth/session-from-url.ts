@@ -1,7 +1,7 @@
 import * as Linking from 'expo-linking';
 import type { EmailOtpType } from '@supabase/supabase-js';
 
-import { supabase } from '@/shared/lib/supabase';
+import { exchangeCode, restoreSession, verifyEmailLink } from './api';
 
 function collectParams(url: string): Record<string, string> {
   const params: Record<string, string> = {};
@@ -36,27 +36,15 @@ export async function createSessionFromUrl(url: string) {
   }
 
   if (params.token_hash && params.type) {
-    const { data, error } = await supabase.auth.verifyOtp({
-      token_hash: params.token_hash,
-      type: params.type as EmailOtpType,
-    });
-    if (error) throw error;
-    return data.session;
+    return verifyEmailLink(params.token_hash, params.type as EmailOtpType);
   }
 
   if (params.code) {
-    const { data, error } = await supabase.auth.exchangeCodeForSession(params.code);
-    if (error) throw error;
-    return data.session;
+    return exchangeCode(params.code);
   }
 
   if (params.access_token && params.refresh_token) {
-    const { data, error } = await supabase.auth.setSession({
-      access_token: params.access_token,
-      refresh_token: params.refresh_token,
-    });
-    if (error) throw error;
-    return data.session;
+    return restoreSession(params.access_token, params.refresh_token);
   }
 
   return null;
