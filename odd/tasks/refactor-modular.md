@@ -63,7 +63,7 @@ No se une lo que se parece pero mide distinto, como los marcos de `photo-viewer.
 | Complejidad | 10 | 15 |
 | Anidación | 3 | 4 |
 
-- S5. El control es automático. ESLint aplica los topes, los colores fuera del theme y los imports entre features. Los 38 excesos de hoy quedan en `eslint-suppressions.json` y uno nuevo hace fallar `npm run lint`. La lista solo puede achicarse.
+- S5. El control es automático. ESLint aplica los topes, los colores fuera del theme y los imports entre features. Los 41 excesos de hoy quedan en `eslint-suppressions.json` y uno nuevo hace fallar `npm run lint`. La lista solo puede achicarse.
 - S6. Las reglas de calidad van dentro de `CLAUDE.md`. El hook de GGA lee ese archivo tal cual y no sigue imports, así que una regla movida a otro archivo deja de revisarse en cada commit.
 - S7. Lo que solo sirve para una zona se carga cuando se toca esa zona:
 
@@ -74,6 +74,8 @@ No se une lo que se parece pero mide distinto, como los marcos de `photo-viewer.
 | `.claude/rules/datos.md` | al tocar `api.ts`, `hooks.ts`, `realtime.ts`, `shared/lib` | claves, invalidación, suscripción única, borrados |
 | `.claude/rules/widgets-y-trmnl.md` | al tocar `widget/`, `trmnl-feed/`, `trmnl/` | qué puede importar un widget, paridad con Deno |
 | `.claude/rules/supabase.md` | al tocar `supabase/` | RLS, permisos, migraciones |
+| `.claude/rules/rutas.md` | al tocar `src/app/` | qué puede hacer una ruta, orden del `Stack` |
+| `.claude/rules/nativo.md` | al tocar `app.json`, `plugins/`, `package.json` | compilación y orden de plugins |
 | `.claude/rules/pruebas.md` | al tocar pruebas | arnés, qué congelar, cuándo actualizar una captura |
 | Skill `emulador-android` | a pedido | la sección Emulador, hoy el 23 % de `CLAUDE.md` |
 | Skill `refactor-seguro` | a pedido | congelar, mover, comparar |
@@ -83,7 +85,7 @@ No se une lo que se parece pero mide distinto, como los marcos de `photo-viewer.
 ## Tasks
 
 - [x] T1 · S1 S3 S8 · `test/red-de-pruebas` · Jest con `jest-expo` 57, Testing Library 13 y Supabase falso. Cubre las 27 rutas, los 6 widgets en 3 tamaños, la lógica pura, lo que cada formulario envía al guardar y borrar, el contrato de Realtime y la paridad con TRMNL. Scripts `test`, `test:trmnl` (con `npx deno@2`, sin Docker) y `check`. Resultado: 454 pruebas y 293 capturas en 13 segundos, 95 % de las líneas cubiertas. De 14 errores típicos introducidos a propósito, los atrapa todos.
-- [ ] T2 · S4 S5 S6 S7 · `chore/reglas-y-controles` · Reescribir `CLAUDE.md`, crear reglas y skills, activar los topes en ESLint con su línea base.
+- [x] T2 · S4 S5 S6 S7 · `chore/reglas-y-controles` · Reescribir `CLAUDE.md`, crear reglas y skills, activar los topes en ESLint con su línea base. Resultado: `CLAUDE.md` baja de 13,0 a 9,2 KB, 7 reglas por zona, 2 skills, 41 excesos en la línea base y una prueba que exige mantener al día la tabla de piezas compartidas.
 - [ ] T3 · S2 · `fix/realtime-unificado` · Una sola suscripción compartida que corrige F1, F2 y F3.
 - [ ] T4 · S1 · `refactor/formularios` · Piezas compartidas de formularios, campos, borrado y estados de carga.
 - [ ] T5 · S1 · `refactor/mutaciones` · Mutaciones compartidas para las 5 features con el mismo CRUD.

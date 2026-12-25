@@ -1,0 +1,46 @@
+---
+name: emulador-android
+description: Probar la app en el emulador de Android desde WSL. Usar al abrir el emulador, compilar o instalar el development build, revisar mapa, notificaciones, widgets, cámara, gestos o animaciones, sacar capturas del teléfono o resolver una pantalla negra o un error de Metro.
+---
+
+# Emulador de Android
+
+Es la forma principal de probar cambios en Android. La web sirve para iterar rápido en pantallas, pero no tiene mapa, notificaciones, widgets ni cámara.
+
+## Esquema
+
+- El AVD `Pixel_7_API_35` corre en Windows. Node, Metro, Gradle y el SDK Linux (`~/Android/Sdk`, JDK Zulu 17) corren en WSL.
+- `~/Android/Sdk/platform-tools/adb` es un puente a `adb.exe` de Windows, para que haya un solo servidor ADB. Si `sdkmanager` lo sobrescribe, `scripts/env-android-wsl.sh` avisa y explica cómo recrearlo.
+- El emulador llega directo a la IP de WSL. Metro no usa `--localhost` ni `adb reverse`, y en Windows no debe haber un `portproxy` sobre el 8081.
+- `C:\Users\kdfh\.wslconfig` limita WSL a `memory=6GB` con `autoMemoryReclaim=gradual`. Sin ese límite, WSL, el emulador y Gradle agotan los 16 GB del PC.
+
+## Comandos
+
+```bash
+npm run emulator             # abre el AVD de Windows desde WSL y espera a que arranque
+npm run android:build        # compila para x86_64 e instala el development build, sin EAS
+npm run start:emulator       # emulador más Metro en la IP de WSL, sin túnel
+npm run start:go             # túnel en modo Expo Go
+```
+
+## Flujo diario
+
+1. `npm run start:emulator` abre el emulador y Metro. Luego se presiona `a` en esa misma terminal.
+2. Los cambios de JavaScript se ven al instante con Fast Refresh.
+3. Si cambian dependencias con código nativo, `app.json` o `plugins/`, primero `npx expo prebuild --platform android --no-install` y luego `npm run android:build`. Compila solo para `x86_64`, tarda cerca de 2 minutos y apaga Gradle al terminar.
+4. `expo prebuild` cambia solos los scripts `android` e `ios` de `package.json`. Hay que dejarlos en `expo start --android` y `expo start --ios`.
+
+## Verificar como agente
+
+- La persona corre su propio Metro. No dejar un Metro propio corriendo en paralelo: dos Metro y dos instancias de la app provocan el error `App react context shouldn't be created before`.
+- Nunca levantar Metro con `CI=1`, porque deja de vigilar los archivos y sirve código viejo.
+- Abrir la app sin el aviso del menú de Expo: `adb shell am start -n com.kaelfernandez.pareja/.MainActivity -a android.intent.action.VIEW -d "'exp+pareja-app://expo-development-client/?url=http%3A%2F%2F<IP>%3A8081&disableOnboarding=1'"`, con la IP de `hostname -I`.
+- Ver la pantalla con `adb exec-out screencap -p > captura.png` y sus textos con `adb shell uiautomator dump`. Los errores de JavaScript salen en la terminal de Metro y los nativos en `adb logcat`.
+- La app usa el Supabase real. Lo que se haga con una cuenta real le llega a la pareja, con notificación incluida. Para probar, usar cuentas de prueba y eliminarlas al terminar.
+
+## Problemas conocidos
+
+- Pantalla negra sin errores: la pantalla del emulador se durmió. `npm run emulator` la despierta y la deja siempre encendida. A mano: `adb shell input keyevent KEYCODE_WAKEUP`.
+- "System UI isn't responding": falta memoria o el emulador quedó degradado. Cerrar el emulador y arrancarlo en frío desde Device Manager (Cold Boot Now).
+- `Theme.AppCompat` o el logo pegado en un build debug: revisar que `plugins/with-release-only-splash.js` siga en `app.json` y regenerar con `expo prebuild`.
+- Para escribir con el teclado del PC, el AVD necesita `hw.keyboard = yes` en su `config.ini` y la ventana del emulador debe tener el foco en Windows.

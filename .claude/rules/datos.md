@@ -1,0 +1,44 @@
+---
+paths:
+  - "src/features/**/api.ts"
+  - "src/features/**/*-api.ts"
+  - "src/features/**/hooks.ts"
+  - "src/features/**/realtime.ts"
+  - "src/features/**/types.ts"
+  - "src/shared/lib/**/*.ts"
+  - "src/shared/hooks/**/*.ts"
+---
+
+# Datos, caché y Realtime
+
+## api.ts
+
+- Funciones `async` con parámetros tipados. Si Supabase devuelve un error, se lanza.
+- Los textos se guardan sin espacios al inicio ni al final. Las reglas que protegen los datos van aquí, aunque el formulario también las aplique.
+- Las columnas de crear y editar salen de una misma función (`toColumns`).
+- Un valor que se busca por id y puede no existir usa `maybeSingle` y devuelve `null`.
+
+## Caché
+
+- Cada feature tiene su objeto `<feature>Keys` con `all`, `list` y `detail`.
+- Al crear o editar: guardar el detalle con `setQueryData` e invalidar la lista. Al eliminar: olvidar el detalle e invalidar `all`.
+- Un cambio optimista cancela la consulta, guarda lo anterior, lo repone si falla e invalida al terminar.
+- `tests/cache/mutations.test.tsx` fija qué guarda y qué refresca cada mutación. Una mutación nueva se agrega ahí.
+
+## Realtime
+
+- Al confirmarse una suscripción, la app vuelve a consultar los datos para no perder cambios ocurridos durante la reconexión.
+- Supabase no entrega un `DELETE` filtrado por una columna que no es la clave primaria. Los borrados se escuchan sin filtro.
+- Se invalida `<feature>Keys.all`, para que también se refresque un detalle abierto.
+- `tests/realtime/subscriptions.test.tsx` comprueba las tres cosas en todas las suscripciones. Una nueva se agrega ahí.
+
+## Imágenes
+
+- Elegir con `requestImage`, comprimir con `compressImage` y subir con `uploadImage`. Fotos a 1600 px y avatares a 512 px, para cuidar el 1 GB gratis.
+- Se sube el archivo y después se guarda la fila. Si la fila falla, se borra el archivo. Al eliminar, primero el archivo y luego la fila.
+- Mostrarlas con `expo-image` usando la ruta de Storage como `cacheKey`.
+
+## Fechas
+
+- Un día sin hora es un texto `AAAA-MM-DD` y se lee con `parseDay`, para no correrse un día.
+- Las fechas y horas se muestran en `America/Santiago`.
