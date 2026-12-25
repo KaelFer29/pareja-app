@@ -6,5 +6,5 @@ export enum ExecutionEnvironment {
 
 export default {
   executionEnvironment: ExecutionEnvironment.Bare,
-  expoConfig: { extra: { eas: { projectId: 'project-1' } } },
+  expoConfig: { scheme: 'pareja', extra: { eas: { projectId: 'project-1' } } },
 };

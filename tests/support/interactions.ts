@@ -14,6 +14,13 @@ export async function press(name: string) {
   await settle();
 }
 
+export async function pressTwice(name: string) {
+  const target = findByName(name);
+  fireEvent.press(target);
+  fireEvent.press(target);
+  await settle();
+}
+
 export async function longPress(name: string) {
   fireEvent(findByName(name), 'longPress');
   await settle();

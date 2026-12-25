@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { colors, radius, shadows, spacing, typography } from '@/shared/theme';
 import { SCREEN_PADDING } from '@/shared/ui/screen';
 import { Text } from '@/shared/ui/text';
-import { formatDayWithoutYear } from '@/shared/utils/date';
+import { formatDayWithoutYear, toChileDate } from '@/shared/utils/date';
 import { withGlyphRoom } from '@/shared/utils/handwriting';
 
 import { fitPhoto } from '../photo-size';
@@ -25,7 +25,7 @@ export function PhotoFrame({ photo, showsCaption, onPress }: PhotoFrameProps) {
     width: window.width - SCREEN_PADDING * 2 - FRAME * 2,
     height: window.height * MAX_SCREEN_HEIGHT,
   });
-  const caption = photo.caption?.trim() || formatDayWithoutYear(new Date(photo.created_at));
+  const caption = photo.caption?.trim() || formatDayWithoutYear(toChileDate(photo.created_at));
 
   return (
     <View style={styles.stage}>

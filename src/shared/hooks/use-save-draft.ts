@@ -1,7 +1,9 @@
 import { router } from 'expo-router';
 
+import { useSubmitOnce } from './use-submit-once';
+
 type Save<Input> = {
-  mutate: (input: Input, callbacks?: { onSuccess?: () => void }) => void;
+  mutate: (input: Input, callbacks?: { onSuccess?: () => void; onError?: () => void }) => void;
   isPending: boolean;
   isError: boolean;
 };
@@ -14,13 +16,17 @@ export type SaveDraftOptions<Draft> = {
 };
 
 export function useSaveDraft<Draft>({ coupleId, id, create, update }: SaveDraftOptions<Draft>) {
+  const submitOnce = useSubmitOnce();
+
   function save(draft: Draft) {
-    const onSuccess = () => router.back();
-    if (id) {
-      update.mutate({ ...draft, id }, { onSuccess });
-    } else {
-      create.mutate({ ...draft, coupleId }, { onSuccess });
-    }
+    submitOnce((allowAgain) => {
+      const callbacks = { onSuccess: () => router.back(), onError: allowAgain };
+      if (id) {
+        update.mutate({ ...draft, id }, callbacks);
+      } else {
+        create.mutate({ ...draft, coupleId }, callbacks);
+      }
+    });
   }
 
   return {

@@ -18,16 +18,24 @@ export function LoadingState() {
 type ErrorStateProps = {
   title: string;
   onRetry?: () => void;
+  prominent?: boolean;
 };
 
-export function ErrorState({ title, onRetry }: ErrorStateProps) {
+export function ErrorState({ title, onRetry, prominent = false }: ErrorStateProps) {
   return (
     <EmptyState
       icon={WifiOff}
       title={title}
       description={RETRY_HINT}
       action={
-        onRetry && <Button title="Reintentar" variant="secondary" size="sm" onPress={onRetry} />
+        onRetry && (
+          <Button
+            title="Reintentar"
+            variant={prominent ? 'primary' : 'secondary'}
+            size={prominent ? 'md' : 'sm'}
+            onPress={onRetry}
+          />
+        )
       }
     />
   );

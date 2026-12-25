@@ -1,9 +1,20 @@
 import type { Session } from '@supabase/supabase-js';
 import * as Linking from 'expo-linking';
 import { router, type Href } from 'expo-router';
-import { createContext, useContext, useEffect, useState, type PropsWithChildren } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+  type PropsWithChildren,
+} from 'react';
+
+import { getOpeningLink } from '@/shared/lib/opening-link';
+import { waitForConnection } from '@/shared/lib/patient-fetch';
 
 import { getSession, subscribeToSession } from './api';
+import { isConnectionFailure } from './errors';
 import { createSessionFromUrl, isAuthCallbackUrl, isResetPasswordUrl } from './session-from-url';
 
 const RESET_PASSWORD_HREF = '/auth/reset-password' as Href;
@@ -13,6 +24,7 @@ type AuthContextValue = {
   userId: string;
   isLoading: boolean;
   isPasswordRecovery: boolean;
+  loadSession: () => void;
   clearPasswordRecovery: () => void;
 };
 
@@ -21,6 +33,7 @@ const AuthContext = createContext<AuthContextValue>({
   userId: '',
   isLoading: true,
   isPasswordRecovery: false,
+  loadSession: () => undefined,
   clearPasswordRecovery: () => undefined,
 });
 
@@ -34,18 +47,32 @@ export function AuthProvider({ children }: PropsWithChildren) {
   const [isLoading, setIsLoading] = useState(true);
   const [isPasswordRecovery, setIsPasswordRecovery] = useState(false);
 
+  const loadSession = useCallback(() => {
+    function start(answer: Session | null) {
+      setSession(answer);
+      setIsLoading(false);
+    }
+
+    getSession().then(start, (error: unknown) => {
+      if (!isConnectionFailure(error)) start(null);
+    });
+  }, []);
+
   useEffect(() => {
-    getSession()
-      .then(setSession)
-      .catch(() => setSession(null))
-      .finally(() => setIsLoading(false));
+    waitForConnection(isLoading);
+    return () => waitForConnection(false);
+  }, [isLoading]);
+
+  useEffect(() => {
+    loadSession();
 
     return subscribeToSession((event, nextSession) => {
       setSession(nextSession);
+      if (nextSession || event === 'SIGNED_OUT') setIsLoading(false);
       if (event === 'PASSWORD_RECOVERY') openRecovery(setIsPasswordRecovery);
       if (event === 'SIGNED_OUT') setIsPasswordRecovery(false);
     });
-  }, []);
+  }, [loadSession]);
 
   useEffect(() => {
     async function handleUrl(url: string | null) {
@@ -54,7 +81,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
       if (isResetPasswordUrl(url)) openRecovery(setIsPasswordRecovery);
     }
 
-    void Linking.getInitialURL().then(handleUrl);
+    void getOpeningLink().then(handleUrl);
     const subscription = Linking.addEventListener('url', ({ url }) => {
       void handleUrl(url);
     });
@@ -68,6 +95,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
         userId: session?.user.id ?? '',
         isLoading,
         isPasswordRecovery,
+        loadSession,
         clearPasswordRecovery: () => setIsPasswordRecovery(false),
       }}
     >

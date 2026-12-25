@@ -13,16 +13,18 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
 import { AuthProvider, useAuth } from '@/features/auth/auth-provider';
+import { SignOutButton } from '@/features/auth/components/sign-out-button';
 import { CoupleProvider, useCouple } from '@/features/couple/couple-provider';
 import { configureForegroundNotifications } from '@/features/notifications/device';
 import { queryClient } from '@/shared/lib/query-client';
 import { colors } from '@/shared/theme';
+import { OpeningScreen } from '@/shared/ui/opening-screen';
 
 configureForegroundNotifications();
 SplashScreen.preventAutoHideAsync();
 
 function RootNavigator() {
-  const { session, isLoading } = useAuth();
+  const { session, isLoading, loadSession } = useAuth();
   const [fontsLoaded, fontsError] = useFonts({
     Nunito_400Regular,
     Nunito_600SemiBold,
@@ -40,7 +42,7 @@ function RootNavigator() {
   }, [isReady]);
 
   if (!isReady) {
-    return null;
+    return <OpeningScreen onRetry={loadSession} />;
   }
 
   return (
@@ -52,10 +54,11 @@ function RootNavigator() {
 
 function Routes({ hasSession }: { hasSession: boolean }) {
   const { isPasswordRecovery } = useAuth();
-  const { isComplete, isLoading } = useCouple();
+  const { couple, isComplete, isLoading, error, reload } = useCouple();
+  const isOpening = hasSession && !isPasswordRecovery && !couple && (isLoading || !!error);
 
-  if (hasSession && isLoading && !isPasswordRecovery) {
-    return null;
+  if (isOpening) {
+    return <OpeningScreen hasFailed={!!error} onRetry={reload} footer={<SignOutButton />} />;
   }
 
   return (

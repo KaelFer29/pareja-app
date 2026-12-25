@@ -7,7 +7,7 @@ import {
   type CouplePeople,
 } from '@/shared/utils/couple-people';
 
-import { useMyCouple } from './hooks';
+import { useMyCouple, useReloadCouple } from './hooks';
 import { useCoupleRealtime } from './realtime';
 import type { Couple, CoupleMember } from './types';
 
@@ -21,6 +21,7 @@ type CoupleContextValue = {
   isLoading: boolean;
   error: Error | null;
   refetch: () => void;
+  reload: () => void;
 };
 
 const CoupleContext = createContext<CoupleContextValue>({
@@ -33,6 +34,7 @@ const CoupleContext = createContext<CoupleContextValue>({
   isLoading: false,
   error: null,
   refetch: () => {},
+  reload: () => {},
 });
 
 type CoupleProviderProps = PropsWithChildren<{
@@ -41,6 +43,7 @@ type CoupleProviderProps = PropsWithChildren<{
 
 export function CoupleProvider({ userId, children }: CoupleProviderProps) {
   const query = useMyCouple(userId);
+  const reload = useReloadCouple();
   const couple = query.data ?? null;
   const partner = couple?.members.find((member) => member.user_id !== userId) ?? null;
   const people = useMemo(
@@ -64,6 +67,7 @@ export function CoupleProvider({ userId, children }: CoupleProviderProps) {
     refetch: () => {
       query.refetch();
     },
+    reload,
   };
 
   return <CoupleContext.Provider value={value}>{children}</CoupleContext.Provider>;

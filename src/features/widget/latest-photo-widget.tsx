@@ -2,7 +2,7 @@ import { FlexWidget, ImageWidget, OverlapWidget } from 'react-native-android-wid
 
 import { colors } from '@/shared/theme';
 import { widgetRadius, widgetSpacing } from '@/shared/theme/widget';
-import { formatDayWithoutYear } from '@/shared/utils/date';
+import { formatDayWithoutYear, toChileDate } from '@/shared/utils/date';
 
 import { HeartsMark } from './hearts-mark';
 import { openPhoto } from './links';
@@ -78,7 +78,7 @@ function HeartsCorner({ compact }: { compact: boolean }) {
 
 function PhotoCaption({ photo, compact }: { photo: WidgetPhoto; compact: boolean }) {
   const caption = compact ? null : photo.caption;
-  const day = formatDayWithoutYear(new Date(photo.createdAt));
+  const day = formatDayWithoutYear(toChileDate(photo.createdAt));
 
   return (
     <FlexWidget

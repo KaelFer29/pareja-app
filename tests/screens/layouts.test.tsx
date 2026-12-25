@@ -15,10 +15,12 @@ import { queryClient } from '@/shared/lib/query-client';
 import {
   arrangeDatabase,
   emitAuthEvent,
+  failNext,
   realtime,
   recordedCalls,
   signedOut,
 } from '../support/fake-supabase';
+import { press } from '../support/interactions';
 import { renderScreen, settle } from '../support/render-screen';
 
 jest.mock('react-native-android-widget', () => ({
@@ -74,6 +76,15 @@ describe('root', () => {
 
   test('with a complete couple the app opens', async () => {
     await openApp();
+    expect(openScreens()).toEqual(['(app)', 'auth/reset-password']);
+  });
+
+  test('a couple that could not be loaded offers to retry or sign out', async () => {
+    failNext('couples');
+    const view = await openApp();
+    expect(view.outline()).toMatchSnapshot();
+    await press('Reintentar');
+    await settle();
     expect(openScreens()).toEqual(['(app)', 'auth/reset-password']);
   });
 

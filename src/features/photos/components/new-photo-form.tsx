@@ -4,6 +4,7 @@ import { Send } from 'lucide-react-native';
 import { useEffect, useRef, useState } from 'react';
 import { Keyboard, ScrollView, StyleSheet, View } from 'react-native';
 
+import { useSubmitOnce } from '@/shared/hooks/use-submit-once';
 import type { LocalImage } from '@/shared/lib/image';
 import { colors, radius, shadows, spacing } from '@/shared/theme';
 import { Button } from '@/shared/ui/button';
@@ -25,6 +26,7 @@ export function NewPhotoForm({ coupleId, image }: NewPhotoFormProps) {
   const [keyboardOpen, setKeyboardOpen] = useState(false);
   const scrollRef = useRef<ScrollView>(null);
   const uploadPhoto = useUploadPhoto();
+  const submitOnce = useSubmitOnce();
 
   useEffect(() => {
     const show = Keyboard.addListener('keyboardDidShow', () => setKeyboardOpen(true));
@@ -36,7 +38,12 @@ export function NewPhotoForm({ coupleId, image }: NewPhotoFormProps) {
   }, []);
 
   function share() {
-    uploadPhoto.mutate({ coupleId, image, caption }, { onSuccess: () => router.back() });
+    submitOnce((allowAgain) =>
+      uploadPhoto.mutate(
+        { coupleId, image, caption },
+        { onSuccess: () => router.back(), onError: allowAgain },
+      ),
+    );
   }
 
   function keepCaptionVisible() {

@@ -162,11 +162,14 @@ describe('note editor', () => {
     expect(view.getByLabelText('Fijar nota')).toBeOnTheScreen();
   });
 
-  test('tells when a note could not be pinned', async () => {
+  test.each([
+    { id: 'note-love', button: 'Fijar nota', failure: 'No se pudo fijar la nota' },
+    { id: 'note-groceries', button: 'Desfijar nota', failure: 'No se pudo desfijar la nota' },
+  ])('tells that $button failed', async ({ id, button, failure }) => {
     failNext('notes.update');
-    await renderScreen(NoteScreen, { id: 'note-groceries' });
-    await press('Desfijar nota');
-    expect(lastAlertText()).toMatchSnapshot();
+    await renderScreen(NoteScreen, { id });
+    await press(button);
+    expect(lastAlertText()).toBe(`${failure} | Revisa tu conexión e inténtalo de nuevo.`);
   });
 
   test('deletes a note only after confirming', async () => {

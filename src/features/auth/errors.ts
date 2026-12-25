@@ -1,4 +1,4 @@
-import { isAuthError } from '@supabase/supabase-js';
+import { isAuthError, isAuthRetryableFetchError } from '@supabase/supabase-js';
 
 import { failureMessage } from '@/shared/utils/failure-message';
 
@@ -20,6 +20,10 @@ const messages: Record<string, string> = {
 };
 
 const fallback = failureMessage('Algo salió mal');
+
+export function isConnectionFailure(error: unknown) {
+  return isAuthRetryableFetchError(error);
+}
 
 export function getAuthErrorMessage(error: unknown) {
   if (isAuthError(error)) {

@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { useRefreshingMutation } from '@/shared/hooks/use-couple-items';
 
@@ -10,6 +10,7 @@ export const coupleKeys = {
 };
 
 const STORAGE_USAGE_KEY = ['storage', 'usage'];
+const RECOVERY_MS = 5_000;
 
 const everything = () => coupleKeys.all;
 
@@ -18,7 +19,13 @@ export function useMyCouple(userId: string | null) {
     queryKey: coupleKeys.mine(userId ?? ''),
     queryFn: getMyCouple,
     enabled: !!userId,
+    refetchInterval: ({ state }) => state.status === 'error' && RECOVERY_MS,
   });
+}
+
+export function useReloadCouple() {
+  const queryClient = useQueryClient();
+  return () => queryClient.resetQueries({ queryKey: coupleKeys.all });
 }
 
 export function useCreateCouple() {
