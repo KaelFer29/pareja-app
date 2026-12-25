@@ -45,9 +45,9 @@ plugins/        config plugins locales
 
 - Una feature puede importar de `shared/`. Nunca importa de otra feature. Si dos features necesitan lo mismo, va a `shared/`. `shared/` no importa de `features/` ni de `app/`.
 - Entre carpetas distintas, importar con el alias `@/`, que apunta a `src/`. Dentro de una misma feature se usan imports relativos (`./types`, `../hooks`).
-- Anatomía de una feature: `api.ts` (llamadas a Supabase), `hooks.ts` (`useQuery`, `useMutation` y el objeto `<feature>Keys`), `realtime.ts`, `errors.ts`, `types.ts` y `components/`.
+- Anatomía de una feature: `api.ts` (llamadas a Supabase, o un `<tema>-api.ts` por tema si son varios), `hooks.ts` (`useQuery`, `useMutation` y el objeto `<feature>Keys`), `realtime.ts`, `errors.ts`, `types.ts` y `components/`. El estado con efectos va en `use-<acción>.ts` y cada cálculo puro en su módulo, junto a su prueba.
 - Flujo de datos: la pantalla usa un hook, el hook llama a `api.ts` con TanStack Query, `realtime.ts` escucha la tabla y actualiza la caché, y las mutaciones invalidan sus claves al terminar.
-- Solo `api.ts` y `src/shared/lib/` llaman a Supabase. Los tipos salen de `src/shared/lib/database.types.ts`, que se genera con `npm run db:types` y nunca se edita a mano.
+- Solo `api.ts`, los `*-api.ts` y `src/shared/lib/` llaman a Supabase. Los tipos salen de `src/shared/lib/database.types.ts`, que se genera con `npm run db:types` y nunca se edita a mano.
 - Al confirmarse una suscripción de Realtime se vuelven a consultar los datos, para no perder cambios ocurridos durante la reconexión.
 - Un día sin hora se lee con `parseDay`, para no correrse un día. Las fechas y horas se muestran en `America/Santiago`.
 - La app usa solo la publishable key. La secret key y la service_role nunca salen de las Edge Functions.
