@@ -1,13 +1,9 @@
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
 
-import { spacing } from '@/shared/theme';
-import { Button } from '@/shared/ui/button';
-import { Notice } from '@/shared/ui/notice';
-import { TextField } from '@/shared/ui/text-field';
-
-import { getAuthErrorMessage } from '../errors';
 import { useSignIn } from '../hooks';
+import { AuthForm } from './auth-form';
+import { EmailField } from './email-field';
+import { PasswordField } from './password-field';
 
 export function SignInForm() {
   const [email, setEmail] = useState('');
@@ -15,42 +11,21 @@ export function SignInForm() {
   const signIn = useSignIn();
 
   return (
-    <View style={styles.form}>
-      <TextField
-        label="Correo"
-        placeholder="tu@correo.com"
-        autoCapitalize="none"
-        autoComplete="email"
-        keyboardType="email-address"
-        value={email}
-        onChangeText={setEmail}
-      />
-      <TextField
+    <AuthForm
+      submitTitle="Entrar"
+      canSubmit={!!email.trim() && !!password}
+      isSubmitting={signIn.isPending}
+      error={signIn.error}
+      onSubmit={() => signIn.mutate({ email: email.trim(), password })}
+    >
+      <EmailField value={email} onChange={setEmail} />
+      <PasswordField
         label="Contraseña"
         placeholder="Tu contraseña"
-        secureTextEntry
-        autoComplete="current-password"
+        isNew={false}
         value={password}
-        onChangeText={setPassword}
+        onChange={setPassword}
       />
-      {signIn.isError && <Notice message={getAuthErrorMessage(signIn.error)} />}
-      <View style={styles.action}>
-        <Button
-          title="Entrar"
-          onPress={() => signIn.mutate({ email: email.trim(), password })}
-          loading={signIn.isPending}
-          disabled={!email.trim() || !password}
-        />
-      </View>
-    </View>
+    </AuthForm>
   );
 }
-
-const styles = StyleSheet.create({
-  form: {
-    gap: spacing.md,
-  },
-  action: {
-    marginTop: spacing.sm,
-  },
-});
