@@ -1,27 +1,19 @@
-import { CalendarPlus, CalendarRange, Flame } from 'lucide-react-native';
+import { CalendarPlus } from 'lucide-react-native';
 import { useState } from 'react';
-import { Alert, StyleSheet, View } from 'react-native';
 
 import { useSaveDraft } from '@/shared/hooks/use-save-draft';
-import { colors, radius, spacing } from '@/shared/theme';
 import { Button } from '@/shared/ui/button';
-import { Card } from '@/shared/ui/card';
-import { DateField } from '@/shared/ui/date-field';
 import { EditForm } from '@/shared/ui/edit-form';
-import { Icon } from '@/shared/ui/icon';
 import { Notice } from '@/shared/ui/notice';
-import { OwnerPicker } from '@/shared/ui/owner-picker';
-import { Text } from '@/shared/ui/text';
-import { TextArea } from '@/shared/ui/text-area';
-import { TextField } from '@/shared/ui/text-field';
-import { TimeField } from '@/shared/ui/time-field';
-import { ToggleRow } from '@/shared/ui/toggle-row';
 import type { CouplePeople } from '@/shared/utils/couple-people';
-import { formatTime, parseDay } from '@/shared/utils/date';
 
-import { addToDeviceCalendar } from '../device-calendar';
+import { copyToPhone } from '../copy-to-phone';
+import { checkFields, draftOf, fieldsOf, type EventFields } from '../event-fields';
 import { useCreateEvent, useDeleteEvent, useUpdateEvent } from '../hooks';
 import type { CalendarEvent } from '../types';
+import { EventDaysCard } from './event-days-card';
+import { EventDetailsCard } from './event-details-card';
+import { StreakBanner } from './streak-banner';
 
 type EventFormProps = {
   coupleId: string;
@@ -31,18 +23,8 @@ type EventFormProps = {
 };
 
 export function EventForm({ coupleId, people, event, initialDay }: EventFormProps) {
-  const [title, setTitle] = useState(event?.title ?? '');
-  const [details, setDetails] = useState(event?.details ?? '');
-  const [startsOn, setStartsOn] = useState<string | null>(event?.starts_on ?? initialDay ?? null);
-  const [multiDay, setMultiDay] = useState(!!event?.ends_on);
-  const [endsOn, setEndsOn] = useState<string | null>(event?.ends_on ?? null);
-  const [startTime, setStartTime] = useState<string | null>(
-    event?.start_time ? formatTime(event.start_time) : null,
-  );
-  const [endTime, setEndTime] = useState<string | null>(
-    event?.end_time ? formatTime(event.end_time) : null,
-  );
-  const [ownerId, setOwnerId] = useState<string | null>(event?.owner_id ?? null);
+  const [fields, setFields] = useState(() => fieldsOf(event, initialDay));
+  const { canSave, endsBeforeFirstDay, endsBeforeStartTime } = checkFields(fields);
   const deleteEvent = useDeleteEvent();
   const { save, isSaving, saveFailed } = useSaveDraft({
     coupleId,
@@ -51,48 +33,13 @@ export function EventForm({ coupleId, people, event, initialDay }: EventFormProp
     update: useUpdateEvent(),
   });
 
-  const effectiveEnd = multiDay ? endsOn : null;
-  const endBeforeStart = !!startsOn && !!effectiveEnd && effectiveEnd < startsOn;
-  const sameDay = !effectiveEnd || effectiveEnd === startsOn;
-  const endTimeBeforeStart = sameDay && !!startTime && !!endTime && endTime < startTime;
-  const canSave =
-    title.trim() !== '' &&
-    startsOn !== null &&
-    (!multiDay || endsOn !== null) &&
-    !endBeforeStart &&
-    !endTimeBeforeStart;
-
-  function submit() {
-    if (!startsOn) return;
-    save({
-      title,
-      details,
-      startsOn,
-      endsOn: effectiveEnd,
-      startTime,
-      endTime: startTime ? endTime : null,
-      ownerId,
-    });
+  function change(changes: Partial<EventFields>) {
+    setFields((current) => ({ ...current, ...changes }));
   }
 
-  async function exportToDevice() {
-    if (!event) return;
-    try {
-      const result = await addToDeviceCalendar(event);
-      if (result === 'denied') {
-        Alert.alert(
-          'Sin acceso al calendario',
-          'Permite el acceso al calendario en los ajustes del teléfono para copiar el plan.',
-        );
-      } else if (result === 'no-calendar') {
-        Alert.alert(
-          'No encontramos un calendario',
-          'Agrega una cuenta de calendario en tu teléfono e inténtalo de nuevo.',
-        );
-      }
-    } catch {
-      Alert.alert('No se pudo abrir el calendario', 'Inténtalo de nuevo en un momento.');
-    }
+  function submit() {
+    const draft = draftOf(fields);
+    if (draft) save(draft);
   }
 
   return (
@@ -110,104 +57,18 @@ export function EventForm({ coupleId, people, event, initialDay }: EventFormProp
             title="Agregar a mi calendario"
             variant="secondary"
             icon={CalendarPlus}
-            onPress={exportToDevice}
+            onPress={() => copyToPhone(event)}
           />
         )
       }
     >
-      {event?.outing_streak ? (
-        <View style={styles.streakBanner}>
-          <Icon icon={Flame} size={20} color={colors.streak} fill={colors.streak} />
-          <Text variant="bodyStrong" style={styles.streakText}>
-            Salida por {event.outing_streak} días de racha
-          </Text>
-        </View>
-      ) : null}
-      <Card style={styles.card}>
-        <TextField
-          label="Plan"
-          placeholder="Por ejemplo, Cena en nuestro lugar"
-          maxLength={80}
-          value={title}
-          onChangeText={setTitle}
-          autoFocus={!event}
-        />
-        <OwnerPicker people={people} value={ownerId} onChange={setOwnerId} />
-        <DateField
-          label={multiDay ? 'Desde' : 'Fecha'}
-          value={startsOn}
-          onChange={setStartsOn}
-          placeholder="Elige la fecha"
-        />
-        {multiDay && (
-          <DateField
-            label="Hasta"
-            value={endsOn}
-            onChange={setEndsOn}
-            placeholder="Elige el último día"
-            minimumDate={startsOn ? parseDay(startsOn) : undefined}
-          />
-        )}
-        <ToggleRow
-          icon={CalendarRange}
-          title="Dura varios días"
-          description="Para viajes, vacaciones o escapadas."
-          value={multiDay}
-          onChange={setMultiDay}
-        />
-      </Card>
-
-      <Card style={styles.card}>
-        <View style={styles.times}>
-          <TimeField
-            label="Empieza"
-            value={startTime}
-            onChange={setStartTime}
-            placeholder="Todo el día"
-          />
-          {startTime && (
-            <TimeField
-              label="Termina"
-              value={endTime}
-              onChange={setEndTime}
-              placeholder="Opcional"
-            />
-          )}
-        </View>
-        <TextArea
-          label="Notas"
-          placeholder="Dirección, reserva o lo que quieran recordar"
-          maxLength={2000}
-          value={details}
-          onChangeText={setDetails}
-        />
-      </Card>
-
-      {endBeforeStart && <Notice message="El último día no puede ser antes del primero." />}
-      {endTimeBeforeStart && <Notice message="La hora de término no puede ser antes del inicio." />}
+      {event?.outing_streak ? <StreakBanner streak={event.outing_streak} /> : null}
+      <EventDaysCard fields={fields} people={people} isNew={!event} onChange={change} />
+      <EventDetailsCard fields={fields} onChange={change} />
+      {endsBeforeFirstDay && <Notice message="El último día no puede ser antes del primero." />}
+      {endsBeforeStartTime && (
+        <Notice message="La hora de término no puede ser antes del inicio." />
+      )}
     </EditForm>
   );
 }
-
-const styles = StyleSheet.create({
-  streakBanner: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    padding: spacing.md,
-    borderRadius: radius.lg,
-    backgroundColor: colors.streakSoft,
-    borderWidth: 1.5,
-    borderColor: colors.streak,
-  },
-  streakText: {
-    color: colors.streak,
-  },
-  card: {
-    gap: spacing.md,
-  },
-  times: {
-    flexDirection: 'row',
-    gap: spacing.sm + spacing.xs,
-  },
-});

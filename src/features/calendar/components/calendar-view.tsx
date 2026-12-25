@@ -22,9 +22,10 @@ import {
 } from '@/shared/utils/couple-people';
 import { formatWeekday, parseDay, startOfMonth, startOfToday, toDay } from '@/shared/utils/date';
 
+import { gridRange } from '../month-grid-days';
 import { buildUpcoming } from '../upcoming';
 import { AgendaList } from './agenda-list';
-import { gridRange, MonthGrid } from './month-grid';
+import { MonthGrid } from './month-grid';
 import { OwnerFilter } from './owner-filter';
 import { PagedAgendaList } from './paged-agenda-list';
 

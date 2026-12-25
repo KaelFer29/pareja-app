@@ -1,17 +1,20 @@
 import { Flame } from 'lucide-react-native';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { colors, fonts, radius, spacing, typography } from '@/shared/theme';
+import { colors, radius, spacing } from '@/shared/theme';
 import { Card } from '@/shared/ui/card';
 import { Icon } from '@/shared/ui/icon';
 import { MonthStepper } from '@/shared/ui/month-stepper';
 import { Text } from '@/shared/ui/text';
 import type { AgendaItem } from '@/shared/utils/agenda';
-import { ownerSwatch, type CouplePeople } from '@/shared/utils/couple-people';
-import { addDays, startOfToday, toDay } from '@/shared/utils/date';
+import type { CouplePeople } from '@/shared/utils/couple-people';
+import { startOfToday, toDay } from '@/shared/utils/date';
+
+import { gridWeeks } from '../month-grid-days';
+import { DayCell } from './day-cell';
 
 const WEEKDAYS = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
-const MAX_DOTS = 3;
+const LEGEND_RING_SIZE = 10;
 
 type MonthGridProps = {
   month: Date;
@@ -22,12 +25,6 @@ type MonthGridProps = {
   onChangeMonth: (month: Date) => void;
 };
 
-export function gridRange(month: Date) {
-  const offset = (month.getDay() + 6) % 7;
-  const start = addDays(month, -offset);
-  return { start, end: addDays(start, 41) };
-}
-
 export function MonthGrid({
   month,
   selectedDay,
@@ -36,11 +33,7 @@ export function MonthGrid({
   onSelectDay,
   onChangeMonth,
 }: MonthGridProps) {
-  const { start } = gridRange(month);
   const today = toDay(startOfToday());
-  const weeks = Array.from({ length: 6 }, (_, week) =>
-    Array.from({ length: 7 }, (_, weekday) => addDays(start, week * 7 + weekday)),
-  );
 
   return (
     <Card style={styles.card}>
@@ -50,112 +43,55 @@ export function MonthGrid({
 
       <View style={styles.row}>
         {WEEKDAYS.map((weekday, index) => (
-          <Text key={index} variant="caption" tone="muted" align="center" style={styles.cell}>
+          <Text key={index} variant="caption" tone="muted" align="center" style={styles.weekday}>
             {weekday}
           </Text>
         ))}
       </View>
 
-      {weeks.map((days) => (
+      {gridWeeks(month).map((days) => (
         <View key={toDay(days[0])} style={styles.row}>
           {days.map((date) => {
             const day = toDay(date);
-            const items = itemsByDay.get(day) ?? [];
-            const isSelected = day === selectedDay;
-            const isToday = day === today;
-            const isOutside = date.getMonth() !== month.getMonth();
-            const hasSpecial = items.some((item) => item.kind !== 'plan');
-            const plans = items.filter((item) => item.kind === 'plan');
-            const hiddenPlans = plans.length - MAX_DOTS;
-
             return (
-              <Pressable
+              <DayCell
                 key={day}
-                accessibilityRole="button"
-                accessibilityState={{ selected: isSelected }}
-                accessibilityLabel={date.toLocaleDateString('es', {
-                  weekday: 'long',
-                  day: 'numeric',
-                  month: 'long',
-                })}
+                date={date}
+                items={itemsByDay.get(day) ?? []}
+                people={people}
+                isSelected={day === selectedDay}
+                isToday={day === today}
+                isOutside={date.getMonth() !== month.getMonth()}
                 onPress={() => onSelectDay(day)}
-                style={styles.cell}
-              >
-                <View
-                  style={[
-                    styles.day,
-                    isToday && styles.today,
-                    isSelected && styles.selected,
-                    hasSpecial && !isSelected && styles.special,
-                  ]}
-                >
-                  <Text
-                    style={[
-                      styles.number,
-                      isOutside && styles.outside,
-                      isToday && styles.todayNumber,
-                      isSelected && styles.selectedNumber,
-                    ]}
-                  >
-                    {date.getDate()}
-                  </Text>
-                </View>
-                <View style={styles.dots}>
-                  {plans.slice(0, MAX_DOTS).map((item) =>
-                    item.outingStreak ? (
-                      <Icon
-                        key={item.key}
-                        icon={Flame}
-                        size={9}
-                        color={colors.streak}
-                        fill={colors.streak}
-                      />
-                    ) : (
-                      <View
-                        key={item.key}
-                        style={[
-                          styles.dot,
-                          {
-                            backgroundColor: ownerSwatch(people, item.ownerId).strong,
-                          },
-                          isOutside && styles.outsideDot,
-                        ]}
-                      />
-                    ),
-                  )}
-                  {hiddenPlans > 0 && (
-                    <Text style={[styles.more, isOutside && styles.outsideDot]}>+</Text>
-                  )}
-                </View>
-              </Pressable>
+              />
             );
           })}
         </View>
       ))}
 
-      <View style={styles.legend}>
-        <View style={styles.legendItem}>
-          <View style={styles.legendRing} />
-          <Text variant="caption" tone="muted">
-            Fechas importantes
-          </Text>
-        </View>
-        <View style={styles.legendItem}>
-          <Icon icon={Flame} size={11} color={colors.streak} fill={colors.streak} />
-          <Text variant="caption" tone="muted">
-            Racha
-          </Text>
-        </View>
-      </View>
+      <Legend />
     </Card>
   );
 }
 
-const DAY_SIZE = 36;
-const DOT_SIZE = 5;
-const DOTS_GAP = 3;
-const DOTS_HEIGHT = 8;
-const LEGEND_RING_SIZE = 10;
+function Legend() {
+  return (
+    <View style={styles.legend}>
+      <View style={styles.legendItem}>
+        <View style={styles.legendRing} />
+        <Text variant="caption" tone="muted">
+          Fechas importantes
+        </Text>
+      </View>
+      <View style={styles.legendItem}>
+        <Icon icon={Flame} size={11} color={colors.streak} fill={colors.streak} />
+        <Text variant="caption" tone="muted">
+          Racha
+        </Text>
+      </View>
+    </View>
+  );
+}
 
 const styles = StyleSheet.create({
   card: {
@@ -168,62 +104,9 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
   },
-  cell: {
+  weekday: {
     flex: 1,
     alignItems: 'center',
-  },
-  day: {
-    width: DAY_SIZE,
-    height: DAY_SIZE,
-    borderRadius: radius.pill,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1.5,
-    borderColor: 'transparent',
-  },
-  today: {
-    backgroundColor: colors.primarySoft,
-  },
-  selected: {
-    backgroundColor: colors.primary,
-  },
-  special: {
-    borderColor: colors.accent,
-  },
-  number: {
-    ...typography.dayNumber,
-    color: colors.text,
-  },
-  outside: {
-    color: colors.textMuted,
-    opacity: 0.55,
-  },
-  todayNumber: {
-    fontFamily: fonts.extrabold,
-    color: colors.primary,
-  },
-  selectedNumber: {
-    fontFamily: fonts.extrabold,
-    color: colors.primaryText,
-  },
-  dots: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: DOTS_GAP,
-    height: DOTS_HEIGHT,
-    paddingTop: DOTS_GAP,
-  },
-  dot: {
-    width: DOT_SIZE,
-    height: DOT_SIZE,
-    borderRadius: radius.pill,
-  },
-  more: {
-    ...typography.tag,
-    color: colors.textMuted,
-  },
-  outsideDot: {
-    opacity: 0.4,
   },
   legend: {
     flexDirection: 'row',
