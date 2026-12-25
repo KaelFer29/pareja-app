@@ -24,14 +24,15 @@ npm run emulator             # abre el AVD de Windows desde WSL y espera a que a
 npm run android:build        # compila para x86_64 e instala el development build en el emulador, sin EAS
 npm run start:emulator       # emulador más Metro en la IP de WSL, sin túnel
 npm run web                  # revisar pantallas en el navegador
-npm run lint
-npm run typecheck
+npm run check                # lint, typecheck y pruebas
+npm test -- tests/screens/notes   # solo una zona
+npm run test:trmnl           # pruebas de la función trmnl-feed, sin Docker
 npx expo-doctor              # si se tocó algo nativo o de Expo
 npm run db:push -- --yes
 npm run db:types
 ```
 
-Ejecutar lint y typecheck antes de dar una tarea por terminada.
+Ejecutar `npm run check` antes de dar una tarea por terminada.
 
 ## Nativo y compilación
 
