@@ -20,11 +20,13 @@ import {
   type CouplePeople,
   type OwnerFilter as OwnerFilterValue,
 } from '@/shared/utils/couple-people';
-import { formatWeekday, parseDay, startOfMonth, startOfToday, toDay } from '@/shared/utils/date';
+import { formatWeekday, parseDay } from '@/shared/utils/date';
 
+import { gridRange } from '../month-grid-days';
 import { buildUpcoming } from '../upcoming';
+import { useMonthSelection } from '../use-month-selection';
 import { AgendaList } from './agenda-list';
-import { gridRange, MonthGrid } from './month-grid';
+import { MonthGrid } from './month-grid';
 import { OwnerFilter } from './owner-filter';
 import { PagedAgendaList } from './paged-agenda-list';
 
@@ -45,9 +47,7 @@ export function CalendarView({
   refreshing,
   onRefresh,
 }: CalendarViewProps) {
-  const today = startOfToday();
-  const [month, setMonth] = useState(() => startOfMonth(today));
-  const [selectedDay, setSelectedDay] = useState(() => toDay(today));
+  const { month, selectedDay, selectDay, changeMonth } = useMonthSelection();
   const [filter, setFilter] = useState<OwnerFilterValue>('all');
 
   const visibleEvents = useMemo(
@@ -63,19 +63,6 @@ export function CalendarView({
   const upcoming = useMemo(() => buildUpcoming(visibleEvents, specials), [visibleEvents, specials]);
 
   const dayItems = itemsByDay.get(selectedDay) ?? [];
-
-  function selectDay(day: string) {
-    setSelectedDay(day);
-    const date = parseDay(day);
-    if (date.getMonth() !== month.getMonth()) setMonth(startOfMonth(date));
-  }
-
-  function changeMonth(next: Date) {
-    setMonth(next);
-    const isCurrent =
-      next.getMonth() === today.getMonth() && next.getFullYear() === today.getFullYear();
-    setSelectedDay(toDay(isCurrent ? today : next));
-  }
 
   function addPlan() {
     router.push({ pathname: '/calendar/new', params: { day: selectedDay } });

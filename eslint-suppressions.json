@@ -26,19 +26,6 @@
       "count": 1
     }
   },
-  "src/features/calendar/components/event-form.tsx": {
-    "complexity": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/features/calendar/components/month-grid.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "src/features/notes/components/note-editor.tsx": {
     "complexity": {
       "count": 1

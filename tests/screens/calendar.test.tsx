@@ -57,6 +57,18 @@ describe('month view', () => {
     expect(view.outline()).toMatchSnapshot();
   });
 
+  test('another month selects its first day and coming back selects today', async () => {
+    const view = await renderScreen(CalendarScreen);
+    await press('Mes siguiente');
+    expect(view.getByText('Enero de 2027')).toBeOnTheScreen();
+    expect(view.getByText('Viernes, 1 de enero')).toBeOnTheScreen();
+    await press('Mes anterior');
+    await press('Mes anterior');
+    expect(view.getByText('Domingo, 1 de noviembre')).toBeOnTheScreen();
+    await press('Mes siguiente');
+    expect(view.getByText('Jueves, 24 de diciembre')).toBeOnTheScreen();
+  });
+
   test('a day with more than three plans shows three dots and a plus', async () => {
     arrangeDatabase(({ events }) => {
       for (const index of [1, 2, 3, 4]) {
