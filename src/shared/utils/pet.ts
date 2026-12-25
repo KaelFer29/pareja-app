@@ -23,7 +23,7 @@ const FULLNESS_PER_HOUR = 4;
 const HAPPINESS_PER_HOUR = 3;
 const XP_PER_LEVEL = 100;
 
-export const STAGES: { stage: PetStage; fromLevel: number; label: string }[] = [
+const STAGES: { stage: PetStage; fromLevel: number; label: string }[] = [
   { stage: 'baby', fromLevel: 1, label: 'Perrita recién nacida' },
   { stage: 'puppy', fromLevel: 4, label: 'Cachorrita' },
   { stage: 'adult', fromLevel: 8, label: 'Perrita adulta' },
@@ -45,9 +45,13 @@ const DECEMBER = 12;
 
 type BirthdayPet = Pick<Tables<'pets'>, 'couple_id' | 'name' | 'created_at'>;
 
-export function petBirthdays(pet: BirthdayPet | null | undefined): AgendaSpecial[] {
-  if (!pet) return [];
+export function withPetBirthday(
+  specials: AgendaSpecial[] | undefined = [],
+  pet: BirthdayPet | null | undefined,
+): AgendaSpecial[] {
+  if (!pet) return specials;
   return [
+    ...specials,
     {
       id: pet.couple_id,
       kind: 'pet',

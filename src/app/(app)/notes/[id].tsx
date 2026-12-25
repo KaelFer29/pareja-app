@@ -16,11 +16,9 @@ import { ItemState } from '@/shared/ui/query-state';
 export default function NoteScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   useDismissNotificationsForPath(id ? `/notes/${id}` : undefined);
-  const { session } = useAuth();
-  const { partner } = useCouple();
+  const { userId } = useAuth();
+  const { partnerName } = useCouple();
   const query = useNote(id);
-  const userId = session?.user.id ?? '';
-  const partnerName = partner?.profile?.display_name || 'Tu pareja';
 
   return (
     <ItemState

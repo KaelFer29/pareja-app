@@ -3,16 +3,15 @@ import { StyleSheet, View } from 'react-native';
 import { colors, radius, spacing } from '@/shared/theme';
 import { Text } from '@/shared/ui/text';
 
-import { moodLabel } from '../moods';
+import { moodLabel, type Mood } from '../mood-label';
 
 type MoodBadgeProps = {
-  emoji: string | null | undefined;
-  text: string | null | undefined;
+  mood: Mood | null | undefined;
   name: string;
 };
 
-export function MoodBadge({ emoji, text, name }: MoodBadgeProps) {
-  const label = moodLabel(emoji, text);
+export function MoodBadge({ mood, name }: MoodBadgeProps) {
+  const label = moodLabel(mood);
 
   return (
     <View style={styles.badge}>

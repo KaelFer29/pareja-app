@@ -19,15 +19,3 @@ export function lastEmoji(value: string) {
   const valid = matches.filter((emoji) => Array.from(emoji).length <= MOOD_EMOJI_MAX);
   return valid.at(-1) ?? '';
 }
-
-export function hasMood(emoji: string | null | undefined, text?: string | null) {
-  return !!emoji || !!text?.trim();
-}
-
-export function moodLabel(emoji: string | null | undefined, text: string | null | undefined) {
-  const trimmed = text?.trim() ?? '';
-  if (emoji && trimmed) return `${emoji} ${trimmed}`;
-  if (emoji) return emoji;
-  if (trimmed) return trimmed;
-  return null;
-}

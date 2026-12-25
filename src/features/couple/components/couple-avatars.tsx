@@ -7,68 +7,54 @@ import { Avatar } from '@/shared/ui/avatar';
 import { ViewableAvatar } from '@/shared/ui/avatar-viewer';
 import { Icon } from '@/shared/ui/icon';
 
+const AVATAR_SIZE = 56;
+const HEART_SIZE = Math.round(AVATAR_SIZE * 0.42);
+const HEART_OVERLAP = AVATAR_SIZE * 0.22;
+const CORNER_OVERLAP = 4;
+
 type Person = {
   name: string;
   avatarPath: string | null | undefined;
-  badge?: ReactNode;
+  badge: ReactNode;
 };
 
 type CoupleAvatarsProps = {
   me: Person;
   partner: Person;
-  size?: number;
-  onPressMe?: () => void;
-  pressMeLabel?: string;
+  onPressMe: () => void;
+  pressMeLabel: string;
 };
 
-function AvatarBadge({ children }: { children: ReactNode }) {
-  if (!children) return null;
-  return <View style={styles.corner}>{children}</View>;
-}
-
-export function CoupleAvatars({
-  me,
-  partner,
-  size = 56,
-  onPressMe,
-  pressMeLabel,
-}: CoupleAvatarsProps) {
-  const overlap = size * 0.22;
-  const badge = Math.round(size * 0.42);
-
+export function CoupleAvatars({ me, partner, onPressMe, pressMeLabel }: CoupleAvatarsProps) {
   return (
     <View style={styles.container}>
       <View style={shadows.card}>
-        {onPressMe ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={pressMeLabel}
-            onPress={onPressMe}
-            style={({ pressed }) => pressed && styles.pressed}
-          >
-            <Avatar path={me.avatarPath} name={me.name} size={size} ringColor={colors.surface} />
-          </Pressable>
-        ) : (
-          <ViewableAvatar
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={pressMeLabel}
+          onPress={onPressMe}
+          style={({ pressed }) => pressed && styles.pressed}
+        >
+          <Avatar
             path={me.avatarPath}
             name={me.name}
-            size={size}
+            size={AVATAR_SIZE}
             ringColor={colors.surface}
           />
-        )}
-        <AvatarBadge>{me.badge}</AvatarBadge>
+        </Pressable>
+        <View style={styles.corner}>{me.badge}</View>
       </View>
-      <View style={[styles.badge, { width: badge, height: badge, marginHorizontal: -overlap }]}>
-        <Icon icon={Heart} size={badge * 0.5} color={colors.primary} fill={colors.primary} />
+      <View style={styles.heart}>
+        <Icon icon={Heart} size={HEART_SIZE * 0.5} color={colors.primary} fill={colors.primary} />
       </View>
       <View style={shadows.card}>
         <ViewableAvatar
           path={partner.avatarPath}
           name={partner.name}
-          size={size}
+          size={AVATAR_SIZE}
           ringColor={colors.surface}
         />
-        <AvatarBadge>{partner.badge}</AvatarBadge>
+        <View style={styles.corner}>{partner.badge}</View>
       </View>
     </View>
   );
@@ -79,7 +65,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   },
-  badge: {
+  heart: {
+    width: HEART_SIZE,
+    height: HEART_SIZE,
+    marginHorizontal: -HEART_OVERLAP,
     zIndex: 1,
     elevation: 3,
     borderRadius: radius.pill,
@@ -89,8 +78,8 @@ const styles = StyleSheet.create({
   },
   corner: {
     position: 'absolute',
-    right: -4,
-    bottom: -4,
+    right: -CORNER_OVERLAP,
+    bottom: -CORNER_OVERLAP,
     zIndex: 2,
     elevation: 4,
   },

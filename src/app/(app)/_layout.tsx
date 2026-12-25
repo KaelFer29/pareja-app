@@ -5,6 +5,7 @@ import { useAuth } from '@/features/auth/auth-provider';
 import { useEvents } from '@/features/calendar/hooks';
 import { useEventsRealtime } from '@/features/calendar/realtime';
 import { useCouple } from '@/features/couple/couple-provider';
+import type { Couple } from '@/features/couple/types';
 import { useImportantDates } from '@/features/dates/hooks';
 import { useImportantDatesRealtime } from '@/features/dates/realtime';
 import { useNotesRealtime } from '@/features/notes/realtime';
@@ -23,37 +24,44 @@ import { colors, typography } from '@/shared/theme';
 
 const CONTENT_WITHOUT_BOTTOM_INSET = { backgroundColor: colors.background };
 
-export default function AppLayout() {
-  const insets = useSafeAreaInsets();
-  const { session } = useAuth();
-  const { couple, partner } = useCouple();
-  usePhotosRealtime(couple?.id);
-  useNotesRealtime(couple?.id);
-  useImportantDatesRealtime(couple?.id);
-  useEventsRealtime(couple?.id);
-  useReactionsRealtime(couple?.id);
-  usePlacesRealtime(couple?.id);
-  usePetRealtime(couple?.id);
-  useTodosRealtime(couple?.id);
-  usePushRegistration(session?.user.id);
-  useNotificationNavigation();
-  const latestPhoto = useLatestPhoto(couple?.id);
+function useLiveChanges(coupleId: string | undefined) {
+  usePhotosRealtime(coupleId);
+  useNotesRealtime(coupleId);
+  useImportantDatesRealtime(coupleId);
+  useEventsRealtime(coupleId);
+  useReactionsRealtime(coupleId);
+  usePlacesRealtime(coupleId);
+  usePetRealtime(coupleId);
+  useTodosRealtime(coupleId);
+}
+
+function useFreshWidgets(couple: Couple | null, partnerName: string) {
+  const { data: photo } = useLatestPhoto(couple?.id);
+  const { data: pet } = usePet(couple?.id);
   const dates = useImportantDates(couple?.id);
   const events = useEvents(couple?.id);
-  const pet = usePet(couple?.id);
   const todos = usePendingTodos(couple?.id);
-  useWidgetsSync(
-    [
-      latestPhoto.data?.id,
-      couple?.started_on,
-      partner?.profile?.display_name,
-      dates.dataUpdatedAt,
-      events.dataUpdatedAt,
-      pet.data?.updated_at,
-      pet.data?.name,
-      todos.dataUpdatedAt,
-    ].join('|'),
-  );
+
+  useWidgetsSync([
+    photo?.id,
+    couple?.started_on,
+    partnerName,
+    dates.dataUpdatedAt,
+    events.dataUpdatedAt,
+    pet?.updated_at,
+    pet?.name,
+    todos.dataUpdatedAt,
+  ]);
+}
+
+export default function AppLayout() {
+  const insets = useSafeAreaInsets();
+  const { userId } = useAuth();
+  const { couple, partnerName } = useCouple();
+  useLiveChanges(couple?.id);
+  useFreshWidgets(couple, partnerName);
+  usePushRegistration(userId);
+  useNotificationNavigation();
 
   return (
     <>
@@ -90,11 +98,7 @@ export default function AppLayout() {
         <Stack.Screen name="todos/new" options={{ title: 'Nuevo pendiente' }} />
         <Stack.Screen name="todos/[id]" options={{ title: 'Pendiente' }} />
       </Stack>
-      <NudgeToast
-        coupleId={couple?.id}
-        userId={session?.user.id}
-        senderName={partner?.profile?.display_name || 'Tu pareja'}
-      />
+      <NudgeToast coupleId={couple?.id} userId={userId} senderName={partnerName} />
     </>
   );
 }

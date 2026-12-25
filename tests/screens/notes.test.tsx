@@ -33,6 +33,16 @@ describe('note board', () => {
     expect(view.outline()).toMatchSnapshot();
   });
 
+  test('a note whose author has no name or already left is from somebody', async () => {
+    arrangeDatabase(({ profiles, notes }) => {
+      profiles.forEach((profile) => Object.assign(profile, { display_name: '' }));
+      notes.push(noteRow({ id: 'note-orphan', title: 'Huérfana', author_id: null, position: 9 }));
+    });
+    const view = await renderScreen(NotesScreen);
+    expect(view.getAllByText(/^Alguien · /)).toHaveLength(view.getAllByText(/ · /).length);
+    expect(view.getByText(/Huérfana/)).toBeOnTheScreen();
+  });
+
   test('a loading failure can be retried', async () => {
     failNext('notes');
     const view = await renderScreen(NotesScreen);

@@ -1,6 +1,6 @@
 import { router, type Href } from 'expo-router';
 import type { NotificationResponse } from 'expo-notifications';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 
 import { registerPushToken, unregisterPushToken } from './api';
@@ -10,7 +10,7 @@ import { notificationsModule } from './native';
 
 let registeredToken: string | null = null;
 
-export function usePushRegistration(userId: string | undefined) {
+export function usePushRegistration(userId: string) {
   useEffect(() => {
     if (!userId) return;
 
@@ -31,6 +31,22 @@ export async function unregisterThisDevice() {
   const token = registeredToken;
   registeredToken = null;
   await unregisterPushToken(token).catch(() => undefined);
+}
+
+export function useNotificationsAllowed() {
+  const [isAllowed, setIsAllowed] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    notificationsModule?.getPermissionsAsync().then(({ granted }) => {
+      if (active) setIsAllowed(granted);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  return isAllowed;
 }
 
 function openNotification(response: NotificationResponse | null) {

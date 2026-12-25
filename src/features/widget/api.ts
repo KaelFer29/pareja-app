@@ -14,7 +14,7 @@ import {
 } from '@/shared/utils/date';
 import { describeDue, DUE_TONES } from '@/shared/utils/due-label';
 import { sortByUpcoming } from '@/shared/utils/occurrence';
-import { getPetStats, petBirthdays } from '@/shared/utils/pet';
+import { getPetStats, withPetBirthday } from '@/shared/utils/pet';
 
 import type {
   WidgetAgendaItem,
@@ -149,7 +149,7 @@ export async function getUpcomingAgendaForWidget(limit: number): Promise<WidgetA
     unwrap(supabase.from('pets').select('couple_id, name, created_at').maybeSingle()),
   ]);
 
-  const allSpecials = [...specials, ...petBirthdays(pet)];
+  const allSpecials = withPetBirthday(specials, pet);
 
   const seen = new Set<string>();
   const items: WidgetAgendaItem[] = [];

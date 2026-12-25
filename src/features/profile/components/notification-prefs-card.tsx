@@ -1,7 +1,5 @@
-import { useEffect, useState } from 'react';
 import { Linking, Pressable, StyleSheet, View } from 'react-native';
 
-import { notificationsModule } from '@/features/notifications/native';
 import { colors, spacing } from '@/shared/theme';
 import { Card } from '@/shared/ui/card';
 import { Notice } from '@/shared/ui/notice';
@@ -21,32 +19,12 @@ import type { Profile } from '../types';
 
 type NotificationPrefsCardProps = {
   profile: Profile;
+  isAllowed: boolean;
 };
 
-export function NotificationPrefsCard({ profile }: NotificationPrefsCardProps) {
+export function NotificationPrefsCard({ profile, isAllowed }: NotificationPrefsCardProps) {
   const updatePrefs = useUpdateNotificationPrefs();
   const prefs = parseNotificationPrefs(profile.notification_prefs);
-  const [permissionGranted, setPermissionGranted] = useState<boolean | null>(null);
-
-  useEffect(() => {
-    let active = true;
-
-    async function loadPermission() {
-      const Notifications = notificationsModule;
-      if (!Notifications) {
-        if (active) setPermissionGranted(true);
-        return;
-      }
-
-      const current = await Notifications.getPermissionsAsync();
-      if (active) setPermissionGranted(current.granted);
-    }
-
-    void loadPermission();
-    return () => {
-      active = false;
-    };
-  }, []);
 
   function toggle(key: NotificationPrefKey, value: boolean) {
     updatePrefs.mutate({
@@ -59,7 +37,7 @@ export function NotificationPrefsCard({ profile }: NotificationPrefsCardProps) {
     <View style={styles.section}>
       <SectionHeader title="Notificaciones" />
       <Card style={styles.card}>
-        {permissionGranted === false && (
+        {!isAllowed && (
           <View style={styles.noticeBlock}>
             <Notice message="El teléfono tiene las notificaciones apagadas. Actívalas en los ajustes del sistema." />
             <Pressable

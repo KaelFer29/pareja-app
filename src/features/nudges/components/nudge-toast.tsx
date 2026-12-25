@@ -16,7 +16,7 @@ const HIDDEN_OFFSET = -160;
 
 type NudgeToastProps = {
   coupleId: string | undefined;
-  userId: string | undefined;
+  userId: string;
   senderName: string;
 };
 

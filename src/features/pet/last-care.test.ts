@@ -1,9 +1,17 @@
 import type { Tables } from '@/shared/lib/database.types';
+import { buildCouplePeople } from '@/shared/utils/couple-people';
 
 import { describeLastCare } from './last-care';
 
 const NOW = new Date('2026-12-24T21:30:00Z');
-const NAMES = { ana: 'Ana', beto: 'Beto' };
+const PEOPLE = buildCouplePeople(
+  ['Ana', 'Beto'].map((name) => ({
+    user_id: name.toLowerCase(),
+    joined_at: '2026-10-12T15:00:00Z',
+    profile: { display_name: name, color: null },
+  })),
+  'beto',
+);
 
 function petCaredBy(actor: string | null, action: string | null): Tables<'pets'> {
   return {
@@ -23,7 +31,7 @@ function petCaredBy(actor: string | null, action: string | null): Tables<'pets'>
 }
 
 function lastCare(actor: string | null, action: string | null) {
-  return describeLastCare(petCaredBy(actor, action), 'ana', NAMES, NOW);
+  return describeLastCare(petCaredBy(actor, action), PEOPLE, NOW);
 }
 
 test.each([

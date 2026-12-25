@@ -5,12 +5,12 @@ import { PhotoGrid } from '@/features/photos/components/photo-grid';
 import { Screen } from '@/shared/ui/screen';
 
 export default function PhotosScreen() {
+  const { userId } = useAuth();
   const { couple } = useCouple();
-  const { session } = useAuth();
 
   return (
     <Screen title="Fotos" subtitle="Sus momentos juntos">
-      {couple && session && <PhotoGrid coupleId={couple.id} userId={session.user.id} />}
+      {couple && <PhotoGrid coupleId={couple.id} userId={userId} />}
       <AddPhotoButton />
     </Screen>
   );

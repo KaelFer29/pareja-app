@@ -19,10 +19,10 @@ const COLUMNS = 2;
 
 type NoteListProps = {
   coupleId: string;
-  authorNames: Record<string, string>;
+  authorName: (authorId: string | null) => string;
 };
 
-export function NoteList({ coupleId, authorNames }: NoteListProps) {
+export function NoteList({ coupleId, authorName }: NoteListProps) {
   const notes = useNotes(coupleId);
 
   return (
@@ -38,7 +38,7 @@ export function NoteList({ coupleId, authorNames }: NoteListProps) {
           <NoteBoard
             coupleId={coupleId}
             notes={items}
-            authorNames={authorNames}
+            authorName={authorName}
             refreshing={notes.isRefetching}
             onRefresh={() => notes.refetch()}
           />
@@ -58,7 +58,7 @@ type NoteBoardProps = NoteListProps & {
   onRefresh: () => void;
 };
 
-function NoteBoard({ coupleId, notes, authorNames, refreshing, onRefresh }: NoteBoardProps) {
+function NoteBoard({ coupleId, notes, authorName, refreshing, onRefresh }: NoteBoardProps) {
   const reorder = useReorderNotes(coupleId);
   const scrollableRef = useAnimatedRef<Animated.ScrollView>();
 
@@ -80,7 +80,7 @@ function NoteBoard({ coupleId, notes, authorNames, refreshing, onRefresh }: Note
           data={notes}
           keyExtractor={(note) => note.id}
           renderItem={({ item }) => (
-            <StickyNote note={item} authorName={authorNames[item.author_id ?? ''] ?? 'Alguien'} />
+            <StickyNote note={item} authorName={authorName(item.author_id)} />
           )}
           columns={COLUMNS}
           rowGap={spacing.md}

@@ -10,6 +10,7 @@ const RESET_PASSWORD_HREF = '/auth/reset-password' as Href;
 
 type AuthContextValue = {
   session: Session | null;
+  userId: string;
   isLoading: boolean;
   isPasswordRecovery: boolean;
   clearPasswordRecovery: () => void;
@@ -17,10 +18,16 @@ type AuthContextValue = {
 
 const AuthContext = createContext<AuthContextValue>({
   session: null,
+  userId: '',
   isLoading: true,
   isPasswordRecovery: false,
   clearPasswordRecovery: () => undefined,
 });
+
+function openRecovery(setIsPasswordRecovery: (isRecovering: boolean) => void) {
+  setIsPasswordRecovery(true);
+  router.replace(RESET_PASSWORD_HREF);
+}
 
 export function AuthProvider({ children }: PropsWithChildren) {
   const [session, setSession] = useState<Session | null>(null);
@@ -35,40 +42,16 @@ export function AuthProvider({ children }: PropsWithChildren) {
 
     return subscribeToSession((event, nextSession) => {
       setSession(nextSession);
-      if (event === 'PASSWORD_RECOVERY') {
-        setIsPasswordRecovery(true);
-        router.replace(RESET_PASSWORD_HREF);
-      }
-      if (event === 'SIGNED_OUT') {
-        setIsPasswordRecovery(false);
-      }
+      if (event === 'PASSWORD_RECOVERY') openRecovery(setIsPasswordRecovery);
+      if (event === 'SIGNED_OUT') setIsPasswordRecovery(false);
     });
   }, []);
 
   useEffect(() => {
     async function handleUrl(url: string | null) {
       if (!url) return;
-
-      if (isAuthCallbackUrl(url)) {
-        try {
-          await createSessionFromUrl(url);
-          if (isResetPasswordUrl(url)) {
-            setIsPasswordRecovery(true);
-            router.replace(RESET_PASSWORD_HREF);
-          }
-        } catch {
-          if (isResetPasswordUrl(url)) {
-            setIsPasswordRecovery(true);
-            router.replace(RESET_PASSWORD_HREF);
-          }
-        }
-        return;
-      }
-
-      if (isResetPasswordUrl(url)) {
-        setIsPasswordRecovery(true);
-        router.replace(RESET_PASSWORD_HREF);
-      }
+      if (isAuthCallbackUrl(url)) await createSessionFromUrl(url).catch(() => undefined);
+      if (isResetPasswordUrl(url)) openRecovery(setIsPasswordRecovery);
     }
 
     void Linking.getInitialURL().then(handleUrl);
@@ -82,6 +65,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
     <AuthContext.Provider
       value={{
         session,
+        userId: session?.user.id ?? '',
         isLoading,
         isPasswordRecovery,
         clearPasswordRecovery: () => setIsPasswordRecovery(false),
