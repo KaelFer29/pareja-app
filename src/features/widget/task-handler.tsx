@@ -1,8 +1,8 @@
 import type { WidgetTaskHandlerProps } from 'react-native-android-widget';
 
-import { completeTodoFromWidget } from './api';
+import { completeTodoFromWidget } from './todos-api';
 import { isWidgetName, widgetRenderers, type WidgetRenderer } from './render';
-import { TOGGLE_TODO_ACTION } from './todos-widget';
+import { TOGGLE_TODO_ACTION } from './todo-item';
 
 async function renderIfLoaded(
   render: WidgetRenderer,

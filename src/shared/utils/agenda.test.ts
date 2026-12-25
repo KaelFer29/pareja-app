@@ -1,4 +1,10 @@
-import { buildAgenda, groupByDay, type AgendaEvent, type AgendaSpecial } from './agenda';
+import {
+  buildAgenda,
+  firstDayOfEach,
+  groupByDay,
+  type AgendaEvent,
+  type AgendaSpecial,
+} from './agenda';
 
 const FROM = new Date(2026, 11, 24);
 const TO = new Date(2027, 1, 28);
@@ -85,5 +91,16 @@ test('groupByDay keeps the order inside each day', () => {
   expect(ids).toEqual([
     ['2026-12-24', ['b', 'a']],
     ['2026-12-25', ['b']],
+  ]);
+});
+
+test('firstDayOfEach names a plan of several days once', () => {
+  const trip = plan({ id: 'trip', ends_on: '2026-12-26' });
+  const dinner = plan({ id: 'dinner', starts_on: '2026-12-25' });
+  const items = firstDayOfEach(buildAgenda([trip, dinner], [special({})], FROM, TO));
+  expect(items.map(({ id, day }) => [id, day])).toEqual([
+    ['trip', '2026-12-24'],
+    ['dinner', '2026-12-25'],
+    ['special', '2026-12-31'],
   ]);
 });

@@ -16,17 +16,9 @@ export type WidgetCouple = {
   partnerName: string;
 };
 
-export type WidgetAgendaItem = {
-  key: string;
-  kind: AgendaItem['kind'];
-  id: string;
-  title: string;
+export type WidgetAgendaItem = AgendaItem & {
   date: Date;
   daysLeft: number;
-  startTime: string | null;
-  endTime: string | null;
-  years: number | null;
-  outingStreak: number | null;
 };
 
 export type WidgetPet = {

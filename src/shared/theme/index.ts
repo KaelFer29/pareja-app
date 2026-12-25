@@ -21,6 +21,10 @@ export const colors = {
   photoBackdrop: '#000000',
   tape: 'rgba(255, 255, 255, 0.55)',
   wideTape: 'rgba(255, 255, 255, 0.6)',
+  viewerBackdrop: 'rgba(30, 20, 16, 0.92)',
+  photoFadeStart: 'rgba(58, 42, 35, 0)',
+  photoFadeEnd: 'rgba(58, 42, 35, 0.72)',
+  photoMeta: 'rgba(255, 255, 255, 0.85)',
 } as const;
 
 export const fonts = {
