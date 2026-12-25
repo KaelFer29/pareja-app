@@ -13,9 +13,9 @@ function sourceFiles(folder) {
     .map((file) => join(folder, file));
 }
 
-function exportedNames(file, kinds = 'function|const|type') {
-  const declaration = new RegExp(`^export (?:async )?(?:${kinds}) (\\w+)`, 'gm');
-  return [...read(file).matchAll(declaration)].map(([, name]) => name);
+function exportedNames(file) {
+  const declarations = read(file).matchAll(/^export (?:async )?(?:function|const|type) (\w+)/gm);
+  return [...declarations].map(([, name]) => name);
 }
 
 module.exports = { exportedNames, read, sourceFiles };

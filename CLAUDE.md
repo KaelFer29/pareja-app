@@ -21,6 +21,7 @@ Expo y Supabase cambian en cada versión. No confiar en la memoria: antes de usa
 npm run check                # lint, typecheck y pruebas, antes de dar una tarea por terminada
 npm test -- tests/screens/notes   # pruebas de una sola zona
 npm run test:trmnl           # pruebas de la función trmnl-feed
+npm run shared               # lo que ya existe en src/shared, antes de escribir algo nuevo
 npm run format
 npx expo install <paquete>   # siempre así para agregar dependencias
 npm run web                  # revisar pantallas en el navegador
@@ -54,46 +55,14 @@ plugins/        config plugins locales
 
 ## Reutilizar antes de escribir
 
-Antes de crear un componente, un hook o una función, buscar con `rg` en `src/shared` y en la feature.
+Antes de crear un componente, un hook o una función, correr `npm run shared`, que lista desde el código lo que ya existe en `src/shared`, y buscar en la feature.
 
+- El índice es el código. Ningún documento lleva una lista de funciones compartidas, porque habría que editarla con cada una. Por eso el nombre del archivo y el de la función dicen para qué sirven.
 - Si existe y cubre casi todo, se le agrega una prop o un parámetro. Si está encerrado en otra feature, se mueve a `shared/` y ambas lo usan. Nunca se escribe una segunda versión.
 - La segunda vez que aparece el mismo bloque, se extrae. Cuenta como el mismo bloque aunque cambien los nombres, los textos o la tabla.
 - No se une lo que solo se parece. Si al unirlo hace falta una bandera para cada caso, son dos piezas.
 - `api.ts`, `hooks.ts`, `realtime.ts` y las rutas repiten su esqueleto a propósito: solo nombran la tabla, sus columnas y sus piezas. Si una de sus funciones crece con lógica propia, esa lógica se extrae.
-- Una pieza nueva en `shared/` se agrega a esta tabla.
-- `tests/quality` falla si una función de `shared/` no está en la tabla, si dos archivos comparten un bloque de unas 20 líneas aunque cambien los nombres, o si se exporta algo que nadie usa. Se arregla extrayendo o borrando, no subiendo el límite. No ve copias más cortas ni dentro de un mismo archivo: esas dependen de quien escribe.
-
-| Necesito | Ya existe |
-|---|---|
-| Pantalla con márgenes, título y teclado | `Screen`, `ScreenHeader`, `FormKeyboardAvoiding` |
-| Textos e íconos | `Text`, `Icon`, `BrandMark` |
-| Botones | `Button`, `IconButton`, `Fab` |
-| Tarjetas, filas y títulos de sección | `Card`, `ListRow`, `SectionHeader` |
-| Campos | `TextField`, `TextArea`, `DateField`, `TimeField`, `OwnerPicker`. Uno nuevo con selector del sistema usa `PickerField` |
-| Interruptores | `Toggle`, `ToggleRow` |
-| Formulario de crear, editar y eliminar | `EditForm` con `useItemForm`. Sin eliminar, `useSaveDraft` |
-| Opciones y filtros | `Chip` |
-| Mostrar una consulta: cargando, error con reintento y contenido | `QueryState`, y con "ya no existe" `ItemState` |
-| Aviso, vacío, cargando y error sueltos | `Notice`, `EmptyState`, `LoadingState`, `ErrorState` |
-| Decir que algo falló, en una alerta o en un aviso | `alertFailure`, `failureMessage` |
-| Confirmar un borrado y nombrar lo borrado | `confirmDelete`, `withArticle` |
-| Lista por páginas y tirar para refrescar | `usePagedItems`, `ShowMoreToggle`, `pullToRefresh` |
-| Cambiar de mes, progreso y pestañas | `MonthStepper`, `ProgressBar`, `ScrollableTabBar` |
-| Foto de perfil | `Avatar`, `ViewableAvatar`, `AvatarViewer` |
-| Elegir y comprimir imágenes | `requestImage`, `pickImage`, `compressImage` |
-| Subir, borrar y mostrar archivos | `uploadAndSave`, `removeFiles`, `useSignedUrl`, `createSignedUrl`, `createSignedUrls` |
-| Leer y calcular fechas | `parseDay`, `toDay`, `toChileDay`, `chileMonth`, `startOfToday`, `startOfMonth`, `addDays`, `addMonths`, `daysBetween`, `timeToDate`, `dateToTime` |
-| Mostrar fechas y horas | `formatDay`, `formatDayWithoutYear`, `formatWeekday`, `formatMonthYear`, `formatMonthShort`, `formatLongDate`, `formatTime`, `formatRelative`, `formatChileDateTime`, `formatChileDateTimeShort`, `formatChileWeekdayDay` |
-| Días que faltan o que se cuentan | `formatDays`, `formatDaysLeft`, `formatNearDay`, `nameNearDay` |
-| Fechas que se repiten y vencimientos | `getOccurrence`, `sortByUpcoming`, `describeSpecial`, `formatYears`, `describeDue` |
-| Agenda de planes y fechas | `buildAgenda`, `firstDayOfEach`, `groupByDay`, `withPetBirthday` |
-| Quién es quién en la pareja, su color y de quién es algo | `buildCouplePeople`, `ownerPerson`, `ownerSwatch`, `matchesOwnerFilter`, `resolvePersonColors`, `mixSwatches`, `mixHex`, `UNKNOWN_PERSON` |
-| Pedir algo a Supabase y lanzar su error | `unwrap` |
-| Consultar y cambiar elementos de la pareja con caché | `createItemKeys`, `useCoupleQuery`, `useItem`, `useSaveItem`, `useRemoveItem`, `useRefreshingMutation` |
-| Escuchar cambios de la pareja | `subscribeToCoupleTables`, `subscribeToChanges`, `useRealtimeRefresh` |
-| Mascota | `getPetStats`, `stageLabel`, `isChristmasSeason`, `petArt`, `petTodoArt` |
-| Tachar un pendiente | `setTodoDone` |
-| Mayúscula inicial, marca de editado, letra manuscrita e inclinación | `capitalize`, `withEditedMark`, `withGlyphRoom`, `tiltFor` |
+- `tests/quality` falla si dos archivos comparten un bloque de unas 20 líneas aunque cambien los nombres, o si se exporta algo que nadie usa. Se arregla extrayendo o borrando, no subiendo el límite. No ve copias más cortas ni dentro de un mismo archivo: esas dependen de quien escribe.
 
 ## Tamaño y responsabilidad
 
