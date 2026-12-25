@@ -1,4 +1,4 @@
-import { fonts } from './index';
+import { fonts } from './typography';
 
 export const widgetTypography = {
   name: { fontFamily: fonts.extrabold, fontSize: 18 },

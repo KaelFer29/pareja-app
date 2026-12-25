@@ -9,7 +9,7 @@ import {
 
 import type { Coordinates } from './types';
 
-export type CurrentLocation = { status: 'ok'; coordinates: Coordinates } | { status: 'denied' };
+type CurrentLocation = { status: 'ok'; coordinates: Coordinates } | { status: 'denied' };
 
 export async function getCurrentLocation(): Promise<CurrentLocation> {
   const permission = await requestForegroundPermissionsAsync();

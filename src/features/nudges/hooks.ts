@@ -1,6 +1,6 @@
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 
-import { getLastReceivedNudge, sendNudge } from './api';
+import { getLastReceivedNudge } from './api';
 
 export const nudgeKeys = {
   all: ['nudges'] as const,
@@ -13,8 +13,4 @@ export function useLastReceivedNudge(coupleId: string, userId: string) {
     queryKey: nudgeKeys.lastReceived(coupleId, userId),
     queryFn: () => getLastReceivedNudge(coupleId, userId),
   });
-}
-
-export function useSendNudge() {
-  return useMutation({ mutationFn: sendNudge });
 }

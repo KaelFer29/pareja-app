@@ -7,7 +7,13 @@ import NewNoteScreen from '@/app/(app)/notes/new';
 
 import { lastAlertText, pressAlertButton } from '../support/alerts';
 import { noteRow } from '../support/database';
-import { arrangeDatabase, failNext, realtime, recordedCalls } from '../support/fake-supabase';
+import {
+  arrangeDatabase,
+  failNext,
+  holdNext,
+  realtime,
+  recordedCalls,
+} from '../support/fake-supabase';
 import { press, pullToRefresh, replaceText, typeInto } from '../support/interactions';
 import { renderScreen, settle } from '../support/render-screen';
 
@@ -249,6 +255,60 @@ describe('replies', () => {
     await pressAlertButton('Eliminar');
     await settle();
     expect(lastAlertText()).toMatchSnapshot();
+  });
+});
+
+test('tells that the order could not be saved even if the board is gone', async () => {
+  const release = holdNext('rpc.reorder_notes');
+  failNext('rpc.reorder_notes');
+  arrangeDatabase(({ notes }) => {
+    notes.push(noteRow({ id: 'note-third', title: 'Tercera', pinned: false, position: 3 }));
+  });
+  const view = await renderScreen(NotesScreen);
+  await dropInOrder(['note-third', 'note-groceries', 'note-love']);
+  expect(recordedCalls('rpc.reorder_notes')).toHaveLength(1);
+  failNext('notes.select');
+  await pullToRefresh();
+  expect(view.getByText('No se pudieron cargar las notas')).toBeOnTheScreen();
+  release();
+  await settle();
+  expect(lastAlertText()).toMatch(/No se pudo guardar el orden/);
+});
+
+describe('replies on a slow connection', () => {
+  test('the field is free as soon as the reply is saved', async () => {
+    const view = await renderScreen(NoteScreen, { id: 'note-groceries' });
+    await typeInto(REPLY, 'Ya voy');
+    holdNext('note_replies.select');
+    await press('Responder');
+    expect(recordedCalls('note_replies.insert')).toHaveLength(1);
+    expect(view.getByPlaceholderText(REPLY).props.value).toBe('');
+    expect(view.getByText('Responder')).toBeOnTheScreen();
+  });
+
+  test('tells that an edition failed even if its editor was closed', async () => {
+    const release = holdNext('note_replies.update');
+    failNext('note_replies.update');
+    const view = await renderScreen(NoteScreen, { id: 'note-groceries' });
+    await press('Editar respuesta');
+    fireEvent.press(view.getAllByText('Guardar')[1]);
+    await press('Cancelar edición');
+    expect(lastAlertText()).toBeNull();
+    release();
+    await settle();
+    expect(lastAlertText()).toMatch(/No se pudo guardar la respuesta/);
+  });
+
+  test('tells that a removal failed even while editing the reply', async () => {
+    const release = holdNext('note_replies.delete');
+    failNext('note_replies.delete');
+    await renderScreen(NoteScreen, { id: 'note-groceries' });
+    await press('Eliminar respuesta');
+    await pressAlertButton('Eliminar');
+    await press('Editar respuesta');
+    release();
+    await settle();
+    expect(lastAlertText()).toMatch(/No se pudo eliminar la respuesta/);
   });
 });
 

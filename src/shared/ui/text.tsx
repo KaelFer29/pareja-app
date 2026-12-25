@@ -2,7 +2,7 @@ import { Text as NativeText, StyleSheet, type TextProps as NativeTextProps } fro
 
 import { colors, typography } from '@/shared/theme';
 
-export type TextTone = 'default' | 'muted' | 'danger' | 'primary' | 'accent' | 'inverse';
+type TextTone = 'default' | 'muted' | 'danger' | 'primary' | 'accent' | 'inverse';
 
 type TextProps = NativeTextProps & {
   variant?: keyof typeof typography;

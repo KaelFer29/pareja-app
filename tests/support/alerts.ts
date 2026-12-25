@@ -3,7 +3,7 @@ import { Alert, type AlertButton } from 'react-native';
 
 type ShownAlert = { title: string; message?: string; buttons: AlertButton[] };
 
-export function shownAlerts(): ShownAlert[] {
+function shownAlerts(): ShownAlert[] {
   return jest
     .mocked(Alert.alert)
     .mock.calls.map(([title, message, buttons]) => ({ title, message, buttons: buttons ?? [] }));

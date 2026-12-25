@@ -35,7 +35,7 @@ npx expo-doctor              # si se tocó algo nativo o de Expo
 
 ```
 src/
-  app/          solo rutas. Cada pantalla compone componentes y hooks de una feature
+  app/          solo rutas. Cada pantalla compone componentes y hooks de una o más features
   features/     una carpeta por funcionalidad
   shared/       ui/, theme/, lib/, hooks/, utils/
 supabase/       migrations/ y functions/
@@ -45,9 +45,9 @@ plugins/        config plugins locales
 
 - Una feature puede importar de `shared/`. Nunca importa de otra feature. Si dos features necesitan lo mismo, va a `shared/`. `shared/` no importa de `features/` ni de `app/`.
 - Entre carpetas distintas, importar con el alias `@/`, que apunta a `src/`. Dentro de una misma feature se usan imports relativos (`./types`, `../hooks`).
-- Anatomía de una feature: `api.ts` (llamadas a Supabase), `hooks.ts` (`useQuery`, `useMutation` y el objeto `<feature>Keys`), `realtime.ts`, `errors.ts`, `types.ts` y `components/`.
+- Anatomía de una feature: `api.ts` (llamadas a Supabase, o un `<tema>-api.ts` por tema si son varios), `hooks.ts` (`useQuery`, `useMutation` y el objeto `<feature>Keys`), `realtime.ts`, `errors.ts`, `types.ts` y `components/`. El estado con efectos va en `use-<acción>.ts` y cada cálculo puro en su módulo, junto a su prueba.
 - Flujo de datos: la pantalla usa un hook, el hook llama a `api.ts` con TanStack Query, `realtime.ts` escucha la tabla y actualiza la caché, y las mutaciones invalidan sus claves al terminar.
-- Solo `api.ts` y `src/shared/lib/` llaman a Supabase. Los tipos salen de `src/shared/lib/database.types.ts`, que se genera con `npm run db:types` y nunca se edita a mano.
+- Solo `api.ts`, los `*-api.ts` y `src/shared/lib/` llaman a Supabase. Los tipos salen de `src/shared/lib/database.types.ts`, que se genera con `npm run db:types` y nunca se edita a mano.
 - Al confirmarse una suscripción de Realtime se vuelven a consultar los datos, para no perder cambios ocurridos durante la reconexión.
 - Un día sin hora se lee con `parseDay`, para no correrse un día. Las fechas y horas se muestran en `America/Santiago`.
 - La app usa solo la publishable key. La secret key y la service_role nunca salen de las Edge Functions.
@@ -59,7 +59,9 @@ Antes de crear un componente, un hook o una función, buscar con `rg` en `src/sh
 - Si existe y cubre casi todo, se le agrega una prop o un parámetro. Si está encerrado en otra feature, se mueve a `shared/` y ambas lo usan. Nunca se escribe una segunda versión.
 - La segunda vez que aparece el mismo bloque, se extrae. Cuenta como el mismo bloque aunque cambien los nombres, los textos o la tabla.
 - No se une lo que solo se parece. Si al unirlo hace falta una bandera para cada caso, son dos piezas.
-- Una pieza nueva en `shared/` se agrega a esta tabla. `tests/quality` falla si falta.
+- `api.ts`, `hooks.ts`, `realtime.ts` y las rutas repiten su esqueleto a propósito: solo nombran la tabla, sus columnas y sus piezas. Si una de sus funciones crece con lógica propia, esa lógica se extrae.
+- Una pieza nueva en `shared/` se agrega a esta tabla.
+- `tests/quality` falla si una función de `shared/` no está en la tabla, si dos archivos comparten un bloque de unas 20 líneas aunque cambien los nombres, o si se exporta algo que nadie usa. Se arregla extrayendo o borrando, no subiendo el límite. No ve copias más cortas ni dentro de un mismo archivo: esas dependen de quien escribe.
 
 | Necesito | Ya existe |
 |---|---|
@@ -69,7 +71,7 @@ Antes de crear un componente, un hook o una función, buscar con `rg` en `src/sh
 | Tarjetas, filas y títulos de sección | `Card`, `ListRow`, `SectionHeader` |
 | Campos | `TextField`, `TextArea`, `DateField`, `TimeField`, `OwnerPicker`. Uno nuevo con selector del sistema usa `PickerField` |
 | Interruptores | `Toggle`, `ToggleRow` |
-| Formulario de crear, editar y eliminar | `EditForm`, `useSaveDraft` |
+| Formulario de crear, editar y eliminar | `EditForm` con `useItemForm`. Sin eliminar, `useSaveDraft` |
 | Opciones y filtros | `Chip` |
 | Mostrar una consulta: cargando, error con reintento y contenido | `QueryState`, y con "ya no existe" `ItemState` |
 | Aviso, vacío, cargando y error sueltos | `Notice`, `EmptyState`, `LoadingState`, `ErrorState` |
@@ -77,16 +79,19 @@ Antes de crear un componente, un hook o una función, buscar con `rg` en `src/sh
 | Confirmar un borrado y nombrar lo borrado | `confirmDelete`, `withArticle` |
 | Lista por páginas y tirar para refrescar | `usePagedItems`, `ShowMoreToggle`, `pullToRefresh` |
 | Cambiar de mes, progreso y pestañas | `MonthStepper`, `ProgressBar`, `ScrollableTabBar` |
-| Foto de perfil | `Avatar`, `ViewableAvatar` |
-| Elegir, comprimir, subir y mostrar imágenes | `requestImage`, `compressImage`, `uploadAndSave`, `useSignedUrl` |
-| Fechas y horas | `parseDay`, `toDay`, `formatDay` y el resto de `utils/date` |
+| Foto de perfil | `Avatar`, `ViewableAvatar`, `AvatarViewer` |
+| Elegir y comprimir imágenes | `requestImage`, `pickImage`, `compressImage` |
+| Subir, borrar y mostrar archivos | `uploadAndSave`, `removeFiles`, `useSignedUrl`, `createSignedUrl`, `createSignedUrls` |
+| Leer y calcular fechas | `parseDay`, `toDay`, `toChileDay`, `chileMonth`, `startOfToday`, `startOfMonth`, `addDays`, `addMonths`, `daysBetween`, `timeToDate`, `dateToTime` |
+| Mostrar fechas y horas | `formatDay`, `formatDayWithoutYear`, `formatWeekday`, `formatMonthYear`, `formatMonthShort`, `formatLongDate`, `formatTime`, `formatRelative`, `formatChileDateTime`, `formatChileDateTimeShort`, `formatChileWeekdayDay` |
 | Días que faltan o que se cuentan | `formatDays`, `formatDaysLeft`, `formatNearDay`, `nameNearDay` |
-| Fechas que se repiten, agenda y vencimientos | `getOccurrence`, `buildAgenda`, `withPetBirthday`, `describeDue` |
-| Quién es quién en la pareja y su color | `buildCouplePeople`, `ownerPerson`, `UNKNOWN_PERSON`, `resolvePersonColors`, `mixSwatches` |
+| Fechas que se repiten y vencimientos | `getOccurrence`, `sortByUpcoming`, `describeSpecial`, `formatYears`, `describeDue` |
+| Agenda de planes y fechas | `buildAgenda`, `firstDayOfEach`, `groupByDay`, `withPetBirthday` |
+| Quién es quién en la pareja, su color y de quién es algo | `buildCouplePeople`, `ownerPerson`, `ownerSwatch`, `matchesOwnerFilter`, `resolvePersonColors`, `mixSwatches`, `mixHex`, `UNKNOWN_PERSON` |
 | Pedir algo a Supabase y lanzar su error | `unwrap` |
 | Consultar y cambiar elementos de la pareja con caché | `createItemKeys`, `useCoupleQuery`, `useItem`, `useSaveItem`, `useRemoveItem`, `useRefreshingMutation` |
 | Escuchar cambios de la pareja | `subscribeToCoupleTables`, `subscribeToChanges`, `useRealtimeRefresh` |
-| Mascota | `getPetStats`, `petArt` |
+| Mascota | `getPetStats`, `stageLabel`, `isChristmasSeason`, `petArt`, `petTodoArt` |
 | Tachar un pendiente | `setTodoDone` |
 | Mayúscula inicial, marca de editado, letra manuscrita e inclinación | `capitalize`, `withEditedMark`, `withGlyphRoom`, `tiltFor` |
 
@@ -103,8 +108,8 @@ Antes de crear un componente, un hook o una función, buscar con `rg` en `src/sh
 | Complejidad | 10 | 15 |
 | Anidación | 3 | 4 |
 
-- La meta es el objetivo y el tope es el límite. ESLint aplica los topes, los colores fuera del theme y los imports prohibidos.
-- `eslint-suppressions.json` guarda los excesos antiguos y solo puede achicarse, con `npm run lint:baseline`. No se agregan excepciones para código nuevo ni se usa `eslint-disable`.
+- La meta es el objetivo y el tope es el límite. ESLint aplica los topes, los imports prohibidos y que los colores, la letra, los espacios y los radios salgan del theme.
+- No hay excepciones: no se usa `eslint-disable` ni un archivo de excesos. Si algo no cabe en su tope, se parte por responsabilidad.
 - Si el archivo ya supera su meta, la lógica nueva con responsabilidad propia va a un módulo nuevo.
 - Un archivo tiene una responsabilidad y su nombre la dice. Si hace falta una "y" para describirlo, se parte. Sin nombres genéricos (`utils.ts`, `helpers.ts`, `common.ts`).
 - La cohesión va antes que las líneas. No se parte un módulo solo para cumplir un número.
@@ -125,13 +130,13 @@ Antes de crear un componente, un hook o una función, buscar con `rg` en `src/sh
 
 ## Estilo de código
 
-- Sin comentarios. Si algo necesita explicación, mejorar los nombres o extraer una función.
+- Sin comentarios, tampoco una frase inicial por módulo. En este proyecto esta regla manda sobre las globales. Si algo necesita explicación, mejorar los nombres o extraer una función.
 - Nombres de código y archivos en inglés. Textos visibles en español.
 - Prettier: punto y coma, comillas simples, 2 espacios, ancho 100.
 - TypeScript estricto. Prohibido `any`, usar `unknown` y acotar.
 - Archivos en kebab-case. Componentes en PascalCase y como `function`, no como flecha. Hooks con prefijo `use`.
 - Exportaciones nombradas. La única excepción son las rutas de `src/app/` (`export default`). Solo se exporta lo que otro archivo usa.
-- `StyleSheet.create` al final del archivo. Colores, espaciados, radios y tipografía siempre desde `@/shared/theme`, nunca valores escritos a mano.
+- `StyleSheet.create` al final del archivo, salvo en los widgets de Android, que solo aceptan estilos en línea. Colores, espaciados, radios y tipografía siempre desde `@/shared/theme`, nunca valores escritos a mano.
 
 ## Redacción
 

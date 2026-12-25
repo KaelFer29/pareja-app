@@ -1,6 +1,6 @@
 import type { Row } from './database';
 
-export type ChangeFilter = { event: string; schema: string; table: string; filter?: string };
+type ChangeFilter = { event: string; schema: string; table: string; filter?: string };
 
 type Listener = { filter: ChangeFilter; notify: (payload: { new: Row }) => void };
 

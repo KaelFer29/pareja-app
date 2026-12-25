@@ -7,7 +7,12 @@ import { alertFailure } from '@/shared/ui/alert-failure';
 import { Button } from '@/shared/ui/button';
 import { Text } from '@/shared/ui/text';
 
-import { useCreateNoteReply, useNoteReplies } from '../hooks';
+import {
+  useCreateNoteReply,
+  useDeleteNoteReply,
+  useNoteReplies,
+  useUpdateNoteReply,
+} from '../hooks';
 import { ReplyCard } from './reply-card';
 import { ReplyEditor } from './reply-editor';
 import { ReplyField } from './reply-field';
@@ -21,20 +26,39 @@ type NoteRepliesProps = {
 
 export function NoteReplies({ coupleId, noteId, userId, partnerName }: NoteRepliesProps) {
   const replies = useNoteReplies(noteId);
+  const updateReply = useUpdateNoteReply();
+  const deleteReply = useDeleteNoteReply(noteId);
   const [editingId, setEditingId] = useState<string | null>(null);
+
+  function save(id: string, content: string) {
+    updateReply.mutate(
+      { id, content },
+      {
+        onSuccess: () => setEditingId((openId) => (openId === id ? null : openId)),
+        onError: () => alertFailure('No se pudo guardar la respuesta'),
+      },
+    );
+  }
 
   return (
     <View style={styles.container}>
       <Text variant="heading">Respuestas</Text>
       {replies.data?.map((reply) =>
         reply.id === editingId ? (
-          <ReplyEditor key={reply.id} reply={reply} onClose={() => setEditingId(null)} />
+          <ReplyEditor
+            key={reply.id}
+            reply={reply}
+            isSaving={updateReply.isPending}
+            onSave={(content) => save(reply.id, content)}
+            onClose={() => setEditingId(null)}
+          />
         ) : (
           <ReplyCard
             key={reply.id}
             reply={reply}
             authorName={reply.author_id === userId ? 'Tú' : partnerName}
             onEdit={() => setEditingId(reply.id)}
+            onRemove={(callbacks) => deleteReply.mutate(reply.id, callbacks)}
           />
         ),
       )}

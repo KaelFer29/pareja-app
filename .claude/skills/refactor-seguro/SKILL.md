@@ -15,8 +15,7 @@ La regla es una sola: las capturas y las llamadas a Supabase quedan idénticas.
 4. **Comparar las copias antes de unirlas.** Anotar en qué difieren: textos, tamaños, orden de llamadas, claves de caché. Cada diferencia pasa a ser una prop o es motivo para no unirlas.
 5. **Mover sin mejorar.** Nada de arreglar de paso. Un error que aparezca se anota y se corrige en otro commit, con su prueba.
 6. **Comprobar.** `npm run check` con cero capturas cambiadas. Si una cambia, se corrige el código, no la captura.
-7. **Achicar la línea base.** `npm run lint:baseline` si desapareció un exceso antiguo.
-8. **Releer el diff.** Buscar estilos sin uso, imports huérfanos, exportaciones que nadie importa y piezas que quedaron con un solo uso sin motivo.
+7. **Releer el diff.** Buscar estilos sin uso, props que nadie pasa y piezas que quedaron con un solo uso sin motivo.
 
 ## Señales de que la pieza está mal cortada
 
@@ -27,4 +26,4 @@ La regla es una sola: las capturas y las llamadas a Supabase quedan idénticas.
 
 ## Lo que las capturas no ven
 
-Animaciones, gestos, el mapa real, el teclado y cómo Android dibuja los widgets. Si el cambio toca algo de eso, se revisa en el emulador (skill `emulador-android`).
+Gestos, el mapa real, el teclado y cómo Android dibuja los widgets. Las animaciones se fijan con `recordMotion`. Si el cambio toca algo de eso, se revisa en el emulador (skill `emulador-android`).

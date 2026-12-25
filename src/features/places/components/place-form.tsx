@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 
-import { useSaveDraft } from '@/shared/hooks/use-save-draft';
+import { useItemForm } from '@/shared/hooks/use-item-form';
 import { spacing } from '@/shared/theme';
 import { Card } from '@/shared/ui/card';
 import { DateField } from '@/shared/ui/date-field';
@@ -30,23 +30,20 @@ export function PlaceForm({ coupleId, place, initialCoordinates, initialName }: 
     initialCoordinates,
     initialName,
   });
-  const deletePlace = useDeletePlace();
-  const { save, isSaving, saveFailed } = useSaveDraft({
+  const { save, form } = useItemForm({
     coupleId,
     id: place?.id,
     create: useCreatePlace(),
     update: useUpdatePlace(),
+    remove: useDeletePlace(),
   });
 
   return (
     <EditForm
+      {...form}
       item={{ article: 'el', noun: 'lugar' }}
       canSave={name.trim() !== '' && coordinates !== null}
-      isSaving={isSaving}
-      saveFailed={saveFailed}
       onSave={() => coordinates && save({ name, note, visitedOn, ...coordinates })}
-      onRemove={place && ((callbacks) => deletePlace.mutate(place.id, callbacks))}
-      isRemoving={deletePlace.isPending}
     >
       <LocationCard
         name={name}

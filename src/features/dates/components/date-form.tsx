@@ -2,7 +2,7 @@ import { Repeat } from 'lucide-react-native';
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 
-import { useSaveDraft } from '@/shared/hooks/use-save-draft';
+import { useItemForm } from '@/shared/hooks/use-item-form';
 import { spacing } from '@/shared/theme';
 import { Card } from '@/shared/ui/card';
 import { DateField } from '@/shared/ui/date-field';
@@ -22,23 +22,20 @@ export function DateForm({ coupleId, item }: DateFormProps) {
   const [title, setTitle] = useState(item?.title ?? '');
   const [date, setDate] = useState<string | null>(item?.date ?? null);
   const [repeatsYearly, setRepeatsYearly] = useState(item?.repeats_yearly ?? true);
-  const deleteDate = useDeleteImportantDate();
-  const { save, isSaving, saveFailed } = useSaveDraft({
+  const { save, form } = useItemForm({
     coupleId,
     id: item?.id,
     create: useCreateImportantDate(),
     update: useUpdateImportantDate(),
+    remove: useDeleteImportantDate(),
   });
 
   return (
     <EditForm
+      {...form}
       item={{ article: 'la', noun: 'fecha' }}
       canSave={title.trim() !== '' && date !== null}
-      isSaving={isSaving}
-      saveFailed={saveFailed}
       onSave={() => date && save({ title, date, repeatsYearly })}
-      onRemove={item && ((callbacks) => deleteDate.mutate(item.id, callbacks))}
-      isRemoving={deleteDate.isPending}
     >
       <Card style={styles.card}>
         <TextField

@@ -1,12 +1,11 @@
 import { Pencil, Trash2 } from 'lucide-react-native';
 
-import { confirmDelete } from '@/shared/ui/confirm-delete';
+import { confirmDelete, type RemovalCallbacks } from '@/shared/ui/confirm-delete';
 import { IconButton } from '@/shared/ui/icon-button';
 import { Text } from '@/shared/ui/text';
 import { formatChileDateTime } from '@/shared/utils/date';
 import { withEditedMark } from '@/shared/utils/edited-mark';
 
-import { useDeleteNoteReply } from '../hooks';
 import type { NoteReply } from '../types';
 import { ReplyBox } from './reply-box';
 
@@ -16,16 +15,15 @@ type ReplyCardProps = {
   reply: NoteReply;
   authorName: string;
   onEdit: () => void;
+  onRemove: (callbacks: RemovalCallbacks) => void;
 };
 
-export function ReplyCard({ reply, authorName, onEdit }: ReplyCardProps) {
-  const deleteReply = useDeleteNoteReply(reply.note_id);
-
+export function ReplyCard({ reply, authorName, onEdit, onRemove }: ReplyCardProps) {
   function askToDelete() {
     confirmDelete({
       item: { article: 'la', noun: 'respuesta' },
       message: 'La respuesta se eliminará para los dos.',
-      remove: (callbacks) => deleteReply.mutate(reply.id, callbacks),
+      remove: onRemove,
     });
   }
 

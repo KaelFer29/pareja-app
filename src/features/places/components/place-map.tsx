@@ -11,7 +11,7 @@ import { getKnownLocation } from '../location';
 import { MAP_STYLE, mapLibre } from '../native';
 import type { Coordinates } from '../types';
 
-export type MapPoint = Coordinates & {
+type MapPoint = Coordinates & {
   id: string;
   name: string;
 };
@@ -152,7 +152,7 @@ const styles = StyleSheet.create({
   pinTip: {
     width: 0,
     height: 0,
-    marginTop: -2,
+    marginTop: -spacing.xxs,
     borderLeftWidth: 6,
     borderRightWidth: 6,
     borderTopWidth: 8,

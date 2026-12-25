@@ -1,8 +1,7 @@
 import { HardDrive } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
-import { useQuery } from '@tanstack/react-query';
 
-import { colors, spacing } from '@/shared/theme';
+import { colors, radius, spacing } from '@/shared/theme';
 import { Card } from '@/shared/ui/card';
 import { Icon } from '@/shared/ui/icon';
 import { Notice } from '@/shared/ui/notice';
@@ -10,22 +9,12 @@ import { ProgressBar } from '@/shared/ui/progress-bar';
 import { SectionHeader } from '@/shared/ui/section-header';
 import { Text } from '@/shared/ui/text';
 
-import {
-  STORAGE_LIMIT_BYTES,
-  STORAGE_WARN_RATIO,
-  formatStorageBytes,
-  getStorageUsage,
-} from '../storage-api';
+import { useStorageUsage } from '../hooks';
+import { describeStorage } from '../storage-size';
 
 export function StorageUsageCard() {
-  const usage = useQuery({
-    queryKey: ['storage', 'usage'],
-    queryFn: getStorageUsage,
-  });
-
-  const used = usage.data ?? 0;
-  const ratio = used / STORAGE_LIMIT_BYTES;
-  const warn = ratio >= STORAGE_WARN_RATIO;
+  const usage = useStorageUsage();
+  const { ratio, isNearLimit, text } = describeStorage(usage.data ?? 0);
 
   return (
     <View style={styles.section}>
@@ -38,18 +27,20 @@ export function StorageUsageCard() {
           <View style={styles.texts}>
             <Text variant="bodyStrong">Fotos y avatares</Text>
             <Text variant="caption" tone="muted">
-              {usage.isPending
-                ? 'Calculando uso'
-                : usage.isError
-                  ? 'No se pudo calcular el uso'
-                  : `${formatStorageBytes(used)} de ${formatStorageBytes(STORAGE_LIMIT_BYTES)}`}
+              {usage.isPending && 'Calculando uso'}
+              {usage.isError && 'No se pudo calcular el uso'}
+              {usage.isSuccess && text}
             </Text>
           </View>
         </View>
         {!usage.isError && (
-          <ProgressBar value={ratio} color={warn ? colors.danger : colors.primary} height={8} />
+          <ProgressBar
+            value={ratio}
+            color={isNearLimit ? colors.danger : colors.primary}
+            height={8}
+          />
         )}
-        {warn && !usage.isError && (
+        {isNearLimit && !usage.isError && (
           <Notice message="Se están acercando al límite gratis de 1 GB. Borren fotos que ya no necesiten." />
         )}
       </Card>
@@ -72,7 +63,7 @@ const styles = StyleSheet.create({
   iconBox: {
     width: 40,
     height: 40,
-    borderRadius: 12,
+    borderRadius: radius.tile,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.surfaceMuted,

@@ -5,7 +5,7 @@ export ANDROID_SDK_ROOT="$ANDROID_HOME"
 export WIN_ANDROID_SDK="${WIN_ANDROID_SDK:-/mnt/c/Users/kdfh/AppData/Local/Android/Sdk}"
 export WIN_ADB="$WIN_ANDROID_SDK/platform-tools/adb.exe"
 export AVD_NAME="${AVD_NAME:-Pixel_7_API_35}"
-export PATH="$HOME/.nvm/versions/node/v20.20.2/bin:$JAVA_HOME/bin:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+export PATH="$JAVA_HOME/bin:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
 
 if ! grep -qs 'adb.exe' "$ANDROID_HOME/platform-tools/adb"; then
   echo "El adb de $ANDROID_HOME/platform-tools ya no apunta a adb.exe de Windows." >&2

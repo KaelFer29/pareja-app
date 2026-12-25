@@ -61,11 +61,15 @@ export function useRemoveItem(remove: (id: string) => Promise<unknown>, keys: It
 export function useRefreshingMutation<Input, Result>(
   save: (input: Input) => Promise<Result>,
   staleKey: (result: Result) => QueryKey,
+  { busyUntilRefreshed = false } = {},
 ) {
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: save,
-    onSuccess: (result) => queryClient.invalidateQueries({ queryKey: staleKey(result) }),
+    onSuccess: (result) => {
+      const refreshed = queryClient.invalidateQueries({ queryKey: staleKey(result) });
+      return busyUntilRefreshed ? refreshed : undefined;
+    },
   });
 }

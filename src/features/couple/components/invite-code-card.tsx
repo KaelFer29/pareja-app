@@ -1,7 +1,7 @@
 import { Share2 } from 'lucide-react-native';
 import { ActivityIndicator, Share, StyleSheet, View } from 'react-native';
 
-import { colors, fonts, radius, spacing } from '@/shared/theme';
+import { colors, radius, spacing } from '@/shared/theme';
 import { BrandMark } from '@/shared/ui/brand-mark';
 import { Button } from '@/shared/ui/button';
 import { Card } from '@/shared/ui/card';
@@ -29,7 +29,7 @@ export function InviteCodeCard({ code }: InviteCodeCardProps) {
         <View style={styles.codeRow}>
           {code.split('').map((char, index) => (
             <View key={index} style={styles.codeCell}>
-              <Text style={styles.codeChar} selectable>
+              <Text variant="code" tone="accent" selectable>
                 {char}
               </Text>
             </View>
@@ -66,12 +66,6 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primarySoft,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  codeChar: {
-    fontFamily: fonts.extrabold,
-    fontSize: 24,
-    lineHeight: 30,
-    color: colors.accent,
   },
   waiting: {
     flexDirection: 'row',

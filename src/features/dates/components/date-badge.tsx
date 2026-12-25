@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 
-import { colors, fonts, radius } from '@/shared/theme';
+import { colors, radius } from '@/shared/theme';
 import { Text } from '@/shared/ui/text';
 import { formatMonthShort } from '@/shared/utils/date';
 
@@ -17,8 +17,12 @@ export function DateBadge({ date, highlighted = false, muted = false }: DateBadg
 
   return (
     <View style={[styles.badge, { backgroundColor: background }]}>
-      <Text style={[styles.month, { color: monthColor }]}>{formatMonthShort(date)}</Text>
-      <Text style={[styles.day, { color: dayColor }]}>{date.getDate()}</Text>
+      <Text variant="dateMonth" style={{ color: monthColor }}>
+        {formatMonthShort(date)}
+      </Text>
+      <Text variant="dateDay" style={{ color: dayColor }}>
+        {date.getDate()}
+      </Text>
     </View>
   );
 }
@@ -30,16 +34,5 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  month: {
-    fontFamily: fonts.bold,
-    fontSize: 11,
-    lineHeight: 14,
-    letterSpacing: 0.6,
-  },
-  day: {
-    fontFamily: fonts.extrabold,
-    fontSize: 22,
-    lineHeight: 26,
   },
 });

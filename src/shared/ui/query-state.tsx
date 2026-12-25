@@ -35,9 +35,12 @@ type ItemStateProps<Item> = {
   children: (item: Item) => ReactNode;
 };
 
-export function ItemState<Item>({ missing, children, ...state }: ItemStateProps<Item>) {
+export function ItemState<Item>({ query, missing, children, ...state }: ItemStateProps<Item>) {
+  const { data, isError, refetch } = query;
+  const neverLoaded = data === undefined;
+
   return (
-    <QueryState {...state}>
+    <QueryState {...state} query={{ data, refetch, isError: isError && neverLoaded }}>
       {(item) => (item === null ? <EmptyState {...missing} /> : children(item))}
     </QueryState>
   );

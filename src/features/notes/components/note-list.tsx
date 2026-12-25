@@ -24,6 +24,11 @@ type NoteListProps = {
 
 export function NoteList({ coupleId, authorName }: NoteListProps) {
   const notes = useNotes(coupleId);
+  const reorder = useReorderNotes(coupleId);
+
+  function saveOrder(ids: string[]) {
+    reorder.mutate(ids, { onError: () => alertFailure('No se pudo guardar el orden') });
+  }
 
   return (
     <QueryState query={notes} errorTitle="No se pudieron cargar las notas">
@@ -36,9 +41,9 @@ export function NoteList({ coupleId, authorName }: NoteListProps) {
           />
         ) : (
           <NoteBoard
-            coupleId={coupleId}
             notes={items}
             authorName={authorName}
+            onReorder={saveOrder}
             refreshing={notes.isRefetching}
             onRefresh={() => notes.refetch()}
           />
@@ -52,20 +57,19 @@ function pinnedFirst(notes: Note[]) {
   return [...notes.filter((note) => note.pinned), ...notes.filter((note) => !note.pinned)];
 }
 
-type NoteBoardProps = NoteListProps & {
+type NoteBoardProps = Pick<NoteListProps, 'authorName'> & {
   notes: Note[];
+  onReorder: (ids: string[]) => void;
   refreshing: boolean;
   onRefresh: () => void;
 };
 
-function NoteBoard({ coupleId, notes, authorName, refreshing, onRefresh }: NoteBoardProps) {
-  const reorder = useReorderNotes(coupleId);
+function NoteBoard({ notes, authorName, onReorder, refreshing, onRefresh }: NoteBoardProps) {
   const scrollableRef = useAnimatedRef<Animated.ScrollView>();
 
-  function saveOrder(ordered: Note[]) {
+  function drop(ordered: Note[]) {
     const ids = pinnedFirst(ordered).map((note) => note.id);
-    if (ids.join() === notes.map((note) => note.id).join()) return;
-    reorder.mutate(ids, { onError: () => alertFailure('No se pudo guardar el orden') });
+    if (ids.join() !== notes.map((note) => note.id).join()) onReorder(ids);
   }
 
   return (
@@ -91,7 +95,7 @@ function NoteBoard({ coupleId, notes, authorName, refreshing, onRefresh }: NoteB
           onDragStart={() => Haptics.selectionAsync()}
           onDragEnd={({ data }) => {
             Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-            saveOrder(data);
+            drop(data);
           }}
         />
       </Animated.ScrollView>

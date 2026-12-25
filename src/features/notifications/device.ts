@@ -6,7 +6,7 @@ import { colors } from '@/shared/theme';
 
 import { notificationsModule } from './native';
 
-export const DEFAULT_CHANNEL_ID = 'default';
+const DEFAULT_CHANNEL_ID = 'default';
 
 export function configureForegroundNotifications() {
   notificationsModule?.setNotificationHandler({

@@ -6,7 +6,7 @@ type Save<Input> = {
   isError: boolean;
 };
 
-type SaveDraftOptions<Draft> = {
+export type SaveDraftOptions<Draft> = {
   coupleId: string;
   id: string | undefined;
   create: Save<Draft & { coupleId: string }>;

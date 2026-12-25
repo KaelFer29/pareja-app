@@ -18,8 +18,9 @@ paths:
 
 - `renderScreen(Screen, params)` dibuja una ruta con sesión, pareja y datos fijos. Es el 24 de diciembre de 2026 a las 18:30 en Santiago, en Android. Para otro momento, `jest.setSystemTime`.
 - `arrangeDatabase` cambia los datos antes de dibujar. `failNext('events.insert')` hace fallar la próxima llamada que empiece así. `recordedCalls` devuelve lo que se pidió a Supabase después de abrir la pantalla.
-- `press`, `typeInto`, `pickDate` y los demás de `interactions.ts` actúan por el nombre visible. `pressAlertButton` responde un `Alert`.
-- `view.outline()` captura la pantalla y `view.outline('Guardar')` solo ese elemento. Los estilos van aplanados, así que reordenar el código no cambia la captura.
+- `press`, `longPress`, `typeInto` y `replaceText` de `interactions.ts` actúan por el nombre o el texto visible. `toggleSwitch` va por posición y `pickDate` responde el selector abierto. `pressAlertButton` responde un `Alert`.
+- `holdNext('notes.update')` deja esperando la próxima llamada y devuelve la función que la suelta. Sirve para probar una conexión lenta.
+- `view.outline()` captura la pantalla y `view.outline('Eliminar foto')` solo el elemento con ese `accessibilityLabel`. Los estilos van aplanados, así que reordenar el código no cambia la captura.
 - `recordMotion` anota las animaciones que parten y deja cada valor en su punto extremo, para capturarlo con `outline`. Sin eso, una captura solo ve el reposo.
 - Un módulo nativo nuevo necesita su simulador en `tests/__mocks__/`, con el nombre del paquete.
 

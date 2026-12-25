@@ -4,7 +4,7 @@ import { addDays, parseDay, timeToDate } from '@/shared/utils/date';
 
 import type { CalendarEvent } from './types';
 
-export type DeviceCalendarResult = 'opened' | 'denied' | 'no-calendar';
+type DeviceCalendarResult = 'opened' | 'denied' | 'no-calendar';
 
 function eventDates(event: CalendarEvent) {
   const startDay = parseDay(event.starts_on);

@@ -17,6 +17,31 @@ const featuresAndRoutes = {
   message: 'shared/ no depende de features ni de rutas.',
 };
 
+const SPACE = 'Property[key.name=/^(border\\w*Radius|\\w*[gG]ap|margin\\w*|padding\\w*)$/]';
+const LETTER = 'Property[key.name=/^(fontSize|fontFamily|fontWeight|lineHeight|letterSpacing)$/]';
+const COLOR = 'Property[key.name=/^(color|\\w+Color)$/]';
+
+const handWrittenStyles = [
+  {
+    selector: `Literal[value=/^(#[0-9a-fA-F]{3,8}|rgba?\\()/], ${COLOR} > Literal[value!='transparent']`,
+    message: 'Los colores salen de @/shared/theme.',
+  },
+  {
+    selector: `${LETTER} > Literal`,
+    message: 'La letra sale de typography en @/shared/theme.',
+  },
+  {
+    selector: [
+      'Literal[value>0]',
+      'UnaryExpression > Literal',
+      'ConditionalExpression > Literal[value>0]',
+    ]
+      .map((value) => `${SPACE} > ${value}`)
+      .join(', '),
+    message: 'Los espacios y radios salen de spacing y radius en @/shared/theme.',
+  },
+];
+
 function otherFeatures(name) {
   return {
     regex: `^@/(features/(?!${name}/)|app/)`,
@@ -79,13 +104,7 @@ module.exports = defineConfig([
   {
     files: ['src/**/*.{ts,tsx}'],
     rules: {
-      'no-restricted-syntax': [
-        'error',
-        {
-          selector: 'Literal[value=/^(#[0-9a-fA-F]{3,8}|rgba?\\()/]',
-          message: 'Los colores salen de @/shared/theme.',
-        },
-      ],
+      'no-restricted-syntax': ['error', ...handWrittenStyles],
     },
   },
   forbidImports(['src/app/**/*.tsx'], [supabaseClient]),
