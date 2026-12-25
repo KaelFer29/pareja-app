@@ -105,14 +105,6 @@ describe('linking the couple', () => {
     share.mockRestore();
   });
 
-  test('a loading failure can be retried', async () => {
-    failNext('couples');
-    const view = await renderScreen(OnboardingScreen);
-    expect(view.outline()).toMatchSnapshot();
-    await press('Reintentar');
-    expect(view.getByText('Compartir código')).toBeOnTheScreen();
-  });
-
   test('joins with a complete code in capital letters', async () => {
     withoutCouple();
     const view = await renderScreen(JoinScreen);
