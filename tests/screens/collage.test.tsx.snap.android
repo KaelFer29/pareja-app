@@ -1,0 +1,104 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`a shared collage opens with all its photos in order 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"additive","left":"additive","right":"additive","top":"off"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingBottom":0}}
+      RCTScrollView {"contentContainerStyle":{"flexGrow":1,"paddingBottom":24},"keyboardShouldPersistTaps":"handled","showsVerticalScrollIndicator":false}
+        View
+          View {"style":{"alignItems":"center","justifyContent":"center","paddingHorizontal":20,"paddingTop":16}}
+            View {"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderRadius":4,"elevation":6,"padding":14,"paddingBottom":8,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.2,"shadowRadius":14}}
+              View {"style":{"gap":4,"height":640.3199999999999,"width":640.3199999999999}}
+                View {"style":{"flex":1,"flexDirection":"row","gap":4}}
+                  View {"accessibilityLabel":"Ver foto 1 de 3 en pantalla completa","accessibilityRole":"imagebutton","accessible":true,"style":{"flex":1}}
+                    ViewManagerAdapter_ExpoImage {"backgroundColor":-528149,"borderRadius":2,"containerViewRef":{"current":null},"contentFit":"cover","contentPosition":{"left":"50%","top":"50%"},"flex":1,"recyclingKey":"couple-1/photo-hill.jpg","sfEffect":null,"source":[{"cacheKey":"couple-1/photo-hill.jpg","uri":"https://example.supabase.co/couple-1/photo-hill.jpg"}],"style":{"borderRadius":2,"flex":1},"symbolSize":null,"symbolWeight":null,"transition":{"duration":150}}
+                View {"style":{"flex":1,"flexDirection":"row","gap":4}}
+                  View {"accessibilityLabel":"Ver foto 2 de 3 en pantalla completa","accessibilityRole":"imagebutton","accessible":true,"style":{"flex":1}}
+                    ViewManagerAdapter_ExpoImage {"backgroundColor":-528149,"borderRadius":2,"containerViewRef":{"current":null},"contentFit":"cover","contentPosition":{"left":"50%","top":"50%"},"flex":1,"recyclingKey":"couple-1/photo-hill-2.jpg","sfEffect":null,"source":[{"cacheKey":"couple-1/photo-hill-2.jpg","uri":"https://example.supabase.co/couple-1/photo-hill-2.jpg"}],"style":{"borderRadius":2,"flex":1},"symbolSize":null,"symbolWeight":null,"transition":{"duration":150}}
+                  View {"accessibilityLabel":"Ver foto 3 de 3 en pantalla completa","accessibilityRole":"imagebutton","accessible":true,"style":{"flex":1}}
+                    ViewManagerAdapter_ExpoImage {"backgroundColor":-528149,"borderRadius":2,"containerViewRef":{"current":null},"contentFit":"cover","contentPosition":{"left":"50%","top":"50%"},"flex":1,"recyclingKey":"couple-1/photo-hill-3.jpg","sfEffect":null,"source":[{"cacheKey":"couple-1/photo-hill-3.jpg","uri":"https://example.supabase.co/couple-1/photo-hill-3.jpg"}],"style":{"borderRadius":2,"flex":1},"symbolSize":null,"symbolWeight":null,"transition":{"duration":150}}
+              Text {"style":{"color":"#3A2A23","fontFamily":"Caveat_600SemiBold","fontSize":26,"lineHeight":34,"marginTop":8,"maxWidth":640.3199999999999,"paddingHorizontal":4,"textAlign":"center"}}
+                "Salida al cerro "
+          View {"style":{"gap":2,"paddingHorizontal":20,"paddingTop":16}}
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+              "Compartido por Beto"
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+              "20 de diciembre de 2026 a las 17:00"
+          View {"style":{"alignItems":"center","flexDirection":"row","gap":8,"justifyContent":"flex-start","paddingBottom":8,"paddingHorizontal":20,"paddingTop":8}}
+            View {"accessibilityLabel":"Editar descripción","accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"hitSlop":6,"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":42,"justifyContent":"center","width":42}}
+              Drawing lucide-pencil cf085d83
+            View {"accessibilityLabel":"Descargar fotos","accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"hitSlop":6,"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":42,"justifyContent":"center","width":42}}
+              Drawing lucide-download ac699682
+            View {"accessibilityLabel":"Eliminar collage","accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"hitSlop":6,"style":{"alignItems":"center","backgroundColor":"#FBEAE8","borderRadius":999,"height":42,"justifyContent":"center","width":42}}
+              Drawing lucide-trash lucide-trash-2 9745dfbb
+          View {"style":{"paddingHorizontal":20,"paddingTop":16}}
+            View {"style":{"gap":8}}
+              View {"style":{"backgroundColor":"#FFFFFF","borderColor":"#EFE4DD","borderRadius":999,"borderWidth":1,"flexDirection":"row","gap":4,"justifyContent":"space-between","padding":6}}
+                View {"accessibilityLabel":"Reaccionar ❤️","accessibilityRole":"button","accessibilityState":{"selected":false},"accessible":true,"hitSlop":4,"style":{"alignItems":"center","borderColor":"transparent","borderRadius":999,"borderWidth":2,"height":44,"justifyContent":"center","width":44}}
+                  Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":22,"lineHeight":28,"textAlign":"left"}}
+                    "❤️"
+                View {"accessibilityLabel":"Reaccionar 🥰","accessibilityRole":"button","accessibilityState":{"selected":false},"accessible":true,"hitSlop":4,"style":{"alignItems":"center","borderColor":"transparent","borderRadius":999,"borderWidth":2,"height":44,"justifyContent":"center","width":44}}
+                  Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":22,"lineHeight":28,"textAlign":"left"}}
+                    "🥰"
+                View {"accessibilityLabel":"Reaccionar 😂","accessibilityRole":"button","accessibilityState":{"selected":false},"accessible":true,"hitSlop":4,"style":{"alignItems":"center","borderColor":"transparent","borderRadius":999,"borderWidth":2,"height":44,"justifyContent":"center","width":44}}
+                  Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":22,"lineHeight":28,"textAlign":"left"}}
+                    "😂"
+                View {"accessibilityLabel":"Reaccionar 🥹","accessibilityRole":"button","accessibilityState":{"selected":false},"accessible":true,"hitSlop":4,"style":{"alignItems":"center","borderColor":"transparent","borderRadius":999,"borderWidth":2,"height":44,"justifyContent":"center","width":44}}
+                  Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":22,"lineHeight":28,"textAlign":"left"}}
+                    "🥹"
+                View {"accessibilityLabel":"Reaccionar 🔥","accessibilityRole":"button","accessibilityState":{"selected":false},"accessible":true,"hitSlop":4,"style":{"alignItems":"center","borderColor":"transparent","borderRadius":999,"borderWidth":2,"height":44,"justifyContent":"center","width":44}}
+                  Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":22,"lineHeight":28,"textAlign":"left"}}
+                    "🔥"
+                View {"accessibilityLabel":"Reaccionar 👏","accessibilityRole":"button","accessibilityState":{"selected":false},"accessible":true,"hitSlop":4,"style":{"alignItems":"center","borderColor":"transparent","borderRadius":999,"borderWidth":2,"height":44,"justifyContent":"center","width":44}}
+                  Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":22,"lineHeight":28,"textAlign":"left"}}
+                    "👏"
+              Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"center"}}
+                "Toca un emoji para reaccionar"
+"
+`;
+
+exports[`a shared collage takes the place of one photo in the album 1`] = `
+"
+View {"accessibilityLabel":"Salida al cerro","accessibilityRole":"imagebutton","accessible":true,"style":{"backgroundColor":"#FFFFFF","borderRadius":4,"elevation":3,"padding":8,"paddingBottom":8,"shadowColor":"#5C3D2E","shadowOffset":{"height":4,"width":0},"shadowOpacity":0.14,"shadowRadius":8,"transform":[{"rotate":"-0.8deg"}],"width":347}}
+  View {"style":{"gap":4,"height":331,"width":331}}
+    View {"style":{"flex":1,"flexDirection":"row","gap":4}}
+      View {"style":{"flex":1}}
+        ViewManagerAdapter_ExpoImage {"backgroundColor":-528149,"borderRadius":2,"containerViewRef":{"current":null},"contentFit":"cover","contentPosition":{"left":"50%","top":"50%"},"flex":1,"recyclingKey":"couple-1/photo-hill.jpg","sfEffect":null,"source":[{"cacheKey":"couple-1/photo-hill.jpg","uri":"https://example.supabase.co/couple-1/photo-hill.jpg"}],"style":{"borderRadius":2,"flex":1},"symbolSize":null,"symbolWeight":null,"transition":{"duration":150}}
+    View {"style":{"flex":1,"flexDirection":"row","gap":4}}
+      View {"style":{"flex":1}}
+        ViewManagerAdapter_ExpoImage {"backgroundColor":-528149,"borderRadius":2,"containerViewRef":{"current":null},"contentFit":"cover","contentPosition":{"left":"50%","top":"50%"},"flex":1,"recyclingKey":"couple-1/photo-hill-2.jpg","sfEffect":null,"source":[{"cacheKey":"couple-1/photo-hill-2.jpg","uri":"https://example.supabase.co/couple-1/photo-hill-2.jpg"}],"style":{"borderRadius":2,"flex":1},"symbolSize":null,"symbolWeight":null,"transition":{"duration":150}}
+      View {"style":{"flex":1}}
+        ViewManagerAdapter_ExpoImage {"backgroundColor":-528149,"borderRadius":2,"containerViewRef":{"current":null},"contentFit":"cover","contentPosition":{"left":"50%","top":"50%"},"flex":1,"recyclingKey":"couple-1/photo-hill-3.jpg","sfEffect":null,"source":[{"cacheKey":"couple-1/photo-hill-3.jpg","uri":"https://example.supabase.co/couple-1/photo-hill-3.jpg"}],"style":{"borderRadius":2,"flex":1},"symbolSize":null,"symbolWeight":null,"transition":{"duration":150}}
+  Text {"numberOfLines":1,"style":{"color":"#3A2A23","fontFamily":"Caveat_600SemiBold","fontSize":20,"lineHeight":28,"marginTop":4,"paddingHorizontal":4,"textAlign":"center"}}
+    "Salida al cerro "
+"
+`;
+
+exports[`sharing a collage uploads every file and saves them together under one text 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  View {"style":{"flex":1,"paddingBottom":0,"paddingHorizontal":20,"paddingTop":16}}
+    RCTScrollView {"contentContainerStyle":{"flexGrow":1,"gap":16,"paddingBottom":24},"keyboardShouldPersistTaps":"handled","showsVerticalScrollIndicator":false}
+      View
+        View {"style":{"alignSelf":"center","backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"padding":8,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+          View {"style":{"gap":4,"height":420,"width":420}}
+            View {"style":{"flex":1,"flexDirection":"row","gap":4}}
+              View {"style":{"flex":1}}
+                ViewManagerAdapter_ExpoImage {"backgroundColor":-528149,"borderRadius":2,"containerViewRef":{"current":null},"contentFit":"cover","contentPosition":{"left":"50%","top":"50%"},"flex":1,"recyclingKey":"file://picked-1.jpg","sfEffect":null,"source":[{"uri":"file://picked-1.jpg"}],"style":{"borderRadius":2,"flex":1},"symbolSize":null,"symbolWeight":null,"transition":{"duration":150}}
+            View {"style":{"flex":1,"flexDirection":"row","gap":4}}
+              View {"style":{"flex":1}}
+                ViewManagerAdapter_ExpoImage {"backgroundColor":-528149,"borderRadius":2,"containerViewRef":{"current":null},"contentFit":"cover","contentPosition":{"left":"50%","top":"50%"},"flex":1,"recyclingKey":"file://picked-2.jpg","sfEffect":null,"source":[{"uri":"file://picked-2.jpg"}],"style":{"borderRadius":2,"flex":1},"symbolSize":null,"symbolWeight":null,"transition":{"duration":150}}
+              View {"style":{"flex":1}}
+                ViewManagerAdapter_ExpoImage {"backgroundColor":-528149,"borderRadius":2,"containerViewRef":{"current":null},"contentFit":"cover","contentPosition":{"left":"50%","top":"50%"},"flex":1,"recyclingKey":"file://picked-3.jpg","sfEffect":null,"source":[{"uri":"file://picked-3.jpg"}],"style":{"borderRadius":2,"flex":1},"symbolSize":null,"symbolWeight":null,"transition":{"duration":150}}
+        View {"style":{"gap":6}}
+          Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+            "Texto"
+          TextInput {"cursorColor":"#D0668A","maxLength":300,"multiline":true,"placeholder":"Cuéntale algo sobre estas fotos (opcional)","placeholderTextColor":"#937E73","selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"minHeight":88,"paddingHorizontal":16,"paddingVertical":12,"textAlignVertical":"top"},"value":""}
+        View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"justifyContent":"center","minHeight":52,"paddingHorizontal":24}}
+          View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+            Drawing lucide-send b0ac31ae
+            Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+              "Compartir"
+"
+`;

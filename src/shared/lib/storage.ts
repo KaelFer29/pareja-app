@@ -14,17 +14,22 @@ async function uploadImage(bucket: Bucket, path: string, localUri: string) {
   await Image.writeToCacheAsync(localUri, path).catch(() => undefined);
 }
 
+type UploadFile = { path: string; uri: string };
+
 export async function uploadAndSave(
   bucket: Bucket,
-  path: string,
-  localUri: string,
+  files: UploadFile[],
   saveRow: () => Promise<unknown>,
 ) {
-  await uploadImage(bucket, path, localUri);
+  const uploaded: string[] = [];
   try {
+    for (const { path, uri } of files) {
+      await uploadImage(bucket, path, uri);
+      uploaded.push(path);
+    }
     await saveRow();
   } catch (error) {
-    await removeFiles(bucket, [path]).catch(() => undefined);
+    await removeFiles(bucket, uploaded).catch(() => undefined);
     throw error;
   }
 }

@@ -9,7 +9,7 @@ import PetScreen from '@/app/(app)/pet';
 import NewPhotoScreen from '@/app/(app)/photos/new';
 import NewPlaceScreen from '@/app/(app)/places/new';
 import NewTodoScreen from '@/app/(app)/todos/new';
-import { setPendingPhoto } from '@/features/photos/pending-photo';
+import { setPendingPhotos } from '@/features/photos/pending-photos';
 
 import { failNext, holdNext, recordedCalls } from '../support/fake-supabase';
 import { pickDate, press, pressTwice, typeInto } from '../support/interactions';
@@ -71,12 +71,12 @@ const FORMS: Case[] = [
     Screen: NewPhotoScreen,
     fill: async () => undefined,
     button: 'Compartir',
-    saves: 'photos.insert',
+    saves: 'rpc.share_photos',
   },
 ];
 
 beforeEach(() => {
-  setPendingPhoto({ uri: 'file://picked.jpg', width: 900, height: 1200 });
+  setPendingPhotos([{ uri: 'file://picked.jpg', width: 900, height: 1200 }]);
 });
 
 test.each(FORMS)(

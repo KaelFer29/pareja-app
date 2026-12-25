@@ -13,7 +13,7 @@ import {
 } from '@/shared/hooks/use-couple-items';
 import { SIGNED_URL_STALE_MS } from '@/shared/lib/storage';
 
-import { deletePhoto, getPhoto, listPhotos, updatePhotoCaption, uploadPhoto } from './api';
+import { deletePhoto, getPhoto, listPhotos, sharePhotos, updatePhotoCaption } from './api';
 
 export const photoKeys = createItemKeys('photos');
 
@@ -49,8 +49,8 @@ export function usePhoto(id: string) {
   });
 }
 
-export function useUploadPhoto() {
-  return useRefreshingMutation(uploadPhoto, everything, { busyUntilRefreshed: true });
+export function useSharePhotos() {
+  return useRefreshingMutation(sharePhotos, everything, { busyUntilRefreshed: true });
 }
 
 export function useUpdatePhotoCaption() {

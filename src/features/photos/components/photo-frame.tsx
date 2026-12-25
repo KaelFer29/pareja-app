@@ -7,21 +7,25 @@ import { Text } from '@/shared/ui/text';
 import { formatDayWithoutYear, toChileDate } from '@/shared/utils/date';
 import { withGlyphRoom } from '@/shared/utils/handwriting';
 
+import { isCollage } from '../collage';
 import { fitPhoto } from '../photo-size';
+import { photoSource } from '../photo-source';
 import type { Photo } from '../types';
+import { PhotoMosaic } from './photo-mosaic';
 
 const FRAME = spacing.md - spacing.xxs;
 const MAX_SCREEN_HEIGHT = 0.48;
+const SQUARE = { width: 1, height: 1 };
 
 type PhotoFrameProps = {
   photo: Photo;
   showsCaption: boolean;
-  onPress: () => void;
+  onPressImage: (index: number) => void;
 };
 
-export function PhotoFrame({ photo, showsCaption, onPress }: PhotoFrameProps) {
+export function PhotoFrame({ photo, showsCaption, onPressImage }: PhotoFrameProps) {
   const window = useWindowDimensions();
-  const size = fitPhoto(photo, {
+  const size = fitPhoto(isCollage(photo) ? SQUARE : photo, {
     width: window.width - SCREEN_PADDING * 2 - FRAME * 2,
     height: window.height * MAX_SCREEN_HEIGHT,
   });
@@ -30,19 +34,27 @@ export function PhotoFrame({ photo, showsCaption, onPress }: PhotoFrameProps) {
   return (
     <View style={styles.stage}>
       <View style={styles.polaroid}>
-        <Pressable
-          accessibilityRole="imagebutton"
-          accessibilityLabel="Ver foto en pantalla completa"
-          onPress={onPress}
-          style={({ pressed }) => pressed && styles.pressed}
-        >
-          <Image
-            source={photo.url ? { uri: photo.url, cacheKey: photo.storage_path } : null}
-            style={[styles.image, size]}
-            contentFit="cover"
-            transition={150}
+        {isCollage(photo) ? (
+          <PhotoMosaic
+            sources={photo.images.map(photoSource)}
+            size={size.width}
+            onPressImage={onPressImage}
           />
-        </Pressable>
+        ) : (
+          <Pressable
+            accessibilityRole="imagebutton"
+            accessibilityLabel="Ver foto en pantalla completa"
+            onPress={() => onPressImage(0)}
+            style={({ pressed }) => pressed && styles.pressed}
+          >
+            <Image
+              source={photoSource(photo.images[0])}
+              style={[styles.image, size]}
+              contentFit="cover"
+              transition={150}
+            />
+          </Pressable>
+        )}
         {showsCaption && (
           <Text style={[styles.caption, { maxWidth: size.width }]}>{withGlyphRoom(caption)}</Text>
         )}

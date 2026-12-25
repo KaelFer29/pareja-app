@@ -1,16 +1,21 @@
 import { router } from 'expo-router';
 
 import { Fab } from '@/shared/ui/fab';
-import { requestImage } from '@/shared/ui/request-image';
+import { requestImages } from '@/shared/ui/request-image';
 
-import { setPendingPhoto } from '../pending-photo';
+import { MAX_COLLAGE_PHOTOS } from '../collage';
+import { setPendingPhotos } from '../pending-photos';
 
 export function AddPhotoButton() {
   async function addPhoto() {
-    const image = await requestImage({ title: 'Agregar foto' });
-    if (!image) return;
+    const images = await requestImages({
+      title: 'Agregar foto',
+      message: `Elige hasta ${MAX_COLLAGE_PHOTOS} de la galería para armar un collage.`,
+      limit: MAX_COLLAGE_PHOTOS,
+    });
+    if (images.length === 0) return;
 
-    setPendingPhoto(image);
+    setPendingPhotos(images);
     router.push('/photos/new');
   }
 

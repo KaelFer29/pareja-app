@@ -6,7 +6,7 @@ import { router } from 'expo-router';
 import PhotosScreen from '@/app/(app)/(tabs)/photos';
 import PhotoScreen from '@/app/(app)/photos/[id]';
 import NewPhotoScreen from '@/app/(app)/photos/new';
-import { setPendingPhoto } from '@/features/photos/pending-photo';
+import { setPendingPhotos } from '@/features/photos/pending-photos';
 
 import { deleteFile } from '../__mocks__/expo-file-system';
 import { resize } from '../__mocks__/expo-image-manipulator';
@@ -126,7 +126,7 @@ describe('adding a photo', () => {
   });
 
   test('uploads the file before saving the row', async () => {
-    setPendingPhoto({ uri: 'file://picked.jpg', width: 4000, height: 3000 });
+    setPendingPhotos([{ uri: 'file://picked.jpg', width: 4000, height: 3000 }]);
     const view = await renderScreen(NewPhotoScreen);
     expect(view.outline()).toMatchSnapshot();
     await typeInto(CAPTION, ' En el sur ');
@@ -137,8 +137,8 @@ describe('adding a photo', () => {
   });
 
   test('removes the uploaded file when the row could not be saved', async () => {
-    failNext('photos.insert');
-    setPendingPhoto({ uri: 'file://picked.jpg', width: 900, height: 2400 });
+    failNext('rpc.share_photos');
+    setPendingPhotos([{ uri: 'file://picked.jpg', width: 900, height: 2400 }]);
     const view = await renderScreen(NewPhotoScreen);
     await press('Compartir');
     expect(resize).toHaveBeenCalledWith({ height: 1600 });

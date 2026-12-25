@@ -2,7 +2,7 @@ import { Alert } from 'react-native';
 
 import {
   PermissionDeniedError,
-  pickImage,
+  pickImages,
   type ImageSource,
   type LocalImage,
 } from '@/shared/lib/image';
@@ -12,11 +12,16 @@ type RequestImageOptions = {
   square?: boolean;
 };
 
-function chooseSource(title: string) {
+type RequestImagesOptions = RequestImageOptions & {
+  message?: string;
+  limit?: number;
+};
+
+function chooseSource(title: string, message?: string) {
   return new Promise<ImageSource | null>((resolve) => {
     Alert.alert(
       title,
-      undefined,
+      message,
       [
         { text: 'Elegir de la galería', onPress: () => resolve('library') },
         { text: 'Tomar foto', onPress: () => resolve('camera') },
@@ -27,15 +32,17 @@ function chooseSource(title: string) {
   });
 }
 
-export async function requestImage({
+export async function requestImages({
   title,
+  message,
   square,
-}: RequestImageOptions): Promise<LocalImage | null> {
-  const source = await chooseSource(title);
-  if (!source) return null;
+  limit,
+}: RequestImagesOptions): Promise<LocalImage[]> {
+  const source = await chooseSource(title, message);
+  if (!source) return [];
 
   try {
-    return await pickImage(source, { square });
+    return await pickImages(source, { square, limit });
   } catch (error) {
     if (error instanceof PermissionDeniedError) {
       Alert.alert(
@@ -44,9 +51,14 @@ export async function requestImage({
           ? 'Para tomar fotos, permite el acceso a la cámara en los ajustes del teléfono.'
           : 'Para elegir fotos, permite el acceso a tus fotos en los ajustes del teléfono.',
       );
-      return null;
+      return [];
     }
     Alert.alert('No se pudo abrir la imagen', 'Inténtalo de nuevo.');
-    return null;
+    return [];
   }
+}
+
+export async function requestImage(options: RequestImageOptions): Promise<LocalImage | null> {
+  const [image] = await requestImages(options);
+  return image ?? null;
 }

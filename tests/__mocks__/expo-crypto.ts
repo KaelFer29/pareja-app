@@ -1,3 +1,1 @@
-export function randomUUID() {
-  return 'NEW-FILE';
-}
+export const randomUUID = jest.fn(() => 'NEW-FILE');

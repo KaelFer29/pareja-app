@@ -25,7 +25,7 @@ import {
   useRenamePet,
   useScheduleOuting,
 } from '@/features/pet/hooks';
-import { useDeletePhoto, useUpdatePhotoCaption, useUploadPhoto } from '@/features/photos/hooks';
+import { useDeletePhoto, useSharePhotos, useUpdatePhotoCaption } from '@/features/photos/hooks';
 import { useCreatePlace, useDeletePlace, useUpdatePlace } from '@/features/places/hooks';
 import {
   useUpdateAvatar,
@@ -88,9 +88,13 @@ const CASES: Case[] = [
   ],
   ['update reply', useUpdateNoteReply, { id: 'reply-mine', content: ' No ' }],
   ['delete reply', () => useDeleteNoteReply('note-groceries'), 'reply-mine'],
-  ['upload photo', useUploadPhoto, { coupleId: COUPLE_ID, image, caption: ' ' }],
+  ['upload photo', useSharePhotos, { coupleId: COUPLE_ID, images: [image], caption: ' ' }],
   ['describe photo', useUpdatePhotoCaption, { id: 'photo-beach', caption: ' ' }],
-  ['delete photo', useDeletePhoto, { id: 'photo-beach', storage_path: 'couple-1/photo-beach.jpg' }],
+  [
+    'delete photo',
+    useDeletePhoto,
+    { id: 'photo-beach', images: [{ storage_path: 'couple-1/photo-beach.jpg' }] },
+  ],
   ['adopt pet', useAdoptPet, ' Canela '],
   ['care for pet', useCareForPet, 'feed'],
   ['rename pet', useRenamePet, { coupleId: COUPLE_ID, name: ' Canela ' }],

@@ -38,7 +38,7 @@ paths:
 ## Imágenes
 
 - Elegir con `requestImage`, comprimir con `compressImage` y guardar con `uploadAndSave`. Fotos a 1600 px y avatares a 512 px, para cuidar el 1 GB gratis.
-- `uploadAndSave` sube el archivo, guarda la fila y borra el archivo si la fila falla. Al eliminar, primero el archivo y luego la fila.
+- `uploadAndSave` sube los archivos, guarda la fila y borra lo subido si algo falla. Al eliminar, primero el archivo y luego la fila.
 
 ## Fechas
 
