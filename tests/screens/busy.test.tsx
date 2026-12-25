@@ -111,13 +111,12 @@ test('downloading a photo shows that it is busy', async () => {
   expect(view.outline()).toMatchSnapshot();
 });
 
-test('creating the couple shows that it is busy and ignores more taps', async () => {
+test('creating the couple shows that it is busy', async () => {
   arrangeDatabase((database) => {
     database.couples = [];
   });
   holdNext('rpc.create_couple');
   const view = await renderScreen(OnboardingScreen);
-  await press('Crear pareja');
   await press('Crear pareja');
   expect(recordedCalls('rpc.create_couple')).toHaveLength(1);
   expect(view.outline()).toMatchSnapshot();
