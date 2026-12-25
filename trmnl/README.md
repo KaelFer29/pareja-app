@@ -118,7 +118,7 @@ docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp --volume "$(pwd):/repo" 
 ## Pruebas de la función
 
 ```bash
-docker run --rm -v "$(pwd)/supabase/functions/trmnl-feed:/app" -w /app denoland/deno:latest test --allow-read
+npm run test:trmnl
 ```
 
 ## Regenerar el arte
