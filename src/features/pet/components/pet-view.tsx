@@ -1,8 +1,9 @@
 import { CalendarHeart, Check, Flame, Pencil, Sparkles, Trophy } from 'lucide-react-native';
 import { useRef, useState } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { colors, fonts, radius, spacing } from '@/shared/theme';
+import { alertFailure } from '@/shared/ui/alert-failure';
 import { Card } from '@/shared/ui/card';
 import { Icon } from '@/shared/ui/icon';
 import { IconButton } from '@/shared/ui/icon-button';
@@ -46,8 +47,7 @@ export function PetView({ pet, userId, names }: PetViewProps) {
       { coupleId: pet.couple_id, name },
       {
         onSuccess: () => setEditing(false),
-        onError: () =>
-          Alert.alert('No se pudo cambiar el nombre', 'Revisa tu conexión e inténtalo de nuevo.'),
+        onError: () => alertFailure('No se pudo cambiar el nombre'),
       },
     );
   }

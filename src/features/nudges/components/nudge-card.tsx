@@ -6,6 +6,7 @@ import { Card } from '@/shared/ui/card';
 import { Notice } from '@/shared/ui/notice';
 import { Text } from '@/shared/ui/text';
 import { formatRelative } from '@/shared/utils/date';
+import { failureMessage } from '@/shared/utils/failure-message';
 
 import { useLastReceivedNudge, useSendNudge } from '../hooks';
 import { describeNudge, NUDGE_KINDS } from '../kinds';
@@ -69,9 +70,7 @@ export function NudgeCard({ coupleId, userId, partnerName }: NudgeCardProps) {
           })}
         </View>
       </View>
-      {sendNudge.isError && (
-        <Notice message="No se pudo enviar el toque. Revisa tu conexión e inténtalo de nuevo." />
-      )}
+      {sendNudge.isError && <Notice message={failureMessage('No se pudo enviar el toque')} />}
     </Card>
   );
 }

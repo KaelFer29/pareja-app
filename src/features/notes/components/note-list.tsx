@@ -1,12 +1,13 @@
 import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import { NotebookPen, Pin } from 'lucide-react-native';
-import { Alert, RefreshControl, StyleSheet, View } from 'react-native';
+import { RefreshControl, StyleSheet, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import Animated, { useAnimatedRef } from 'react-native-reanimated';
 import Sortable, { type SortableGridRenderItem } from 'react-native-sortables';
 
 import { colors, noteColors, radius, spacing, typography } from '@/shared/theme';
+import { alertFailure } from '@/shared/ui/alert-failure';
 import { EmptyState } from '@/shared/ui/empty-state';
 import { Icon } from '@/shared/ui/icon';
 import { ErrorState, LoadingState } from '@/shared/ui/states';
@@ -64,7 +65,7 @@ export function NoteList({ coupleId, authorNames }: NoteListProps) {
     if (ids.join() === current.join()) return;
     reorder.mutate(ids, {
       onError: () => {
-        Alert.alert('No se pudo guardar el orden', 'Revisa tu conexión e inténtalo de nuevo.');
+        alertFailure('No se pudo guardar el orden');
       },
     });
   }

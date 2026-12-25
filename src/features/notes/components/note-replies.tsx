@@ -1,13 +1,15 @@
 import { Pencil, Send, Trash2, X } from 'lucide-react-native';
 import { useState } from 'react';
-import { Alert, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { useCouple } from '@/features/couple/couple-provider';
 import { colors, radius, spacing } from '@/shared/theme';
+import { alertFailure } from '@/shared/ui/alert-failure';
 import { Button } from '@/shared/ui/button';
+import { confirmDelete } from '@/shared/ui/confirm-delete';
 import { IconButton } from '@/shared/ui/icon-button';
 import { Text } from '@/shared/ui/text';
-import { TextField } from '@/shared/ui/text-field';
+import { TextArea } from '@/shared/ui/text-area';
 import { formatChileDateTime, wasEditedAfterCreate } from '@/shared/utils/date';
 
 import {
@@ -17,6 +19,8 @@ import {
   useUpdateNoteReply,
 } from '../hooks';
 import type { NoteReply } from '../types';
+
+const REPLY_HEIGHT = 72;
 
 type NoteRepliesProps = {
   coupleId: string;
@@ -47,8 +51,7 @@ export function NoteReplies({ coupleId, noteId, userId }: NoteRepliesProps) {
       { coupleId, noteId, content },
       {
         onSuccess: () => setDraft(''),
-        onError: () =>
-          Alert.alert('No se pudo enviar la respuesta', 'Revisa tu conexión e inténtalo de nuevo.'),
+        onError: () => alertFailure('No se pudo enviar la respuesta'),
       },
     );
   }
@@ -63,31 +66,17 @@ export function NoteReplies({ coupleId, noteId, userId }: NoteRepliesProps) {
           setEditingId(null);
           setEditingText('');
         },
-        onError: () =>
-          Alert.alert(
-            'No se pudo guardar la respuesta',
-            'Revisa tu conexión e inténtalo de nuevo.',
-          ),
+        onError: () => alertFailure('No se pudo guardar la respuesta'),
       },
     );
   }
 
-  function confirmDelete(id: string) {
-    Alert.alert('Eliminar respuesta', 'La respuesta se eliminará para los dos.', [
-      { text: 'Cancelar', style: 'cancel' },
-      {
-        text: 'Eliminar',
-        style: 'destructive',
-        onPress: () =>
-          deleteReply.mutate(id, {
-            onError: () =>
-              Alert.alert(
-                'No se pudo eliminar la respuesta',
-                'Revisa tu conexión e inténtalo de nuevo.',
-              ),
-          }),
-      },
-    ]);
+  function askToDelete(id: string) {
+    confirmDelete({
+      item: { article: 'la', noun: 'respuesta' },
+      message: 'La respuesta se eliminará para los dos.',
+      remove: (callbacks) => deleteReply.mutate(id, callbacks),
+    });
   }
 
   return (
@@ -99,12 +88,11 @@ export function NoteReplies({ coupleId, noteId, userId }: NoteRepliesProps) {
           <View key={reply.id} style={styles.card}>
             {editing ? (
               <>
-                <TextField
+                <TextArea
                   value={editingText}
                   onChangeText={setEditingText}
-                  multiline
                   maxLength={2000}
-                  style={styles.field}
+                  minHeight={REPLY_HEIGHT}
                 />
                 <View style={styles.row}>
                   <IconButton
@@ -143,7 +131,7 @@ export function NoteReplies({ coupleId, noteId, userId }: NoteRepliesProps) {
                     tone="danger"
                     size={34}
                     accessibilityLabel="Eliminar respuesta"
-                    onPress={() => confirmDelete(reply.id)}
+                    onPress={() => askToDelete(reply.id)}
                   />
                 </View>
               </>
@@ -151,14 +139,13 @@ export function NoteReplies({ coupleId, noteId, userId }: NoteRepliesProps) {
           </View>
         );
       })}
-      <TextField
+      <TextArea
         label="Tu respuesta"
         placeholder="Escribe una respuesta"
         value={draft}
         onChangeText={setDraft}
-        multiline
         maxLength={2000}
-        style={styles.field}
+        minHeight={REPLY_HEIGHT}
       />
       <Button
         title="Responder"
@@ -188,9 +175,5 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
-  },
-  field: {
-    minHeight: 72,
-    textAlignVertical: 'top',
   },
 });

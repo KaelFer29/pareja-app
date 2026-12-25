@@ -1,6 +1,7 @@
-import { Alert, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { colors, radius, spacing } from '@/shared/theme';
+import { alertFailure } from '@/shared/ui/alert-failure';
 import { Text } from '@/shared/ui/text';
 
 import { REACTION_EMOJIS } from '../emojis';
@@ -23,8 +24,7 @@ export function ReactionBar({ target, userId, partnerName }: ReactionBarProps) {
     changeReaction.mutate(
       { target, emoji, current: mine },
       {
-        onError: () =>
-          Alert.alert('No se pudo reaccionar', 'Revisa tu conexión e inténtalo de nuevo.'),
+        onError: () => alertFailure('No se pudo reaccionar'),
       },
     );
   }

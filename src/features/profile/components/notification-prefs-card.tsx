@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Linking, Pressable, StyleSheet, Switch, View } from 'react-native';
+import { Linking, Pressable, StyleSheet, View } from 'react-native';
 
 import { notificationsModule } from '@/features/notifications/native';
 import { colors, spacing } from '@/shared/theme';
@@ -7,6 +7,8 @@ import { Card } from '@/shared/ui/card';
 import { Notice } from '@/shared/ui/notice';
 import { SectionHeader } from '@/shared/ui/section-header';
 import { Text } from '@/shared/ui/text';
+import { Toggle } from '@/shared/ui/toggle';
+import { failureMessage } from '@/shared/utils/failure-message';
 
 import { useUpdateNotificationPrefs } from '../hooks';
 import {
@@ -81,18 +83,16 @@ export function NotificationPrefsCard({ profile }: NotificationPrefsCardProps) {
                   {label.description}
                 </Text>
               </View>
-              <Switch
+              <Toggle
                 value={prefs[key]}
-                onValueChange={(value) => toggle(key, value)}
+                onChange={(value) => toggle(key, value)}
                 disabled={updatePrefs.isPending}
-                trackColor={{ true: colors.primary, false: colors.border }}
-                thumbColor={colors.surface}
               />
             </View>
           );
         })}
         {updatePrefs.isError && (
-          <Notice message="No se pudieron guardar las preferencias. Revisa tu conexión e inténtalo de nuevo." />
+          <Notice message={failureMessage('No se pudieron guardar las preferencias')} />
         )}
       </Card>
     </View>

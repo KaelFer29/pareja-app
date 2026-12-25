@@ -6,6 +6,7 @@ import { Button } from '@/shared/ui/button';
 import { Chip } from '@/shared/ui/chip';
 import { Notice } from '@/shared/ui/notice';
 import { TextField } from '@/shared/ui/text-field';
+import { failureMessage } from '@/shared/utils/failure-message';
 
 import { useUpdateMood } from '../hooks';
 import { lastEmoji, MOOD_SUGGESTIONS, MOOD_TEXT_MAX } from '../moods';
@@ -79,9 +80,7 @@ export function MoodPicker({ userId, emoji, text, onChange }: MoodPickerProps) {
           save(null, null);
         }}
       />
-      {updateMood.isError && (
-        <Notice message="No se pudo guardar tu estado. Revisa tu conexión e inténtalo de nuevo." />
-      )}
+      {updateMood.isError && <Notice message={failureMessage('No se pudo guardar tu estado')} />}
     </View>
   );
 }

@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react-native';
+import { act, screen } from '@testing-library/react-native';
 import * as ImagePicker from 'expo-image-picker';
 import * as MediaLibrary from 'expo-media-library';
 import { router } from 'expo-router';
@@ -22,6 +22,7 @@ import { press, pullToRefresh, replaceText, typeInto } from '../support/interact
 import { renderScreen, settle } from '../support/render-screen';
 
 const CAPTION = 'Cuéntale algo sobre esta foto (opcional)';
+const LIST_BATCH_MS = 100;
 
 describe('album', () => {
   test('groups the photos by month in pairs', async () => {
@@ -72,7 +73,10 @@ describe('album', () => {
     });
     await renderScreen(PhotosScreen);
     const [, list] = screen.UNSAFE_getAllByProps({ onEndReachedThreshold: 0.5 });
-    list.props.onEndReached();
+    await act(async () => {
+      list.props.onEndReached();
+      await new Promise((resolve) => setTimeout(resolve, LIST_BATCH_MS));
+    });
     await settle();
     expect(recordedCalls('photos')).toMatchSnapshot();
   });

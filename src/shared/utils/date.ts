@@ -1,3 +1,5 @@
+import { capitalize } from './capitalize';
+
 const MINUTE_MS = 60 * 1000;
 const HOUR_MS = 60 * MINUTE_MS;
 const DAY_MS = 24 * HOUR_MS;
@@ -111,13 +113,13 @@ export function formatDayWithoutYear(date: Date) {
 }
 
 export function formatWeekday(date: Date) {
-  const text = date.toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' });
-  return text.charAt(0).toUpperCase() + text.slice(1);
+  return capitalize(
+    date.toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' }),
+  );
 }
 
 export function formatMonthYear(date: Date) {
-  const text = date.toLocaleDateString('es', { month: 'long', year: 'numeric' });
-  return text.charAt(0).toUpperCase() + text.slice(1);
+  return capitalize(date.toLocaleDateString('es', { month: 'long', year: 'numeric' }));
 }
 
 export function formatTime(time: string) {

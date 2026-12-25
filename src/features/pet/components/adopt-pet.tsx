@@ -8,6 +8,7 @@ import { Card } from '@/shared/ui/card';
 import { Notice } from '@/shared/ui/notice';
 import { Text } from '@/shared/ui/text';
 import { TextField } from '@/shared/ui/text-field';
+import { failureMessage } from '@/shared/utils/failure-message';
 
 import { useAdoptPet } from '../hooks';
 import { PetAvatar } from './pet-avatar';
@@ -40,9 +41,7 @@ export function AdoptPet() {
           onChangeText={setName}
           autoCapitalize="words"
         />
-        {adopt.isError && (
-          <Notice message="No se pudo adoptar. Revisa tu conexión e inténtalo de nuevo." />
-        )}
+        {adopt.isError && <Notice message={failureMessage('No se pudo adoptar')} />}
         <Button
           title="Adoptar"
           icon={PawPrint}

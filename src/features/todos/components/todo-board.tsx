@@ -1,9 +1,10 @@
 import { router } from 'expo-router';
 import { ListChecks } from 'lucide-react-native';
 import { useMemo } from 'react';
-import { Alert, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 
 import { colors, spacing } from '@/shared/theme';
+import { alertFailure } from '@/shared/ui/alert-failure';
 import { Card } from '@/shared/ui/card';
 import { Fab } from '@/shared/ui/fab';
 import { Icon } from '@/shared/ui/icon';
@@ -34,8 +35,7 @@ export function TodoBoard({ coupleId, todos, people, refreshing, onRefresh }: To
     toggle.mutate(
       { id: todo.id, done: true },
       {
-        onError: () =>
-          Alert.alert('No se pudo marcar el pendiente', 'Revisa tu conexión e inténtalo de nuevo.'),
+        onError: () => alertFailure('No se pudo marcar el pendiente'),
       },
     );
   }

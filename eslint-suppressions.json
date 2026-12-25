@@ -45,9 +45,6 @@
     "complexity": {
       "count": 1
     },
-    "max-lines": {
-      "count": 1
-    },
     "max-lines-per-function": {
       "count": 1
     }
@@ -57,16 +54,8 @@
       "count": 1
     }
   },
-  "src/features/dates/components/date-form.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "src/features/notes/components/note-editor.tsx": {
     "complexity": {
-      "count": 1
-    },
-    "max-lines": {
       "count": 1
     },
     "max-lines-per-function": {
@@ -130,11 +119,6 @@
   },
   "src/features/profile/components/notification-prefs-card.tsx": {
     "no-restricted-imports": {
-      "count": 1
-    }
-  },
-  "src/features/todos/components/todo-form.tsx": {
-    "max-lines-per-function": {
       "count": 1
     }
   },
