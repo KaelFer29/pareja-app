@@ -152,7 +152,7 @@ const styles = StyleSheet.create({
   pinTip: {
     width: 0,
     height: 0,
-    marginTop: -2,
+    marginTop: -spacing.xxs,
     borderLeftWidth: 6,
     borderRightWidth: 6,
     borderTopWidth: 8,

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { fonts, spacing } from '@/shared/theme';
+import { spacing, typography } from '@/shared/theme';
 import { BrandMark } from '@/shared/ui/brand-mark';
 import { Button } from '@/shared/ui/button';
 import { Notice } from '@/shared/ui/notice';
@@ -54,11 +54,8 @@ const styles = StyleSheet.create({
     gap: spacing.md,
   },
   code: {
+    ...typography.codeInput,
     textAlign: 'center',
-    letterSpacing: 10,
-    fontSize: 26,
-    lineHeight: 32,
-    fontFamily: fonts.extrabold,
     minHeight: 64,
   },
 });

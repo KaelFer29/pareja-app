@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { colors, radius, spacing } from '@/shared/theme';
@@ -8,11 +7,9 @@ import { Text } from '@/shared/ui/text';
 import { formatRelative } from '@/shared/utils/date';
 import { failureMessage } from '@/shared/utils/failure-message';
 
-import { useLastReceivedNudge, useSendNudge } from '../hooks';
+import { useLastReceivedNudge } from '../hooks';
 import { describeNudge, NUDGE_KINDS } from '../kinds';
-import type { NudgeKind } from '../types';
-
-const SENT_FEEDBACK_MS = 2500;
+import { useSendNudge } from '../use-send-nudge';
 
 type NudgeCardProps = {
   coupleId: string;
@@ -21,19 +18,8 @@ type NudgeCardProps = {
 };
 
 export function NudgeCard({ coupleId, userId, partnerName }: NudgeCardProps) {
-  const sendNudge = useSendNudge();
+  const { send, sentKind, isPending, isError } = useSendNudge(coupleId);
   const lastReceived = useLastReceivedNudge(coupleId, userId);
-  const [sentKind, setSentKind] = useState<NudgeKind | null>(null);
-
-  useEffect(() => {
-    if (!sentKind) return;
-    const timeout = setTimeout(() => setSentKind(null), SENT_FEEDBACK_MS);
-    return () => clearTimeout(timeout);
-  }, [sentKind]);
-
-  function send(kind: NudgeKind) {
-    sendNudge.mutate({ coupleId, kind }, { onSuccess: () => setSentKind(kind) });
-  }
 
   const status = sentKind
     ? `Enviaste ${describeNudge(sentKind)}`
@@ -60,17 +46,17 @@ export function NudgeCard({ coupleId, userId, partnerName }: NudgeCardProps) {
                 key={option.value}
                 accessibilityRole="button"
                 accessibilityLabel={`Enviar ${option.label}`}
-                disabled={sendNudge.isPending}
+                disabled={isPending}
                 onPress={() => send(option.value)}
                 style={({ pressed }) => [styles.option, (pressed || isSent) && styles.optionActive]}
               >
-                <Text style={styles.emoji}>{option.emoji}</Text>
+                <Text variant="emojiNudge">{option.emoji}</Text>
               </Pressable>
             );
           })}
         </View>
       </View>
-      {sendNudge.isError && <Notice message={failureMessage('No se pudo enviar el toque')} />}
+      {isError && <Notice message={failureMessage('No se pudo enviar el toque')} />}
     </Card>
   );
 }
@@ -103,9 +89,5 @@ const styles = StyleSheet.create({
   optionActive: {
     backgroundColor: colors.primarySoft,
     transform: [{ scale: 1.08 }],
-  },
-  emoji: {
-    fontSize: 21,
-    lineHeight: 28,
   },
 });

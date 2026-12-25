@@ -2,7 +2,7 @@ import type { BottomTabBarProps } from 'expo-router/tabs';
 import { useEffect, useRef } from 'react';
 import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
-import { colors, fonts, shadows, spacing } from '@/shared/theme';
+import { colors, radius, shadows, spacing } from '@/shared/theme';
 
 import { Text } from './text';
 
@@ -59,7 +59,7 @@ export function ScrollableTabBar({ state, descriptors, navigation, insets }: Bot
             >
               {focused && <View style={styles.indicator} />}
               {options.tabBarIcon?.({ focused, color, size: 23 })}
-              <Text style={[styles.label, { color }]} numberOfLines={1}>
+              <Text variant="tabLabel" style={{ color }} numberOfLines={1}>
                 {label}
               </Text>
             </Pressable>
@@ -89,12 +89,7 @@ const styles = StyleSheet.create({
     top: -spacing.sm,
     width: 28,
     height: 3,
-    borderRadius: 2,
+    borderRadius: radius.hairline,
     backgroundColor: colors.primary,
-  },
-  label: {
-    fontFamily: fonts.semibold,
-    fontSize: 11,
-    lineHeight: 14,
   },
 });

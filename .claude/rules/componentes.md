@@ -16,7 +16,7 @@ paths:
 
 - Los tamaños propios de un componente son constantes con nombre al inicio del archivo, no números sueltos en el estilo.
 - Un estilo en línea solo se usa para valores que dependen de datos.
-- Un color nuevo se agrega al theme con el nombre de su uso.
+- Un color, una letra o un radio nuevo se agrega al theme con el nombre de su uso: `colors.ts`, `typography.ts` o `layout.ts` de `src/shared/theme`. Un texto usa `variant`, no tamaños en el estilo.
 
 ## Accesibilidad
 

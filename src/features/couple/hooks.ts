@@ -2,12 +2,14 @@ import { useQuery } from '@tanstack/react-query';
 
 import { useRefreshingMutation } from '@/shared/hooks/use-couple-items';
 
-import { createCouple, getMyCouple, joinCouple, updateStartedOn } from './api';
+import { createCouple, getMyCouple, getStorageUsage, joinCouple, updateStartedOn } from './api';
 
 export const coupleKeys = {
   all: ['couple'] as const,
   mine: (userId: string) => [...coupleKeys.all, userId] as const,
 };
+
+const STORAGE_USAGE_KEY = ['storage', 'usage'];
 
 const everything = () => coupleKeys.all;
 
@@ -29,4 +31,8 @@ export function useUpdateStartedOn() {
 
 export function useJoinCouple() {
   return useRefreshingMutation(joinCouple, everything);
+}
+
+export function useStorageUsage() {
+  return useQuery({ queryKey: STORAGE_USAGE_KEY, queryFn: getStorageUsage });
 }

@@ -17,6 +17,9 @@ const featuresAndRoutes = {
   message: 'shared/ no depende de features ni de rutas.',
 };
 
+const SPACED_PROPERTY =
+  'Property[key.name=/^(border\\w*Radius|\\w*[gG]ap|margin\\w*|padding\\w*)$/]';
+
 function otherFeatures(name) {
   return {
     regex: `^@/(features/(?!${name}/)|app/)`,
@@ -84,6 +87,14 @@ module.exports = defineConfig([
         {
           selector: 'Literal[value=/^(#[0-9a-fA-F]{3,8}|rgba?\\()/]',
           message: 'Los colores salen de @/shared/theme.',
+        },
+        {
+          selector: 'Property[key.name=/^(fontSize|lineHeight|letterSpacing)$/] > Literal',
+          message: 'La letra sale de typography en @/shared/theme.',
+        },
+        {
+          selector: `${SPACED_PROPERTY} > Literal[value>0], ${SPACED_PROPERTY} > UnaryExpression > Literal`,
+          message: 'Los espacios y radios salen de spacing y radius en @/shared/theme.',
         },
       ],
     },

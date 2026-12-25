@@ -56,7 +56,7 @@ export function ReactionBar({ target, userId, partnerName }: ReactionBarProps) {
                 pressed && styles.pressed,
               ]}
             >
-              <Text style={styles.emoji}>{emoji}</Text>
+              <Text variant="emojiReaction">{emoji}</Text>
               {fromPartner && <View style={styles.partnerDot} />}
             </Pressable>
           );
@@ -98,10 +98,6 @@ const styles = StyleSheet.create({
   },
   pressed: {
     transform: [{ scale: 0.9 }],
-  },
-  emoji: {
-    fontSize: 22,
-    lineHeight: 28,
   },
   partnerDot: {
     position: 'absolute',

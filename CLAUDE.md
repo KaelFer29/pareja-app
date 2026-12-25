@@ -104,7 +104,7 @@ Antes de crear un componente, un hook o una función, buscar con `rg` en `src/sh
 | Complejidad | 10 | 15 |
 | Anidación | 3 | 4 |
 
-- La meta es el objetivo y el tope es el límite. ESLint aplica los topes, los colores fuera del theme y los imports prohibidos.
+- La meta es el objetivo y el tope es el límite. ESLint aplica los topes, los imports prohibidos y que los colores, la letra, los espacios y los radios salgan del theme.
 - No hay excepciones: no se usa `eslint-disable` ni un archivo de excesos. Si algo no cabe en su tope, se parte por responsabilidad.
 - Si el archivo ya supera su meta, la lógica nueva con responsabilidad propia va a un módulo nuevo.
 - Un archivo tiene una responsabilidad y su nombre la dice. Si hace falta una "y" para describirlo, se parte. Sin nombres genéricos (`utils.ts`, `helpers.ts`, `common.ts`).

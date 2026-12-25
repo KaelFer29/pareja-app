@@ -27,6 +27,11 @@ export function updateStartedOn({ coupleId, startedOn }: StartedOnInput) {
   return unwrap(supabase.from('couples').update({ started_on: startedOn }).eq('id', coupleId));
 }
 
+export async function getStorageUsage() {
+  const bytes = await unwrap(supabase.rpc('storage_usage'));
+  return bytes ?? 0;
+}
+
 export function subscribeToCoupleChanges(coupleId: string, onChange: () => void) {
   return subscribeToChanges({
     name: `couple:${coupleId}`,
