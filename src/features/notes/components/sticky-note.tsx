@@ -7,7 +7,8 @@ import Sortable from 'react-native-sortables';
 import { colors, noteColors, radius, spacing, typography } from '@/shared/theme';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
-import { formatChileDateTimeShort, wasEditedAfterCreate } from '@/shared/utils/date';
+import { formatChileDateTimeShort } from '@/shared/utils/date';
+import { withEditedMark } from '@/shared/utils/edited-mark';
 import { withGlyphRoom } from '@/shared/utils/handwriting';
 import { tiltFor } from '@/shared/utils/tilt';
 
@@ -25,7 +26,6 @@ export function StickyNote({ note, authorName }: StickyNoteProps) {
   const palette = noteColors[noteColorOf(note)];
   const title = note.title || note.content.split('\n')[0];
   const body = note.title ? note.content : note.content.split('\n').slice(1).join('\n');
-  const edited = wasEditedAfterCreate(note.created_at, note.updated_at);
 
   return (
     <Sortable.Touchable
@@ -59,8 +59,7 @@ export function StickyNote({ note, authorName }: StickyNoteProps) {
         )}
       </View>
       <Text style={[styles.meta, { color: palette.ink }]} numberOfLines={1}>
-        {authorName} · {formatChileDateTimeShort(note.created_at)}
-        {edited ? ' · editada' : ''}
+        {authorName} · {withEditedMark(formatChileDateTimeShort(note.created_at), note)}
       </Text>
     </Sortable.Touchable>
   );

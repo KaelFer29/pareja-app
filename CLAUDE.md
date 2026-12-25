@@ -87,7 +87,7 @@ Antes de crear un componente, un hook o una función, buscar con `rg` en `src/sh
 | Escuchar cambios de la pareja | `subscribeToCoupleTables`, `subscribeToChanges`, `useRealtimeRefresh` |
 | Mascota | `getPetStats`, `petArt` |
 | Tachar un pendiente | `setTodoDone` |
-| Mayúscula inicial, letra manuscrita e inclinación | `capitalize`, `withGlyphRoom`, `tiltFor` |
+| Mayúscula inicial, marca de editado, letra manuscrita e inclinación | `capitalize`, `withEditedMark`, `withGlyphRoom`, `tiltFor` |
 
 ## Tamaño y responsabilidad
 

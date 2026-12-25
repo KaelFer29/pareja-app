@@ -20,6 +20,7 @@ export default function NoteScreen() {
   const { partner } = useCouple();
   const query = useNote(id);
   const userId = session?.user.id ?? '';
+  const partnerName = partner?.profile?.display_name || 'Tu pareja';
 
   return (
     <ItemState
@@ -37,9 +38,14 @@ export default function NoteScreen() {
                 <ReactionBar
                   target={{ kind: 'note', id: note.id, coupleId: note.couple_id }}
                   userId={userId}
-                  partnerName={partner?.profile?.display_name || 'Tu pareja'}
+                  partnerName={partnerName}
                 />
-                <NoteReplies coupleId={note.couple_id} noteId={note.id} userId={userId} />
+                <NoteReplies
+                  coupleId={note.couple_id}
+                  noteId={note.id}
+                  userId={userId}
+                  partnerName={partnerName}
+                />
               </View>
             }
           />

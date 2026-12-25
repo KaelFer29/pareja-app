@@ -55,10 +55,6 @@ export function formatChileDateTimeShort(isoDate: string) {
   return new Date(isoDate).toLocaleString('es-CL', CHILE_DATE_TIME_SHORT).replace('.', '');
 }
 
-export function wasEditedAfterCreate(createdAt: string, updatedAt: string) {
-  return new Date(updatedAt).getTime() - new Date(createdAt).getTime() > 1000;
-}
-
 export function formatRelative(isoDate: string, now = new Date()) {
   const elapsed = now.getTime() - new Date(isoDate).getTime();
   if (elapsed < MINUTE_MS) return 'hace un momento';
