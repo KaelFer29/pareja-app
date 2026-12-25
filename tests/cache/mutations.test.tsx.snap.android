@@ -1,0 +1,340 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`adopt pet: what it saves and what it refreshes 1`] = `
+[
+  "rpc.adopt_pet({"pet_name":"Canela"})",
+  "set ["pet","couple-1"]",
+]
+`;
+
+exports[`care for pet: what it saves and what it refreshes 1`] = `
+[
+  "rpc.care_for_pet({"action":"feed","local_day":"2026-12-24"})",
+  "set ["pet","couple-1"]",
+]
+`;
+
+exports[`change color: what it saves and what it refreshes 1`] = `
+[
+  "profiles.update({"color":"sky"}).eq("id", "user-ana")",
+  "refresh ["profile","user-ana"]",
+]
+`;
+
+exports[`change mood: what it saves and what it refreshes 1`] = `
+[
+  "profiles.update({"mood_emoji":null,"mood_text":null}).eq("id", "user-ana")",
+  "set ["profile","user-ana"]",
+  "refresh ["profile","user-ana"]",
+]
+`;
+
+exports[`change mood: what it undoes when it fails 1`] = `
+[
+  "set ["profile","user-ana"]",
+  "refresh ["profile","user-ana"]",
+]
+`;
+
+exports[`change name: what it saves and what it refreshes 1`] = `
+[
+  "profiles.update({"display_name":"Anita"}).eq("id", "user-ana")",
+  "refresh ["profile","user-ana"]",
+]
+`;
+
+exports[`change notifications: what it saves and what it refreshes 1`] = `
+[
+  "profiles.update({"notification_prefs":{"notes":false}}).eq("id", "user-ana")",
+  "set ["profile","user-ana"]",
+  "refresh ["profile","user-ana"]",
+]
+`;
+
+exports[`change notifications: what it undoes when it fails 1`] = `
+[
+  "set ["profile","user-ana"]",
+  "refresh ["profile","user-ana"]",
+]
+`;
+
+exports[`change picture: what it saves and what it refreshes 1`] = `
+[
+  "storage.avatars.upload("user-ana/new-file.jpg")",
+  "profiles.update({"avatar_path":"user-ana/new-file.jpg"}).eq("id", "user-ana")",
+  "refresh ["profile","user-ana"]",
+]
+`;
+
+exports[`create couple: what it saves and what it refreshes 1`] = `
+[
+  "rpc.create_couple({})",
+  "refresh ["couple"]",
+]
+`;
+
+exports[`create date: what it saves and what it refreshes 1`] = `
+[
+  "important_dates.insert({"couple_id":"couple-1","title":"Boda","date":"2027-05-01","repeats_yearly":false}).select().single()",
+  "set ["important-dates","detail","new-important_dates"]",
+  "refresh ["important-dates","list","couple-1"]",
+]
+`;
+
+exports[`create event: what it saves and what it refreshes 1`] = `
+[
+  "events.insert({"couple_id":"couple-1","title":"Cine","details":"","starts_on":"2026-12-30","ends_on":null,"start_time":null,"end_time":null,"owner_id":null}).select().single()",
+  "set ["events","detail","new-events"]",
+  "refresh ["events","list","couple-1"]",
+]
+`;
+
+exports[`create event: what it undoes when it fails 1`] = `[]`;
+
+exports[`create note: what it saves and what it refreshes 1`] = `
+[
+  "notes.insert({"couple_id":"couple-1","title":"A","content":"B","color":"sky"}).select().single()",
+  "set ["notes","detail","new-notes"]",
+  "refresh ["notes","list","couple-1"]",
+]
+`;
+
+exports[`create place: what it saves and what it refreshes 1`] = `
+[
+  "places.insert({"couple_id":"couple-1","name":"Cerro","note":"x","latitude":-33,"longitude":-70,"visited_on":null}).select().single()",
+  "set ["places","detail","new-places"]",
+  "refresh ["places","list","couple-1"]",
+]
+`;
+
+exports[`create reply: what it saves and what it refreshes 1`] = `
+[
+  "note_replies.insert({"couple_id":"couple-1","note_id":"note-love","content":"Sí"}).select().single()",
+  "refresh ["notes","replies","note-love"]",
+]
+`;
+
+exports[`create todo: what it saves and what it refreshes 1`] = `
+[
+  "todos.insert({"couple_id":"couple-1","content":"Pan","owner_id":null,"due_on":null}).select().single()",
+  "set ["todos","detail","new-todos"]",
+  "refresh ["todos","pending","couple-1"]",
+]
+`;
+
+exports[`delete date: what it saves and what it refreshes 1`] = `
+[
+  "important_dates.delete().eq("id", "date-moving")",
+  "forget ["important-dates","detail","date-moving"]",
+  "refresh ["important-dates"]",
+]
+`;
+
+exports[`delete event: what it saves and what it refreshes 1`] = `
+[
+  "events.delete().eq("id", "event-dinner")",
+  "forget ["events","detail","event-dinner"]",
+  "refresh ["events"]",
+]
+`;
+
+exports[`delete note: what it saves and what it refreshes 1`] = `
+[
+  "notes.delete().eq("id", "note-love")",
+  "forget ["notes","detail","note-love"]",
+  "refresh ["notes"]",
+]
+`;
+
+exports[`delete note: what it undoes when it fails 1`] = `[]`;
+
+exports[`delete photo: what it saves and what it refreshes 1`] = `
+[
+  "storage.photos.remove(["couple-1/photo-beach.jpg"])",
+  "photos.delete().eq("id", "photo-beach")",
+  "forget ["photos","detail","photo-beach"]",
+  "refresh ["photos"]",
+]
+`;
+
+exports[`delete place: what it saves and what it refreshes 1`] = `
+[
+  "places.delete().eq("id", "place-cafe")",
+  "forget ["places","detail","place-cafe"]",
+  "refresh ["places"]",
+]
+`;
+
+exports[`delete reply: what it saves and what it refreshes 1`] = `
+[
+  "note_replies.delete().eq("id", "reply-mine")",
+  "refresh ["notes","replies","note-groceries"]",
+]
+`;
+
+exports[`delete todo: what it saves and what it refreshes 1`] = `
+[
+  "todos.delete().eq("id", "todo-bill")",
+  "forget ["todos","detail","todo-bill"]",
+  "refresh ["todos"]",
+]
+`;
+
+exports[`describe photo: what it saves and what it refreshes 1`] = `
+[
+  "photos.update({"caption":null}).eq("id", "photo-beach").select("*").single()",
+  "storage.photos.createSignedUrls(["couple-1/photo-beach.jpg"])",
+  "set ["photos","detail","photo-beach"]",
+  "refresh ["photos"]",
+]
+`;
+
+exports[`dismiss outing: what it saves and what it refreshes 1`] = `
+[
+  "rpc.dismiss_outing({"outing_id":"outing-icecream"})",
+  "set ["pet","outing","couple-1"]",
+]
+`;
+
+exports[`finish todo: what it saves and what it refreshes 1`] = `
+[
+  "todos.update({"done":true}).eq("id", "todo-bill").select().single()",
+  "set ["todos","pending","couple-1"]",
+  "refresh ["todos"]",
+]
+`;
+
+exports[`finish todo: what it undoes when it fails 1`] = `
+[
+  "set ["todos","pending","couple-1"]",
+  "refresh ["todos"]",
+]
+`;
+
+exports[`join couple: what it saves and what it refreshes 1`] = `
+[
+  "rpc.join_couple({"code":"ABC234"})",
+  "refresh ["couple"]",
+]
+`;
+
+exports[`pin note: what it saves and what it refreshes 1`] = `
+[
+  "notes.update({"pinned":true}).eq("id", "note-love").select().single()",
+  "set ["notes","detail","note-love"]",
+  "refresh ["notes","list","couple-1"]",
+]
+`;
+
+exports[`react: what it saves and what it refreshes 1`] = `
+[
+  "reactions.insert({"couple_id":"couple-1","photo_id":"photo-beach","note_id":null,"emoji":"🔥"})",
+  "set ["reactions","photo","photo-beach"]",
+  "refresh ["reactions","photo","photo-beach"]",
+]
+`;
+
+exports[`react: what it undoes when it fails 1`] = `
+[
+  "set ["reactions","photo","photo-beach"]",
+  "set ["reactions","photo","photo-beach"]",
+  "refresh ["reactions","photo","photo-beach"]",
+]
+`;
+
+exports[`recover todo: what it saves and what it refreshes 1`] = `
+[
+  "todos.update({"done":false}).eq("id", "todo-done").select().single()",
+  "refresh ["todos"]",
+]
+`;
+
+exports[`rename pet: what it saves and what it refreshes 1`] = `
+[
+  "pets.update({"name":"Canela"}).eq("couple_id", "couple-1").select().single()",
+  "set ["pet","couple-1"]",
+]
+`;
+
+exports[`reorder notes: what it saves and what it refreshes 1`] = `
+[
+  "rpc.reorder_notes({"target_couple_id":"couple-1","ordered_ids":["note-love","note-groceries"]})",
+  "refresh ["notes","list","couple-1"]",
+]
+`;
+
+exports[`reorder notes: what it undoes when it fails 1`] = `
+[
+  "refresh ["notes","list","couple-1"]",
+]
+`;
+
+exports[`schedule outing: what it saves and what it refreshes 1`] = `
+[
+  "rpc.schedule_outing({"outing_id":"outing-icecream","outing_day":"2026-12-30"})",
+  "set ["pet","outing","couple-1"]",
+  "refresh ["events"]",
+]
+`;
+
+exports[`set first day: what it saves and what it refreshes 1`] = `
+[
+  "couples.update({"started_on":"2025-01-01"}).eq("id", "couple-1")",
+  "refresh ["couple"]",
+]
+`;
+
+exports[`update date: what it saves and what it refreshes 1`] = `
+[
+  "important_dates.update({"title":"Boda","date":"2027-05-01","repeats_yearly":false}).eq("id", "date-moving").select().single()",
+  "set ["important-dates","detail","date-moving"]",
+  "refresh ["important-dates","list","couple-1"]",
+]
+`;
+
+exports[`update event: what it saves and what it refreshes 1`] = `
+[
+  "events.update({"title":"Cine","details":"","starts_on":"2026-12-30","ends_on":null,"start_time":null,"end_time":null,"owner_id":null}).eq("id", "event-dinner").select().single()",
+  "set ["events","detail","event-dinner"]",
+  "refresh ["events","list","couple-1"]",
+]
+`;
+
+exports[`update note: what it saves and what it refreshes 1`] = `
+[
+  "notes.update({"title":"A","content":"B","color":"sky"}).eq("id", "note-love").select().single()",
+  "set ["notes","detail","note-love"]",
+  "refresh ["notes","list","couple-1"]",
+]
+`;
+
+exports[`update place: what it saves and what it refreshes 1`] = `
+[
+  "places.update({"name":"Cerro","note":"x","latitude":-33,"longitude":-70,"visited_on":null}).eq("id", "place-cafe").select().single()",
+  "set ["places","detail","place-cafe"]",
+  "refresh ["places","list","couple-1"]",
+]
+`;
+
+exports[`update reply: what it saves and what it refreshes 1`] = `
+[
+  "note_replies.update({"content":"No"}).eq("id", "reply-mine").select().single()",
+  "refresh ["notes","replies","note-groceries"]",
+]
+`;
+
+exports[`update todo: what it saves and what it refreshes 1`] = `
+[
+  "todos.update({"content":"Pan","owner_id":null,"due_on":null}).eq("id", "todo-bill").select().single()",
+  "set ["todos","detail","todo-bill"]",
+  "refresh ["todos"]",
+]
+`;
+
+exports[`upload photo: what it saves and what it refreshes 1`] = `
+[
+  "storage.photos.upload("couple-1/new-file.jpg")",
+  "photos.insert({"id":"new-file","couple_id":"couple-1","storage_path":"couple-1/new-file.jpg","caption":null,"width":1600,"height":1200})",
+  "refresh ["photos"]",
+]
+`;

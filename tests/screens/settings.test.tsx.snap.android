@@ -1,0 +1,335 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`account changes the email 1`] = `
+[
+  "auth.updateUser([{"email":"nueva@example.com"},{"emailRedirectTo":"https://apbjqfkereibpanqppdu.supabase.co/functions/v1/auth-redirect?next=email-confirmed"}])",
+]
+`;
+
+exports[`account changes the password and clears both fields 1`] = `
+[
+  "auth.updateUser([{"password":"secreta1"},null])",
+]
+`;
+
+exports[`account forgets this phone before signing out 1`] = `
+[
+  "push_tokens.delete().eq("token", "ExponentPushToken[test]")",
+  "auth.signOut()",
+  "rpc.storage_usage({})",
+  "profiles.select("*").eq("id", "user-ana").single()",
+]
+`;
+
+exports[`couple changes my color and refreshes the couple 1`] = `
+[
+  "profiles.update({"color":"lilac"}).eq("id", "user-ana")",
+  "profiles.select("*").eq("id", "user-ana").single()",
+  "couples.select("id, started_on, invite_code, created_at, members:couple_members(user_id, joined_at, profile:profiles(id, display_name, avatar_path, mood_emoji, mood_text, color))").maybeSingle()",
+]
+`;
+
+exports[`couple changes the day we started 1`] = `
+[
+  "couples.update({"started_on":"2025-02-20"}).eq("id", "couple-1")",
+]
+`;
+
+exports[`couple the first day cannot be in the future 1`] = `
+{
+  "accentColor": "#D0668A",
+  "display": "default",
+  "is24Hour": undefined,
+  "maximumDate": 2026-12-24T03:00:00.000Z,
+  "minimumDate": undefined,
+  "mode": "date",
+  "value": 2025-02-14T03:00:00.000Z,
+}
+`;
+
+exports[`notifications turns off one kind and keeps the others 1`] = `
+[
+  "profiles.update({"notification_prefs":{"photos":true,"notes":false,"nudges":true,"edits":true,"events":true,"places":true,"pet":true,"reactions":true,"todos":true}}).eq("id", "user-ana")",
+]
+`;
+
+exports[`profile removes the new file when the picture could not be saved 1`] = `
+[
+  "storage.avatars.remove(["user-ana/new-file.jpg"])",
+]
+`;
+
+exports[`profile removes the new file when the picture could not be saved 2`] = `"No se pudo cambiar tu foto | Revisa tu conexión e inténtalo de nuevo."`;
+
+exports[`profile replaces the previous picture and removes its file 1`] = `
+"
+View {"accessibilityLabel":"Cerrar foto","accessible":true,"style":{"backgroundColor":"rgba(30, 20, 16, 0.92)","flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"additive","left":"additive","right":"additive","top":"additive"},"style":{"flex":1}}
+    View {"style":{"alignItems":"flex-end","padding":16}}
+      View {"accessibilityLabel":"Cerrar","accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"hitSlop":6,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderRadius":999,"height":42,"justifyContent":"center","width":42}}
+        Drawing lucide-x 50940123
+    View {"style":{"alignItems":"center","flex":1,"gap":24,"justifyContent":"center","paddingBottom":64}}
+      View {"style":{"backgroundColor":"#F7F0EB","borderRadius":28,"height":420,"overflow":"hidden","width":420}}
+        ViewManagerAdapter_ExpoImage {"containerViewRef":{"current":null},"contentFit":"cover","contentPosition":{"left":"50%","top":"50%"},"flex":1,"sfEffect":null,"source":[{"cacheKey":"user-ana/old.jpg","uri":"https://example.supabase.co/user-ana/old.jpg"}],"style":{"flex":1},"symbolSize":null,"symbolWeight":null,"transition":{"duration":150}}
+      Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_800ExtraBold","fontSize":28,"lineHeight":36,"textAlign":"center"}}
+        "Ana"
+"
+`;
+
+exports[`profile replaces the previous picture and removes its file 2`] = `
+[
+  "storage.avatars.upload("user-ana/new-file.jpg")",
+  "profiles.update({"avatar_path":"user-ana/new-file.jpg"}).eq("id", "user-ana")",
+  "storage.avatars.remove(["user-ana/old.jpg"])",
+  "profiles.select("*").eq("id", "user-ana").single()",
+  "storage.avatars.createSignedUrls(["user-ana/new-file.jpg"])",
+]
+`;
+
+exports[`profile saves my trimmed name 1`] = `
+[
+  "profiles.update({"display_name":"Anita"}).eq("id", "user-ana")",
+]
+`;
+
+exports[`profile uploads a square picture 1`] = `
+[
+  "storage.avatars.upload("user-ana/new-file.jpg")",
+  "profiles.update({"avatar_path":"user-ana/new-file.jpg"}).eq("id", "user-ana")",
+  "profiles.select("*").eq("id", "user-ana").single()",
+  "storage.avatars.createSignedUrls(["user-ana/new-file.jpg"])",
+]
+`;
+
+exports[`shows my profile, my partner and every option 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"off"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingBottom":0}}
+      View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":16}}
+        RCTScrollView {"contentContainerStyle":{"gap":24,"paddingBottom":32},"keyboardShouldPersistTaps":"handled","showsVerticalScrollIndicator":false}
+          View
+            View {"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":12,"padding":20,"paddingVertical":24,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+              View {"style":{"alignItems":"center","gap":8}}
+                View
+                  View {"accessibilityLabel":"Agregar foto de perfil","accessibilityRole":"button","accessibilityState":{"disabled":false},"accessible":true}
+                    View {"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderColor":"#FBE9EF","borderRadius":48,"borderWidth":4,"height":96,"justifyContent":"center","width":96}}
+                      View {"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":40,"height":80,"justifyContent":"center","width":80}}
+                        Text {"style":{"color":"#7A5242","fontFamily":"Nunito_800ExtraBold","fontSize":32,"lineHeight":41.6,"textAlign":"left"}}
+                          "A"
+                  View {"accessibilityLabel":"Cambiar foto de perfil","accessibilityRole":"button","accessibilityState":{"disabled":false},"accessible":true,"hitSlop":8,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderColor":"#FFFFFF","borderRadius":999,"borderWidth":3,"bottom":0,"elevation":2,"height":32,"justifyContent":"center","position":"absolute","right":0,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18,"width":32}}
+                    Drawing lucide-camera d9de0b20
+                View {"accessibilityRole":"button","accessibilityState":{"disabled":false},"accessible":true,"hitSlop":8}
+                  Text {"style":{"color":"#D0668A","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                    "Cambiar foto"
+              Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"center"}}
+                "ana@example.com"
+              View {"style":{"alignSelf":"stretch"}}
+                View {"style":{"gap":8}}
+                  View {"style":{"gap":6}}
+                    Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+                      "Tu nombre"
+                    TextInput {"cursorColor":"#D0668A","maxLength":40,"placeholderTextColor":"#937E73","selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"minHeight":52,"paddingHorizontal":16,"paddingVertical":12},"value":"Ana"}
+            View {"style":{"gap":12}}
+              View {"style":{"alignItems":"center","flexDirection":"row","justifyContent":"space-between","marginBottom":-4,"paddingHorizontal":4}}
+                Text {"accessibilityRole":"header","style":{"color":"#937E73","fontFamily":"Nunito_700Bold","fontSize":12,"letterSpacing":0.8,"lineHeight":16,"textAlign":"left","textTransform":"uppercase"}}
+                  "Tu pareja"
+              View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":16,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+                View {"style":{"alignItems":"center","flexDirection":"row","gap":12}}
+                  View {"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderColor":"#FBE9EF","borderRadius":26,"borderWidth":2,"height":52,"justifyContent":"center","width":52}}
+                    View {"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":22,"height":44,"justifyContent":"center","width":44}}
+                      Text {"style":{"color":"#7A5242","fontFamily":"Nunito_800ExtraBold","fontSize":17.6,"lineHeight":22.880000000000003,"textAlign":"left"}}
+                        "B"
+                  View {"style":{"flex":1}}
+                    Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"left"}}
+                      "Beto"
+                    Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                      "Vinculados en Pareja"
+                View {"style":{"gap":8}}
+                  View {"style":{"gap":6}}
+                    Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+                      "Juntos desde"
+                    View {"accessibilityLabel":"Juntos desde","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"flexDirection":"row","gap":10,"minHeight":52,"paddingHorizontal":16}}
+                      Drawing lucide-calendar-days 165a7fb3
+                      Text {"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                        "14 de febrero de 2025"
+            View {"style":{"gap":12}}
+              View {"style":{"alignItems":"center","flexDirection":"row","justifyContent":"space-between","marginBottom":-4,"paddingHorizontal":4}}
+                Text {"accessibilityRole":"header","style":{"color":"#937E73","fontFamily":"Nunito_700Bold","fontSize":12,"letterSpacing":0.8,"lineHeight":16,"textAlign":"left","textTransform":"uppercase"}}
+                  "Tu color"
+              View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":16,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+                Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Así se ven tus planes en el calendario. Los de los dos mezclan tu color con el de Beto."
+                View {"style":{"flexDirection":"row"}}
+                  View {"accessibilityLabel":"Café","accessibilityRole":"radio","accessibilityState":{"disabled":true,"selected":true},"accessible":true,"style":{"alignItems":"center","flex":1,"gap":4}}
+                    View {"style":{"alignItems":"center","backgroundColor":"#7A5242","borderColor":"#3A2A23","borderRadius":999,"borderWidth":3,"height":36,"justifyContent":"center","width":36}}
+                      Drawing lucide-check 3b28df14
+                    Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":11,"lineHeight":15,"textAlign":"left"}}
+                      "Café"
+                  View {"accessibilityLabel":"Rosado","accessibilityRole":"radio","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"style":{"alignItems":"center","flex":1,"gap":4}}
+                    View {"style":{"alignItems":"center","backgroundColor":"#D0668A","borderColor":"#FFFFFF","borderRadius":999,"borderWidth":3,"height":36,"justifyContent":"center","width":36}}
+                    Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":11,"lineHeight":15,"textAlign":"left"}}
+                      "Rosado"
+                  View {"accessibilityLabel":"Salvia, de Beto","accessibilityRole":"radio","accessibilityState":{"disabled":true,"selected":false},"accessible":true,"style":{"alignItems":"center","flex":1,"gap":4}}
+                    View {"style":{"alignItems":"center","backgroundColor":"#6E9B78","borderColor":"#FFFFFF","borderRadius":999,"borderWidth":3,"height":36,"justifyContent":"center","opacity":0.35,"width":36}}
+                    Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":11,"lineHeight":15,"textAlign":"left"}}
+                      "Beto"
+                  View {"accessibilityLabel":"Celeste","accessibilityRole":"radio","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"style":{"alignItems":"center","flex":1,"gap":4}}
+                    View {"style":{"alignItems":"center","backgroundColor":"#5B8CC0","borderColor":"#FFFFFF","borderRadius":999,"borderWidth":3,"height":36,"justifyContent":"center","width":36}}
+                    Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":11,"lineHeight":15,"textAlign":"left"}}
+                      "Celeste"
+                  View {"accessibilityLabel":"Lila","accessibilityRole":"radio","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"style":{"alignItems":"center","flex":1,"gap":4}}
+                    View {"style":{"alignItems":"center","backgroundColor":"#8C6CC0","borderColor":"#FFFFFF","borderRadius":999,"borderWidth":3,"height":36,"justifyContent":"center","width":36}}
+                    Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":11,"lineHeight":15,"textAlign":"left"}}
+                      "Lila"
+                  View {"accessibilityLabel":"Mostaza","accessibilityRole":"radio","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"style":{"alignItems":"center","flex":1,"gap":4}}
+                    View {"style":{"alignItems":"center","backgroundColor":"#B98A1E","borderColor":"#FFFFFF","borderRadius":999,"borderWidth":3,"height":36,"justifyContent":"center","width":36}}
+                    Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":11,"lineHeight":15,"textAlign":"left"}}
+                      "Mostaza"
+            View {"style":{"gap":12}}
+              View {"style":{"alignItems":"center","flexDirection":"row","justifyContent":"space-between","marginBottom":-4,"paddingHorizontal":4}}
+                Text {"accessibilityRole":"header","style":{"color":"#937E73","fontFamily":"Nunito_700Bold","fontSize":12,"letterSpacing":0.8,"lineHeight":16,"textAlign":"left","textTransform":"uppercase"}}
+                  "General"
+              View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":8,"padding":20,"paddingVertical":8,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+                View {"accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","borderRadius":16,"flexDirection":"row","gap":12,"paddingVertical":8}}
+                  View {"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":10,"height":38,"justifyContent":"center","width":38}}
+                    Drawing lucide-calendar-heart ee13be53
+                  View {"style":{"flex":1,"gap":2}}
+                    Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                      "Fechas importantes"
+                    Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                      "Aniversarios, cumpleaños y más"
+                  Drawing lucide-chevron-right 648acb38
+                View {"accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","borderRadius":16,"flexDirection":"row","gap":12,"paddingVertical":8}}
+                  View {"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":10,"height":38,"justifyContent":"center","width":38}}
+                    Drawing lucide-paw-print 07a6cb07
+                  View {"style":{"flex":1,"gap":2}}
+                    Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                      "Perrita"
+                    Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                      "Cuídenla entre los dos"
+                  Drawing lucide-chevron-right 648acb38
+            View {"style":{"gap":12}}
+              View {"style":{"alignItems":"center","flexDirection":"row","justifyContent":"space-between","marginBottom":-4,"paddingHorizontal":4}}
+                Text {"accessibilityRole":"header","style":{"color":"#937E73","fontFamily":"Nunito_700Bold","fontSize":12,"letterSpacing":0.8,"lineHeight":16,"textAlign":"left","textTransform":"uppercase"}}
+                  "Almacenamiento"
+              View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":16,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+                View {"style":{"alignItems":"center","flexDirection":"row","gap":12}}
+                  View {"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderRadius":12,"height":40,"justifyContent":"center","width":40}}
+                    Drawing lucide-hard-drive ea2bd1be
+                  View {"style":{"flex":1,"gap":2}}
+                    Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                      "Fotos y avatares"
+                    Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                      "118 MB de 1.00 GB"
+                View {"accessibilityRole":"progressbar","accessibilityValue":{"max":100,"min":0,"now":11},"style":{"backgroundColor":"#F7F0EB","borderRadius":999,"height":8,"overflow":"hidden"}}
+                  View {"style":{"backgroundColor":"#D0668A","borderRadius":999,"height":"100%","width":"11.497809458523989%"}}
+            View {"style":{"gap":12}}
+              View {"style":{"alignItems":"center","flexDirection":"row","justifyContent":"space-between","marginBottom":-4,"paddingHorizontal":4}}
+                Text {"accessibilityRole":"header","style":{"color":"#937E73","fontFamily":"Nunito_700Bold","fontSize":12,"letterSpacing":0.8,"lineHeight":16,"textAlign":"left","textTransform":"uppercase"}}
+                  "Notificaciones"
+              View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":16,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+                View {"style":{"alignItems":"center","flexDirection":"row","gap":12}}
+                  View {"style":{"flex":1,"gap":2}}
+                    Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                      "Fotos"
+                    Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                      "Cuando tu pareja sube una foto"
+                  AndroidSwitch {"accessibilityRole":"switch","accessibilityState":{"disabled":false},"enabled":true,"on":true,"thumbTintColor":"#FFFFFF","trackColorForFalse":"#EFE4DD","trackColorForTrue":"#D0668A","trackTintColor":"#D0668A"}
+                View {"style":{"alignItems":"center","flexDirection":"row","gap":12}}
+                  View {"style":{"flex":1,"gap":2}}
+                    Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                      "Notas"
+                    Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                      "Notas nuevas y respuestas"
+                  AndroidSwitch {"accessibilityRole":"switch","accessibilityState":{"disabled":false},"enabled":true,"on":true,"thumbTintColor":"#FFFFFF","trackColorForFalse":"#EFE4DD","trackColorForTrue":"#D0668A","trackTintColor":"#D0668A"}
+                View {"style":{"alignItems":"center","flexDirection":"row","gap":12}}
+                  View {"style":{"flex":1,"gap":2}}
+                    Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                      "Toques"
+                    Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                      "Pienso en ti, te extraño y más"
+                  AndroidSwitch {"accessibilityRole":"switch","accessibilityState":{"disabled":false},"enabled":true,"on":true,"thumbTintColor":"#FFFFFF","trackColorForFalse":"#EFE4DD","trackColorForTrue":"#D0668A","trackTintColor":"#D0668A"}
+                View {"style":{"alignItems":"center","flexDirection":"row","gap":12}}
+                  View {"style":{"flex":1,"gap":2}}
+                    Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                      "Ediciones"
+                    Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                      "Cambios en fotos, notas, planes o lugares"
+                  AndroidSwitch {"accessibilityRole":"switch","accessibilityState":{"disabled":false},"enabled":true,"on":true,"thumbTintColor":"#FFFFFF","trackColorForFalse":"#EFE4DD","trackColorForTrue":"#D0668A","trackTintColor":"#D0668A"}
+                View {"style":{"alignItems":"center","flexDirection":"row","gap":12}}
+                  View {"style":{"flex":1,"gap":2}}
+                    Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                      "Planes"
+                    Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                      "Planes nuevos en el calendario"
+                  AndroidSwitch {"accessibilityRole":"switch","accessibilityState":{"disabled":false},"enabled":true,"on":true,"thumbTintColor":"#FFFFFF","trackColorForFalse":"#EFE4DD","trackColorForTrue":"#D0668A","trackTintColor":"#D0668A"}
+                View {"style":{"alignItems":"center","flexDirection":"row","gap":12}}
+                  View {"style":{"flex":1,"gap":2}}
+                    Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                      "Lugares"
+                    Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                      "Lugares nuevos en el mapa"
+                  AndroidSwitch {"accessibilityRole":"switch","accessibilityState":{"disabled":false},"enabled":true,"on":true,"thumbTintColor":"#FFFFFF","trackColorForFalse":"#EFE4DD","trackColorForTrue":"#D0668A","trackTintColor":"#D0668A"}
+                View {"style":{"alignItems":"center","flexDirection":"row","gap":12}}
+                  View {"style":{"flex":1,"gap":2}}
+                    Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                      "Perrita"
+                    Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                      "Propuestas de salida por la racha"
+                  AndroidSwitch {"accessibilityRole":"switch","accessibilityState":{"disabled":false},"enabled":true,"on":true,"thumbTintColor":"#FFFFFF","trackColorForFalse":"#EFE4DD","trackColorForTrue":"#D0668A","trackTintColor":"#D0668A"}
+                View {"style":{"alignItems":"center","flexDirection":"row","gap":12}}
+                  View {"style":{"flex":1,"gap":2}}
+                    Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                      "Reacciones"
+                    Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                      "Emojis en tus fotos y notas"
+                  AndroidSwitch {"accessibilityRole":"switch","accessibilityState":{"disabled":false},"enabled":true,"on":true,"thumbTintColor":"#FFFFFF","trackColorForFalse":"#EFE4DD","trackColorForTrue":"#D0668A","trackTintColor":"#D0668A"}
+                View {"style":{"alignItems":"center","flexDirection":"row","gap":12}}
+                  View {"style":{"flex":1,"gap":2}}
+                    Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                      "Pendientes"
+                    Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                      "Pendientes nuevos y los que tacha tu pareja"
+                  AndroidSwitch {"accessibilityRole":"switch","accessibilityState":{"disabled":false},"enabled":true,"on":true,"thumbTintColor":"#FFFFFF","trackColorForFalse":"#EFE4DD","trackColorForTrue":"#D0668A","trackTintColor":"#D0668A"}
+            View {"style":{"gap":12}}
+              View {"style":{"alignItems":"center","flexDirection":"row","justifyContent":"space-between","marginBottom":-4,"paddingHorizontal":4}}
+                Text {"accessibilityRole":"header","style":{"color":"#937E73","fontFamily":"Nunito_700Bold","fontSize":12,"letterSpacing":0.8,"lineHeight":16,"textAlign":"left","textTransform":"uppercase"}}
+                  "Cuenta y seguridad"
+              View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":16,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+                Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                  "Cambiar correo"
+                Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Te enviaremos un enlace al correo nuevo para confirmarlo."
+                View {"style":{"gap":6}}
+                  Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+                    "Correo"
+                  TextInput {"autoCapitalize":"none","autoComplete":"email","cursorColor":"#D0668A","keyboardType":"email-address","placeholder":"tu@correo.com","placeholderTextColor":"#937E73","selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"minHeight":52,"paddingHorizontal":16,"paddingVertical":12},"value":"ana@example.com"}
+                View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":true},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"justifyContent":"center","minHeight":52,"opacity":0.5,"paddingHorizontal":24}}
+                  View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                    Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                      "Actualizar correo"
+                View {"style":{"backgroundColor":"#EFE4DD","height":0.5,"marginVertical":4}}
+                Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                  "Cambiar contraseña"
+                View {"style":{"gap":6}}
+                  Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+                    "Nueva contraseña"
+                  TextInput {"autoComplete":"new-password","cursorColor":"#D0668A","placeholder":"Al menos 6 caracteres","placeholderTextColor":"#937E73","secureTextEntry":true,"selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"minHeight":52,"paddingHorizontal":16,"paddingVertical":12},"value":""}
+                View {"style":{"gap":6}}
+                  Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+                    "Confirmar contraseña"
+                  TextInput {"autoComplete":"new-password","cursorColor":"#D0668A","placeholder":"Repite la contraseña","placeholderTextColor":"#937E73","secureTextEntry":true,"selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"minHeight":52,"paddingHorizontal":16,"paddingVertical":12},"value":""}
+                View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":true},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"justifyContent":"center","minHeight":52,"opacity":0.5,"paddingHorizontal":24}}
+                  View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                    Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                      "Actualizar contraseña"
+            View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":8,"padding":20,"paddingVertical":8,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+              View {"accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","borderRadius":16,"flexDirection":"row","gap":12,"paddingVertical":8}}
+                View {"style":{"alignItems":"center","backgroundColor":"#FBEAE8","borderRadius":10,"height":38,"justifyContent":"center","width":38}}
+                  Drawing lucide-log-out 1cb613bf
+                View {"style":{"flex":1,"gap":2}}
+                  Text {"style":{"color":"#C2453D","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                    "Cerrar sesión"
+"
+`;

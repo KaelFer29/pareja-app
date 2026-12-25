@@ -23,7 +23,7 @@ class FakeChannel {
   }
 }
 
-const PRIMARY_KEYS: Record<string, string> = { couples: 'id' };
+const PRIMARY_KEYS: Record<string, string> = { pets: 'couple_id' };
 
 function arrives({ event, filter, table }: ChangeFilter, change: string) {
   if (event !== '*' && event !== change) return false;
