@@ -77,6 +77,7 @@
     "lint": "expo lint src tests supabase/functions",
     "format": "prettier --write \"{src,tests,supabase/functions}/**/*.{js,ts,tsx}\" \"!src/shared/lib/database.types.ts\"",
     "typecheck": "tsc --noEmit",
+    "shared": "git -C src/shared --no-pager grep --untracked -E \"^export (async )?function\"",
     "test": "jest",
     "test:trmnl": "npx --yes deno@2 test --allow-read --no-lock supabase/functions/trmnl-feed",
     "check": "npm run lint && npm run typecheck && npm test",

@@ -9,7 +9,7 @@ Agregar algo es sobre todo elegir piezas. Lo que se escribe es lo propio de la f
 
 ## Antes de escribir
 
-1. Leer la tabla "Necesito | Ya existe" de `CLAUDE.md` y decir qué piezas se van a usar y cuál falta.
+1. Correr `npm run shared` y decir qué piezas se van a usar y cuál falta.
 2. Abrir la feature más parecida y seguir su forma. `dates` es el modelo simple: lista, crear, editar y eliminar. `todos` agrega dueño y se marca, `photos` sube imágenes, `places` usa el mapa y `pet` tiene cálculos y animaciones.
 3. Si toca varias features o la base de datos, escribir el plan en `odd/tasks/<feature>.md`.
 
@@ -35,5 +35,4 @@ Agregar algo es sobre todo elegir piezas. Lo que se escribe es lo propio de la f
 
 - `npm run check` pasa. Si avisa de un bloque copiado, se extrae la pieza en vez de disimular la copia.
 - Solo cambiaron las capturas esperadas: las nuevas y las de `tests/screens/layouts.test.tsx`, que listan todas las rutas y suscripciones. Ninguna otra.
-- Una función nueva de `shared/` está en la tabla de `CLAUDE.md`.
 - Se revisó en el emulador si usa algo nativo, gestos o animaciones (skill `emulador-android`).

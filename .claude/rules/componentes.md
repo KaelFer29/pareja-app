@@ -10,6 +10,8 @@ paths:
 - La pantalla o el componente contenedor pide los datos con hooks. Los hijos reciben props y dibujan.
 - Un componente que junta varias zonas se parte por zona. Si el trozo es chico y solo lo usa ese archivo, queda en el mismo archivo. Si tiene estado propio, va a otro.
 - Una consulta con pantalla propia se dibuja con `ItemState`, que resuelve cargando, error con reintento y "ya no existe". Una lista usa `QueryState`.
+- Un formulario de crear, editar y eliminar usa `EditForm` con `useItemForm`. Si no elimina, `useSaveDraft`.
+- Un campo que abre un selector del sistema se arma sobre `PickerField`.
 - Una foto o avatar se muestra con `expo-image` y la ruta de Storage como `cacheKey`, para no bajarla de nuevo cuando cambia su URL firmada.
 - Las listas largas dentro de una tarjeta usan `usePagedItems`. Las de pantalla completa usan `FlatList`.
 
