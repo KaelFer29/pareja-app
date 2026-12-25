@@ -6,8 +6,8 @@ import { useEvents } from '@/features/calendar/hooks';
 import { useImportantDates } from '@/features/dates/hooks';
 import { usePet } from '@/features/pet/hooks';
 import { useCouplePeople } from '@/shared/hooks/use-couple-people';
+import { QueryState } from '@/shared/ui/query-state';
 import { Screen } from '@/shared/ui/screen';
-import { ErrorState, LoadingState } from '@/shared/ui/states';
 import { petBirthdays } from '@/shared/utils/pet';
 
 export default function CalendarScreen() {
@@ -28,19 +28,17 @@ export default function CalendarScreen() {
 
   return (
     <Screen title="Calendario" subtitle="Sus planes juntos">
-      {events.isPending ? (
-        <LoadingState />
-      ) : events.isError ? (
-        <ErrorState title="No se pudo cargar el calendario" onRetry={refresh} />
-      ) : (
-        <CalendarView
-          events={events.data}
-          specials={specials}
-          people={people}
-          refreshing={events.isRefetching || dates.isRefetching}
-          onRefresh={refresh}
-        />
-      )}
+      <QueryState query={events} errorTitle="No se pudo cargar el calendario" onRetry={refresh}>
+        {(plans) => (
+          <CalendarView
+            events={plans}
+            specials={specials}
+            people={people}
+            refreshing={events.isRefetching || dates.isRefetching}
+            onRefresh={refresh}
+          />
+        )}
+      </QueryState>
     </Screen>
   );
 }

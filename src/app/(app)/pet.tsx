@@ -4,14 +4,14 @@ import { useDismissNotificationsForPath } from '@/features/notifications/hooks';
 import { AdoptPet } from '@/features/pet/components/adopt-pet';
 import { PetView } from '@/features/pet/components/pet-view';
 import { usePet } from '@/features/pet/hooks';
+import { QueryState } from '@/shared/ui/query-state';
 import { Screen } from '@/shared/ui/screen';
-import { ErrorState, LoadingState } from '@/shared/ui/states';
 
 export default function PetScreen() {
   useDismissNotificationsForPath('/pet');
   const { session } = useAuth();
   const { couple } = useCouple();
-  const pet = usePet(couple?.id);
+  const query = usePet(couple?.id);
   const userId = session?.user.id;
 
   const names = Object.fromEntries(
@@ -23,15 +23,11 @@ export default function PetScreen() {
 
   return (
     <Screen withTopInset={false} avoidKeyboard>
-      {pet.isPending ? (
-        <LoadingState />
-      ) : pet.isError ? (
-        <ErrorState title="No se pudo cargar la mascota" onRetry={() => pet.refetch()} />
-      ) : pet.data && userId ? (
-        <PetView pet={pet.data} userId={userId} names={names} />
-      ) : (
-        <AdoptPet />
-      )}
+      <QueryState query={query} errorTitle="No se pudo cargar la mascota">
+        {(pet) =>
+          pet && userId ? <PetView pet={pet} userId={userId} names={names} /> : <AdoptPet />
+        }
+      </QueryState>
     </Screen>
   );
 }

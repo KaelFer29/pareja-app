@@ -92,6 +92,10 @@ describe('month view', () => {
     const view = await renderScreen(CalendarScreen);
     expect(view.outline()).toMatchSnapshot();
     await press('Reintentar');
+    expect(recordedCalls().map((call) => call.split('.')[0])).toEqual([
+      'events',
+      'important_dates',
+    ]);
     expect(view.getByText('Próximamente')).toBeOnTheScreen();
   });
 });

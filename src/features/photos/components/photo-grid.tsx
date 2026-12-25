@@ -1,12 +1,11 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { Images } from 'lucide-react-native';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
   Pressable,
-  RefreshControl,
   StyleSheet,
   useWindowDimensions,
   View,
@@ -16,15 +15,16 @@ import Animated, { FadeInUp } from 'react-native-reanimated';
 import { colors, radius, shadows, spacing, typography } from '@/shared/theme';
 import { Chip } from '@/shared/ui/chip';
 import { EmptyState } from '@/shared/ui/empty-state';
+import { pullToRefresh } from '@/shared/ui/pull-to-refresh';
+import { QueryState } from '@/shared/ui/query-state';
 import { SCREEN_PADDING } from '@/shared/ui/screen';
-import { ErrorState, LoadingState } from '@/shared/ui/states';
 import { Text } from '@/shared/ui/text';
 import { formatDayWithoutYear, formatMonthYear } from '@/shared/utils/date';
 import { withGlyphRoom } from '@/shared/utils/handwriting';
 import { tiltFor } from '@/shared/utils/tilt';
 
 import { usePhotos } from '../hooks';
-import type { Photo } from '../types';
+import type { Photo, PhotoPage } from '../types';
 
 const COLUMNS = 2;
 const GAP = spacing.md;
@@ -65,6 +65,13 @@ function buildAlbum(photos: Photo[]) {
   return items;
 }
 
+function visiblePhotos(pages: PhotoPage[], filter: PhotoFilter, userId: string) {
+  const photos = pages.flatMap((page) => page.photos);
+  if (filter === 'mine') return photos.filter((photo) => photo.uploaded_by === userId);
+  if (filter === 'partner') return photos.filter((photo) => photo.uploaded_by !== userId);
+  return photos;
+}
+
 type PhotoGridProps = {
   coupleId: string;
   userId: string;
@@ -76,77 +83,62 @@ export function PhotoGrid({ coupleId, userId }: PhotoGridProps) {
   const [filter, setFilter] = useState<PhotoFilter>('all');
   const cardWidth = (width - SCREEN_PADDING * 2 - GAP * (COLUMNS - 1)) / COLUMNS;
 
-  const filtered = useMemo(() => {
-    const all = photos.data?.pages.flatMap((page) => page.photos) ?? [];
-    if (filter === 'mine') return all.filter((photo) => photo.uploaded_by === userId);
-    if (filter === 'partner') return all.filter((photo) => photo.uploaded_by !== userId);
-    return all;
-  }, [filter, photos.data, userId]);
-
-  const items = buildAlbum(filtered);
-
-  if (photos.isPending) {
-    return <LoadingState />;
-  }
-
-  if (photos.isError) {
-    return <ErrorState title="No se pudieron cargar las fotos" onRetry={() => photos.refetch()} />;
-  }
-
   return (
-    <View style={styles.wrap}>
-      <View style={styles.filters}>
-        <Chip label="Todas" selected={filter === 'all'} onPress={() => setFilter('all')} />
-        <Chip label="Mías" selected={filter === 'mine'} onPress={() => setFilter('mine')} />
-        <Chip
-          label="De mi pareja"
-          selected={filter === 'partner'}
-          onPress={() => setFilter('partner')}
-        />
-      </View>
-      <FlatList
-        data={items}
-        keyExtractor={(item) => item.key}
-        contentContainerStyle={styles.content}
-        showsVerticalScrollIndicator={false}
-        renderItem={({ item, index }) =>
-          item.kind === 'month' ? (
-            <View style={styles.month}>
-              <Text style={styles.monthText}>{withGlyphRoom(item.label)}</Text>
-              <View style={styles.monthLine} />
-            </View>
-          ) : (
-            <Animated.View entering={FadeInUp.delay(Math.min(index, 8) * 35)} style={styles.row}>
-              {item.photos.map((photo) => (
-                <Polaroid key={photo.id} photo={photo} width={cardWidth} />
-              ))}
-            </Animated.View>
-          )
-        }
-        onEndReached={() => {
-          if (photos.hasNextPage && !photos.isFetchingNextPage) photos.fetchNextPage();
-        }}
-        onEndReachedThreshold={0.5}
-        refreshControl={
-          <RefreshControl
-            refreshing={photos.isRefetching && !photos.isFetchingNextPage}
-            onRefresh={() => photos.refetch()}
-            tintColor={colors.primary}
-            colors={[colors.primary]}
+    <QueryState query={photos} errorTitle="No se pudieron cargar las fotos">
+      {({ pages }) => (
+        <View style={styles.wrap}>
+          <View style={styles.filters}>
+            <Chip label="Todas" selected={filter === 'all'} onPress={() => setFilter('all')} />
+            <Chip label="Mías" selected={filter === 'mine'} onPress={() => setFilter('mine')} />
+            <Chip
+              label="De mi pareja"
+              selected={filter === 'partner'}
+              onPress={() => setFilter('partner')}
+            />
+          </View>
+          <FlatList
+            data={buildAlbum(visiblePhotos(pages, filter, userId))}
+            keyExtractor={(item) => item.key}
+            contentContainerStyle={styles.content}
+            showsVerticalScrollIndicator={false}
+            renderItem={({ item, index }) =>
+              item.kind === 'month' ? (
+                <View style={styles.month}>
+                  <Text style={styles.monthText}>{withGlyphRoom(item.label)}</Text>
+                  <View style={styles.monthLine} />
+                </View>
+              ) : (
+                <Animated.View
+                  entering={FadeInUp.delay(Math.min(index, 8) * 35)}
+                  style={styles.row}
+                >
+                  {item.photos.map((photo) => (
+                    <Polaroid key={photo.id} photo={photo} width={cardWidth} />
+                  ))}
+                </Animated.View>
+              )
+            }
+            onEndReached={() => {
+              if (photos.hasNextPage && !photos.isFetchingNextPage) photos.fetchNextPage();
+            }}
+            onEndReachedThreshold={0.5}
+            refreshControl={pullToRefresh(photos.isRefetching && !photos.isFetchingNextPage, () =>
+              photos.refetch(),
+            )}
+            ListEmptyComponent={
+              <EmptyState
+                icon={Images}
+                title="Aún no hay fotos"
+                description="Sube la primera con el botón + y tu pareja la verá al instante."
+              />
+            }
+            ListFooterComponent={
+              photos.isFetchingNextPage ? <ActivityIndicator color={colors.primary} /> : null
+            }
           />
-        }
-        ListEmptyComponent={
-          <EmptyState
-            icon={Images}
-            title="Aún no hay fotos"
-            description="Sube la primera con el botón + y tu pareja la verá al instante."
-          />
-        }
-        ListFooterComponent={
-          photos.isFetchingNextPage ? <ActivityIndicator color={colors.primary} /> : null
-        }
-      />
-    </View>
+        </View>
+      )}
+    </QueryState>
   );
 }
 

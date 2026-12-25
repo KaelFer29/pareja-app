@@ -9,7 +9,7 @@ paths:
 
 - La pantalla o el componente contenedor pide los datos con hooks. Los hijos reciben props y dibujan.
 - Un componente que junta varias zonas se parte por zona. Si el trozo es chico y solo lo usa ese archivo, queda en el mismo archivo. Si tiene estado propio, va a otro.
-- Una consulta con pantalla propia muestra siempre tres casos: cargando, error con reintento y "ya no existe".
+- Una consulta con pantalla propia se dibuja con `ItemState`, que resuelve cargando, error con reintento y "ya no existe". Una lista usa `QueryState`.
 - Las listas largas dentro de una tarjeta usan `usePagedItems`. Las de pantalla completa usan `FlatList`.
 
 ## Estilos

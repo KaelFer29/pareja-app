@@ -1,11 +1,12 @@
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { colors, spacing } from '@/shared/theme';
+import { spacing } from '@/shared/theme';
 import { Button } from '@/shared/ui/button';
 import { Card } from '@/shared/ui/card';
 import { Fab } from '@/shared/ui/fab';
+import { pullToRefresh } from '@/shared/ui/pull-to-refresh';
 import { SectionHeader } from '@/shared/ui/section-header';
 import { Text } from '@/shared/ui/text';
 import {
@@ -85,14 +86,7 @@ export function CalendarView({
       <ScrollView
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
-        refreshControl={
-          <RefreshControl
-            refreshing={refreshing}
-            onRefresh={onRefresh}
-            tintColor={colors.primary}
-            colors={[colors.primary]}
-          />
-        }
+        refreshControl={pullToRefresh(refreshing, onRefresh)}
       >
         <OwnerFilter people={people} value={filter} onChange={setFilter} />
 
