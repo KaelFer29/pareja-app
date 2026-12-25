@@ -258,6 +258,23 @@ describe('replies', () => {
   });
 });
 
+test('tells that the order could not be saved even if the board is gone', async () => {
+  const release = holdNext('rpc.reorder_notes');
+  failNext('rpc.reorder_notes');
+  arrangeDatabase(({ notes }) => {
+    notes.push(noteRow({ id: 'note-third', title: 'Tercera', pinned: false, position: 3 }));
+  });
+  const view = await renderScreen(NotesScreen);
+  await dropInOrder(['note-third', 'note-groceries', 'note-love']);
+  expect(recordedCalls('rpc.reorder_notes')).toHaveLength(1);
+  failNext('notes.select');
+  await pullToRefresh();
+  expect(view.getByText('No se pudieron cargar las notas')).toBeOnTheScreen();
+  release();
+  await settle();
+  expect(lastAlertText()).toMatch(/No se pudo guardar el orden/);
+});
+
 describe('replies on a slow connection', () => {
   test('the field is free as soon as the reply is saved', async () => {
     const view = await renderScreen(NoteScreen, { id: 'note-groceries' });
