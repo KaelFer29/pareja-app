@@ -26,18 +26,8 @@
       "count": 1
     }
   },
-  "src/features/auth/components/account-security-card.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "src/features/auth/session-from-url.ts": {
     "no-restricted-imports": {
-      "count": 1
-    }
-  },
-  "src/features/calendar/components/calendar-view.tsx": {
-    "max-lines-per-function": {
       "count": 1
     }
   },

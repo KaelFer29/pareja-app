@@ -7,7 +7,7 @@ import { Card } from '@/shared/ui/card';
 import { EmptyState } from '@/shared/ui/empty-state';
 import { Fab } from '@/shared/ui/fab';
 import { Icon } from '@/shared/ui/icon';
-import { ErrorState, LoadingState } from '@/shared/ui/states';
+import { QueryState } from '@/shared/ui/query-state';
 import { Text } from '@/shared/ui/text';
 import { formatDay } from '@/shared/utils/date';
 
@@ -41,31 +41,29 @@ function addPlace(coordinates?: Coordinates, name?: string) {
 export function PlacesView({ coupleId }: PlacesViewProps) {
   const places = usePlaces(coupleId);
 
-  if (places.isPending) {
-    return <LoadingState />;
-  }
+  return (
+    <QueryState query={places} errorTitle="No se pudieron cargar los lugares">
+      {(saved) => <PlacesMapAndList places={saved} />}
+    </QueryState>
+  );
+}
 
-  if (places.isError) {
-    return (
-      <ErrorState title="No se pudieron cargar los lugares" onRetry={() => places.refetch()} />
-    );
-  }
-
-  const count = places.data.length;
+function PlacesMapAndList({ places }: { places: Place[] }) {
+  const count = places.length;
 
   return (
     <>
       <View style={styles.header}>
         <PlaceSearch
           onSelect={(result) => {
-            const saved = findSavedPlace(places.data, result);
+            const saved = findSavedPlace(places, result);
             if (saved) openPlace(saved.id);
             else addPlace(result, result.name);
           }}
         />
         <PlaceMap
-          key={places.data.map((place) => place.id).join()}
-          points={places.data}
+          key={places.map((place) => place.id).join()}
+          points={places}
           onPressPoint={openPlace}
           onLongPress={addPlace}
           style={styles.map}
@@ -77,7 +75,7 @@ export function PlacesView({ coupleId }: PlacesViewProps) {
         </Text>
       </View>
       <FlatList
-        data={places.data}
+        data={places}
         keyExtractor={(item) => item.id}
         style={styles.list}
         contentContainerStyle={styles.content}

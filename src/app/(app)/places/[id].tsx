@@ -4,30 +4,25 @@ import { MapPinOff } from 'lucide-react-native';
 import { useDismissNotificationsForPath } from '@/features/notifications/hooks';
 import { PlaceForm } from '@/features/places/components/place-form';
 import { usePlace } from '@/features/places/hooks';
-import { EmptyState } from '@/shared/ui/empty-state';
 import { FormKeyboardAvoiding } from '@/shared/ui/form-keyboard-avoiding';
-import { ErrorState, LoadingState } from '@/shared/ui/states';
+import { ItemState } from '@/shared/ui/query-state';
 
 export default function PlaceScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   useDismissNotificationsForPath(id ? `/places/${id}` : undefined);
-  const place = usePlace(id);
-
-  if (place.isPending) {
-    return <LoadingState />;
-  }
-
-  if (place.isError) {
-    return <ErrorState title="No se pudo cargar el lugar" onRetry={() => place.refetch()} />;
-  }
-
-  if (!place.data) {
-    return <EmptyState icon={MapPinOff} title="Este lugar ya no existe" />;
-  }
+  const query = usePlace(id);
 
   return (
-    <FormKeyboardAvoiding>
-      <PlaceForm key={place.data.id} coupleId={place.data.couple_id} place={place.data} />
-    </FormKeyboardAvoiding>
+    <ItemState
+      query={query}
+      errorTitle="No se pudo cargar el lugar"
+      missing={{ icon: MapPinOff, title: 'Este lugar ya no existe' }}
+    >
+      {(place) => (
+        <FormKeyboardAvoiding>
+          <PlaceForm key={place.id} coupleId={place.couple_id} place={place} />
+        </FormKeyboardAvoiding>
+      )}
+    </ItemState>
   );
 }

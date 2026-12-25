@@ -1,11 +1,12 @@
 import { router } from 'expo-router';
 import { CalendarHeart } from 'lucide-react-native';
-import { FlatList, RefreshControl, StyleSheet, View } from 'react-native';
+import { FlatList, StyleSheet, View } from 'react-native';
 
-import { colors, spacing } from '@/shared/theme';
+import { spacing } from '@/shared/theme';
 import { Card } from '@/shared/ui/card';
 import { EmptyState } from '@/shared/ui/empty-state';
-import { ErrorState, LoadingState } from '@/shared/ui/states';
+import { pullToRefresh } from '@/shared/ui/pull-to-refresh';
+import { QueryState } from '@/shared/ui/query-state';
 import { Text } from '@/shared/ui/text';
 import { formatDay, formatDayWithoutYear, parseDay, startOfToday } from '@/shared/utils/date';
 
@@ -22,37 +23,26 @@ type DateListProps = {
 export function DateList({ coupleId }: DateListProps) {
   const dates = useImportantDates(coupleId);
 
-  if (dates.isPending) {
-    return <LoadingState />;
-  }
-
-  if (dates.isError) {
-    return <ErrorState title="No se pudieron cargar las fechas" onRetry={() => dates.refetch()} />;
-  }
-
   return (
-    <FlatList
-      data={sortByUpcoming(dates.data, startOfToday())}
-      keyExtractor={(item) => item.id}
-      contentContainerStyle={styles.content}
-      showsVerticalScrollIndicator={false}
-      renderItem={({ item }) => <DateRow item={item} />}
-      refreshControl={
-        <RefreshControl
-          refreshing={dates.isRefetching}
-          onRefresh={() => dates.refetch()}
-          tintColor={colors.primary}
-          colors={[colors.primary]}
+    <QueryState query={dates} errorTitle="No se pudieron cargar las fechas">
+      {(items) => (
+        <FlatList
+          data={sortByUpcoming(items, startOfToday())}
+          keyExtractor={(item) => item.id}
+          contentContainerStyle={styles.content}
+          showsVerticalScrollIndicator={false}
+          renderItem={({ item }) => <DateRow item={item} />}
+          refreshControl={pullToRefresh(dates.isRefetching, () => dates.refetch())}
+          ListEmptyComponent={
+            <EmptyState
+              icon={CalendarHeart}
+              title="Aún no hay fechas"
+              description="Agrega aniversarios y cumpleaños con el botón + para no olvidarlos."
+            />
+          }
         />
-      }
-      ListEmptyComponent={
-        <EmptyState
-          icon={CalendarHeart}
-          title="Aún no hay fechas"
-          description="Agrega aniversarios y cumpleaños con el botón + para no olvidarlos."
-        />
-      }
-    />
+      )}
+    </QueryState>
   );
 }
 

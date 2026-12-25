@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Settings } from 'lucide-react-native';
-import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { useAuth } from '@/features/auth/auth-provider';
 import { UpcomingPlans } from '@/features/calendar/components/upcoming-plans';
@@ -19,8 +19,9 @@ import { MoodEmoji } from '@/features/profile/components/mood-emoji';
 import { MoodSheet } from '@/features/profile/components/mood-sheet';
 import { useProfile } from '@/features/profile/hooks';
 import { useCouplePeople } from '@/shared/hooks/use-couple-people';
-import { colors, spacing } from '@/shared/theme';
+import { spacing } from '@/shared/theme';
 import { IconButton } from '@/shared/ui/icon-button';
+import { pullToRefresh } from '@/shared/ui/pull-to-refresh';
 import { Screen, ScreenHeader } from '@/shared/ui/screen';
 import { SectionHeader } from '@/shared/ui/section-header';
 import { formatWeekday } from '@/shared/utils/date';
@@ -59,14 +60,7 @@ export default function HomeScreen() {
       <ScrollView
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
-        refreshControl={
-          <RefreshControl
-            refreshing={refreshing}
-            onRefresh={refresh}
-            tintColor={colors.primary}
-            colors={[colors.primary]}
-          />
-        }
+        refreshControl={pullToRefresh(refreshing, refresh)}
       >
         <ScreenHeader
           title={profile.data?.display_name ? `Hola, ${profile.data.display_name}` : 'Hola'}

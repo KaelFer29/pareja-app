@@ -2,13 +2,12 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { spacing } from '@/shared/theme';
-import { Button } from '@/shared/ui/button';
 import { Notice } from '@/shared/ui/notice';
 import { Text } from '@/shared/ui/text';
-import { TextField } from '@/shared/ui/text-field';
 
-import { getAuthErrorMessage } from '../errors';
 import { useRequestPasswordReset } from '../hooks';
+import { AuthForm } from './auth-form';
+import { EmailField } from './email-field';
 
 export function ForgotPasswordForm() {
   const [email, setEmail] = useState('');
@@ -16,7 +15,7 @@ export function ForgotPasswordForm() {
 
   if (reset.isSuccess) {
     return (
-      <View style={styles.form}>
+      <View style={styles.sent}>
         <Notice
           tone="info"
           message="Te enviamos un correo para restablecer tu contraseña. Abre el enlace desde este teléfono."
@@ -26,37 +25,23 @@ export function ForgotPasswordForm() {
   }
 
   return (
-    <View style={styles.form}>
+    <AuthForm
+      submitTitle="Enviar enlace"
+      canSubmit={!!email.trim()}
+      isSubmitting={reset.isPending}
+      error={reset.error}
+      onSubmit={() => reset.mutate({ email: email.trim() })}
+    >
       <Text tone="muted">
         Escribe el correo de tu cuenta. Te enviaremos un enlace para elegir una contraseña nueva.
       </Text>
-      <TextField
-        label="Correo"
-        placeholder="tu@correo.com"
-        autoCapitalize="none"
-        autoComplete="email"
-        keyboardType="email-address"
-        value={email}
-        onChangeText={setEmail}
-      />
-      {reset.isError && <Notice message={getAuthErrorMessage(reset.error)} />}
-      <View style={styles.action}>
-        <Button
-          title="Enviar enlace"
-          onPress={() => reset.mutate({ email: email.trim() })}
-          loading={reset.isPending}
-          disabled={!email.trim()}
-        />
-      </View>
-    </View>
+      <EmailField value={email} onChange={setEmail} />
+    </AuthForm>
   );
 }
 
 const styles = StyleSheet.create({
-  form: {
+  sent: {
     gap: spacing.md,
-  },
-  action: {
-    marginTop: spacing.sm,
   },
 });

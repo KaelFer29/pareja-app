@@ -1,13 +1,14 @@
 import { router } from 'expo-router';
 import { ListChecks } from 'lucide-react-native';
 import { useMemo } from 'react';
-import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { colors, spacing } from '@/shared/theme';
 import { alertFailure } from '@/shared/ui/alert-failure';
 import { Card } from '@/shared/ui/card';
 import { Fab } from '@/shared/ui/fab';
 import { Icon } from '@/shared/ui/icon';
+import { pullToRefresh } from '@/shared/ui/pull-to-refresh';
 import { Text } from '@/shared/ui/text';
 import type { CouplePeople } from '@/shared/utils/couple-people';
 import { startOfToday } from '@/shared/utils/date';
@@ -45,14 +46,7 @@ export function TodoBoard({ coupleId, todos, people, refreshing, onRefresh }: To
       <ScrollView
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
-        refreshControl={
-          <RefreshControl
-            refreshing={refreshing}
-            onRefresh={onRefresh}
-            tintColor={colors.primary}
-            colors={[colors.primary]}
-          />
-        }
+        refreshControl={pullToRefresh(refreshing, onRefresh)}
       >
         {groups.length === 0 ? (
           <Card tone="muted" style={styles.empty}>

@@ -71,10 +71,11 @@ Antes de crear un componente, un hook o una función, buscar con `rg` en `src/sh
 | Interruptores | `Toggle`, `ToggleRow` |
 | Formulario de crear, editar y eliminar | `EditForm`, `useSaveDraft` |
 | Opciones y filtros | `Chip` |
-| Aviso, vacío, cargando y error | `Notice`, `EmptyState`, `LoadingState`, `ErrorState` |
+| Mostrar una consulta: cargando, error con reintento y contenido | `QueryState`, y con "ya no existe" `ItemState` |
+| Aviso, vacío, cargando y error sueltos | `Notice`, `EmptyState`, `LoadingState`, `ErrorState` |
 | Decir que algo falló, en una alerta o en un aviso | `alertFailure`, `failureMessage` |
 | Confirmar un borrado y nombrar lo borrado | `confirmDelete`, `withArticle` |
-| Lista por páginas | `usePagedItems`, `ShowMoreToggle` |
+| Lista por páginas y tirar para refrescar | `usePagedItems`, `ShowMoreToggle`, `pullToRefresh` |
 | Cambiar de mes, progreso y pestañas | `MonthStepper`, `ProgressBar`, `ScrollableTabBar` |
 | Foto de perfil | `Avatar`, `ViewableAvatar` |
 | Elegir, comprimir, subir y mostrar imágenes | `requestImage`, `compressImage`, `uploadImage`, `useSignedUrl` |
