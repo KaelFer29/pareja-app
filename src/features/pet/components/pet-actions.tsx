@@ -2,12 +2,11 @@ import { Cookie, HandHeart, Volleyball, type LucideIcon } from 'lucide-react-nat
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { colors, radius, spacing } from '@/shared/theme';
-import { alertFailure } from '@/shared/ui/alert-failure';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
 
-import { useCareForPet } from '../hooks';
 import type { PetAction } from '../types';
+import { useCare } from '../use-care';
 
 const ACTIONS: { action: PetAction; label: string; icon: LucideIcon }[] = [
   { action: 'feed', label: 'Alimentar', icon: Cookie },
@@ -15,27 +14,14 @@ const ACTIONS: { action: PetAction; label: string; icon: LucideIcon }[] = [
   { action: 'play', label: 'Jugar', icon: Volleyball },
 ];
 
-export function useCare(petName: string, onCare?: (action: PetAction) => void) {
-  const care = useCareForPet();
-
-  function act(action: PetAction) {
-    onCare?.(action);
-    care.mutate(action, {
-      onError: () => alertFailure(`No se pudo cuidar a ${petName}`),
-    });
-  }
-
-  return { act, care };
-}
-
 type PetActionsProps = {
   petName: string;
-  onCare?: (action: PetAction) => void;
+  onCare: () => void;
   size?: 'sm' | 'md';
 };
 
 export function PetActions({ petName, onCare, size = 'md' }: PetActionsProps) {
-  const { act, care } = useCare(petName, onCare);
+  const { act, pending } = useCare(petName, onCare);
   const small = size === 'sm';
 
   return (
@@ -45,12 +31,12 @@ export function PetActions({ petName, onCare, size = 'md' }: PetActionsProps) {
           key={action}
           accessibilityRole="button"
           accessibilityLabel={label}
-          disabled={care.isPending}
+          disabled={pending !== null}
           onPress={() => act(action)}
           style={({ pressed }) => [
             styles.action,
             small ? styles.actionSmall : styles.actionLarge,
-            (pressed || (care.isPending && care.variables === action)) && styles.pressed,
+            (pressed || pending === action) && styles.pressed,
           ]}
         >
           <View style={[styles.icon, small && styles.iconSmall]}>

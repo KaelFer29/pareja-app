@@ -29,6 +29,7 @@ describe('while nobody touches the pet', () => {
     ['happy', '2026-08-20T15:00:00-04:00', {}],
     ['calm', '2026-08-20T15:00:00-04:00', { fullness: 60 }],
     ['hungry', '2026-08-20T15:00:00-04:00', { fullness: 20 }],
+    ['lonely', '2026-08-20T15:00:00-04:00', { happiness: 20 }],
     ['asleep', '2026-07-10T05:00:00-04:00', {}],
     ['awake at Christmas', '2026-12-24T18:30:00-03:00', {}],
     ['asleep at Christmas', '2026-12-24T23:40:00-03:00', {}],

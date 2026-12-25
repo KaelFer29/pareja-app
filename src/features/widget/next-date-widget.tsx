@@ -2,7 +2,8 @@ import { FlexWidget, TextWidget } from 'react-native-android-widget';
 
 import { colors, fonts } from '@/shared/theme';
 import { formatDayWithoutYear, formatMonthShort } from '@/shared/utils/date';
-import { formatDaysLeft, formatYears } from '@/shared/utils/occurrence';
+import { formatDaysLeft } from '@/shared/utils/day-count';
+import { formatYears } from '@/shared/utils/occurrence';
 
 import type { WidgetNextDate } from './types';
 import { color, WIDGET_RADIUS, WidgetRowMessage } from './widget-ui';

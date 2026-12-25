@@ -134,6 +134,26 @@ export const typography = {
     fontSize: 13,
     lineHeight: 18,
   },
+  captionStrong: {
+    fontFamily: fonts.bold,
+    fontSize: 13,
+    lineHeight: 18,
+  },
+  kicker: {
+    fontFamily: fonts.bold,
+    fontSize: 12,
+    lineHeight: 23,
+  },
+  badge: {
+    fontFamily: fonts.extrabold,
+    fontSize: 12,
+    lineHeight: 16,
+  },
+  badgeLarge: {
+    fontFamily: fonts.extrabold,
+    fontSize: 13,
+    lineHeight: 18,
+  },
   label: {
     fontFamily: fonts.bold,
     fontSize: 12,

@@ -1,11 +1,5 @@
 import { toDay } from './date';
-import {
-  describeSpecial,
-  formatDaysLeft,
-  formatYears,
-  getOccurrence,
-  sortByUpcoming,
-} from './occurrence';
+import { describeSpecial, formatYears, getOccurrence, sortByUpcoming } from './occurrence';
 
 const TODAY = new Date(2026, 11, 24);
 
@@ -58,7 +52,6 @@ test('sortByUpcoming puts the closest first and the past at the end, newest firs
 });
 
 test('labels', () => {
-  expect([0, 1, 2].map(formatDaysLeft)).toEqual(['Hoy', 'Mañana', 'En 2 días']);
   expect([null, 0, 1, 2].map(formatYears)).toEqual([null, null, '1 año', '2 años']);
   expect(describeSpecial('special', 3)).toBe('3 años');
   expect(describeSpecial('special', null)).toBe('Fecha importante');
