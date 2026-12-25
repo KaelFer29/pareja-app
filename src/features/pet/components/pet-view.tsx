@@ -1,13 +1,13 @@
 import { useRef } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 
+import { useNow } from '@/shared/hooks/use-now';
 import { spacing } from '@/shared/theme';
 import { Card } from '@/shared/ui/card';
 import { Text } from '@/shared/ui/text';
 import type { CouplePeople } from '@/shared/utils/couple-people';
 import { getPetStats, MOOD_MESSAGES, stageLabel } from '@/shared/utils/pet';
 
-import { useNow } from '../hooks';
 import { describeLastCare } from '../last-care';
 import type { Pet } from '../types';
 import { PetActions } from './pet-actions';
