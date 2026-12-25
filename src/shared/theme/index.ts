@@ -20,6 +20,7 @@ export const colors = {
   overlay: 'rgba(58, 42, 35, 0.45)',
   photoBackdrop: '#000000',
   tape: 'rgba(255, 255, 255, 0.55)',
+  wideTape: 'rgba(255, 255, 255, 0.6)',
 } as const;
 
 export const fonts = {
@@ -192,5 +193,15 @@ export const typography = {
     fontFamily: fonts.hand,
     fontSize: 17,
     lineHeight: 21,
+  },
+  noteEditorTitle: {
+    fontFamily: fonts.handBold,
+    fontSize: 30,
+    lineHeight: 36,
+  },
+  noteEditorBody: {
+    fontFamily: fonts.regular,
+    fontSize: 16,
+    lineHeight: 25,
   },
 } as const;

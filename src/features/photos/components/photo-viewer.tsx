@@ -8,7 +8,8 @@ import { Notice } from '@/shared/ui/notice';
 import { SCREEN_PADDING } from '@/shared/ui/screen';
 import { Text } from '@/shared/ui/text';
 import { TextArea } from '@/shared/ui/text-area';
-import { formatChileDateTime, wasEditedAfterCreate } from '@/shared/utils/date';
+import { formatChileDateTime } from '@/shared/utils/date';
+import { withEditedMark } from '@/shared/utils/edited-mark';
 import { failureMessage } from '@/shared/utils/failure-message';
 
 import type { Photo } from '../types';
@@ -26,7 +27,6 @@ type PhotoViewerProps = {
 export function PhotoViewer({ photo, authorName, footer }: PhotoViewerProps) {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const editor = useCaptionEditor(photo);
-  const isEdited = wasEditedAfterCreate(photo.created_at, photo.updated_at);
 
   return (
     <SafeAreaView style={styles.container} edges={['bottom', 'left', 'right']}>
@@ -47,8 +47,7 @@ export function PhotoViewer({ photo, authorName, footer }: PhotoViewerProps) {
               Compartida por {authorName}
             </Text>
             <Text variant="caption" tone="muted">
-              {formatChileDateTime(photo.created_at)}
-              {isEdited ? ' · editada' : ''}
+              {withEditedMark(formatChileDateTime(photo.created_at), photo)}
             </Text>
           </View>
 

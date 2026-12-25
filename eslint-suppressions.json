@@ -26,25 +26,6 @@
       "count": 1
     }
   },
-  "src/features/notes/components/note-editor.tsx": {
-    "complexity": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
-  "src/features/notes/components/note-replies.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "no-restricted-imports": {
-      "count": 1
-    }
-  },
   "src/features/pet/components/outing-proposal.tsx": {
     "max-lines-per-function": {
       "count": 1

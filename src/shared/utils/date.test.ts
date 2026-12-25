@@ -21,7 +21,6 @@ import {
   timeToDate,
   toChileDay,
   toDay,
-  wasEditedAfterCreate,
 } from './date';
 
 const LATE_NIGHT_UTC = '2026-12-25T02:30:00Z';
@@ -88,13 +87,6 @@ describe('labels', () => {
     const now = new Date('2026-12-24T18:30:00-03:00');
     const moment = new Date(now.getTime() - seconds * 1000).toISOString();
     expect(formatRelative(moment, now)).toBe(label);
-  });
-
-  test('a change within the first second is not an edition', () => {
-    expect(wasEditedAfterCreate('2026-12-24T10:00:00.000Z', '2026-12-24T10:00:01.000Z')).toBe(
-      false,
-    );
-    expect(wasEditedAfterCreate('2026-12-24T10:00:00.000Z', '2026-12-24T10:00:01.001Z')).toBe(true);
   });
 });
 
