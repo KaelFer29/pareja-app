@@ -1,0 +1,28 @@
+---
+paths:
+  - "src/features/widget/**"
+  - "src/shared/utils/{agenda,occurrence,pet}.ts"
+  - "src/shared/lib/pet-art.ts"
+  - "supabase/functions/trmnl-feed/**"
+  - "trmnl/**"
+  - "index.ts"
+---
+
+# Mascota, widgets de Android y TRMNL
+
+## Mascota
+
+- El desgaste de la mascota se calcula desde `updated_at`, en la app y en `care_for_pet`, sin `pg_cron`.
+
+## Widgets
+
+- Se usa `react-native-android-widget`, porque `expo-widgets` solo cubre iOS. La tarea se registra en `index.ts`, el punto de entrada.
+- El widget se dibuja sin la app abierta. No puede usar hooks, contextos, el `QueryClient` ni `expo-router`. Sí puede usar `shared/utils`, `shared/lib` y el theme.
+- Si los datos no cargan, no se dibuja nada y queda el dibujo anterior.
+- `tests/widgets` captura cada widget en 3 tamaños, sin datos y sin sesión.
+
+## TRMNL
+
+- El plugin (`trmnl/` y la Edge Function `trmnl-feed`) repite en Deno el desgaste, la etapa y el ánimo de `src/shared/utils/pet.ts` y la agenda de `occurrence.ts` y `agenda.ts`, porque Deno no puede importar `src/`.
+- `tests/parity` compara ambas versiones. Si cambia esa lógica, se actualizan las dos y se despliega la función.
+- Si cambia el arte de `assets/pet`, se corre `python3 scripts/build-trmnl-art.py`.

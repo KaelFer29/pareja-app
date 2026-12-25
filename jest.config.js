@@ -16,7 +16,7 @@ const UNTRANSPILED_PACKAGES = [
 module.exports = {
   preset: 'jest-expo/android',
   roots: ['<rootDir>/src', '<rootDir>/tests'],
-  testMatch: ['**/*.test.{ts,tsx}'],
+  testMatch: ['**/*.test.{js,ts,tsx}'],
   testTimeout: 30_000,
   transform: {
     '\\.[jt]sx?$': [
