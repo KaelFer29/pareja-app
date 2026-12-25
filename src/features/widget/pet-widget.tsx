@@ -12,6 +12,12 @@ import { TitleAndDetail, WidgetFrame, WidgetText } from './widget-ui';
 
 const WIDE_WIDTH = 250;
 const WIDE_RATIO = 1.4;
+const WIDE_IMAGE_SHARE = 0.45;
+const WIDE_ROOM_Y = 16;
+const TALL_ROOM = { x: 20, y: 64 };
+const ADOPT_ROOM = { x: 24, y: 56 };
+const SMALLEST_IMAGE = 48;
+const SMALLEST_WIDE_IMAGE = 56;
 
 type PetWidgetProps = {
   pet: WidgetPet | null;
@@ -21,12 +27,17 @@ type PetWidgetProps = {
 
 export function PetWidget({ pet, width, height }: PetWidgetProps) {
   if (!pet) {
-    return <AdoptPrompt imageSize={Math.max(48, Math.min(width - 24, height - 56))} />;
+    return <AdoptPrompt imageSize={fitImage(width - ADOPT_ROOM.x, height - ADOPT_ROOM.y)} />;
   }
   if (width >= WIDE_WIDTH && width > height * WIDE_RATIO) {
-    return <WidePet pet={pet} imageSize={Math.max(56, Math.min(height - 16, width * 0.45))} />;
+    const imageSize = Math.min(height - WIDE_ROOM_Y, width * WIDE_IMAGE_SHARE);
+    return <WidePet pet={pet} imageSize={Math.max(SMALLEST_WIDE_IMAGE, imageSize)} />;
   }
-  return <TallPet pet={pet} imageSize={Math.max(48, Math.min(width - 20, height - 64))} />;
+  return <TallPet pet={pet} imageSize={fitImage(width - TALL_ROOM.x, height - TALL_ROOM.y)} />;
+}
+
+function fitImage(width: number, height: number) {
+  return Math.max(SMALLEST_IMAGE, Math.min(width, height));
 }
 
 function AdoptPrompt({ imageSize }: { imageSize: number }) {
