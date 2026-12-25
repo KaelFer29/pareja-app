@@ -57,10 +57,11 @@ Medido igual antes y después, sin contar pruebas ni tipos generados.
 | Funciones de más de 80 líneas | 21 | 1 (88 con líneas en blanco) |
 | Líneas repetidas al pie de la letra | 327 | 24 |
 | Líneas repetidas ignorando nombres | 9,7 % | 4,0 %: tablas del theme y el esqueleto de consultas y rutas |
-| Pruebas | 46, solo de `trmnl-feed` | 46 más 554 |
+| Pruebas | 46, solo de `trmnl-feed` | 46 más 555 |
 
 - 323 capturas de pantallas y widgets, y 57 pantallas comparadas en el emulador contra el código original: iguales.
-- La revisión final encontró dos diferencias que las pruebas no veían, en las respuestas de las notas. Se corrigieron con sus pruebas.
+- La revisión final encontró tres diferencias que las pruebas no veían, todas en las notas: la respuesta esperaba la recarga, y se perdían dos avisos de falla. Se corrigieron con pruebas que también pasan con el código original.
+- El resto salió igual en unos 30.000 pasos al azar, 121.000 dibujos de widgets y todas las animaciones de la mascota.
 - Cambios de comportamiento a propósito: F1, F2 y F3, y que una recarga fallida ya no tape una pantalla de detalle con datos.
 
 ## Specs
