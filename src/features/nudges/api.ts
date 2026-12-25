@@ -1,3 +1,4 @@
+import { subscribeToChanges } from '@/shared/lib/realtime';
 import { supabase } from '@/shared/lib/supabase';
 
 import type { Nudge, SendNudgeInput } from './types';
@@ -28,18 +29,10 @@ export function subscribeToNudges(
   onInsert: (nudge: Nudge) => void,
   onSubscribed: () => void,
 ) {
-  const channel = supabase
-    .channel(`nudges:${coupleId}`)
-    .on<Nudge>(
-      'postgres_changes',
-      { event: 'INSERT', schema: 'public', table: 'nudges', filter: `couple_id=eq.${coupleId}` },
-      (payload) => onInsert(payload.new),
-    )
-    .subscribe((status) => {
-      if (status === 'SUBSCRIBED') onSubscribed();
-    });
-
-  return () => {
-    supabase.removeChannel(channel);
-  };
+  return subscribeToChanges<Nudge>({
+    name: `nudges:${coupleId}`,
+    changes: [{ table: 'nudges', event: 'INSERT', filter: `couple_id=eq.${coupleId}` }],
+    onChange: onInsert,
+    onReady: onSubscribed,
+  });
 }

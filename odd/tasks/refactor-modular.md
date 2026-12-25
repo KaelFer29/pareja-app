@@ -86,7 +86,7 @@ No se une lo que se parece pero mide distinto, como los marcos de `photo-viewer.
 
 - [x] T1 · S1 S3 S8 · `test/red-de-pruebas` · Jest con `jest-expo` 57, Testing Library 13 y Supabase falso. Cubre las 27 rutas, los 6 widgets en 3 tamaños, la lógica pura, lo que cada formulario envía al guardar y borrar, el contrato de Realtime y la paridad con TRMNL. Scripts `test`, `test:trmnl` (con `npx deno@2`, sin Docker) y `check`. Resultado: 454 pruebas y 293 capturas en 13 segundos, 95 % de las líneas cubiertas. De 14 errores típicos introducidos a propósito, los atrapa todos.
 - [x] T2 · S4 S5 S6 S7 · `chore/reglas-y-controles` · Reescribir `CLAUDE.md`, crear reglas y skills, activar los topes en ESLint con su línea base. Resultado: `CLAUDE.md` baja de 13,0 a 9,2 KB, 7 reglas por zona, 2 skills, 41 excesos en la línea base y una prueba que exige mantener al día la tabla de piezas compartidas.
-- [ ] T3 · S2 · `fix/realtime-unificado` · Una sola suscripción compartida que corrige F1, F2 y F3.
+- [x] T3 · S2 · `fix/realtime-unificado` · Una sola suscripción compartida que corrige F1, F2 y F3. RED: 7 pruebas. GREEN: arreglo mínimo en un commit y unificación en otro, sin cambiar pruebas. `src` queda con 170 líneas menos.
 - [ ] T4 · S1 · `refactor/formularios` · Piezas compartidas de formularios, campos, borrado y estados de carga.
 - [ ] T5 · S1 · `refactor/mutaciones` · Mutaciones compartidas para las 5 features con el mismo CRUD.
 - [ ] T6 · S1 S4 · un PR por feature · Partir los componentes grandes: calendario, fotos, notas, lugares y mascota.

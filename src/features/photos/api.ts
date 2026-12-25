@@ -2,6 +2,7 @@ import { randomUUID } from 'expo-crypto';
 
 import { compressImage } from '@/shared/lib/image';
 import { createSignedUrls, removeFiles, uploadImage } from '@/shared/lib/storage';
+import { subscribeToCoupleTables } from '@/shared/lib/realtime';
 import { supabase } from '@/shared/lib/supabase';
 
 import type { NewPhotoInput, Photo, PhotoPage, PhotoRow } from './types';
@@ -87,24 +88,5 @@ export async function deletePhoto(photo: Pick<PhotoRow, 'id' | 'storage_path'>) 
 }
 
 export function subscribeToPhotos(coupleId: string, onChange: () => void) {
-  const channel = supabase
-    .channel(`photos:${coupleId}`)
-    .on(
-      'postgres_changes',
-      { event: 'INSERT', schema: 'public', table: 'photos', filter: `couple_id=eq.${coupleId}` },
-      onChange,
-    )
-    .on(
-      'postgres_changes',
-      { event: 'UPDATE', schema: 'public', table: 'photos', filter: `couple_id=eq.${coupleId}` },
-      onChange,
-    )
-    .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'photos' }, onChange)
-    .subscribe((status) => {
-      if (status === 'SUBSCRIBED') onChange();
-    });
-
-  return () => {
-    supabase.removeChannel(channel);
-  };
+  return subscribeToCoupleTables('photos', coupleId, ['photos'], onChange);
 }

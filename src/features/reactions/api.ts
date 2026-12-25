@@ -1,3 +1,4 @@
+import { subscribeToCoupleTables } from '@/shared/lib/realtime';
 import { supabase } from '@/shared/lib/supabase';
 
 import type { Reaction, ReactionChange, ReactionTarget } from './types';
@@ -39,23 +40,5 @@ export async function changeReaction({ target, emoji, current }: ReactionChange)
 }
 
 export function subscribeToReactions(coupleId: string, onChange: () => void) {
-  const filter = `couple_id=eq.${coupleId}`;
-  const channel = supabase
-    .channel(`reactions:${coupleId}`)
-    .on(
-      'postgres_changes',
-      { event: 'INSERT', schema: 'public', table: 'reactions', filter },
-      onChange,
-    )
-    .on(
-      'postgres_changes',
-      { event: 'UPDATE', schema: 'public', table: 'reactions', filter },
-      onChange,
-    )
-    .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'reactions' }, onChange)
-    .subscribe();
-
-  return () => {
-    supabase.removeChannel(channel);
-  };
+  return subscribeToCoupleTables('reactions', coupleId, ['reactions'], onChange);
 }

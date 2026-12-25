@@ -27,6 +27,7 @@ paths:
 
 ## Realtime
 
+- Una feature escucha sus tablas con `subscribeToCoupleTables` en `api.ts` y refresca con `useRealtimeRefresh(coupleId, <feature>Keys.all, ...)` en `realtime.ts`. No se abren canales a mano.
 - Al confirmarse una suscripción, la app vuelve a consultar los datos para no perder cambios ocurridos durante la reconexión.
 - Supabase no entrega un `DELETE` filtrado por una columna que no es la clave primaria. Los borrados se escuchan sin filtro.
 - Se invalida `<feature>Keys.all`, para que también se refresque un detalle abierto.

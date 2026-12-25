@@ -1,3 +1,4 @@
+import { subscribeToChanges } from '@/shared/lib/realtime';
 import { supabase } from '@/shared/lib/supabase';
 
 import type { Couple, StartedOnInput } from './types';
@@ -34,24 +35,14 @@ export async function updateStartedOn({ coupleId, startedOn }: StartedOnInput) {
 }
 
 export function subscribeToCoupleChanges(coupleId: string, onChange: () => void) {
-  const channel = supabase
-    .channel(`couple:${coupleId}`)
-    .on(
-      'postgres_changes',
-      { event: 'UPDATE', schema: 'public', table: 'couples', filter: `id=eq.${coupleId}` },
-      onChange,
-    )
-    .on(
-      'postgres_changes',
-      { event: '*', schema: 'public', table: 'couple_members', filter: `couple_id=eq.${coupleId}` },
-      onChange,
-    )
-    .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'profiles' }, onChange)
-    .subscribe((status) => {
-      if (status === 'SUBSCRIBED') onChange();
-    });
-
-  return () => {
-    supabase.removeChannel(channel);
-  };
+  return subscribeToChanges({
+    name: `couple:${coupleId}`,
+    changes: [
+      { table: 'couples', event: 'UPDATE', filter: `id=eq.${coupleId}` },
+      { table: 'couple_members', event: '*', filter: `couple_id=eq.${coupleId}` },
+      { table: 'profiles', event: 'UPDATE' },
+    ],
+    onChange,
+    onReady: onChange,
+  });
 }
