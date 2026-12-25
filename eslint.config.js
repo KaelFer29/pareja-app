@@ -8,7 +8,7 @@ const eslintPluginPrettierRecommended = require('eslint-plugin-prettier/recommen
 const features = readdirSync(join(__dirname, 'src/features'));
 
 const supabaseClient = {
-  regex: '^(@/shared/lib|\\.)/supabase$',
+  regex: '^(@/shared/lib|\\.|.*/lib)/supabase$',
   message: 'Solo api.ts y shared/lib llaman a Supabase.',
 };
 
@@ -19,9 +19,31 @@ const featuresAndRoutes = {
 
 function otherFeatures(name) {
   return {
-    regex: `^@/features/(?!${name}/)`,
-    message: 'Una feature no importa de otra. Lo que comparten va a shared/.',
+    regex: `^@/(features/(?!${name}/)|app/)`,
+    message: 'Una feature no importa de otra ni de las rutas. Lo que comparten va a shared/.',
   };
+}
+
+function leavingFolder(levels) {
+  return {
+    regex: `^(\\.\\./){${levels}}`,
+    message: 'Entre carpetas distintas se importa con @/.',
+  };
+}
+
+function featureRules(name) {
+  const folder = `src/features/${name}`;
+  return [
+    forbidImports(
+      [`${folder}/*.{ts,tsx}`],
+      [otherFeatures(name), supabaseClient, leavingFolder(1)],
+    ),
+    forbidImports(
+      [`${folder}/*/**/*.{ts,tsx}`],
+      [otherFeatures(name), supabaseClient, leavingFolder(2)],
+    ),
+    forbidImports([`${folder}/{api,*-api}.ts`], [otherFeatures(name), leavingFolder(1)]),
+  ];
 }
 
 function forbidImports(files, patterns) {
@@ -52,8 +74,11 @@ module.exports = defineConfig([
   limitSize(['**/*.test.{js,ts,tsx}'], 400),
   {
     files: ['src/{features,shared}/**/*.{ts,tsx}'],
+    rules: { 'import/no-default-export': 'error' },
+  },
+  {
+    files: ['src/**/*.{ts,tsx}'],
     rules: {
-      'import/no-default-export': 'error',
       'no-restricted-syntax': [
         'error',
         {
@@ -64,12 +89,12 @@ module.exports = defineConfig([
     },
   },
   forbidImports(['src/app/**/*.tsx'], [supabaseClient]),
-  forbidImports(['src/shared/**/*.{ts,tsx}'], [featuresAndRoutes, supabaseClient]),
-  forbidImports(['src/shared/lib/**/*.ts'], [featuresAndRoutes]),
-  ...features.flatMap((name) => [
-    forbidImports([`src/features/${name}/**/*.{ts,tsx}`], [otherFeatures(name), supabaseClient]),
-    forbidImports([`src/features/${name}/{api,*-api}.ts`], [otherFeatures(name)]),
-  ]),
+  forbidImports(
+    ['src/shared/**/*.{ts,tsx}'],
+    [featuresAndRoutes, supabaseClient, leavingFolder(1)],
+  ),
+  forbidImports(['src/shared/lib/**/*.ts'], [featuresAndRoutes, leavingFolder(1)]),
+  ...features.flatMap(featureRules),
   {
     files: ['src/shared/theme/**/*.ts', '**/*.test.{js,ts,tsx}'],
     rules: { 'no-restricted-syntax': 'off' },
