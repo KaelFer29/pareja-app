@@ -12,6 +12,7 @@ import {
   renamePet,
   scheduleOuting,
 } from './api';
+import { reachesOuting } from './streak';
 import type { Pet } from './types';
 
 export const petKeys = {
@@ -66,7 +67,7 @@ export function useCareForPet() {
     mutationFn: careForPet,
     onSuccess: (pet) => {
       setPet(pet);
-      if (pet.streak > 0 && pet.streak % 7 === 0) {
+      if (reachesOuting(pet.streak)) {
         queryClient.invalidateQueries({ queryKey: petKeys.outing(pet.couple_id) });
       }
     },

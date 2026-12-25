@@ -9,6 +9,7 @@ import { Text } from '@/shared/ui/text';
 import type { AgendaItem } from '@/shared/utils/agenda';
 import { ownerPerson, ownerSwatch, type CouplePeople } from '@/shared/utils/couple-people';
 import { formatTime, formatWeekday, parseDay } from '@/shared/utils/date';
+import { formatDays } from '@/shared/utils/day-count';
 import { describeSpecial } from '@/shared/utils/occurrence';
 
 type AgendaListProps = {
@@ -93,7 +94,7 @@ function AgendaRow({ item, showDay, people }: AgendaRowProps) {
           </Text>
           {item.outingStreak ? (
             <Tag
-              label={`Racha de ${item.outingStreak} días`}
+              label={`Racha de ${formatDays(item.outingStreak)}`}
               color={colors.streak}
               background={colors.streakSoft}
               icon={Flame}

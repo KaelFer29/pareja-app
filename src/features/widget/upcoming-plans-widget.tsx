@@ -2,6 +2,7 @@ import { FlexWidget, TextWidget } from 'react-native-android-widget';
 
 import { colors, fonts } from '@/shared/theme';
 import { formatMonthShort, formatTime } from '@/shared/utils/date';
+import { formatDays, formatNearDay } from '@/shared/utils/day-count';
 import { describeSpecial } from '@/shared/utils/occurrence';
 
 import type { WidgetAgendaItem } from './types';
@@ -14,17 +15,9 @@ type UpcomingPlansWidgetProps = {
   items: WidgetAgendaItem[];
 };
 
-const WEEKDAYS = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
-
-function dayLabel(item: WidgetAgendaItem) {
-  if (item.daysLeft === 0) return 'Hoy';
-  if (item.daysLeft === 1) return 'Mañana';
-  return `${WEEKDAYS[item.date.getDay()]} ${item.date.getDate()}`;
-}
-
 function detailLabel(item: WidgetAgendaItem) {
   if (item.kind !== 'plan') return describeSpecial(item.kind, item.years);
-  if (item.outingStreak) return `🔥 Racha de ${item.outingStreak} días`;
+  if (item.outingStreak) return `🔥 Racha de ${formatDays(item.outingStreak)}`;
   if (!item.startTime) return 'Todo el día';
   return item.endTime
     ? `${formatTime(item.startTime)} a ${formatTime(item.endTime)}`
@@ -90,7 +83,7 @@ function PlanRow({ item }: { item: WidgetAgendaItem }) {
           style={{ fontSize: 13, fontFamily: fonts.bold, color: color(colors.text) }}
         />
         <TextWidget
-          text={`${dayLabel(item)} · ${detailLabel(item)}`}
+          text={`${formatNearDay(item.date, item.daysLeft)} · ${detailLabel(item)}`}
           maxLines={1}
           truncate="END"
           style={{ fontSize: 11, fontFamily: fonts.semibold, color: color(colors.textMuted) }}

@@ -20,6 +20,7 @@ paths:
 - `arrangeDatabase` cambia los datos antes de dibujar. `failNext('events.insert')` hace fallar la próxima llamada que empiece así. `recordedCalls` devuelve lo que se pidió a Supabase después de abrir la pantalla.
 - `press`, `typeInto`, `pickDate` y los demás de `interactions.ts` actúan por el nombre visible. `pressAlertButton` responde un `Alert`.
 - `view.outline()` captura la pantalla y `view.outline('Guardar')` solo ese elemento. Los estilos van aplanados, así que reordenar el código no cambia la captura.
+- `recordMotion` anota las animaciones que parten y deja cada valor en su punto extremo, para capturarlo con `outline`. Sin eso, una captura solo ve el reposo.
 - Un módulo nativo nuevo necesita su simulador en `tests/__mocks__/`, con el nombre del paquete.
 
 ## Capturas

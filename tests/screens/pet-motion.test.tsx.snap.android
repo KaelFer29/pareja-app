@@ -1,0 +1,265 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`when someone cuddles the pet cheers while asleep at Christmas: farthest point 1`] = `
+"
+View {"accessibilityLabel":"Hacerle mimos a Mili","accessibilityRole":"button","accessible":true}
+  View {"style":{"height":258.685546875,"width":357}}
+    Image {"accessibilityIgnoresInvertColors":true,"fadeDuration":0,"source":{"testUri":"../../../assets/pet/christmas/scene-asleep-puppy.webp"},"style":{"height":258.685546875,"width":357}}
+    View {"pointerEvents":"none","style":{"height":178.5,"left":132.09,"position":"absolute","top":103.47421875,"width":178.5}}
+      View {"pointerEvents":"none","style":{"bottom":0,"left":0,"position":"absolute","right":0,"top":0}}
+        Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_800ExtraBold","fontSize":17.85,"left":117.81,"opacity":0,"position":"absolute","top":39.27,"transform":[{"translateY":0},{"translateX":0},{"scale":0.6}]}}
+          "z"
+        Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_800ExtraBold","fontSize":17.85,"left":117.81,"opacity":1,"position":"absolute","top":39.27,"transform":[{"translateY":-17.85},{"translateX":7.140000000000001},{"scale":0.8999999999999999}]}}
+          "z"
+        View {"style":{"height":28.560000000000002,"left":110.67,"opacity":0,"position":"absolute","top":24.990000000000002,"transform":[{"translateY":-44.625},{"translateX":10.709999999999999},{"scale":0.9}],"width":28.560000000000002}}
+          Drawing svg ef3597fe
+        View {"style":{"height":21.42,"left":39.27,"opacity":0,"position":"absolute","top":39.27,"transform":[{"translateY":-44.625},{"translateX":-8.925},{"scale":0.9}],"width":21.42}}
+          Drawing svg 9e65a8c0
+        View {"style":{"height":17.136,"left":85.67999999999999,"opacity":0,"position":"absolute","top":7.140000000000001,"transform":[{"translateY":-44.625},{"translateX":3.5700000000000003},{"scale":0.9}],"width":17.136}}
+          Drawing svg 3907fca4
+"
+`;
+
+exports[`when someone cuddles the pet cheers while asleep at Christmas: motion 1`] = `
+[
+  "parallel(sequence(timing to 1 {"duration":1000,"useNativeDriver":true,"easing":"0.578"}), sequence(wait 120, timing to 1 {"duration":1000,"useNativeDriver":true,"easing":"0.578"}), sequence(wait 240, timing to 1 {"duration":1000,"useNativeDriver":true,"easing":"0.578"}))",
+]
+`;
+
+exports[`when someone cuddles the pet cheers while asleep: farthest point 1`] = `
+"
+View {"accessibilityLabel":"Hacerle mimos a Mili","accessibilityRole":"button","accessible":true}
+  View {"style":{"height":210,"width":210}}
+    View {"pointerEvents":"none","style":{"bottom":-6.7620000000000005,"height":21.252000000000002,"left":29.651999999999987,"position":"absolute","transform":[{"scaleX":0.7}],"width":150.69600000000003}}
+      Drawing svg 4ce69875
+    View {"style":{"bottom":0,"height":193.20000000000002,"left":8.399999999999991,"position":"absolute","transform":[{"translateY":-29.400000000000002},{"rotate":"1deg"},{"scaleX":1.15},{"scaleY":0.845}],"transformOrigin":"bottom","width":193.20000000000002}}
+      Image {"accessibilityIgnoresInvertColors":true,"fadeDuration":0,"resizeMode":"contain","source":{"testUri":"../../../assets/pet/puppy-sleepy.webp"},"style":{"height":193.20000000000002,"width":193.20000000000002}}
+    View {"pointerEvents":"none","style":{"bottom":0,"left":0,"position":"absolute","right":0,"top":0}}
+      Text {"style":{"color":"#937E73","fontFamily":"Nunito_800ExtraBold","fontSize":21,"left":138.6,"opacity":0,"position":"absolute","top":46.2,"transform":[{"translateY":0},{"translateX":0},{"scale":0.6}]}}
+        "z"
+      Text {"style":{"color":"#937E73","fontFamily":"Nunito_800ExtraBold","fontSize":21,"left":138.6,"opacity":1,"position":"absolute","top":46.2,"transform":[{"translateY":-21},{"translateX":8.4},{"scale":0.8999999999999999}]}}
+        "z"
+      View {"style":{"height":33.6,"left":130.2,"opacity":0,"position":"absolute","top":29.400000000000002,"transform":[{"translateY":-52.5},{"translateX":12.6},{"scale":0.9}],"width":33.6}}
+        Drawing svg afef4cf8
+      View {"style":{"height":25.200000000000003,"left":46.2,"opacity":0,"position":"absolute","top":46.2,"transform":[{"translateY":-52.5},{"translateX":-10.5},{"scale":0.9}],"width":25.200000000000003}}
+        Drawing svg 9e9a9cc2
+      View {"style":{"height":20.16,"left":100.8,"opacity":0,"position":"absolute","top":8.4,"transform":[{"translateY":-52.5},{"translateX":4.2},{"scale":0.9}],"width":20.16}}
+        Drawing svg bf86df2a
+"
+`;
+
+exports[`when someone cuddles the pet cheers while asleep: motion 1`] = `
+[
+  "parallel(sequence(timing to 1 {"duration":1000,"useNativeDriver":true,"easing":"0.578"}), sequence(wait 120, timing to 1 {"duration":1000,"useNativeDriver":true,"easing":"0.578"}), sequence(wait 240, timing to 1 {"duration":1000,"useNativeDriver":true,"easing":"0.578"}))",
+  "sequence(timing to 1 {"duration":110,"useNativeDriver":true,"easing":"0.438"}, parallel(spring to 0 {"friction":3,"tension":160,"useNativeDriver":true}, sequence(timing to 1 {"duration":180,"useNativeDriver":true,"easing":"0.438"}, spring to 0 {"friction":4,"useNativeDriver":true})))",
+]
+`;
+
+exports[`when someone cuddles the pet cheers while awake: farthest point 1`] = `
+"
+View {"accessibilityLabel":"Hacerle mimos a Mili","accessibilityRole":"button","accessible":true}
+  View {"style":{"height":210,"width":210}}
+    View {"pointerEvents":"none","style":{"bottom":-6.7620000000000005,"height":21.252000000000002,"left":29.651999999999987,"position":"absolute","transform":[{"scaleX":0.7}],"width":150.69600000000003}}
+      Drawing svg 4ce69875
+    View {"style":{"bottom":0,"height":193.20000000000002,"left":8.399999999999991,"position":"absolute","transform":[{"translateY":-29.400000000000002},{"rotate":"2.5deg"},{"scaleX":1.138},{"scaleY":0.89}],"transformOrigin":"bottom","width":193.20000000000002}}
+      Image {"accessibilityIgnoresInvertColors":true,"fadeDuration":0,"resizeMode":"contain","source":{"testUri":"../../../assets/pet/puppy-happy.webp"},"style":{"height":193.20000000000002,"width":193.20000000000002}}
+    View {"pointerEvents":"none","style":{"bottom":0,"left":0,"position":"absolute","right":0,"top":0}}
+      View {"style":{"height":33.6,"left":130.2,"opacity":0,"position":"absolute","top":29.400000000000002,"transform":[{"translateY":-52.5},{"translateX":12.6},{"scale":0.9}],"width":33.6}}
+        Drawing svg afef4cf8
+      View {"style":{"height":25.200000000000003,"left":46.2,"opacity":0,"position":"absolute","top":46.2,"transform":[{"translateY":-52.5},{"translateX":-10.5},{"scale":0.9}],"width":25.200000000000003}}
+        Drawing svg 9e9a9cc2
+      View {"style":{"height":20.16,"left":100.8,"opacity":0,"position":"absolute","top":8.4,"transform":[{"translateY":-52.5},{"translateX":4.2},{"scale":0.9}],"width":20.16}}
+        Drawing svg bf86df2a
+"
+`;
+
+exports[`when someone cuddles the pet cheers while awake: motion 1`] = `
+[
+  "parallel(sequence(timing to 1 {"duration":1000,"useNativeDriver":true,"easing":"0.578"}), sequence(wait 120, timing to 1 {"duration":1000,"useNativeDriver":true,"easing":"0.578"}), sequence(wait 240, timing to 1 {"duration":1000,"useNativeDriver":true,"easing":"0.578"}))",
+  "sequence(timing to 1 {"duration":110,"useNativeDriver":true,"easing":"0.438"}, parallel(spring to 0 {"friction":3,"tension":160,"useNativeDriver":true}, sequence(timing to 1 {"duration":180,"useNativeDriver":true,"easing":"0.438"}, spring to 0 {"friction":4,"useNativeDriver":true})))",
+]
+`;
+
+exports[`while nobody touches the pet moves when it is asleep at Christmas: farthest point 1`] = `
+"
+View {"accessibilityLabel":"Hacerle mimos a Mili","accessibilityRole":"button","accessible":true}
+  View {"style":{"height":258.685546875,"width":357}}
+    Image {"accessibilityIgnoresInvertColors":true,"fadeDuration":0,"source":{"testUri":"../../../assets/pet/christmas/scene-asleep-puppy.webp"},"style":{"height":258.685546875,"width":357}}
+    View {"pointerEvents":"none","style":{"height":178.5,"left":132.09,"position":"absolute","top":103.47421875,"width":178.5}}
+      View {"pointerEvents":"none","style":{"bottom":0,"left":0,"position":"absolute","right":0,"top":0}}
+        Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_800ExtraBold","fontSize":17.85,"left":117.81,"opacity":0,"position":"absolute","top":39.27,"transform":[{"translateY":0},{"translateX":0},{"scale":0.6}]}}
+          "z"
+        Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_800ExtraBold","fontSize":17.85,"left":117.81,"opacity":1,"position":"absolute","top":39.27,"transform":[{"translateY":-17.85},{"translateX":7.140000000000001},{"scale":0.8999999999999999}]}}
+          "z"
+        View {"style":{"height":28.560000000000002,"left":110.67,"opacity":0,"position":"absolute","top":24.990000000000002,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":28.560000000000002}}
+          Drawing svg ef3597fe
+        View {"style":{"height":21.42,"left":39.27,"opacity":0,"position":"absolute","top":39.27,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":21.42}}
+          Drawing svg 9e65a8c0
+        View {"style":{"height":17.136,"left":85.67999999999999,"opacity":0,"position":"absolute","top":7.140000000000001,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":17.136}}
+          Drawing svg 3907fca4
+"
+`;
+
+exports[`while nobody touches the pet moves when it is asleep at Christmas: motion 1`] = `
+[
+  "loop(timing to 1 {"duration":2400,"useNativeDriver":true,"easing":"0.250"})",
+]
+`;
+
+exports[`while nobody touches the pet moves when it is asleep: farthest point 1`] = `
+"
+View {"accessibilityLabel":"Hacerle mimos a Mili","accessibilityRole":"button","accessible":true}
+  View {"style":{"height":210,"width":210}}
+    View {"pointerEvents":"none","style":{"bottom":-6.7620000000000005,"height":21.252000000000002,"left":29.651999999999987,"position":"absolute","transform":[{"scaleX":1}],"width":150.69600000000003}}
+      Drawing svg 4ce69875
+    View {"style":{"bottom":0,"height":193.20000000000002,"left":8.399999999999991,"position":"absolute","transform":[{"translateY":0},{"rotate":"1deg"},{"scaleX":1.03},{"scaleY":0.985}],"transformOrigin":"bottom","width":193.20000000000002}}
+      Image {"accessibilityIgnoresInvertColors":true,"fadeDuration":0,"resizeMode":"contain","source":{"testUri":"../../../assets/pet/puppy-sleepy.webp"},"style":{"height":193.20000000000002,"width":193.20000000000002}}
+    View {"pointerEvents":"none","style":{"bottom":0,"left":0,"position":"absolute","right":0,"top":0}}
+      Text {"style":{"color":"#937E73","fontFamily":"Nunito_800ExtraBold","fontSize":21,"left":138.6,"opacity":0,"position":"absolute","top":46.2,"transform":[{"translateY":0},{"translateX":0},{"scale":0.6}]}}
+        "z"
+      Text {"style":{"color":"#937E73","fontFamily":"Nunito_800ExtraBold","fontSize":21,"left":138.6,"opacity":1,"position":"absolute","top":46.2,"transform":[{"translateY":-21},{"translateX":8.4},{"scale":0.8999999999999999}]}}
+        "z"
+      View {"style":{"height":33.6,"left":130.2,"opacity":0,"position":"absolute","top":29.400000000000002,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":33.6}}
+        Drawing svg afef4cf8
+      View {"style":{"height":25.200000000000003,"left":46.2,"opacity":0,"position":"absolute","top":46.2,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":25.200000000000003}}
+        Drawing svg 9e9a9cc2
+      View {"style":{"height":20.16,"left":100.8,"opacity":0,"position":"absolute","top":8.4,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":20.16}}
+        Drawing svg bf86df2a
+"
+`;
+
+exports[`while nobody touches the pet moves when it is asleep: motion 1`] = `
+[
+  "loop(sequence(timing to 1 {"duration":1800,"useNativeDriver":true,"easing":"0.146"}, timing to 0 {"duration":1800,"useNativeDriver":true,"easing":"0.146"}))",
+  "loop(sequence(timing to 1 {"duration":3200,"useNativeDriver":true,"easing":"0.146"}, timing to 0 {"duration":3200,"useNativeDriver":true,"easing":"0.146"}))",
+  "loop(timing to 1 {"duration":2400,"useNativeDriver":true,"easing":"0.250"})",
+]
+`;
+
+exports[`while nobody touches the pet moves when it is awake at Christmas: farthest point 1`] = `
+"
+View {"accessibilityLabel":"Hacerle mimos a Mili","accessibilityRole":"button","accessible":true}
+  View {"style":{"height":268.3119140625,"width":357}}
+    Image {"accessibilityIgnoresInvertColors":true,"fadeDuration":0,"source":{"testUri":"../../../assets/pet/christmas/scene-awake.webp"},"style":{"bottom":54.6,"height":213.7119140625,"left":0,"position":"absolute","width":357}}
+    View {"style":{"bottom":0,"left":149.1,"position":"absolute"}}
+      View {"style":{"height":210,"width":210}}
+        View {"pointerEvents":"none","style":{"bottom":-6.7620000000000005,"height":21.252000000000002,"left":29.651999999999987,"position":"absolute","transform":[{"scaleX":1}],"width":150.69600000000003}}
+          Drawing svg fada5f95
+        View {"style":{"bottom":0,"height":193.20000000000002,"left":8.399999999999991,"position":"absolute","transform":[{"translateY":0},{"rotate":"2.5deg"},{"scaleX":1.018},{"scaleY":1.03}],"transformOrigin":"bottom","width":193.20000000000002}}
+          Image {"accessibilityIgnoresInvertColors":true,"fadeDuration":0,"resizeMode":"contain","source":{"testUri":"../../../assets/pet/christmas/puppy-happy.webp"},"style":{"height":193.20000000000002,"width":193.20000000000002}}
+        View {"pointerEvents":"none","style":{"bottom":0,"left":0,"position":"absolute","right":0,"top":0}}
+          View {"style":{"height":33.6,"left":130.2,"opacity":0,"position":"absolute","top":29.400000000000002,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":33.6}}
+            Drawing svg ff4949e8
+          View {"style":{"height":25.200000000000003,"left":46.2,"opacity":0,"position":"absolute","top":46.2,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":25.200000000000003}}
+            Drawing svg 1a3c7972
+          View {"style":{"height":20.16,"left":100.8,"opacity":0,"position":"absolute","top":8.4,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":20.16}}
+            Drawing svg 423c3eda
+"
+`;
+
+exports[`while nobody touches the pet moves when it is awake at Christmas: motion 1`] = `
+[
+  "loop(sequence(timing to 1 {"duration":2200,"useNativeDriver":true,"easing":"0.146"}, timing to 0 {"duration":2200,"useNativeDriver":true,"easing":"0.146"}))",
+  "loop(sequence(timing to 1 {"duration":700,"useNativeDriver":true,"easing":"0.146"}, timing to 0 {"duration":700,"useNativeDriver":true,"easing":"0.146"}))",
+]
+`;
+
+exports[`while nobody touches the pet moves when it is calm: farthest point 1`] = `
+"
+View {"accessibilityLabel":"Hacerle mimos a Mili","accessibilityRole":"button","accessible":true}
+  View {"style":{"height":210,"width":210}}
+    View {"pointerEvents":"none","style":{"bottom":-6.7620000000000005,"height":21.252000000000002,"left":29.651999999999987,"position":"absolute","transform":[{"scaleX":1}],"width":150.69600000000003}}
+      Drawing svg 4ce69875
+    View {"style":{"bottom":0,"height":193.20000000000002,"left":8.399999999999991,"position":"absolute","transform":[{"translateY":0},{"rotate":"2.5deg"},{"scaleX":1.018},{"scaleY":1.03}],"transformOrigin":"bottom","width":193.20000000000002}}
+      Image {"accessibilityIgnoresInvertColors":true,"fadeDuration":0,"resizeMode":"contain","source":{"testUri":"../../../assets/pet/puppy-calm.webp"},"style":{"height":193.20000000000002,"width":193.20000000000002}}
+    View {"pointerEvents":"none","style":{"bottom":0,"left":0,"position":"absolute","right":0,"top":0}}
+      View {"style":{"height":33.6,"left":130.2,"opacity":0,"position":"absolute","top":29.400000000000002,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":33.6}}
+        Drawing svg afef4cf8
+      View {"style":{"height":25.200000000000003,"left":46.2,"opacity":0,"position":"absolute","top":46.2,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":25.200000000000003}}
+        Drawing svg 9e9a9cc2
+      View {"style":{"height":20.16,"left":100.8,"opacity":0,"position":"absolute","top":8.4,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":20.16}}
+        Drawing svg bf86df2a
+"
+`;
+
+exports[`while nobody touches the pet moves when it is calm: motion 1`] = `
+[
+  "loop(sequence(timing to 1 {"duration":1100,"useNativeDriver":true,"easing":"0.146"}, timing to 0 {"duration":1100,"useNativeDriver":true,"easing":"0.146"}))",
+  "loop(sequence(timing to 1 {"duration":2200,"useNativeDriver":true,"easing":"0.146"}, timing to 0 {"duration":2200,"useNativeDriver":true,"easing":"0.146"}))",
+]
+`;
+
+exports[`while nobody touches the pet moves when it is happy: farthest point 1`] = `
+"
+View {"accessibilityLabel":"Hacerle mimos a Mili","accessibilityRole":"button","accessible":true}
+  View {"style":{"height":210,"width":210}}
+    View {"pointerEvents":"none","style":{"bottom":-6.7620000000000005,"height":21.252000000000002,"left":29.651999999999987,"position":"absolute","transform":[{"scaleX":1}],"width":150.69600000000003}}
+      Drawing svg 4ce69875
+    View {"style":{"bottom":0,"height":193.20000000000002,"left":8.399999999999991,"position":"absolute","transform":[{"translateY":0},{"rotate":"2.5deg"},{"scaleX":1.018},{"scaleY":1.03}],"transformOrigin":"bottom","width":193.20000000000002}}
+      Image {"accessibilityIgnoresInvertColors":true,"fadeDuration":0,"resizeMode":"contain","source":{"testUri":"../../../assets/pet/puppy-happy.webp"},"style":{"height":193.20000000000002,"width":193.20000000000002}}
+    View {"pointerEvents":"none","style":{"bottom":0,"left":0,"position":"absolute","right":0,"top":0}}
+      View {"style":{"height":33.6,"left":130.2,"opacity":0,"position":"absolute","top":29.400000000000002,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":33.6}}
+        Drawing svg afef4cf8
+      View {"style":{"height":25.200000000000003,"left":46.2,"opacity":0,"position":"absolute","top":46.2,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":25.200000000000003}}
+        Drawing svg 9e9a9cc2
+      View {"style":{"height":20.16,"left":100.8,"opacity":0,"position":"absolute","top":8.4,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":20.16}}
+        Drawing svg bf86df2a
+"
+`;
+
+exports[`while nobody touches the pet moves when it is happy: motion 1`] = `
+[
+  "loop(sequence(timing to 1 {"duration":2200,"useNativeDriver":true,"easing":"0.146"}, timing to 0 {"duration":2200,"useNativeDriver":true,"easing":"0.146"}))",
+  "loop(sequence(timing to 1 {"duration":700,"useNativeDriver":true,"easing":"0.146"}, timing to 0 {"duration":700,"useNativeDriver":true,"easing":"0.146"}))",
+]
+`;
+
+exports[`while nobody touches the pet moves when it is hungry: farthest point 1`] = `
+"
+View {"accessibilityLabel":"Hacerle mimos a Mili","accessibilityRole":"button","accessible":true}
+  View {"style":{"height":210,"width":210}}
+    View {"pointerEvents":"none","style":{"bottom":-6.7620000000000005,"height":21.252000000000002,"left":29.651999999999987,"position":"absolute","transform":[{"scaleX":1}],"width":150.69600000000003}}
+      Drawing svg 4ce69875
+    View {"style":{"bottom":0,"height":193.20000000000002,"left":8.399999999999991,"position":"absolute","transform":[{"translateY":0},{"rotate":"1.5deg"},{"scaleX":1.018},{"scaleY":1.03}],"transformOrigin":"bottom","width":193.20000000000002}}
+      Image {"accessibilityIgnoresInvertColors":true,"fadeDuration":0,"resizeMode":"contain","source":{"testUri":"../../../assets/pet/puppy-hungry.webp"},"style":{"height":193.20000000000002,"width":193.20000000000002}}
+    View {"pointerEvents":"none","style":{"bottom":0,"left":0,"position":"absolute","right":0,"top":0}}
+      View {"style":{"height":33.6,"left":130.2,"opacity":0,"position":"absolute","top":29.400000000000002,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":33.6}}
+        Drawing svg afef4cf8
+      View {"style":{"height":25.200000000000003,"left":46.2,"opacity":0,"position":"absolute","top":46.2,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":25.200000000000003}}
+        Drawing svg 9e9a9cc2
+      View {"style":{"height":20.16,"left":100.8,"opacity":0,"position":"absolute","top":8.4,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":20.16}}
+        Drawing svg bf86df2a
+"
+`;
+
+exports[`while nobody touches the pet moves when it is hungry: motion 1`] = `
+[
+  "loop(sequence(timing to 1 {"duration":1100,"useNativeDriver":true,"easing":"0.146"}, timing to 0 {"duration":1100,"useNativeDriver":true,"easing":"0.146"}))",
+  "loop(sequence(timing to 1 {"duration":2200,"useNativeDriver":true,"easing":"0.146"}, timing to 0 {"duration":2200,"useNativeDriver":true,"easing":"0.146"}))",
+]
+`;
+
+exports[`while nobody touches the pet moves when it is lonely: farthest point 1`] = `
+"
+View {"accessibilityLabel":"Hacerle mimos a Mili","accessibilityRole":"button","accessible":true}
+  View {"style":{"height":210,"width":210}}
+    View {"pointerEvents":"none","style":{"bottom":-6.7620000000000005,"height":21.252000000000002,"left":29.651999999999987,"position":"absolute","transform":[{"scaleX":1}],"width":150.69600000000003}}
+      Drawing svg 4ce69875
+    View {"style":{"bottom":0,"height":193.20000000000002,"left":8.399999999999991,"position":"absolute","transform":[{"translateY":0},{"rotate":"1.5deg"},{"scaleX":1.018},{"scaleY":1.03}],"transformOrigin":"bottom","width":193.20000000000002}}
+      Image {"accessibilityIgnoresInvertColors":true,"fadeDuration":0,"resizeMode":"contain","source":{"testUri":"../../../assets/pet/puppy-lonely.webp"},"style":{"height":193.20000000000002,"width":193.20000000000002}}
+    View {"pointerEvents":"none","style":{"bottom":0,"left":0,"position":"absolute","right":0,"top":0}}
+      View {"style":{"height":33.6,"left":130.2,"opacity":0,"position":"absolute","top":29.400000000000002,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":33.6}}
+        Drawing svg afef4cf8
+      View {"style":{"height":25.200000000000003,"left":46.2,"opacity":0,"position":"absolute","top":46.2,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":25.200000000000003}}
+        Drawing svg 9e9a9cc2
+      View {"style":{"height":20.16,"left":100.8,"opacity":0,"position":"absolute","top":8.4,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":20.16}}
+        Drawing svg bf86df2a
+"
+`;
+
+exports[`while nobody touches the pet moves when it is lonely: motion 1`] = `
+[
+  "loop(sequence(timing to 1 {"duration":1100,"useNativeDriver":true,"easing":"0.146"}, timing to 0 {"duration":1100,"useNativeDriver":true,"easing":"0.146"}))",
+  "loop(sequence(timing to 1 {"duration":2200,"useNativeDriver":true,"easing":"0.146"}, timing to 0 {"duration":2200,"useNativeDriver":true,"easing":"0.146"}))",
+]
+`;

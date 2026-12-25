@@ -52,12 +52,6 @@ export function sortByUpcoming<T extends Recurring>(
   return [...upcoming, ...past];
 }
 
-export function formatDaysLeft(daysLeft: number) {
-  if (daysLeft === 0) return 'Hoy';
-  if (daysLeft === 1) return 'Mañana';
-  return `En ${daysLeft} días`;
-}
-
 export function describeSpecial(kind: SpecialKind, years: number | null) {
   const elapsed = formatYears(years);
   if (kind === 'pet') return elapsed ? `Cumple ${elapsed}` : 'Día de adopción';

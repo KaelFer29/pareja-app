@@ -8,15 +8,16 @@ import { Button } from '@/shared/ui/button';
 import { Icon } from '@/shared/ui/icon';
 import { ProgressBar } from '@/shared/ui/progress-bar';
 import { Text } from '@/shared/ui/text';
+import { getPetStats, MOOD_MESSAGES, type PetStats } from '@/shared/utils/pet';
 
 import { useNow, usePet } from '../hooks';
-import { getPetStats, MOOD_MESSAGES } from '../stats';
+import { streakHint, streakState } from '../streak';
 import type { Pet } from '../types';
-import { PetActions, useCare } from './pet-actions';
+import { PetActions } from './pet-actions';
 import { PetAvatar, type PetAvatarHandle } from './pet-avatar';
-import { PetScene } from './pet-scene';
-import { OutingProposal } from './outing-proposal';
-import { LevelBadge, StreakBadge, StreakHint } from './streak-badge';
+import { PetHero } from './pet-hero';
+
+const PET_SIZE = 170;
 
 type PetHomeProps = {
   coupleId: string;
@@ -52,24 +53,10 @@ function PetCorner({ pet }: { pet: Pet }) {
   const stats = getPetStats(pet, now);
   const avatar = useRef<PetAvatarHandle>(null);
   const cheer = () => avatar.current?.cheer();
-  const { act } = useCare(pet.name, cheer);
 
   return (
     <View style={styles.container}>
-      <View style={styles.badges}>
-        <StreakBadge streak={stats.streak} caredToday={stats.caredToday} />
-        <LevelBadge level={stats.level} />
-      </View>
-
-      <OutingProposal coupleId={pet.couple_id} petName={pet.name} />
-
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={`Hacerle mimos a ${pet.name}`}
-        onPress={() => act('pet')}
-      >
-        <PetScene ref={avatar} mood={stats.mood} stage={stats.stage} size={170} now={now} />
-      </Pressable>
+      <PetHero pet={pet} stats={stats} now={now} size={PET_SIZE} avatar={avatar} onCare={cheer} />
 
       <Pressable
         accessibilityRole="link"
@@ -87,7 +74,7 @@ function PetCorner({ pet }: { pet: Pet }) {
         </Text>
       </Pressable>
 
-      <StreakHint streak={stats.streak} caredToday={stats.caredToday} />
+      <StreakHint stats={stats} />
 
       <View style={styles.bars}>
         <MiniBar label="Pancita" value={stats.fullness} color={colors.accent} />
@@ -96,6 +83,20 @@ function PetCorner({ pet }: { pet: Pet }) {
 
       <PetActions petName={pet.name} onCare={cheer} size="sm" />
     </View>
+  );
+}
+
+function StreakHint({ stats }: { stats: PetStats }) {
+  const atRisk = streakState(stats) === 'risk';
+  return (
+    <Text
+      variant={atRisk ? 'captionStrong' : 'caption'}
+      align="center"
+      tone={atRisk ? 'default' : 'muted'}
+      style={atRisk && styles.atRisk}
+    >
+      {streakHint(stats)}
+    </Text>
   );
 }
 
@@ -116,10 +117,6 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     paddingVertical: spacing.sm,
   },
-  badges: {
-    flexDirection: 'row',
-    gap: spacing.sm,
-  },
   texts: {
     alignItems: 'center',
     gap: spacing.xxs,
@@ -129,6 +126,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.xxs,
+  },
+  atRisk: {
+    color: colors.streak,
   },
   bars: {
     flexDirection: 'row',
