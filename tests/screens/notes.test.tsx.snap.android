@@ -261,8 +261,6 @@ RNCSafeAreaProvider {"style":{"flex":1}}
 
 exports[`note editor tells when a note could not be deleted 1`] = `"No se pudo eliminar la nota | Revisa tu conexión e inténtalo de nuevo."`;
 
-exports[`note editor tells when a note could not be pinned 1`] = `"No se pudo fijar la nota | Revisa tu conexión e inténtalo de nuevo."`;
-
 exports[`reactions adds, changes and removes my reaction 1`] = `
 [
   "reactions.insert({"couple_id":"couple-1","photo_id":null,"note_id":"note-groceries","emoji":"🔥"})",

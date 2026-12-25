@@ -19,10 +19,8 @@ export function NoteHeader({ note }: { note: Note }) {
 
   function togglePinned() {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-    pinNote.mutate(
-      { id: note.id, pinned: !note.pinned },
-      { onError: () => alertFailure('No se pudo fijar la nota') },
-    );
+    const failure = note.pinned ? 'No se pudo desfijar la nota' : 'No se pudo fijar la nota';
+    pinNote.mutate({ id: note.id, pinned: !note.pinned }, { onError: () => alertFailure(failure) });
   }
 
   function askToDelete() {
