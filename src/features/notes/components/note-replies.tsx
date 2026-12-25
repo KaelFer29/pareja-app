@@ -7,7 +7,7 @@ import { colors, radius, spacing } from '@/shared/theme';
 import { Button } from '@/shared/ui/button';
 import { IconButton } from '@/shared/ui/icon-button';
 import { Text } from '@/shared/ui/text';
-import { TextField } from '@/shared/ui/text-field';
+import { TextArea } from '@/shared/ui/text-area';
 import { formatChileDateTime, wasEditedAfterCreate } from '@/shared/utils/date';
 
 import {
@@ -17,6 +17,8 @@ import {
   useUpdateNoteReply,
 } from '../hooks';
 import type { NoteReply } from '../types';
+
+const REPLY_HEIGHT = 72;
 
 type NoteRepliesProps = {
   coupleId: string;
@@ -99,12 +101,11 @@ export function NoteReplies({ coupleId, noteId, userId }: NoteRepliesProps) {
           <View key={reply.id} style={styles.card}>
             {editing ? (
               <>
-                <TextField
+                <TextArea
                   value={editingText}
                   onChangeText={setEditingText}
-                  multiline
                   maxLength={2000}
-                  style={styles.field}
+                  minHeight={REPLY_HEIGHT}
                 />
                 <View style={styles.row}>
                   <IconButton
@@ -151,14 +152,13 @@ export function NoteReplies({ coupleId, noteId, userId }: NoteRepliesProps) {
           </View>
         );
       })}
-      <TextField
+      <TextArea
         label="Tu respuesta"
         placeholder="Escribe una respuesta"
         value={draft}
         onChangeText={setDraft}
-        multiline
         maxLength={2000}
-        style={styles.field}
+        minHeight={REPLY_HEIGHT}
       />
       <Button
         title="Responder"
@@ -188,9 +188,5 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
-  },
-  field: {
-    minHeight: 72,
-    textAlignVertical: 'top',
   },
 });

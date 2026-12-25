@@ -19,7 +19,7 @@ import { IconButton } from '@/shared/ui/icon-button';
 import { Notice } from '@/shared/ui/notice';
 import { SCREEN_PADDING } from '@/shared/ui/screen';
 import { Text } from '@/shared/ui/text';
-import { TextField } from '@/shared/ui/text-field';
+import { TextArea } from '@/shared/ui/text-area';
 import {
   formatChileDateTime,
   formatDayWithoutYear,
@@ -217,14 +217,12 @@ export function PhotoViewer({ photo, authorName, footer }: PhotoViewerProps) {
 
           {editing && (
             <View style={styles.editor}>
-              <TextField
+              <TextArea
                 label="Descripción"
                 placeholder="Cuéntale algo sobre esta foto (opcional)"
                 maxLength={300}
-                multiline
                 value={draft}
                 onChangeText={setDraft}
-                style={styles.captionField}
                 autoFocus
               />
               {updateCaption.isError && (
@@ -300,10 +298,6 @@ const styles = StyleSheet.create({
   editor: {
     paddingHorizontal: SCREEN_PADDING,
     gap: spacing.sm,
-  },
-  captionField: {
-    minHeight: 96,
-    textAlignVertical: 'top',
   },
   footer: {
     paddingHorizontal: SCREEN_PADDING,

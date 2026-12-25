@@ -8,9 +8,11 @@ import type { LocalImage } from '@/shared/lib/image';
 import { colors, radius, shadows, spacing } from '@/shared/theme';
 import { Button } from '@/shared/ui/button';
 import { Notice } from '@/shared/ui/notice';
-import { TextField } from '@/shared/ui/text-field';
+import { TextArea } from '@/shared/ui/text-area';
 
 import { useUploadPhoto } from '../hooks';
+
+const CAPTION_HEIGHT = 88;
 
 type NewPhotoFormProps = {
   coupleId: string;
@@ -60,15 +62,14 @@ export function NewPhotoForm({ coupleId, image }: NewPhotoFormProps) {
           contentFit="cover"
         />
       </View>
-      <TextField
+      <TextArea
         label="Texto"
         placeholder="Cuéntale algo sobre esta foto (opcional)"
         maxLength={300}
-        multiline
+        minHeight={CAPTION_HEIGHT}
         value={caption}
         onChangeText={setCaption}
         onFocus={keepCaptionVisible}
-        style={styles.caption}
       />
       {uploadPhoto.isError && (
         <Notice message="No se pudo subir la foto. Revisa tu conexión e inténtalo de nuevo." />
@@ -97,9 +98,5 @@ const styles = StyleSheet.create({
   },
   previewCompact: {
     maxHeight: 160,
-  },
-  caption: {
-    minHeight: 88,
-    textAlignVertical: 'top',
   },
 });

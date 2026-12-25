@@ -67,7 +67,8 @@ Antes de crear un componente, un hook o una función, buscar con `rg` en `src/sh
 | Textos e íconos | `Text`, `Icon`, `BrandMark` |
 | Botones | `Button`, `IconButton`, `Fab` |
 | Tarjetas, filas y títulos de sección | `Card`, `ListRow`, `SectionHeader` |
-| Campos | `TextField`, `DateField`, `TimeField`, `OwnerPicker` |
+| Campos | `TextField`, `TextArea`, `DateField`, `TimeField`, `OwnerPicker`. Uno nuevo con selector del sistema usa `PickerField` |
+| Interruptores | `Toggle`, `ToggleRow` |
 | Opciones y filtros | `Chip` |
 | Aviso, vacío, cargando y error | `Notice`, `EmptyState`, `LoadingState`, `ErrorState` |
 | Lista por páginas | `usePagedItems`, `ShowMoreToggle` |

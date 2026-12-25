@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { CalendarPlus, CalendarRange, Check, Flame, Trash2 } from 'lucide-react-native';
 import { useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Switch, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 
 import { colors, radius, spacing } from '@/shared/theme';
 import { Button } from '@/shared/ui/button';
@@ -12,8 +12,10 @@ import { Notice } from '@/shared/ui/notice';
 import { OwnerPicker } from '@/shared/ui/owner-picker';
 import { SCREEN_PADDING } from '@/shared/ui/screen';
 import { Text } from '@/shared/ui/text';
+import { TextArea } from '@/shared/ui/text-area';
 import { TextField } from '@/shared/ui/text-field';
 import { TimeField } from '@/shared/ui/time-field';
+import { ToggleRow } from '@/shared/ui/toggle-row';
 import type { CouplePeople } from '@/shared/utils/couple-people';
 import { formatTime, parseDay } from '@/shared/utils/date';
 
@@ -156,23 +158,13 @@ export function EventForm({ coupleId, people, event, initialDay }: EventFormProp
             minimumDate={startsOn ? parseDay(startsOn) : undefined}
           />
         )}
-        <View style={styles.switchRow}>
-          <View style={styles.switchIcon}>
-            <Icon icon={CalendarRange} size={18} color={colors.accent} />
-          </View>
-          <View style={styles.switchTexts}>
-            <Text variant="bodyStrong">Dura varios días</Text>
-            <Text variant="caption" tone="muted">
-              Para viajes, vacaciones o escapadas.
-            </Text>
-          </View>
-          <Switch
-            value={multiDay}
-            onValueChange={setMultiDay}
-            trackColor={{ true: colors.primary, false: colors.border }}
-            thumbColor={colors.surface}
-          />
-        </View>
+        <ToggleRow
+          icon={CalendarRange}
+          title="Dura varios días"
+          description="Para viajes, vacaciones o escapadas."
+          value={multiDay}
+          onChange={setMultiDay}
+        />
       </Card>
 
       <Card style={styles.card}>
@@ -192,14 +184,12 @@ export function EventForm({ coupleId, people, event, initialDay }: EventFormProp
             />
           )}
         </View>
-        <TextField
+        <TextArea
           label="Notas"
           placeholder="Dirección, reserva o lo que quieran recordar"
           maxLength={2000}
-          multiline
           value={details}
           onChangeText={setDetails}
-          style={styles.details}
         />
       </Card>
 
@@ -254,29 +244,8 @@ const styles = StyleSheet.create({
   card: {
     gap: spacing.md,
   },
-  switchRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md - spacing.xs,
-    paddingTop: spacing.xs,
-  },
-  switchIcon: {
-    width: 38,
-    height: 38,
-    borderRadius: radius.sm,
-    backgroundColor: colors.accentSoft,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  switchTexts: {
-    flex: 1,
-  },
   times: {
     flexDirection: 'row',
     gap: spacing.sm + spacing.xs,
-  },
-  details: {
-    minHeight: 96,
-    textAlignVertical: 'top',
   },
 });

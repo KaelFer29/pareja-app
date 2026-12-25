@@ -57,11 +57,6 @@
       "count": 1
     }
   },
-  "src/features/dates/components/date-form.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "src/features/notes/components/note-editor.tsx": {
     "complexity": {
       "count": 1

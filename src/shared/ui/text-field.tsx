@@ -5,7 +5,7 @@ import { colors, radius, spacing, typography } from '@/shared/theme';
 
 import { Text } from './text';
 
-type TextFieldProps = TextInputProps & {
+export type TextFieldProps = TextInputProps & {
   label?: string;
   ref?: Ref<TextInput>;
 };

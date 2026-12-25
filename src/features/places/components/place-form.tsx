@@ -10,6 +10,7 @@ import { DateField } from '@/shared/ui/date-field';
 import { Notice } from '@/shared/ui/notice';
 import { SCREEN_PADDING } from '@/shared/ui/screen';
 import { Text } from '@/shared/ui/text';
+import { TextArea } from '@/shared/ui/text-area';
 import { TextField } from '@/shared/ui/text-field';
 import { startOfToday } from '@/shared/utils/date';
 
@@ -160,14 +161,12 @@ export function PlaceForm({ coupleId, place, initialCoordinates, initialName }: 
           placeholder="Elige la fecha (opcional)"
           maximumDate={startOfToday()}
         />
-        <TextField
+        <TextArea
           label="Recuerdo"
           placeholder="Qué hicieron, qué comieron, por qué es especial"
           maxLength={1000}
-          multiline
           value={note}
           onChangeText={setNote}
-          style={styles.note}
         />
       </Card>
 
@@ -207,9 +206,5 @@ const styles = StyleSheet.create({
     padding: spacing.lg,
     borderRadius: radius.md,
     backgroundColor: colors.surfaceMuted,
-  },
-  note: {
-    minHeight: 96,
-    textAlignVertical: 'top',
   },
 });
