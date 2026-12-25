@@ -3,6 +3,7 @@ import { Flame } from 'lucide-react-native';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { useSubmitOnce } from '@/shared/hooks/use-submit-once';
 import { colors, radius, shadows, spacing } from '@/shared/theme';
 import { Button } from '@/shared/ui/button';
 import { Icon } from '@/shared/ui/icon';
@@ -59,14 +60,19 @@ function OutingAnswer({ coupleId, outing }: { coupleId: string; outing: PetOutin
   const [day, setDay] = useState<string | null>(null);
   const schedule = useScheduleOuting(coupleId);
   const dismiss = useDismissOuting(coupleId);
+  const submitOnce = useSubmitOnce();
 
   function confirm() {
     if (!day) return;
-    schedule.mutate(
-      { outingId: outing.id, day },
-      {
-        onSuccess: (event) => router.push({ pathname: '/calendar/[id]', params: { id: event.id } }),
-      },
+    submitOnce((allowAgain) =>
+      schedule.mutate(
+        { outingId: outing.id, day },
+        {
+          onSuccess: (event) =>
+            router.push({ pathname: '/calendar/[id]', params: { id: event.id } }),
+          onError: allowAgain,
+        },
+      ),
     );
   }
 

@@ -2,6 +2,7 @@ import { Send } from 'lucide-react-native';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { useSubmitOnce } from '@/shared/hooks/use-submit-once';
 import { spacing } from '@/shared/theme';
 import { alertFailure } from '@/shared/ui/alert-failure';
 import { Button } from '@/shared/ui/button';
@@ -70,14 +71,18 @@ export function NoteReplies({ coupleId, noteId, userId, partnerName }: NoteRepli
 function ReplyComposer({ coupleId, noteId }: { coupleId: string; noteId: string }) {
   const [draft, setDraft] = useState('');
   const createReply = useCreateNoteReply();
+  const submitOnce = useSubmitOnce();
 
   function send() {
-    createReply.mutate(
-      { coupleId, noteId, content: draft },
-      {
-        onSuccess: () => setDraft(''),
-        onError: () => alertFailure('No se pudo enviar la respuesta'),
-      },
+    submitOnce((allowAgain) =>
+      createReply.mutate(
+        { coupleId, noteId, content: draft },
+        {
+          onSuccess: () => setDraft(''),
+          onError: () => alertFailure('No se pudo enviar la respuesta'),
+          onSettled: allowAgain,
+        },
+      ),
     );
   }
 
