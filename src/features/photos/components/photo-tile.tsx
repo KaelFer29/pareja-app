@@ -4,7 +4,7 @@ import { Pressable, StyleSheet } from 'react-native';
 
 import { colors, radius, shadows, spacing, typography } from '@/shared/theme';
 import { Text } from '@/shared/ui/text';
-import { formatDayWithoutYear } from '@/shared/utils/date';
+import { formatDayWithoutYear, toChileDate } from '@/shared/utils/date';
 import { withGlyphRoom } from '@/shared/utils/handwriting';
 import { tiltFor } from '@/shared/utils/tilt';
 
@@ -19,7 +19,7 @@ type PhotoTileProps = {
 
 export function PhotoTile({ photo, width }: PhotoTileProps) {
   const imageSize = width - FRAME * 2;
-  const label = photo.caption || formatDayWithoutYear(new Date(photo.created_at));
+  const label = photo.caption || formatDayWithoutYear(toChileDate(photo.created_at));
 
   return (
     <Pressable

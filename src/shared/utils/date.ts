@@ -85,6 +85,10 @@ export function toChileDay(isoDate: string) {
   return CHILE_DAY.format(new Date(isoDate));
 }
 
+export function toChileDate(isoDate: string) {
+  return parseDay(toChileDay(isoDate));
+}
+
 export function chileMonth(date: Date) {
   return Number(date.toLocaleString('en-US', { timeZone: CHILE_TZ, month: 'numeric' }));
 }

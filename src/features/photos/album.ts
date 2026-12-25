@@ -1,4 +1,4 @@
-import { formatMonthYear } from '@/shared/utils/date';
+import { formatMonthYear, toChileDate } from '@/shared/utils/date';
 
 import type { Photo, PhotoPage } from './types';
 
@@ -25,7 +25,7 @@ export function buildAlbum(photos: Photo[]) {
   };
 
   for (const photo of photos) {
-    const date = new Date(photo.created_at);
+    const date = toChileDate(photo.created_at);
     const key = monthKey(date);
     if (key !== currentMonth) {
       flushRow();
