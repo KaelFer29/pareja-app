@@ -32,6 +32,13 @@ npm run db:types
 npx expo-doctor              # si se tocó algo nativo o de Expo
 ```
 
+## En la nube y en el computador
+
+- Una sesión en la nube parte de un clon de GitHub, instala las dependencias sola y puede correr `npm run check` completo. Sirve para cualquier cambio de código.
+- Solo en el computador están el emulador, EAS, las credenciales de Supabase (`db:push`, `db:types`) y la revisión del pre-commit (GGA). En la nube se corre `npm run check` antes de cada commit.
+- Una tabla nueva necesita su migración aplicada y sus tipos generados antes del código que la usa. Si se parte en la nube, la sesión deja escrita la migración y avisa qué falta correr en el computador.
+- La memoria del agente, Engram y las reglas personales no viajan a la nube. Lo que deba recordarse va a este archivo, a `.claude/rules/` o a un skill.
+
 ## Arquitectura
 
 ```
@@ -40,7 +47,7 @@ src/
   features/     una carpeta por funcionalidad
   shared/       ui/, theme/, lib/, hooks/, utils/
 supabase/       migrations/ y functions/
-tests/          pantallas, widgets, caché, Realtime y el Supabase simulado
+tests/          pantallas, navegación, widgets, caché, Realtime y el Supabase simulado
 plugins/        config plugins locales
 ```
 
@@ -116,6 +123,7 @@ Aplica a la app, la documentación, los mensajes de error, los commits y las res
 - Frases cortas y directas. En la interfaz, mayúscula solo al inicio.
 - Los errores dicen qué pasó y qué puede hacer la persona: "No se pudo guardar la nota. Revisa tu conexión e inténtalo de nuevo."
 - La mascota es una perrita. Los textos sobre ella van en femenino.
+- El agente responde corto, hace una sola pregunta a la vez y verifica antes de dar la razón.
 
 ## Git
 

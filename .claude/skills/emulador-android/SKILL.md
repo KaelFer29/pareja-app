@@ -38,8 +38,22 @@ npm run start:go             # túnel en modo Expo Go
 - Ver la pantalla con `adb exec-out screencap -p > captura.png` y sus textos con `adb shell uiautomator dump`. Los errores de JavaScript salen en la terminal de Metro y los nativos en `adb logcat`.
 - La app usa el Supabase real. Lo que se haga con una cuenta real le llega a la pareja, con notificación incluida. Para probar, usar cuentas de prueba y eliminarlas al terminar.
 
+## Probar la versión de producción
+
+El development build no muestra el logo de inicio ni cómo reacciona la app cuando Android la cierra. Eso, los widgets y los enlaces se comprueban en release.
+
+1. En una copia fuera del repositorio, cambiar el paquete a `com.kaelfernandez.pareja.prueba` en `app.json` y `google-services.json`. Así convive con la app instalada.
+2. `npm ci`, `npx expo prebuild --platform android --no-install` y, dentro de `android/`, `./gradlew :app:assembleRelease -PreactNativeArchitectures=x86_64`.
+3. Tarda entre 11 y 14 minutos y deja a WSL con unos 350 MB disponibles. Se compila con el emulador cerrado y sin otros proyectos corriendo, y después se detiene Gradle.
+4. Para usar datos inventados, `EXPO_PUBLIC_SUPABASE_URL` apunta a un servidor propio que imite a Supabase, y el manifiesto de la copia lleva `android:usesCleartextTraffic="true"`.
+
+Un enlace con la app cerrada por Android se prueba así: abrirla por el ícono, presionar inicio, repetir `adb shell am kill <paquete>` hasta que el proceso muera y recién ahí mandar el enlace. `am force-stop` es otro caso.
+
 ## Problemas conocidos
 
+- Sin red después de `adb reboot`, aunque aparezca el ícono de Wi-Fi: `adb shell svc wifi disable` y luego `enable`. Sin red los widgets quedan vacíos.
+- El lanzador deja de recibir toques si se presiona inicio mientras una app se abre desde un widget. Se arregla reiniciando el emulador.
+- En Inicio y en la mascota, `uiautomator dump` tarda unos 30 segundos por la animación. Ahí se usan capturas de pantalla.
 - Pantalla negra sin errores: la pantalla del emulador se durmió. `npm run emulator` la despierta y la deja siempre encendida. A mano: `adb shell input keyevent KEYCODE_WAKEUP`.
 - "System UI isn't responding": falta memoria o el emulador quedó degradado. Cerrar el emulador y arrancarlo en frío desde Device Manager (Cold Boot Now).
 - `Theme.AppCompat` o el logo pegado en un build debug: revisar que `plugins/with-release-only-splash.js` siga en `app.json` y regenerar con `expo prebuild`.
