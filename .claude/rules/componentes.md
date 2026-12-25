@@ -25,8 +25,8 @@ paths:
 
 ## Textos que se repiten
 
-- Confirmar un borrado: título "Eliminar plan", mensaje "El plan se eliminará para los dos. No se puede deshacer." y botones "Cancelar" y "Eliminar".
-- Falla de red: "No se pudo <acción>. Revisa tu conexión e inténtalo de nuevo."
+- Confirmar un borrado usa `confirmDelete`, que arma el título, el mensaje, los botones y la falla.
+- Una falla de red se dice con `alertFailure('No se pudo guardar la nota')` o con `failureMessage` en un `Notice`. La frase "Revisa tu conexión" no se escribe a mano.
 
 ## Decisiones que no salen del código
 

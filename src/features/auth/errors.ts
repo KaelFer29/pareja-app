@@ -1,5 +1,7 @@
 import { isAuthError } from '@supabase/supabase-js';
 
+import { failureMessage } from '@/shared/utils/failure-message';
+
 const messages: Record<string, string> = {
   invalid_credentials:
     'El correo o la contraseña no son correctos. Revísalos e inténtalo de nuevo.',
@@ -17,7 +19,7 @@ const messages: Record<string, string> = {
   over_request_rate_limit: 'Hiciste demasiados intentos. Espera unos minutos e inténtalo de nuevo.',
 };
 
-const fallback = 'Algo salió mal. Revisa tu conexión e inténtalo de nuevo.';
+const fallback = failureMessage('Algo salió mal');
 
 export function getAuthErrorMessage(error: unknown) {
   if (isAuthError(error)) {

@@ -8,6 +8,7 @@ import { Notice } from '@/shared/ui/notice';
 import { SectionHeader } from '@/shared/ui/section-header';
 import { Text } from '@/shared/ui/text';
 import { Toggle } from '@/shared/ui/toggle';
+import { failureMessage } from '@/shared/utils/failure-message';
 
 import { useUpdateNotificationPrefs } from '../hooks';
 import {
@@ -91,7 +92,7 @@ export function NotificationPrefsCard({ profile }: NotificationPrefsCardProps) {
           );
         })}
         {updatePrefs.isError && (
-          <Notice message="No se pudieron guardar las preferencias. Revisa tu conexión e inténtalo de nuevo." />
+          <Notice message={failureMessage('No se pudieron guardar las preferencias')} />
         )}
       </Card>
     </View>

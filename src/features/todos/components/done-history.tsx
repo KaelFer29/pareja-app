@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Alert, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { usePagedItems } from '@/shared/hooks/use-paged-items';
 import { colors, spacing } from '@/shared/theme';
+import { alertFailure } from '@/shared/ui/alert-failure';
 import { Button } from '@/shared/ui/button';
 import { Card } from '@/shared/ui/card';
 import { MonthStepper } from '@/shared/ui/month-stepper';
@@ -38,11 +39,7 @@ export function DoneHistory({ coupleId, people, today }: DoneHistoryProps) {
     toggle.mutate(
       { id: todo.id, done: false },
       {
-        onError: () =>
-          Alert.alert(
-            'No se pudo desmarcar el pendiente',
-            'Revisa tu conexión e inténtalo de nuevo.',
-          ),
+        onError: () => alertFailure('No se pudo desmarcar el pendiente'),
       },
     );
   }

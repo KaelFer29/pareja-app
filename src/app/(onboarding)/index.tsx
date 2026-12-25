@@ -9,6 +9,7 @@ import { spacing } from '@/shared/theme';
 import { Button } from '@/shared/ui/button';
 import { EmptyState } from '@/shared/ui/empty-state';
 import { Screen } from '@/shared/ui/screen';
+import { RETRY_HINT } from '@/shared/utils/failure-message';
 
 export default function OnboardingScreen() {
   const { couple, error, refetch } = useCouple();
@@ -21,7 +22,7 @@ export default function OnboardingScreen() {
           <EmptyState
             icon={WifiOff}
             title="No se pudo cargar tu información"
-            description="Revisa tu conexión e inténtalo de nuevo."
+            description={RETRY_HINT}
             action={<Button title="Reintentar" onPress={refetch} />}
           />
         ) : couple ? (

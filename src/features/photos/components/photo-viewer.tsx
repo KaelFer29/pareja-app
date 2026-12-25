@@ -14,6 +14,8 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { colors, radius, shadows, spacing, typography } from '@/shared/theme';
+import { alertFailure } from '@/shared/ui/alert-failure';
+import { confirmDelete } from '@/shared/ui/confirm-delete';
 import { FormKeyboardAvoiding } from '@/shared/ui/form-keyboard-avoiding';
 import { IconButton } from '@/shared/ui/icon-button';
 import { Notice } from '@/shared/ui/notice';
@@ -25,6 +27,7 @@ import {
   formatDayWithoutYear,
   wasEditedAfterCreate,
 } from '@/shared/utils/date';
+import { failureMessage, RETRY_HINT } from '@/shared/utils/failure-message';
 import { withGlyphRoom } from '@/shared/utils/handwriting';
 
 import { useDeletePhoto, useUpdatePhotoCaption } from '../hooks';
@@ -67,32 +70,19 @@ export function PhotoViewer({ photo, authorName, footer }: PhotoViewerProps) {
       const denied = error instanceof Error && error.message === 'permission_denied';
       Alert.alert(
         'No se pudo descargar la foto',
-        denied
-          ? 'Activa el permiso de galería en Ajustes e inténtalo de nuevo.'
-          : 'Revisa tu conexión e inténtalo de nuevo.',
+        denied ? 'Activa el permiso de galería en Ajustes e inténtalo de nuevo.' : RETRY_HINT,
       );
     } finally {
       setSavingGallery(false);
     }
   }
 
-  function confirmDelete() {
-    Alert.alert('Eliminar foto', 'La foto se eliminará para los dos. No se puede deshacer.', [
-      { text: 'Cancelar', style: 'cancel' },
-      {
-        text: 'Eliminar',
-        style: 'destructive',
-        onPress: () =>
-          deletePhoto.mutate(photo, {
-            onSuccess: () => router.back(),
-            onError: () =>
-              Alert.alert(
-                'No se pudo eliminar la foto',
-                'Revisa tu conexión e inténtalo de nuevo.',
-              ),
-          }),
-      },
-    ]);
+  function askToDelete() {
+    confirmDelete({
+      item: { article: 'la', noun: 'foto' },
+      remove: (callbacks) => deletePhoto.mutate(photo, callbacks),
+      onDeleted: () => router.back(),
+    });
   }
 
   function saveCaption() {
@@ -100,11 +90,7 @@ export function PhotoViewer({ photo, authorName, footer }: PhotoViewerProps) {
       { id: photo.id, caption: draft },
       {
         onSuccess: () => setEditing(false),
-        onError: () =>
-          Alert.alert(
-            'No se pudo guardar la descripción',
-            'Revisa tu conexión e inténtalo de nuevo.',
-          ),
+        onError: () => alertFailure('No se pudo guardar la descripción'),
       },
     );
   }
@@ -210,7 +196,7 @@ export function PhotoViewer({ photo, authorName, footer }: PhotoViewerProps) {
                 icon={Trash2}
                 tone="danger"
                 accessibilityLabel="Eliminar foto"
-                onPress={confirmDelete}
+                onPress={askToDelete}
               />
             )}
           </View>
@@ -226,7 +212,7 @@ export function PhotoViewer({ photo, authorName, footer }: PhotoViewerProps) {
                 autoFocus
               />
               {updateCaption.isError && (
-                <Notice message="No se pudo guardar la descripción. Revisa tu conexión e inténtalo de nuevo." />
+                <Notice message={failureMessage('No se pudo guardar la descripción')} />
               )}
             </View>
           )}

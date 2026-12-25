@@ -1,14 +1,12 @@
-import { router } from 'expo-router';
-import { Check, Repeat, Trash2 } from 'lucide-react-native';
+import { Repeat } from 'lucide-react-native';
 import { useState } from 'react';
-import { Alert, ScrollView, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 
+import { useSaveDraft } from '@/shared/hooks/use-save-draft';
 import { spacing } from '@/shared/theme';
-import { Button } from '@/shared/ui/button';
 import { Card } from '@/shared/ui/card';
 import { DateField } from '@/shared/ui/date-field';
-import { Notice } from '@/shared/ui/notice';
-import { SCREEN_PADDING } from '@/shared/ui/screen';
+import { EditForm } from '@/shared/ui/edit-form';
 import { TextField } from '@/shared/ui/text-field';
 import { ToggleRow } from '@/shared/ui/toggle-row';
 
@@ -24,50 +22,23 @@ export function DateForm({ coupleId, item }: DateFormProps) {
   const [title, setTitle] = useState(item?.title ?? '');
   const [date, setDate] = useState<string | null>(item?.date ?? null);
   const [repeatsYearly, setRepeatsYearly] = useState(item?.repeats_yearly ?? true);
-  const createDate = useCreateImportantDate();
-  const updateDate = useUpdateImportantDate();
   const deleteDate = useDeleteImportantDate();
-
-  const isSaving = createDate.isPending || updateDate.isPending;
-  const saveFailed = createDate.isError || updateDate.isError;
-  const canSave = title.trim() !== '' && date !== null;
-
-  function save() {
-    if (!date) return;
-    const draft = { title, date, repeatsYearly };
-    const onSuccess = () => router.back();
-    if (item) {
-      updateDate.mutate({ id: item.id, ...draft }, { onSuccess });
-    } else {
-      createDate.mutate({ coupleId, ...draft }, { onSuccess });
-    }
-  }
-
-  function confirmDelete() {
-    if (!item) return;
-    Alert.alert('Eliminar fecha', 'La fecha se eliminará para los dos. No se puede deshacer.', [
-      { text: 'Cancelar', style: 'cancel' },
-      {
-        text: 'Eliminar',
-        style: 'destructive',
-        onPress: () =>
-          deleteDate.mutate(item.id, {
-            onSuccess: () => router.back(),
-            onError: () =>
-              Alert.alert(
-                'No se pudo eliminar la fecha',
-                'Revisa tu conexión e inténtalo de nuevo.',
-              ),
-          }),
-      },
-    ]);
-  }
+  const { save, isSaving, saveFailed } = useSaveDraft({
+    coupleId,
+    id: item?.id,
+    create: useCreateImportantDate(),
+    update: useUpdateImportantDate(),
+  });
 
   return (
-    <ScrollView
-      contentContainerStyle={styles.content}
-      keyboardShouldPersistTaps="handled"
-      showsVerticalScrollIndicator={false}
+    <EditForm
+      item={{ article: 'la', noun: 'fecha' }}
+      canSave={title.trim() !== '' && date !== null}
+      isSaving={isSaving}
+      saveFailed={saveFailed}
+      onSave={() => date && save({ title, date, repeatsYearly })}
+      onRemove={item && ((callbacks) => deleteDate.mutate(item.id, callbacks))}
+      isRemoving={deleteDate.isPending}
     >
       <Card style={styles.card}>
         <TextField
@@ -87,30 +58,11 @@ export function DateForm({ coupleId, item }: DateFormProps) {
           onChange={setRepeatsYearly}
         />
       </Card>
-      {saveFailed && (
-        <Notice message="No se pudo guardar la fecha. Revisa tu conexión e inténtalo de nuevo." />
-      )}
-      <Button title="Guardar" icon={Check} onPress={save} loading={isSaving} disabled={!canSave} />
-      {item && (
-        <Button
-          title="Eliminar fecha"
-          variant="danger"
-          icon={Trash2}
-          onPress={confirmDelete}
-          loading={deleteDate.isPending}
-        />
-      )}
-    </ScrollView>
+    </EditForm>
   );
 }
 
 const styles = StyleSheet.create({
-  content: {
-    gap: spacing.md,
-    paddingHorizontal: SCREEN_PADDING,
-    paddingTop: spacing.sm,
-    paddingBottom: spacing.lg,
-  },
   card: {
     gap: spacing.md,
   },

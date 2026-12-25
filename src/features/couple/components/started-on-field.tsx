@@ -4,6 +4,7 @@ import { spacing } from '@/shared/theme';
 import { DateField } from '@/shared/ui/date-field';
 import { Notice } from '@/shared/ui/notice';
 import { startOfToday } from '@/shared/utils/date';
+import { failureMessage } from '@/shared/utils/failure-message';
 
 import { useUpdateStartedOn } from '../hooks';
 
@@ -26,7 +27,7 @@ export function StartedOnField({ coupleId, startedOn, label }: StartedOnFieldPro
         onChange={(day) => updateStartedOn.mutate({ coupleId, startedOn: day })}
       />
       {updateStartedOn.isError && (
-        <Notice message="No se pudo guardar la fecha. Revisa tu conexión e inténtalo de nuevo." />
+        <Notice message={failureMessage('No se pudo guardar la fecha')} />
       )}
     </View>
   );

@@ -2,9 +2,10 @@ import * as Haptics from 'expo-haptics';
 import { router, Stack } from 'expo-router';
 import { Check, Pin, PinOff, Trash2 } from 'lucide-react-native';
 import { useState } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useSaveDraft } from '@/shared/hooks/use-save-draft';
 import {
   colors,
   fonts,
@@ -14,17 +15,20 @@ import {
   typography,
   type NoteColor,
 } from '@/shared/theme';
+import { alertFailure } from '@/shared/ui/alert-failure';
 import { Button } from '@/shared/ui/button';
+import { confirmDelete } from '@/shared/ui/confirm-delete';
 import { Icon } from '@/shared/ui/icon';
 import { IconButton } from '@/shared/ui/icon-button';
 import { Notice } from '@/shared/ui/notice';
 import { SCREEN_PADDING } from '@/shared/ui/screen';
 import { Text } from '@/shared/ui/text';
 import { formatChileDateTime, wasEditedAfterCreate } from '@/shared/utils/date';
+import { failureMessage } from '@/shared/utils/failure-message';
 
 import { COLOR_LABELS, NOTE_COLOR_KEYS, noteColorOf } from '../colors';
 import { useCreateNote, useDeleteNote, useUpdateNote } from '../hooks';
-import type { Note } from '../types';
+import type { Note, NoteDraft } from '../types';
 
 type NoteEditorProps = {
   coupleId: string;
@@ -38,25 +42,18 @@ export function NoteEditor({ coupleId, note, footer }: NoteEditorProps) {
   const [content, setContent] = useState(note?.content ?? '');
   const [color, setColor] = useState<NoteColor>(note ? noteColorOf(note) : 'yellow');
   const palette = noteColors[color];
-  const createNote = useCreateNote();
-  const saveNote = useUpdateNote();
+  const { save, isSaving, saveFailed } = useSaveDraft<NoteDraft>({
+    coupleId,
+    id: note?.id,
+    create: useCreateNote(),
+    update: useUpdateNote(),
+  });
   const pinNote = useUpdateNote();
   const deleteNote = useDeleteNote();
 
   const isEmpty = title.trim() === '' && content.trim() === '';
   const hasChanges =
     !note || title !== note.title || content !== note.content || color !== noteColorOf(note);
-  const isSaving = createNote.isPending || saveNote.isPending;
-  const saveFailed = createNote.isError || saveNote.isError;
-
-  function save() {
-    const onSuccess = () => router.back();
-    if (note) {
-      saveNote.mutate({ id: note.id, title, content, color }, { onSuccess });
-    } else {
-      createNote.mutate({ coupleId, title, content, color }, { onSuccess });
-    }
-  }
 
   function togglePinned() {
     if (!note) return;
@@ -64,32 +61,21 @@ export function NoteEditor({ coupleId, note, footer }: NoteEditorProps) {
     pinNote.mutate(
       { id: note.id, pinned: !note.pinned },
       {
-        onError: () =>
-          Alert.alert('No se pudo fijar la nota', 'Revisa tu conexión e inténtalo de nuevo.'),
+        onError: () => alertFailure('No se pudo fijar la nota'),
       },
     );
   }
 
-  function confirmDelete() {
+  function askToDelete() {
     if (!note) return;
-    Alert.alert('Eliminar nota', 'La nota se eliminará para los dos. No se puede deshacer.', [
-      { text: 'Cancelar', style: 'cancel' },
-      {
-        text: 'Eliminar',
-        style: 'destructive',
-        onPress: () => {
-          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
-          deleteNote.mutate(note.id, {
-            onSuccess: () => router.back(),
-            onError: () =>
-              Alert.alert(
-                'No se pudo eliminar la nota',
-                'Revisa tu conexión e inténtalo de nuevo.',
-              ),
-          });
-        },
+    confirmDelete({
+      item: { article: 'la', noun: 'nota' },
+      remove: (callbacks) => {
+        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
+        deleteNote.mutate(note.id, callbacks);
       },
-    ]);
+      onDeleted: () => router.back(),
+    });
   }
 
   return (
@@ -114,7 +100,7 @@ export function NoteEditor({ coupleId, note, footer }: NoteEditorProps) {
                   size={38}
                   disabled={deleteNote.isPending}
                   accessibilityLabel="Eliminar nota"
-                  onPress={confirmDelete}
+                  onPress={askToDelete}
                 />
               </View>
             ),
@@ -180,13 +166,11 @@ export function NoteEditor({ coupleId, note, footer }: NoteEditorProps) {
             {wasEditedAfterCreate(note.created_at, note.updated_at) ? ' · editada' : ''}
           </Text>
         )}
-        {saveFailed && (
-          <Notice message="No se pudo guardar la nota. Revisa tu conexión e inténtalo de nuevo." />
-        )}
+        {saveFailed && <Notice message={failureMessage('No se pudo guardar la nota')} />}
         <Button
           title="Guardar"
           icon={Check}
-          onPress={save}
+          onPress={() => save({ title, content, color })}
           loading={isSaving}
           disabled={isEmpty || !hasChanges}
         />

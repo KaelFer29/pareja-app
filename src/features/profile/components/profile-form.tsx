@@ -6,6 +6,7 @@ import { spacing } from '@/shared/theme';
 import { Button } from '@/shared/ui/button';
 import { Notice } from '@/shared/ui/notice';
 import { TextField } from '@/shared/ui/text-field';
+import { failureMessage } from '@/shared/utils/failure-message';
 
 import { useUpdateProfile } from '../hooks';
 import type { Profile } from '../types';
@@ -28,9 +29,7 @@ export function ProfileForm({ profile }: ProfileFormProps) {
         value={displayName}
         onChangeText={setDisplayName}
       />
-      {updateProfile.isError && (
-        <Notice message="No se pudo guardar tu nombre. Revisa tu conexión e inténtalo de nuevo." />
-      )}
+      {updateProfile.isError && <Notice message={failureMessage('No se pudo guardar tu nombre')} />}
       {hasChanges && (
         <Button
           title="Guardar nombre"

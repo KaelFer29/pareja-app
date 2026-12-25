@@ -1,7 +1,8 @@
 import { Cookie, HandHeart, Volleyball, type LucideIcon } from 'lucide-react-native';
-import { Alert, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { colors, radius, spacing } from '@/shared/theme';
+import { alertFailure } from '@/shared/ui/alert-failure';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
 
@@ -20,8 +21,7 @@ export function useCare(petName: string, onCare?: (action: PetAction) => void) {
   function act(action: PetAction) {
     onCare?.(action);
     care.mutate(action, {
-      onError: () =>
-        Alert.alert(`No se pudo cuidar a ${petName}`, 'Revisa tu conexión e inténtalo de nuevo.'),
+      onError: () => alertFailure(`No se pudo cuidar a ${petName}`),
     });
   }
 

@@ -10,6 +10,7 @@ import { Chip } from '@/shared/ui/chip';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
 import { addDays, parseDay, startOfToday, toDay } from '@/shared/utils/date';
+import { failureMessage } from '@/shared/utils/failure-message';
 
 import { useDismissOuting, usePendingOuting, useScheduleOuting } from '../hooks';
 import type { PetOuting } from '../types';
@@ -147,7 +148,7 @@ function ProposalBubble({ coupleId, outing, petName }: ProposalBubbleProps) {
 
         {failed ? (
           <Text variant="caption" tone="danger" align="center">
-            No se pudo guardar la salida. Revisa tu conexión e inténtalo de nuevo.
+            {failureMessage('No se pudo guardar la salida')}
           </Text>
         ) : null}
       </View>

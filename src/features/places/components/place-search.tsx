@@ -6,6 +6,7 @@ import { colors, radius, spacing, typography } from '@/shared/theme';
 import { Icon } from '@/shared/ui/icon';
 import { Notice } from '@/shared/ui/notice';
 import { Text } from '@/shared/ui/text';
+import { failureMessage } from '@/shared/utils/failure-message';
 
 import { getKnownLocation } from '../location';
 import { searchAddress, type AddressResult } from '../search';
@@ -80,9 +81,7 @@ export function PlaceSearch({
         ) : null}
       </View>
 
-      {state.status === 'error' && (
-        <Notice message="No se pudo buscar. Revisa tu conexión e inténtalo de nuevo." />
-      )}
+      {state.status === 'error' && <Notice message={failureMessage('No se pudo buscar')} />}
 
       {state.status === 'done' && (
         <View style={styles.results}>

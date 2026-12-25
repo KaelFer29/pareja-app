@@ -1,8 +1,9 @@
 import { Camera } from 'lucide-react-native';
 import { useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
 import { colors, radius, shadows, spacing } from '@/shared/theme';
+import { alertFailure } from '@/shared/ui/alert-failure';
 import { Avatar } from '@/shared/ui/avatar';
 import { AvatarViewer } from '@/shared/ui/avatar-viewer';
 import { Icon } from '@/shared/ui/icon';
@@ -30,8 +31,7 @@ export function AvatarPicker({ profile }: AvatarPickerProps) {
     updateAvatar.mutate(
       { userId: profile.id, image, previousPath: profile.avatar_path },
       {
-        onError: () =>
-          Alert.alert('No se pudo cambiar tu foto', 'Revisa tu conexión e inténtalo de nuevo.'),
+        onError: () => alertFailure('No se pudo cambiar tu foto'),
       },
     );
   }

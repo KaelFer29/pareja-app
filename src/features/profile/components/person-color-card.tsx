@@ -8,6 +8,7 @@ import { Icon } from '@/shared/ui/icon';
 import { Notice } from '@/shared/ui/notice';
 import { SectionHeader } from '@/shared/ui/section-header';
 import { Text } from '@/shared/ui/text';
+import { failureMessage } from '@/shared/utils/failure-message';
 import { PERSON_COLORS } from '@/shared/utils/person-color';
 
 import { useUpdateColor } from '../hooks';
@@ -95,9 +96,7 @@ export function PersonColorCard({
             );
           })}
         </View>
-        {updateColor.isError && (
-          <Notice message="No se pudo guardar tu color. Revisa tu conexión e inténtalo de nuevo." />
-        )}
+        {updateColor.isError && <Notice message={failureMessage('No se pudo guardar tu color')} />}
       </Card>
     </View>
   );

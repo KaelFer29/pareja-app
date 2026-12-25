@@ -1,16 +1,16 @@
-import { router } from 'expo-router';
-import { CalendarPlus, CalendarRange, Check, Flame, Trash2 } from 'lucide-react-native';
+import { CalendarPlus, CalendarRange, Flame } from 'lucide-react-native';
 import { useState } from 'react';
-import { Alert, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, StyleSheet, View } from 'react-native';
 
+import { useSaveDraft } from '@/shared/hooks/use-save-draft';
 import { colors, radius, spacing } from '@/shared/theme';
 import { Button } from '@/shared/ui/button';
 import { Card } from '@/shared/ui/card';
 import { DateField } from '@/shared/ui/date-field';
+import { EditForm } from '@/shared/ui/edit-form';
 import { Icon } from '@/shared/ui/icon';
 import { Notice } from '@/shared/ui/notice';
 import { OwnerPicker } from '@/shared/ui/owner-picker';
-import { SCREEN_PADDING } from '@/shared/ui/screen';
 import { Text } from '@/shared/ui/text';
 import { TextArea } from '@/shared/ui/text-area';
 import { TextField } from '@/shared/ui/text-field';
@@ -43,16 +43,18 @@ export function EventForm({ coupleId, people, event, initialDay }: EventFormProp
     event?.end_time ? formatTime(event.end_time) : null,
   );
   const [ownerId, setOwnerId] = useState<string | null>(event?.owner_id ?? null);
-  const createEvent = useCreateEvent();
-  const updateEvent = useUpdateEvent();
   const deleteEvent = useDeleteEvent();
+  const { save, isSaving, saveFailed } = useSaveDraft({
+    coupleId,
+    id: event?.id,
+    create: useCreateEvent(),
+    update: useUpdateEvent(),
+  });
 
   const effectiveEnd = multiDay ? endsOn : null;
   const endBeforeStart = !!startsOn && !!effectiveEnd && effectiveEnd < startsOn;
   const sameDay = !effectiveEnd || effectiveEnd === startsOn;
   const endTimeBeforeStart = sameDay && !!startTime && !!endTime && endTime < startTime;
-  const isSaving = createEvent.isPending || updateEvent.isPending;
-  const saveFailed = createEvent.isError || updateEvent.isError;
   const canSave =
     title.trim() !== '' &&
     startsOn !== null &&
@@ -60,9 +62,9 @@ export function EventForm({ coupleId, people, event, initialDay }: EventFormProp
     !endBeforeStart &&
     !endTimeBeforeStart;
 
-  function save() {
+  function submit() {
     if (!startsOn) return;
-    const draft = {
+    save({
       title,
       details,
       startsOn,
@@ -70,13 +72,7 @@ export function EventForm({ coupleId, people, event, initialDay }: EventFormProp
       startTime,
       endTime: startTime ? endTime : null,
       ownerId,
-    };
-    const onSuccess = () => router.back();
-    if (event) {
-      updateEvent.mutate({ id: event.id, ...draft }, { onSuccess });
-    } else {
-      createEvent.mutate({ coupleId, ...draft }, { onSuccess });
-    }
+    });
   }
 
   async function exportToDevice() {
@@ -99,31 +95,25 @@ export function EventForm({ coupleId, people, event, initialDay }: EventFormProp
     }
   }
 
-  function confirmDelete() {
-    if (!event) return;
-    Alert.alert('Eliminar plan', 'El plan se eliminará para los dos. No se puede deshacer.', [
-      { text: 'Cancelar', style: 'cancel' },
-      {
-        text: 'Eliminar',
-        style: 'destructive',
-        onPress: () =>
-          deleteEvent.mutate(event.id, {
-            onSuccess: () => router.back(),
-            onError: () =>
-              Alert.alert(
-                'No se pudo eliminar el plan',
-                'Revisa tu conexión e inténtalo de nuevo.',
-              ),
-          }),
-      },
-    ]);
-  }
-
   return (
-    <ScrollView
-      contentContainerStyle={styles.content}
-      keyboardShouldPersistTaps="handled"
-      showsVerticalScrollIndicator={false}
+    <EditForm
+      item={{ article: 'el', noun: 'plan' }}
+      canSave={canSave}
+      isSaving={isSaving}
+      saveFailed={saveFailed}
+      onSave={submit}
+      onRemove={event && ((callbacks) => deleteEvent.mutate(event.id, callbacks))}
+      isRemoving={deleteEvent.isPending}
+      actions={
+        event && (
+          <Button
+            title="Agregar a mi calendario"
+            variant="secondary"
+            icon={CalendarPlus}
+            onPress={exportToDevice}
+          />
+        )
+      }
     >
       {event?.outing_streak ? (
         <View style={styles.streakBanner}>
@@ -195,29 +185,7 @@ export function EventForm({ coupleId, people, event, initialDay }: EventFormProp
 
       {endBeforeStart && <Notice message="El último día no puede ser antes del primero." />}
       {endTimeBeforeStart && <Notice message="La hora de término no puede ser antes del inicio." />}
-      {saveFailed && (
-        <Notice message="No se pudo guardar el plan. Revisa tu conexión e inténtalo de nuevo." />
-      )}
-
-      <Button title="Guardar" icon={Check} onPress={save} loading={isSaving} disabled={!canSave} />
-      {event && (
-        <>
-          <Button
-            title="Agregar a mi calendario"
-            variant="secondary"
-            icon={CalendarPlus}
-            onPress={exportToDevice}
-          />
-          <Button
-            title="Eliminar plan"
-            variant="danger"
-            icon={Trash2}
-            onPress={confirmDelete}
-            loading={deleteEvent.isPending}
-          />
-        </>
-      )}
-    </ScrollView>
+    </EditForm>
   );
 }
 
@@ -234,12 +202,6 @@ const styles = StyleSheet.create({
   },
   streakText: {
     color: colors.streak,
-  },
-  content: {
-    gap: spacing.md,
-    paddingHorizontal: SCREEN_PADDING,
-    paddingTop: spacing.sm,
-    paddingBottom: spacing.lg,
   },
   card: {
     gap: spacing.md,

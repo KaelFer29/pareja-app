@@ -9,6 +9,7 @@ import { colors, radius, shadows, spacing } from '@/shared/theme';
 import { Button } from '@/shared/ui/button';
 import { Notice } from '@/shared/ui/notice';
 import { TextArea } from '@/shared/ui/text-area';
+import { failureMessage } from '@/shared/utils/failure-message';
 
 import { useUploadPhoto } from '../hooks';
 
@@ -71,9 +72,7 @@ export function NewPhotoForm({ coupleId, image }: NewPhotoFormProps) {
         onChangeText={setCaption}
         onFocus={keepCaptionVisible}
       />
-      {uploadPhoto.isError && (
-        <Notice message="No se pudo subir la foto. Revisa tu conexión e inténtalo de nuevo." />
-      )}
+      {uploadPhoto.isError && <Notice message={failureMessage('No se pudo subir la foto')} />}
       <Button title="Compartir" icon={Send} onPress={share} loading={uploadPhoto.isPending} />
     </ScrollView>
   );

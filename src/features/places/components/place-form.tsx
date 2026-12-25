@@ -1,14 +1,13 @@
-import { router } from 'expo-router';
-import { Check, LocateFixed, Trash2 } from 'lucide-react-native';
+import { LocateFixed } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Alert, StyleSheet, View } from 'react-native';
 
+import { useSaveDraft } from '@/shared/hooks/use-save-draft';
 import { colors, radius, spacing } from '@/shared/theme';
 import { Button } from '@/shared/ui/button';
 import { Card } from '@/shared/ui/card';
 import { DateField } from '@/shared/ui/date-field';
-import { Notice } from '@/shared/ui/notice';
-import { SCREEN_PADDING } from '@/shared/ui/screen';
+import { EditForm } from '@/shared/ui/edit-form';
 import { Text } from '@/shared/ui/text';
 import { TextArea } from '@/shared/ui/text-area';
 import { TextField } from '@/shared/ui/text-field';
@@ -35,13 +34,13 @@ export function PlaceForm({ coupleId, place, initialCoordinates, initialName }: 
     place ? { latitude: place.latitude, longitude: place.longitude } : (initialCoordinates ?? null),
   );
   const [locating, setLocating] = useState(false);
-  const createPlace = useCreatePlace();
-  const updatePlace = useUpdatePlace();
   const deletePlace = useDeletePlace();
-
-  const isSaving = createPlace.isPending || updatePlace.isPending;
-  const saveFailed = createPlace.isError || updatePlace.isError;
-  const canSave = name.trim() !== '' && coordinates !== null;
+  const { save, isSaving, saveFailed } = useSaveDraft({
+    coupleId,
+    id: place?.id,
+    create: useCreatePlace(),
+    update: useUpdatePlace(),
+  });
 
   useEffect(() => {
     if (place || !initialCoordinates || initialName) return;
@@ -74,42 +73,15 @@ export function PlaceForm({ coupleId, place, initialCoordinates, initialName }: 
     }
   }
 
-  function save() {
-    if (!coordinates) return;
-    const draft = { name, note, visitedOn, ...coordinates };
-    const onSuccess = () => router.back();
-    if (place) {
-      updatePlace.mutate({ id: place.id, ...draft }, { onSuccess });
-    } else {
-      createPlace.mutate({ coupleId, ...draft }, { onSuccess });
-    }
-  }
-
-  function confirmDelete() {
-    if (!place) return;
-    Alert.alert('Eliminar lugar', 'El lugar se eliminará para los dos. No se puede deshacer.', [
-      { text: 'Cancelar', style: 'cancel' },
-      {
-        text: 'Eliminar',
-        style: 'destructive',
-        onPress: () =>
-          deletePlace.mutate(place.id, {
-            onSuccess: () => router.back(),
-            onError: () =>
-              Alert.alert(
-                'No se pudo eliminar el lugar',
-                'Revisa tu conexión e inténtalo de nuevo.',
-              ),
-          }),
-      },
-    ]);
-  }
-
   return (
-    <ScrollView
-      contentContainerStyle={styles.content}
-      keyboardShouldPersistTaps="handled"
-      showsVerticalScrollIndicator={false}
+    <EditForm
+      item={{ article: 'el', noun: 'lugar' }}
+      canSave={name.trim() !== '' && coordinates !== null}
+      isSaving={isSaving}
+      saveFailed={saveFailed}
+      onSave={() => coordinates && save({ name, note, visitedOn, ...coordinates })}
+      onRemove={place && ((callbacks) => deletePlace.mutate(place.id, callbacks))}
+      isRemoving={deletePlace.isPending}
     >
       <Card style={styles.card}>
         <PlaceSearch
@@ -169,31 +141,11 @@ export function PlaceForm({ coupleId, place, initialCoordinates, initialName }: 
           onChangeText={setNote}
         />
       </Card>
-
-      {saveFailed && (
-        <Notice message="No se pudo guardar el lugar. Revisa tu conexión e inténtalo de nuevo." />
-      )}
-      <Button title="Guardar" icon={Check} onPress={save} loading={isSaving} disabled={!canSave} />
-      {place && (
-        <Button
-          title="Eliminar lugar"
-          variant="danger"
-          icon={Trash2}
-          onPress={confirmDelete}
-          loading={deletePlace.isPending}
-        />
-      )}
-    </ScrollView>
+    </EditForm>
   );
 }
 
 const styles = StyleSheet.create({
-  content: {
-    gap: spacing.md,
-    paddingHorizontal: SCREEN_PADDING,
-    paddingTop: spacing.sm,
-    paddingBottom: spacing.lg,
-  },
   card: {
     gap: spacing.md,
   },

@@ -2,6 +2,7 @@ import { WifiOff } from 'lucide-react-native';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { colors, spacing } from '@/shared/theme';
+import { RETRY_HINT } from '@/shared/utils/failure-message';
 
 import { Button } from './button';
 import { EmptyState } from './empty-state';
@@ -24,7 +25,7 @@ export function ErrorState({ title, onRetry }: ErrorStateProps) {
     <EmptyState
       icon={WifiOff}
       title={title}
-      description="Revisa tu conexión e inténtalo de nuevo."
+      description={RETRY_HINT}
       action={
         onRetry && <Button title="Reintentar" variant="secondary" size="sm" onPress={onRetry} />
       }

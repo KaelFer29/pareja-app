@@ -69,8 +69,11 @@ Antes de crear un componente, un hook o una función, buscar con `rg` en `src/sh
 | Tarjetas, filas y títulos de sección | `Card`, `ListRow`, `SectionHeader` |
 | Campos | `TextField`, `TextArea`, `DateField`, `TimeField`, `OwnerPicker`. Uno nuevo con selector del sistema usa `PickerField` |
 | Interruptores | `Toggle`, `ToggleRow` |
+| Formulario de crear, editar y eliminar | `EditForm`, `useSaveDraft` |
 | Opciones y filtros | `Chip` |
 | Aviso, vacío, cargando y error | `Notice`, `EmptyState`, `LoadingState`, `ErrorState` |
+| Decir que algo falló, en una alerta o en un aviso | `alertFailure`, `failureMessage` |
+| Confirmar un borrado y nombrar lo borrado | `confirmDelete`, `withArticle` |
 | Lista por páginas | `usePagedItems`, `ShowMoreToggle` |
 | Cambiar de mes, progreso y pestañas | `MonthStepper`, `ProgressBar`, `ScrollableTabBar` |
 | Foto de perfil | `Avatar`, `ViewableAvatar` |
@@ -81,7 +84,7 @@ Antes de crear un componente, un hook o una función, buscar con `rg` en `src/sh
 | Escuchar cambios de la pareja | `subscribeToCoupleTables`, `subscribeToChanges`, `useRealtimeRefresh` |
 | Mascota | `getPetStats`, `petArt` |
 | Tachar un pendiente | `setTodoDone` |
-| Letra manuscrita e inclinación | `withGlyphRoom`, `tiltFor` |
+| Mayúscula inicial, letra manuscrita e inclinación | `capitalize`, `withGlyphRoom`, `tiltFor` |
 
 ## Tamaño y responsabilidad
 
