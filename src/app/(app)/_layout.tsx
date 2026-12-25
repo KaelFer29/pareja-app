@@ -22,6 +22,10 @@ import { useTodosRealtime } from '@/features/todos/realtime';
 import { useWidgetsSync } from '@/features/widget/hooks';
 import { colors, typography } from '@/shared/theme';
 
+export const unstable_settings = {
+  anchor: '(tabs)',
+};
+
 const CONTENT_WITHOUT_BOTTOM_INSET = { backgroundColor: colors.background };
 
 function useLiveChanges(coupleId: string | undefined) {

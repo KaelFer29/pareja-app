@@ -3,6 +3,8 @@ import * as Linking from 'expo-linking';
 import { router, type Href } from 'expo-router';
 import { createContext, useContext, useEffect, useState, type PropsWithChildren } from 'react';
 
+import { getOpeningLink } from '@/shared/lib/opening-link';
+
 import { getSession, subscribeToSession } from './api';
 import { createSessionFromUrl, isAuthCallbackUrl, isResetPasswordUrl } from './session-from-url';
 
@@ -54,7 +56,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
       if (isResetPasswordUrl(url)) openRecovery(setIsPasswordRecovery);
     }
 
-    void Linking.getInitialURL().then(handleUrl);
+    void getOpeningLink().then(handleUrl);
     const subscription = Linking.addEventListener('url', ({ url }) => {
       void handleUrl(url);
     });
