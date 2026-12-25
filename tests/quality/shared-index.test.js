@@ -15,16 +15,18 @@ function indexedNames() {
   return new Set([...rows.matchAll(/`([A-Za-z_]+)`/g)].map(([, name]) => name));
 }
 
-test('the index of CLAUDE.md names every shared module', () => {
+test('the index of CLAUDE.md names every shared function', () => {
   const indexed = indexedNames();
-  const missing = sharedModules().filter(
-    (module) => !exportedNames(module).some((name) => indexed.has(name)),
+  const missing = sharedModules().flatMap((module) =>
+    exportedNames(module, 'function')
+      .filter((name) => !indexed.has(name))
+      .map((name) => `${module}: ${name}`),
   );
   expect(missing).toEqual([]);
 });
 
 test('the index does not name pieces that no longer exist', () => {
-  const existing = new Set(sharedModules().flatMap(exportedNames));
+  const existing = new Set(sharedModules().flatMap((module) => exportedNames(module)));
   const indexed = [...indexedNames()];
   expect(indexed.length).toBeGreaterThan(20);
   expect(indexed.filter((name) => !existing.has(name))).toEqual([]);

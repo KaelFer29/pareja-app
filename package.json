@@ -75,7 +75,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "lint": "expo lint src tests supabase/functions",
-    "format": "prettier --write \"{src,tests}/**/*.{js,ts,tsx}\" \"!src/shared/lib/database.types.ts\"",
+    "format": "prettier --write \"{src,tests,supabase/functions}/**/*.{js,ts,tsx}\" \"!src/shared/lib/database.types.ts\"",
     "typecheck": "tsc --noEmit",
     "test": "jest",
     "test:trmnl": "npx --yes deno@2 test --allow-read --no-lock supabase/functions/trmnl-feed",

@@ -20,8 +20,9 @@ paths:
 
 ## Caché
 
-- Cada feature tiene su objeto `<feature>Keys`, creado con `createItemKeys` y ampliado si necesita más claves.
-- Los hooks salen de `shared/hooks/use-couple-items`: `useSaveItem` guarda el detalle y refresca la lista, `useRemoveItem` olvida el detalle y refresca todo, `useRefreshingMutation` solo refresca.
+- Cada feature tiene su objeto `<feature>Keys`. Si tiene elementos con lista y detalle, sale de `createItemKeys` y se amplía. Si no, como `profile` o `nudges`, se escribe a mano con `all` como raíz.
+- Los hooks salen de `shared/hooks/use-couple-items`: `useSaveItem` guarda el detalle y refresca la lista, `useRemoveItem` olvida el detalle y refresca todo, `useRefreshingMutation` solo refresca. Con `busyUntilRefreshed` sigue ocupada hasta tener los datos nuevos, para lo que cambia de pantalla.
+- Un aviso de falla pasado a `mutate` se pierde si el componente se desmonta. La mutación vive en el componente que sigue en pantalla, no en el editor que se cierra.
 - Un cambio optimista cancela la consulta, guarda lo anterior, lo repone si falla e invalida al terminar.
 - `tests/cache/mutations.test.tsx` fija qué guarda y qué refresca cada mutación. Una mutación nueva se agrega ahí.
 
@@ -37,7 +38,6 @@ paths:
 
 - Elegir con `requestImage`, comprimir con `compressImage` y guardar con `uploadAndSave`. Fotos a 1600 px y avatares a 512 px, para cuidar el 1 GB gratis.
 - `uploadAndSave` sube el archivo, guarda la fila y borra el archivo si la fila falla. Al eliminar, primero el archivo y luego la fila.
-- Mostrarlas con `expo-image` usando la ruta de Storage como `cacheKey`.
 
 ## Fechas
 

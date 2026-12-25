@@ -2,7 +2,7 @@ import { X } from 'lucide-react-native';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { useSaveDraft } from '@/shared/hooks/use-save-draft';
+import { useItemForm } from '@/shared/hooks/use-item-form';
 import { spacing } from '@/shared/theme';
 import { Button } from '@/shared/ui/button';
 import { Card } from '@/shared/ui/card';
@@ -28,23 +28,20 @@ export function TodoForm({ coupleId, people, todo }: TodoFormProps) {
   const [content, setContent] = useState(todo?.content ?? '');
   const [ownerId, setOwnerId] = useState<string | null>(todo?.owner_id ?? null);
   const [dueOn, setDueOn] = useState<string | null>(todo?.due_on ?? null);
-  const deleteTodo = useDeleteTodo();
-  const { save, isSaving, saveFailed } = useSaveDraft({
+  const { save, form } = useItemForm({
     coupleId,
     id: todo?.id,
     create: useCreateTodo(),
     update: useUpdateTodo(),
+    remove: useDeleteTodo(),
   });
 
   return (
     <EditForm
+      {...form}
       item={{ article: 'el', noun: 'pendiente' }}
       canSave={content.trim() !== ''}
-      isSaving={isSaving}
-      saveFailed={saveFailed}
       onSave={() => save({ content, ownerId, dueOn })}
-      onRemove={todo && ((callbacks) => deleteTodo.mutate(todo.id, callbacks))}
-      isRemoving={deleteTodo.isPending}
     >
       <Card style={styles.card}>
         <View style={styles.field}>

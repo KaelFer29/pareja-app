@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import {
+  createItemKeys,
   useCoupleQuery,
   useItem,
   useRemoveItem,
@@ -20,12 +21,14 @@ import {
 } from './api';
 import type { Todo } from './types';
 
+const itemKeys = createItemKeys('todos');
+
 export const todoKeys = {
-  all: ['todos'] as const,
-  pending: (coupleId: string) => [...todoKeys.all, 'pending', coupleId] as const,
-  done: (coupleId: string, month: string) => [...todoKeys.all, 'done', coupleId, month] as const,
-  firstDone: (coupleId: string) => [...todoKeys.all, 'first-done', coupleId] as const,
-  detail: (id: string) => [...todoKeys.all, 'detail', id] as const,
+  all: itemKeys.all,
+  detail: itemKeys.detail,
+  pending: (coupleId: string) => [...itemKeys.all, 'pending', coupleId] as const,
+  done: (coupleId: string, month: string) => [...itemKeys.all, 'done', coupleId, month] as const,
+  firstDone: (coupleId: string) => [...itemKeys.all, 'first-done', coupleId] as const,
 };
 
 const pendingOf = (todo: Todo) => todoKeys.pending(todo.couple_id);

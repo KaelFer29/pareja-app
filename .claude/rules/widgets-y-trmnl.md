@@ -18,7 +18,8 @@ paths:
 
 - Se usa `react-native-android-widget`, porque `expo-widgets` solo cubre iOS. La tarea se registra en `index.ts`, el punto de entrada.
 - El widget se dibuja sin la app abierta. No puede usar hooks, contextos, el `QueryClient` ni `expo-router`. Sí puede usar `shared/utils`, `shared/lib` y el theme.
-- Todo widget se arma con `WidgetFrame` (tamaño, radio, fondo y toque), `WidgetText` (letra de `widgetTypography`), `TitleAndDetail`, `DateTile`, `WidgetChip` y `WidgetMessage`. Su letra y sus medidas salen de `@/shared/theme/widget`, no de `spacing` ni `typography`. Los destinos al tocar están en `links.ts`.
+- Todo widget se arma con `WidgetFrame` (tamaño, radio, fondo y toque), `WidgetText` (letra de `widgetTypography`), `TitleAndDetail`, `DateTile`, `WidgetChip` y `WidgetMessage`. Su letra y sus medidas salen de `@/shared/theme/widget`, no de `spacing` ni `typography`. Los destinos al tocar están en `links.ts`. La excepción es la foto, que se dibuja sobre `OverlapWidget`.
+- Un widget nuevo se registra en cuatro lugares: `app.json` con su imagen de muestra, `names.ts`, `render.tsx` y los datos que lo refrescan en `useFreshWidgets` de `src/app/(app)/_layout.tsx`. Necesita un development build nuevo.
 - Un componente de widget no puede devolver `null` ni un fragmento, porque la librería falla al armar el árbol. La condición va en el padre: `{todo.due && <WidgetChip ... />}`.
 - Los datos se piden en un `*-api.ts` por tema, dentro de `whenSignedIn`, que devuelve `null` sin sesión.
 - Si los datos no cargan, no se dibuja nada y queda el dibujo anterior.

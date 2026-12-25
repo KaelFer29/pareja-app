@@ -10,7 +10,7 @@ Agregar algo es sobre todo elegir piezas. Lo que se escribe es lo propio de la f
 ## Antes de escribir
 
 1. Leer la tabla "Necesito | Ya existe" de `CLAUDE.md` y decir qué piezas se van a usar y cuál falta.
-2. Abrir la feature más parecida y seguir su forma: `places` para crear, editar, eliminar y listar. `todos` si tiene dueño y se marca. `photos` si sube imágenes. `pet` si tiene cálculos y animaciones.
+2. Abrir la feature más parecida y seguir su forma. `dates` es el modelo simple: lista, crear, editar y eliminar. `todos` agrega dueño y se marca, `photos` sube imágenes, `places` usa el mapa y `pet` tiene cálculos y animaciones.
 3. Si toca varias features o la base de datos, escribir el plan en `odd/tasks/<feature>.md`.
 
 ## Orden de trabajo
@@ -20,9 +20,10 @@ Agregar algo es sobre todo elegir piezas. Lo que se escribe es lo propio de la f
 3. **`api.ts`.** `toColumns(draft)` recorta los textos y sirve para crear y editar. Cada consulta va en `unwrap`. La suscripción usa `subscribeToCoupleTables`.
 4. **`hooks.ts`.** `createItemKeys`, `useCoupleQuery`, `useItem`, `useSaveItem` y `useRemoveItem`.
 5. **`realtime.ts`.** `useRealtimeRefresh` con `<feature>Keys.all`, y su llamada en `useLiveChanges` de `src/app/(app)/_layout.tsx`.
-6. **`components/`.** El formulario usa `EditForm` con `useSaveDraft`. La lista usa `QueryState` y `EmptyState`. Una pieza por zona, y los cálculos fuera del dibujo.
-7. **Rutas.** `new.tsx` y `[id].tsx` con `ItemState`, declaradas en el `Stack`. La ruta pide los datos y pasa `people` o `partnerName` como props.
-8. **Widget o TRMNL**, si corresponde: `.claude/rules/widgets-y-trmnl.md`.
+6. **`components/`.** El formulario usa `EditForm` con `useItemForm`. La lista usa `QueryState` y `EmptyState`. Una pieza por zona, y los cálculos fuera del dibujo.
+7. **Rutas.** `new.tsx` y `[id].tsx`, con `ItemState`. La lista va en `index.tsx` con su entrada desde Ajustes, o en una pestaña de `(tabs)/`. Todas se declaran en su `_layout.tsx`. La ruta pide los datos y pasa `people` o `partnerName` como props. Después se regeneran los tipos de las rutas con `npx expo customize tsconfig.json`.
+8. **Avisos**, si la pareja debe enterarse: el trigger que envía la notificación, su clave en `profile/notification-prefs.ts` y `useDismissNotificationsForPath` en la ruta que la abre.
+9. **Widget o TRMNL**, si corresponde: `.claude/rules/widgets-y-trmnl.md`.
 
 ## Pruebas
 
@@ -33,6 +34,6 @@ Agregar algo es sobre todo elegir piezas. Lo que se escribe es lo propio de la f
 ## Está lista cuando
 
 - `npm run check` pasa. Si avisa de un bloque copiado, se extrae la pieza en vez de disimular la copia.
-- Las capturas de las demás pantallas no cambiaron.
-- Una pieza nueva de `shared/` está en la tabla de `CLAUDE.md`.
+- Solo cambiaron las capturas esperadas: las nuevas y las de `tests/screens/layouts.test.tsx`, que listan todas las rutas y suscripciones. Ninguna otra.
+- Una función nueva de `shared/` está en la tabla de `CLAUDE.md`.
 - Se revisó en el emulador si usa algo nativo, gestos o animaciones (skill `emulador-android`).

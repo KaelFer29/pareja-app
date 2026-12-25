@@ -1,7 +1,7 @@
 import { CalendarPlus } from 'lucide-react-native';
 import { useState } from 'react';
 
-import { useSaveDraft } from '@/shared/hooks/use-save-draft';
+import { useItemForm } from '@/shared/hooks/use-item-form';
 import { Button } from '@/shared/ui/button';
 import { EditForm } from '@/shared/ui/edit-form';
 import { Notice } from '@/shared/ui/notice';
@@ -25,12 +25,12 @@ type EventFormProps = {
 export function EventForm({ coupleId, people, event, initialDay }: EventFormProps) {
   const [fields, setFields] = useState(() => fieldsOf(event, initialDay));
   const { canSave, endsBeforeFirstDay, endsBeforeStartTime } = checkFields(fields);
-  const deleteEvent = useDeleteEvent();
-  const { save, isSaving, saveFailed } = useSaveDraft({
+  const { save, form } = useItemForm({
     coupleId,
     id: event?.id,
     create: useCreateEvent(),
     update: useUpdateEvent(),
+    remove: useDeleteEvent(),
   });
 
   function change(changes: Partial<EventFields>) {
@@ -44,13 +44,10 @@ export function EventForm({ coupleId, people, event, initialDay }: EventFormProp
 
   return (
     <EditForm
+      {...form}
       item={{ article: 'el', noun: 'plan' }}
       canSave={canSave}
-      isSaving={isSaving}
-      saveFailed={saveFailed}
       onSave={submit}
-      onRemove={event && ((callbacks) => deleteEvent.mutate(event.id, callbacks))}
-      isRemoving={deleteEvent.isPending}
       actions={
         event && (
           <Button
