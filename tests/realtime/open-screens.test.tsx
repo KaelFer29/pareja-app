@@ -8,7 +8,8 @@ import { usePhotosRealtime } from '@/features/photos/realtime';
 import { useReactionsRealtime } from '@/features/reactions/realtime';
 
 import { COUPLE_ID, PARTNER_ID } from '../support/database';
-import { arrangeDatabase, realtime } from '../support/fake-supabase';
+import { arrangeDatabase, failNext, realtime, recordedCalls } from '../support/fake-supabase';
+import { press, typeInto } from '../support/interactions';
 import { renderScreen, settle } from '../support/render-screen';
 
 async function openListening(
@@ -47,6 +48,29 @@ describe('an open photo', () => {
     expect(view.getByText('Esta foto ya no existe')).toBeOnTheScreen();
   });
 });
+
+test.each([
+  [
+    'photo',
+    PhotoScreen,
+    usePhotosRealtime,
+    'photo-beach',
+    'photos',
+    'Cuéntale algo sobre esta foto (opcional)',
+  ],
+  ['note', NoteScreen, useNotesRealtime, 'note-groceries', 'notes', 'Escribe tu nota'],
+] as const)(
+  'a refresh that fails keeps what I am writing on an open %s',
+  async (item, Screen, useRealtime, id, table, field) => {
+    const view = await openListening(Screen, useRealtime, id);
+    if (item === 'photo') await press('Editar descripción');
+    await typeInto(field, 'Algo a medio escribir');
+    failNext(`${table}.select`);
+    await receive(() => realtime.emit(table, 'UPDATE'));
+    expect(recordedCalls(`${table}.select`)).not.toEqual([]);
+    expect(view.getByDisplayValue('Algo a medio escribir')).toBeOnTheScreen();
+  },
+);
 
 test('an open note loses the reply that my partner deleted', async () => {
   const view = await openListening(NoteScreen, useNotesRealtime, 'note-groceries');
