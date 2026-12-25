@@ -74,7 +74,7 @@ export function noteRow(changes: Partial<Tables<'notes'>> = {}): Tables<'notes'>
   };
 }
 
-export function replyRow(changes: Partial<Tables<'note_replies'>> = {}): Tables<'note_replies'> {
+function replyRow(changes: Partial<Tables<'note_replies'>> = {}): Tables<'note_replies'> {
   return {
     id: 'reply-mine',
     note_id: 'note-groceries',
@@ -102,7 +102,7 @@ export function photoRow(changes: Partial<Tables<'photos'>> = {}): Tables<'photo
   };
 }
 
-export function placeRow(changes: Partial<Tables<'places'>> = {}): Tables<'places'> {
+function placeRow(changes: Partial<Tables<'places'>> = {}): Tables<'places'> {
   return {
     id: 'place-cafe',
     couple_id: COUPLE_ID,

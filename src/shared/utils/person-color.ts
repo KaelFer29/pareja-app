@@ -1,6 +1,6 @@
 import { personColors, type PersonColor } from '@/shared/theme';
 
-export type ColoredMember = {
+type ColoredMember = {
   userId: string;
   joinedAt: string;
   color: string | null | undefined;
@@ -10,7 +10,7 @@ export const PERSON_COLORS = Object.keys(personColors) as PersonColor[];
 
 const DEFAULT_ORDER: PersonColor[] = ['brown', 'pink'];
 
-export function isPersonColor(value: unknown): value is PersonColor {
+function isPersonColor(value: unknown): value is PersonColor {
   return typeof value === 'string' && value in personColors;
 }
 

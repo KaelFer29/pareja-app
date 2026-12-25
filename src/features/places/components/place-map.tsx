@@ -11,7 +11,7 @@ import { getKnownLocation } from '../location';
 import { MAP_STYLE, mapLibre } from '../native';
 import type { Coordinates } from '../types';
 
-export type MapPoint = Coordinates & {
+type MapPoint = Coordinates & {
   id: string;
   name: string;
 };

@@ -10,7 +10,7 @@ import {
 } from './api';
 import type { Profile } from './types';
 
-export const profileKeys = {
+const profileKeys = {
   all: ['profile'] as const,
   detail: (userId: string) => [...profileKeys.all, userId] as const,
 };

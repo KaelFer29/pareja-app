@@ -1,7 +1,7 @@
 import type { Coordinates, Place } from './types';
 
 const EARTH_RADIUS_METERS = 6_371_000;
-export const SAME_PLACE_METERS = 75;
+const SAME_PLACE_METERS = 75;
 
 function toRadians(degrees: number) {
   return (degrees * Math.PI) / 180;

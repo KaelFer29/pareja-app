@@ -59,7 +59,8 @@ Antes de crear un componente, un hook o una función, buscar con `rg` en `src/sh
 - Si existe y cubre casi todo, se le agrega una prop o un parámetro. Si está encerrado en otra feature, se mueve a `shared/` y ambas lo usan. Nunca se escribe una segunda versión.
 - La segunda vez que aparece el mismo bloque, se extrae. Cuenta como el mismo bloque aunque cambien los nombres, los textos o la tabla.
 - No se une lo que solo se parece. Si al unirlo hace falta una bandera para cada caso, son dos piezas.
-- Una pieza nueva en `shared/` se agrega a esta tabla. `tests/quality` falla si falta.
+- Una pieza nueva en `shared/` se agrega a esta tabla.
+- `tests/quality` falla si falta en la tabla, si dos archivos repiten un bloque de unas 15 líneas aunque cambien los nombres, o si se exporta algo que nadie usa. Se arregla extrayendo o borrando, no subiendo el límite.
 
 | Necesito | Ya existe |
 |---|---|
@@ -81,7 +82,7 @@ Antes de crear un componente, un hook o una función, buscar con `rg` en `src/sh
 | Elegir, comprimir, subir y mostrar imágenes | `requestImage`, `compressImage`, `uploadAndSave`, `useSignedUrl` |
 | Fechas y horas | `parseDay`, `toDay`, `formatDay` y el resto de `utils/date` |
 | Días que faltan o que se cuentan | `formatDays`, `formatDaysLeft`, `formatNearDay`, `nameNearDay` |
-| Fechas que se repiten, agenda y vencimientos | `getOccurrence`, `buildAgenda`, `withPetBirthday`, `describeDue` |
+| Fechas que se repiten, agenda y vencimientos | `getOccurrence`, `buildAgenda`, `firstDayOfEach`, `withPetBirthday`, `describeDue` |
 | Quién es quién en la pareja y su color | `buildCouplePeople`, `ownerPerson`, `UNKNOWN_PERSON`, `resolvePersonColors`, `mixSwatches` |
 | Pedir algo a Supabase y lanzar su error | `unwrap` |
 | Consultar y cambiar elementos de la pareja con caché | `createItemKeys`, `useCoupleQuery`, `useItem`, `useSaveItem`, `useRemoveItem`, `useRefreshingMutation` |
@@ -104,7 +105,7 @@ Antes de crear un componente, un hook o una función, buscar con `rg` en `src/sh
 | Anidación | 3 | 4 |
 
 - La meta es el objetivo y el tope es el límite. ESLint aplica los topes, los colores fuera del theme y los imports prohibidos.
-- `eslint-suppressions.json` guarda los excesos antiguos y solo puede achicarse, con `npm run lint:baseline`. No se agregan excepciones para código nuevo ni se usa `eslint-disable`.
+- No hay excepciones: no se usa `eslint-disable` ni un archivo de excesos. Si algo no cabe en su tope, se parte por responsabilidad.
 - Si el archivo ya supera su meta, la lógica nueva con responsabilidad propia va a un módulo nuevo.
 - Un archivo tiene una responsabilidad y su nombre la dice. Si hace falta una "y" para describirlo, se parte. Sin nombres genéricos (`utils.ts`, `helpers.ts`, `common.ts`).
 - La cohesión va antes que las líneas. No se parte un módulo solo para cumplir un número.

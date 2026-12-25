@@ -14,7 +14,7 @@ export type NotificationPrefKey = (typeof NOTIFICATION_PREF_KEYS)[number];
 
 export type NotificationPrefs = Record<NotificationPrefKey, boolean>;
 
-export const DEFAULT_NOTIFICATION_PREFS: NotificationPrefs = {
+const DEFAULT_NOTIFICATION_PREFS: NotificationPrefs = {
   photos: true,
   notes: true,
   nudges: true,

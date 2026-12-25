@@ -1,29 +1,18 @@
-const { readdirSync, readFileSync } = require('node:fs');
-const { join } = require('node:path');
+const { exportedNames, read, sourceFiles } = require('./source-files');
 
-const ROOT = join(__dirname, '../..');
 const SHARED_FOLDERS = ['ui', 'hooks', 'lib', 'utils'];
-const PLUMBING = ['database.types.ts', 'query-client.ts', 'supabase.ts'];
+const PLUMBING = ['src/shared/lib/query-client.ts', 'src/shared/lib/supabase.ts'];
 
 function sharedModules() {
-  return SHARED_FOLDERS.flatMap((folder) =>
-    readdirSync(join(ROOT, 'src/shared', folder))
-      .filter((file) => !file.includes('.test.') && !PLUMBING.includes(file))
-      .map((file) => join('src/shared', folder, file)),
+  return SHARED_FOLDERS.flatMap((folder) => sourceFiles(`src/shared/${folder}`)).filter(
+    (file) => !file.includes('.test.') && !PLUMBING.includes(file),
   );
 }
 
-function exportedNames(module) {
-  const code = readFileSync(join(ROOT, module), 'utf8');
-  const declarations = code.matchAll(/^export (?:async )?(?:function|const) (\w+)/gm);
-  return [...declarations].map(([, name]) => name);
-}
-
 function indexedNames() {
-  const rules = readFileSync(join(ROOT, 'CLAUDE.md'), 'utf8');
-  const [, table] = rules.split('| Necesito | Ya existe |');
+  const [, table] = read('CLAUDE.md').split('| Necesito | Ya existe |');
   const [rows] = table.split('\n\n');
-  return new Set([...rows.matchAll(/`([A-Za-z]+)`/g)].map(([, name]) => name));
+  return new Set([...rows.matchAll(/`([A-Za-z_]+)`/g)].map(([, name]) => name));
 }
 
 test('the index of CLAUDE.md names every shared module', () => {

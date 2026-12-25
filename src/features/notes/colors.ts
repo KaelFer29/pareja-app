@@ -11,7 +11,7 @@ export const COLOR_LABELS: Record<NoteColor, string> = {
   sky: 'Celeste',
 };
 
-export function isNoteColor(value: string): value is NoteColor {
+function isNoteColor(value: string): value is NoteColor {
   return value in noteColors;
 }
 
