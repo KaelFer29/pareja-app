@@ -22,15 +22,15 @@ export function useMyCouple(userId: string | null) {
 }
 
 export function useCreateCouple() {
-  return useRefreshingMutation(createCouple, everything);
+  return useRefreshingMutation(createCouple, everything, { busyUntilRefreshed: true });
 }
 
 export function useUpdateStartedOn() {
-  return useRefreshingMutation(updateStartedOn, everything);
+  return useRefreshingMutation(updateStartedOn, everything, { busyUntilRefreshed: true });
 }
 
 export function useJoinCouple() {
-  return useRefreshingMutation(joinCouple, everything);
+  return useRefreshingMutation(joinCouple, everything, { busyUntilRefreshed: true });
 }
 
 export function useStorageUsage() {

@@ -50,7 +50,7 @@ export function usePhoto(id: string) {
 }
 
 export function useUploadPhoto() {
-  return useRefreshingMutation(uploadPhoto, everything);
+  return useRefreshingMutation(uploadPhoto, everything, { busyUntilRefreshed: true });
 }
 
 export function useUpdatePhotoCaption() {

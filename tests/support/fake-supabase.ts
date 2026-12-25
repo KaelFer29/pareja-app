@@ -5,12 +5,13 @@ import { FakeRealtime } from './fake-realtime';
 import { createDatabase, MY_ID, NOW, type FakeDatabase, type Row } from './database';
 
 type Failure = { target: string; error: Error };
+type Hold = { target: string; released: Promise<void> };
 type AuthListener = (event: AuthChangeEvent, session: Session | null) => void;
 
 let database = createDatabase();
 let calls: string[] = [];
 let failures: Failure[] = [];
-let held: string[] = [];
+let held: Hold[] = [];
 let session: Session | null = null;
 let authListeners: AuthListener[] = [];
 
@@ -56,7 +57,12 @@ export function failNext(target: string, error: Error = new Error('network down'
 }
 
 export function holdNext(target: string) {
-  held.push(target);
+  let release = () => {};
+  const released = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  held.push({ target, released });
+  return () => release();
 }
 
 export function recordedCalls(target = '') {
@@ -76,15 +82,16 @@ function takeFirst<Item>(items: Item[], matches: (item: Item) => boolean) {
   return index < 0 ? undefined : items.splice(index, 1)[0];
 }
 
-function respond<Answer>(
+async function respond<Answer>(
   call: string,
   succeed: () => Answer,
   fail: (error: Error) => Answer,
 ): Promise<Answer> {
   calls.push(call);
-  if (takeFirst(held, (target) => call.startsWith(target))) return new Promise(() => undefined);
+  const hold = takeFirst(held, ({ target }) => call.startsWith(target));
+  if (hold) await hold.released;
   const failure = takeFirst(failures, ({ target }) => call.startsWith(target));
-  return Promise.resolve(failure ? fail(failure.error) : succeed());
+  return failure ? fail(failure.error) : succeed();
 }
 
 function describe(name: string, argument?: unknown) {

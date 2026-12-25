@@ -41,7 +41,7 @@ import { COUPLE_ID, MY_ID } from '../support/database';
 import { failNext, recordedCalls } from '../support/fake-supabase';
 import { settle } from '../support/render-screen';
 
-type AnyMutation = Pick<UseMutationResult<unknown, Error, never>, 'mutateAsync'>;
+type AnyMutation = Pick<UseMutationResult<unknown, Error, never>, 'mutateAsync' | 'isPending'>;
 
 type Case = [name: string, useMutation: () => AnyMutation, input: unknown];
 
@@ -134,18 +134,31 @@ function watchCache() {
   return { client, operations };
 }
 
-async function run(useMutation: () => AnyMutation, input: unknown) {
-  const { client, operations } = watchCache();
-  const { result } = renderHook(useMutation, {
+function renderMutation(useMutation: () => AnyMutation, client: QueryClient) {
+  return renderHook(useMutation, {
     wrapper: ({ children }: PropsWithChildren) => (
       <QueryClientProvider client={client}>{children}</QueryClientProvider>
     ),
-  });
+  }).result;
+}
+
+async function run(useMutation: () => AnyMutation, input: unknown) {
+  const { client, operations } = watchCache();
+  const mutation = renderMutation(useMutation, client);
   await act(async () => {
-    await result.current.mutateAsync(input as never).catch(() => undefined);
+    await mutation.current.mutateAsync(input as never).catch(() => undefined);
   });
   await settle();
   return operations;
+}
+
+async function staysBusyWhileRefreshing(useMutation: () => AnyMutation, input: unknown) {
+  const { client } = watchCache();
+  jest.mocked(client.invalidateQueries).mockReturnValue(new Promise(() => undefined));
+  const mutation = renderMutation(useMutation, client);
+  act(() => void mutation.current.mutateAsync(input as never));
+  await settle();
+  return mutation.current.isPending;
 }
 
 test.each(CASES)('%s: what it saves and what it refreshes', async (_name, useMutation, input) => {
@@ -165,4 +178,22 @@ test.each([
   const [, useMutation, input] = CASES.find(([item]) => item === name)!;
   failNext(target);
   expect(await run(useMutation, input)).toMatchSnapshot();
+});
+
+test('only what needs the fresh data on screen waits for it', async () => {
+  const waiting: string[] = [];
+  for (const [name, useMutation, input] of CASES) {
+    if (await staysBusyWhileRefreshing(useMutation, input)) waiting.push(name);
+  }
+  expect(waiting).toEqual([
+    'upload photo',
+    'create couple',
+    'join couple',
+    'set first day',
+    'change name',
+    'change mood',
+    'change color',
+    'change notifications',
+    'change picture',
+  ]);
 });
