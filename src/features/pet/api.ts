@@ -1,3 +1,4 @@
+import { subscribeToCoupleTables } from '@/shared/lib/realtime';
 import { supabase } from '@/shared/lib/supabase';
 import { toDay } from '@/shared/utils/date';
 
@@ -67,21 +68,5 @@ export async function dismissOuting(outingId: string) {
 }
 
 export function subscribeToPet(coupleId: string, onChange: () => void) {
-  const filter = `couple_id=eq.${coupleId}`;
-  const channel = supabase
-    .channel(`pets:${coupleId}`)
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'pets', filter }, onChange)
-    .on(
-      'postgres_changes',
-      { event: '*', schema: 'public', table: 'pet_outings', filter },
-      onChange,
-    )
-    .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'pet_outings' }, onChange)
-    .subscribe((status) => {
-      if (status === 'SUBSCRIBED') onChange();
-    });
-
-  return () => {
-    supabase.removeChannel(channel);
-  };
+  return subscribeToCoupleTables('pets', coupleId, ['pets', 'pet_outings'], onChange);
 }

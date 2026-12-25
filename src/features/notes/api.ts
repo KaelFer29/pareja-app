@@ -1,3 +1,4 @@
+import { subscribeToCoupleTables } from '@/shared/lib/realtime';
 import { supabase } from '@/shared/lib/supabase';
 
 import type { NewNoteInput, Note, NoteChanges, NoteReply } from './types';
@@ -106,28 +107,5 @@ export async function deleteNoteReply(id: string) {
 }
 
 export function subscribeToNotes(coupleId: string, onChange: () => void) {
-  const filter = `couple_id=eq.${coupleId}`;
-  const channel = supabase
-    .channel(`notes:${coupleId}`)
-    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'notes', filter }, onChange)
-    .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'notes', filter }, onChange)
-    .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'notes' }, onChange)
-    .on(
-      'postgres_changes',
-      { event: 'INSERT', schema: 'public', table: 'note_replies', filter },
-      onChange,
-    )
-    .on(
-      'postgres_changes',
-      { event: 'UPDATE', schema: 'public', table: 'note_replies', filter },
-      onChange,
-    )
-    .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'note_replies' }, onChange)
-    .subscribe((status) => {
-      if (status === 'SUBSCRIBED') onChange();
-    });
-
-  return () => {
-    supabase.removeChannel(channel);
-  };
+  return subscribeToCoupleTables('notes', coupleId, ['notes', 'note_replies'], onChange);
 }

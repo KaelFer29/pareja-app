@@ -1,3 +1,4 @@
+import { subscribeToCoupleTables } from '@/shared/lib/realtime';
 import { supabase } from '@/shared/lib/supabase';
 import { addMonths } from '@/shared/utils/date';
 
@@ -82,17 +83,5 @@ export async function deleteTodo(id: string) {
 }
 
 export function subscribeToTodos(coupleId: string, onChange: () => void) {
-  const filter = `couple_id=eq.${coupleId}`;
-  const channel = supabase
-    .channel(`todos:${coupleId}`)
-    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'todos', filter }, onChange)
-    .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'todos', filter }, onChange)
-    .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'todos' }, onChange)
-    .subscribe((status) => {
-      if (status === 'SUBSCRIBED') onChange();
-    });
-
-  return () => {
-    supabase.removeChannel(channel);
-  };
+  return subscribeToCoupleTables('todos', coupleId, ['todos'], onChange);
 }

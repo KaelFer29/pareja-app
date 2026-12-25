@@ -1,3 +1,4 @@
+import { subscribeToCoupleTables } from '@/shared/lib/realtime';
 import { supabase } from '@/shared/lib/supabase';
 
 import type { NewPlaceInput, Place, PlaceChanges, PlaceDraft } from './types';
@@ -56,25 +57,5 @@ export async function deletePlace(id: string) {
 }
 
 export function subscribeToPlaces(coupleId: string, onChange: () => void) {
-  const filter = `couple_id=eq.${coupleId}`;
-  const channel = supabase
-    .channel(`places:${coupleId}`)
-    .on(
-      'postgres_changes',
-      { event: 'INSERT', schema: 'public', table: 'places', filter },
-      onChange,
-    )
-    .on(
-      'postgres_changes',
-      { event: 'UPDATE', schema: 'public', table: 'places', filter },
-      onChange,
-    )
-    .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'places' }, onChange)
-    .subscribe((status) => {
-      if (status === 'SUBSCRIBED') onChange();
-    });
-
-  return () => {
-    supabase.removeChannel(channel);
-  };
+  return subscribeToCoupleTables('places', coupleId, ['places'], onChange);
 }

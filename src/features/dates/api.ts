@@ -1,3 +1,4 @@
+import { subscribeToCoupleTables } from '@/shared/lib/realtime';
 import { supabase } from '@/shared/lib/supabase';
 
 import type { ImportantDate, ImportantDateChanges, NewImportantDateInput } from './types';
@@ -59,18 +60,5 @@ export async function deleteImportantDate(id: string) {
 }
 
 export function subscribeToImportantDates(coupleId: string, onChange: () => void) {
-  const filter = `couple_id=eq.${coupleId}`;
-  const table = 'important_dates';
-  const channel = supabase
-    .channel(`important_dates:${coupleId}`)
-    .on('postgres_changes', { event: 'INSERT', schema: 'public', table, filter }, onChange)
-    .on('postgres_changes', { event: 'UPDATE', schema: 'public', table, filter }, onChange)
-    .on('postgres_changes', { event: 'DELETE', schema: 'public', table }, onChange)
-    .subscribe((status) => {
-      if (status === 'SUBSCRIBED') onChange();
-    });
-
-  return () => {
-    supabase.removeChannel(channel);
-  };
+  return subscribeToCoupleTables('important_dates', coupleId, ['important_dates'], onChange);
 }

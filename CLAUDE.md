@@ -77,6 +77,7 @@ Antes de crear un componente, un hook o una función, buscar con `rg` en `src/sh
 | Fechas y horas | `parseDay`, `toDay`, `formatDay` y el resto de `utils/date` |
 | Fechas que se repiten, agenda y vencimientos | `getOccurrence`, `buildAgenda`, `describeDue` |
 | Quién es quién en la pareja y su color | `useCouplePeople`, `buildCouplePeople`, `resolvePersonColors`, `mixSwatches` |
+| Escuchar cambios de la pareja | `subscribeToCoupleTables`, `subscribeToChanges`, `useRealtimeRefresh` |
 | Mascota | `getPetStats`, `petArt` |
 | Tachar un pendiente | `setTodoDone` |
 | Letra manuscrita e inclinación | `withGlyphRoom`, `tiltFor` |
