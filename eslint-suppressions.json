@@ -46,19 +46,6 @@
       "count": 1
     }
   },
-  "src/features/places/components/place-form.tsx": {
-    "complexity": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/features/places/components/place-search.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "src/features/profile/components/notification-prefs-card.tsx": {
     "no-restricted-imports": {
       "count": 1
