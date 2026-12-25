@@ -1,5 +1,4 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
 
 import { useCoupleQuery } from '@/shared/hooks/use-couple-items';
 
@@ -77,15 +76,4 @@ export function useCareForPet() {
 export function useRenamePet() {
   const setPet = useSetPet();
   return useMutation({ mutationFn: renamePet, onSuccess: setPet });
-}
-
-export function useNow(intervalMs = 60_000) {
-  const [now, setNow] = useState(() => new Date());
-
-  useEffect(() => {
-    const timer = setInterval(() => setNow(new Date()), intervalMs);
-    return () => clearInterval(timer);
-  }, [intervalMs]);
-
-  return now;
 }

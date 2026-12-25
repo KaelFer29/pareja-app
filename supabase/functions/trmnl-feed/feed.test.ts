@@ -146,7 +146,14 @@ Deno.test('a yearly date on February 29 falls on February 28 in other years', ()
 });
 
 function plan(title: string, startsOn: string, overrides: Partial<EventRow> = {}): EventRow {
-  return { title, starts_on: startsOn, ends_on: null, start_time: null, ...overrides };
+  return {
+    title,
+    starts_on: startsOn,
+    ends_on: null,
+    start_time: null,
+    end_time: null,
+    ...overrides,
+  };
 }
 
 Deno.test('next dates show the closest calendar plans before later important dates', () => {
@@ -192,6 +199,19 @@ Deno.test('a plan that started before today and is still going shows today', () 
     input({ events: [plan('Vacaciones', '2026-12-12', { ends_on: '2026-12-16' })] }),
   );
   assertEquals(feed.next_dates, [{ title: 'Vacaciones', date: '2026-12-14', days_left: 0 }]);
+});
+
+Deno.test('a plan of today leaves when its time passes in Santiago', () => {
+  const events = [
+    plan('Almuerzo', '2026-12-14', { start_time: '13:00:00', end_time: '15:42:00' }),
+    plan('Paseo', '2026-12-14', { start_time: '15:00:00' }),
+    plan('Once', '2026-12-14', { start_time: '15:00:00', end_time: '15:43:00' }),
+    plan('Feriado', '2026-12-14'),
+  ];
+  assertEquals(
+    buildFeed(input({ events })).next_dates.map((item) => item.title),
+    ['Feriado', 'Once'],
+  );
 });
 
 Deno.test('plans and dates that ended or come after 60 days are left out', () => {

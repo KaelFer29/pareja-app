@@ -3,6 +3,7 @@ import { ChevronRight } from 'lucide-react-native';
 import { useRef } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { useNow } from '@/shared/hooks/use-now';
 import { colors, spacing } from '@/shared/theme';
 import { Button } from '@/shared/ui/button';
 import { Icon } from '@/shared/ui/icon';
@@ -10,7 +11,7 @@ import { ProgressBar } from '@/shared/ui/progress-bar';
 import { Text } from '@/shared/ui/text';
 import { getPetStats, MOOD_MESSAGES, type PetStats } from '@/shared/utils/pet';
 
-import { useNow, usePet } from '../hooks';
+import { usePet } from '../hooks';
 import { streakHint, streakState } from '../streak';
 import type { Pet } from '../types';
 import { PetActions } from './pet-actions';

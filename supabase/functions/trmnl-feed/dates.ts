@@ -1,4 +1,4 @@
-import { addDays, daysBetween, formatDay } from './clock.ts';
+import { addDays, daysBetween, formatDay, type LocalMoment } from './clock.ts';
 
 export const AGENDA_DAYS = 60;
 
@@ -13,7 +13,10 @@ export type EventRow = {
   starts_on: string;
   ends_on: string | null;
   start_time: string | null;
+  end_time: string | null;
 };
+
+type Now = Pick<LocalMoment, 'day' | 'time'>;
 
 export type UpcomingDate = {
   title: string;
@@ -53,9 +56,16 @@ function specialEntry(item: ImportantDateRow, today: string): AgendaEntry | null
   };
 }
 
-function planEntry(event: EventRow, today: string): AgendaEntry | null {
+function hasEnded(event: EventRow, now: Now) {
   const end = event.ends_on ?? event.starts_on;
-  if (daysBetween(today, end) < 0) return null;
+  if (end !== now.day) return daysBetween(now.day, end) < 0;
+  const closingTime = event.end_time ?? (end === event.starts_on ? event.start_time : null);
+  return closingTime !== null && closingTime.slice(0, now.time.length) <= now.time;
+}
+
+function planEntry(event: EventRow, now: Now): AgendaEntry | null {
+  if (hasEnded(event, now)) return null;
+  const today = now.day;
   const date = daysBetween(today, event.starts_on) >= 0 ? event.starts_on : today;
   return {
     title: event.title,
@@ -75,12 +85,13 @@ function compareEntries(a: AgendaEntry, b: AgendaEntry) {
 export function upcomingDates(
   events: EventRow[],
   importantDates: ImportantDateRow[],
-  today: string,
+  now: Now,
   limit: number,
 ): UpcomingDate[] {
+  const today = now.day;
   const lastDay = addDays(today, AGENDA_DAYS);
   return [
-    ...events.map((event) => planEntry(event, today)),
+    ...events.map((event) => planEntry(event, now)),
     ...importantDates.map((item) => specialEntry(item, today)),
   ]
     .filter((entry): entry is AgendaEntry => entry !== null && entry.date <= lastDay)

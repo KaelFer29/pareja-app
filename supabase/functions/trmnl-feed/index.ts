@@ -101,7 +101,7 @@ async function loadFeed(coupleId: string) {
       .overrideTypes<ImportantDateRow[], { merge: false }>(),
     supabase
       .from('events')
-      .select('title, starts_on, ends_on, start_time')
+      .select('title, starts_on, ends_on, start_time, end_time')
       .eq('couple_id', coupleId)
       .or(`ends_on.gte.${today},starts_on.gte.${today}`)
       .lte('starts_on', addDays(today, AGENDA_DAYS))
