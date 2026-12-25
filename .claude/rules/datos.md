@@ -23,6 +23,7 @@ paths:
 - Cada feature tiene su objeto `<feature>Keys`. Si tiene elementos con lista y detalle, sale de `createItemKeys` y se amplía. Si no, como `profile` o `nudges`, se escribe a mano con `all` como raíz.
 - Los hooks salen de `shared/hooks/use-couple-items`: `useSaveItem` guarda el detalle y refresca la lista, `useRemoveItem` olvida el detalle y refresca todo, `useRefreshingMutation` solo refresca. Con `busyUntilRefreshed` sigue ocupada hasta tener los datos nuevos, para lo que cambia de pantalla.
 - Un aviso de falla pasado a `mutate` se pierde si el componente se desmonta. La mutación vive en el componente que sigue en pantalla, no en el editor que se cierra.
+- Un botón que crea algo llama a su mutación dentro de `useSubmitOnce`, porque `isPending` llega tarde para un doble toque. `useSaveDraft` ya lo hace.
 - Un cambio optimista cancela la consulta, guarda lo anterior, lo repone si falla e invalida al terminar.
 - `tests/cache/mutations.test.tsx` fija qué guarda y qué refresca cada mutación. Una mutación nueva se agrega ahí.
 
@@ -42,4 +43,4 @@ paths:
 ## Fechas
 
 - Un día sin hora es un texto `AAAA-MM-DD` y se lee con `parseDay`, para no correrse un día.
-- Las fechas y horas se muestran en `America/Santiago`.
+- Las fechas y horas se muestran en `America/Santiago`. El día de un instante, como `created_at`, sale de `toChileDate` y no de `new Date`.

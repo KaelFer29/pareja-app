@@ -22,6 +22,8 @@ paths:
 - `holdNext('notes.update')` deja esperando la próxima llamada y devuelve la función que la suelta. Sirve para probar una conexión lenta.
 - `view.outline()` captura la pantalla y `view.outline('Eliminar foto')` solo el elemento con ese `accessibilityLabel`. Los estilos van aplanados, así que reordenar el código no cambia la captura.
 - `recordMotion` anota las animaciones que parten y deja cada valor en su punto extremo, para capturarlo con `outline`. Sin eso, una captura solo ve el reposo.
+- `openApp` abre la app completa con las rutas y el Expo Router reales, con o sin un enlace. La prueba empieza con `jest.unmock('expo-router')`.
+- Un teléfono fuera de Chile se prueba con `@jest-environment ./tests/support/phone-in-tokyo.js` al inicio del archivo.
 - Un módulo nativo nuevo necesita su simulador en `tests/__mocks__/`, con el nombre del paquete.
 
 ## Capturas
