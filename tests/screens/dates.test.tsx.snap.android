@@ -1,0 +1,269 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`date form a loading failure offers to retry 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  View {"style":{"alignItems":"center","gap":16,"paddingHorizontal":24,"paddingVertical":32}}
+    View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":72,"justifyContent":"center","width":72}}
+      Drawing lucide-wifi-off 97640998
+    View {"style":{"gap":4,"maxWidth":300}}
+      Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"center"}}
+        "No se pudo cargar la fecha"
+      Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+        "Revisa tu conexión e inténtalo de nuevo."
+    View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":999,"justifyContent":"center","minHeight":38,"paddingHorizontal":16}}
+      View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+        Text {"style":{"color":"#7A5242","fontFamily":"Nunito_700Bold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+          "Reintentar"
+"
+`;
+
+exports[`date form any day can be picked 1`] = `
+{
+  "accentColor": "#D0668A",
+  "display": "default",
+  "is24Hour": undefined,
+  "maximumDate": undefined,
+  "minimumDate": undefined,
+  "mode": "date",
+  "value": 2025-02-14T03:00:00.000Z,
+}
+`;
+
+exports[`date form creates a yearly date by default 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  View {"style":{"flex":1,"paddingBottom":0}}
+    RCTScrollView {"contentContainerStyle":{"gap":16,"paddingBottom":24,"paddingHorizontal":20,"paddingTop":8},"keyboardShouldPersistTaps":"handled","showsVerticalScrollIndicator":false}
+      View
+        View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":16,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+          View {"style":{"gap":6}}
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+              "Nombre"
+            TextInput {"autoFocus":true,"cursorColor":"#D0668A","maxLength":60,"placeholder":"Por ejemplo, Aniversario","placeholderTextColor":"#937E73","selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"minHeight":52,"paddingHorizontal":16,"paddingVertical":12},"value":""}
+          View {"style":{"gap":6}}
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+              "Fecha"
+            View {"accessibilityLabel":"Fecha","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"flexDirection":"row","gap":10,"minHeight":52,"paddingHorizontal":16}}
+              Drawing lucide-calendar-days e610d613
+              Text {"style":{"color":"#937E73","flex":1,"fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                "Elige la fecha"
+          View {"style":{"alignItems":"center","flexDirection":"row","gap":12,"paddingTop":4}}
+            View {"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":10,"height":38,"justifyContent":"center","width":38}}
+              Drawing lucide-repeat da872c02
+            View {"style":{"flex":1}}
+              Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                "Se repite cada año"
+              Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                "Ideal para cumpleaños y aniversarios."
+            AndroidSwitch {"accessibilityRole":"switch","enabled":true,"on":true,"thumbTintColor":"#FFFFFF","trackColorForFalse":"#EFE4DD","trackColorForTrue":"#D0668A","trackTintColor":"#D0668A"}
+        View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":true},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"justifyContent":"center","minHeight":52,"opacity":0.5,"paddingHorizontal":24}}
+          View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+            Drawing lucide-check 9a25c8b0
+            Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+              "Guardar"
+"
+`;
+
+exports[`date form creates a yearly date by default 2`] = `
+[
+  "important_dates.insert({"couple_id":"couple-1","title":"Cumpleaños de Ana","date":"1997-05-09","repeats_yearly":true}).select().single()",
+]
+`;
+
+exports[`date form deletes a date only after confirming 1`] = `"Eliminar fecha | La fecha se eliminará para los dos. No se puede deshacer."`;
+
+exports[`date form keeps the form open when saving fails 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  View {"style":{"flex":1,"paddingBottom":0}}
+    RCTScrollView {"contentContainerStyle":{"gap":16,"paddingBottom":24,"paddingHorizontal":20,"paddingTop":8},"keyboardShouldPersistTaps":"handled","showsVerticalScrollIndicator":false}
+      View
+        View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":16,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+          View {"style":{"gap":6}}
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+              "Nombre"
+            TextInput {"autoFocus":false,"cursorColor":"#D0668A","maxLength":60,"placeholder":"Por ejemplo, Aniversario","placeholderTextColor":"#937E73","selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"minHeight":52,"paddingHorizontal":16,"paddingVertical":12},"value":"Aniversario"}
+          View {"style":{"gap":6}}
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+              "Fecha"
+            View {"accessibilityLabel":"Fecha","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"flexDirection":"row","gap":10,"minHeight":52,"paddingHorizontal":16}}
+              Drawing lucide-calendar-days e610d613
+              Text {"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                "14 de febrero de 2025"
+          View {"style":{"alignItems":"center","flexDirection":"row","gap":12,"paddingTop":4}}
+            View {"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":10,"height":38,"justifyContent":"center","width":38}}
+              Drawing lucide-repeat da872c02
+            View {"style":{"flex":1}}
+              Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                "Se repite cada año"
+              Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                "Ideal para cumpleaños y aniversarios."
+            AndroidSwitch {"accessibilityRole":"switch","enabled":true,"on":true,"thumbTintColor":"#FFFFFF","trackColorForFalse":"#EFE4DD","trackColorForTrue":"#D0668A","trackTintColor":"#D0668A"}
+        View {"accessibilityRole":"alert","style":{"alignItems":"flex-start","backgroundColor":"#FBEAE8","borderRadius":16,"flexDirection":"row","gap":8,"padding":12}}
+          Drawing lucide-circle-alert lucide-alert-circle 6cf69fef
+          Text {"style":{"color":"#C2453D","flex":1,"fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+            "No se pudo guardar la fecha. Revisa tu conexión e inténtalo de nuevo."
+        View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"justifyContent":"center","minHeight":52,"paddingHorizontal":24}}
+          View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+            Drawing lucide-check 9a25c8b0
+            Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+              "Guardar"
+        View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#FBEAE8","borderRadius":999,"justifyContent":"center","minHeight":52,"paddingHorizontal":24}}
+          View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+            Drawing lucide-trash lucide-trash-2 7626066e
+            Text {"style":{"color":"#C2453D","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+              "Eliminar fecha"
+"
+`;
+
+exports[`date form saves a date that does not repeat 1`] = `
+[
+  "important_dates.update({"title":"Aniversario","date":"2025-02-14","repeats_yearly":false}).eq("id", "date-anniversary").select().single()",
+]
+`;
+
+exports[`date form shows a saved date 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  View {"style":{"flex":1,"paddingBottom":0}}
+    RCTScrollView {"contentContainerStyle":{"gap":16,"paddingBottom":24,"paddingHorizontal":20,"paddingTop":8},"keyboardShouldPersistTaps":"handled","showsVerticalScrollIndicator":false}
+      View
+        View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":16,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+          View {"style":{"gap":6}}
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+              "Nombre"
+            TextInput {"autoFocus":false,"cursorColor":"#D0668A","maxLength":60,"placeholder":"Por ejemplo, Aniversario","placeholderTextColor":"#937E73","selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"minHeight":52,"paddingHorizontal":16,"paddingVertical":12},"value":"Aniversario"}
+          View {"style":{"gap":6}}
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+              "Fecha"
+            View {"accessibilityLabel":"Fecha","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"flexDirection":"row","gap":10,"minHeight":52,"paddingHorizontal":16}}
+              Drawing lucide-calendar-days e610d613
+              Text {"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                "14 de febrero de 2025"
+          View {"style":{"alignItems":"center","flexDirection":"row","gap":12,"paddingTop":4}}
+            View {"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":10,"height":38,"justifyContent":"center","width":38}}
+              Drawing lucide-repeat da872c02
+            View {"style":{"flex":1}}
+              Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                "Se repite cada año"
+              Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                "Ideal para cumpleaños y aniversarios."
+            AndroidSwitch {"accessibilityRole":"switch","enabled":true,"on":true,"thumbTintColor":"#FFFFFF","trackColorForFalse":"#EFE4DD","trackColorForTrue":"#D0668A","trackTintColor":"#D0668A"}
+        View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"justifyContent":"center","minHeight":52,"paddingHorizontal":24}}
+          View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+            Drawing lucide-check 9a25c8b0
+            Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+              "Guardar"
+        View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#FBEAE8","borderRadius":999,"justifyContent":"center","minHeight":52,"paddingHorizontal":24}}
+          View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+            Drawing lucide-trash lucide-trash-2 7626066e
+            Text {"style":{"color":"#C2453D","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+              "Eliminar fecha"
+"
+`;
+
+exports[`date form shows when a date was deleted 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  View {"style":{"alignItems":"center","gap":16,"paddingHorizontal":24,"paddingVertical":32}}
+    View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":72,"justifyContent":"center","width":72}}
+      Drawing lucide-calendar-x 2a972de4
+    View {"style":{"gap":4,"maxWidth":300}}
+      Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"center"}}
+        "Esta fecha ya no existe"
+"
+`;
+
+exports[`date form tells when a date could not be deleted 1`] = `"No se pudo eliminar la fecha | Revisa tu conexión e inténtalo de nuevo."`;
+
+exports[`date list invites to add the first date 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":8}}
+    RCTScrollView {"contentContainerStyle":{"gap":12,"paddingBottom":96},"ListEmptyComponent":{"description":"Agrega aniversarios y cumpleaños con el botón + para no olvidarlos.","icon":{},"title":"Aún no hay fechas"},"refreshControl":{"colors":["#D0668A"],"refreshing":false,"tintColor":"#D0668A"},"removeClippedSubviews":true,"scrollEventThrottle":0.0001,"showsVerticalScrollIndicator":false}
+      RCTRefreshControl
+      View
+        View {"style":{"alignItems":"center","gap":16,"paddingHorizontal":24,"paddingVertical":32}}
+          View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":72,"justifyContent":"center","width":72}}
+            Drawing lucide-calendar-heart 147c9c23
+          View {"style":{"gap":4,"maxWidth":300}}
+            Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"center"}}
+              "Aún no hay fechas"
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+              "Agrega aniversarios y cumpleaños con el botón + para no olvidarlos."
+    View {"accessibilityLabel":"Nueva fecha","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"bottom":20,"elevation":6,"height":58,"justifyContent":"center","position":"absolute","right":20,"shadowColor":"#D0668A","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.2,"shadowRadius":14,"width":58}}
+      Drawing lucide-plus 59f407fb
+"
+`;
+
+exports[`date list sorts what is coming first and keeps past dates at the end 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":8}}
+    RCTScrollView {"contentContainerStyle":{"gap":12,"paddingBottom":96},"data":[{"couple_id":"couple-1","created_at":"2026-12-01T12:00:00Z","date":"2024-12-24","id":"date-today","occurrence":{"date":"2026-12-24T03:00:00.000Z","daysLeft":0,"years":2},"repeats_yearly":true,"title":"Primer viaje"},{"couple_id":"couple-1","created_at":"2026-12-01T12:00:00Z","date":"2025-02-14","id":"date-anniversary","occurrence":{"date":"2027-02-14T03:00:00.000Z","daysLeft":52,"years":2},"repeats_yearly":true,"title":"Aniversario"},{"couple_id":"couple-1","created_at":"2026-12-01T12:00:00Z","date":"1996-02-29","id":"date-birthday","occurrence":{"date":"2027-02-28T03:00:00.000Z","daysLeft":66,"years":31},"repeats_yearly":true,"title":"Cumpleaños de Beto"},{"couple_id":"couple-1","created_at":"2026-12-01T12:00:00Z","date":"2026-10-01","id":"date-moving","occurrence":null,"repeats_yearly":false,"title":"Mudanza"}],"ListEmptyComponent":{"description":"Agrega aniversarios y cumpleaños con el botón + para no olvidarlos.","icon":{},"title":"Aún no hay fechas"},"refreshControl":{"colors":["#D0668A"],"refreshing":false,"tintColor":"#D0668A"},"removeClippedSubviews":true,"scrollEventThrottle":0.0001,"showsVerticalScrollIndicator":false}
+      RCTRefreshControl
+      View
+        View
+          View {"accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"flexDirection":"row","gap":12,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+            View {"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":16,"height":56,"justifyContent":"center","width":52}}
+              Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_700Bold","fontSize":11,"letterSpacing":0.6,"lineHeight":14,"textAlign":"left"}}
+                "DIC"
+              Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_800ExtraBold","fontSize":22,"lineHeight":26,"textAlign":"left"}}
+                "24"
+            View {"style":{"flex":1,"gap":2}}
+              Text {"numberOfLines":1,"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                "Primer viaje"
+              Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                "24 de diciembre · 2 años"
+            View {"style":{"backgroundColor":"#D0668A","borderRadius":999,"paddingHorizontal":10,"paddingVertical":4}}
+              Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                "Hoy"
+        View
+          View {"accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"flexDirection":"row","gap":12,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+            View {"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":16,"height":56,"justifyContent":"center","width":52}}
+              Text {"style":{"color":"#D0668A","fontFamily":"Nunito_700Bold","fontSize":11,"letterSpacing":0.6,"lineHeight":14,"textAlign":"left"}}
+                "FEB"
+              Text {"style":{"color":"#7A5242","fontFamily":"Nunito_800ExtraBold","fontSize":22,"lineHeight":26,"textAlign":"left"}}
+                "14"
+            View {"style":{"flex":1,"gap":2}}
+              Text {"numberOfLines":1,"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                "Aniversario"
+              Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                "14 de febrero · 2 años"
+            View {"style":{"backgroundColor":"#FBE9EF","borderRadius":999,"paddingHorizontal":10,"paddingVertical":4}}
+              Text {"style":{"color":"#D0668A","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                "En 52 días"
+        View
+          View {"accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"flexDirection":"row","gap":12,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+            View {"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":16,"height":56,"justifyContent":"center","width":52}}
+              Text {"style":{"color":"#D0668A","fontFamily":"Nunito_700Bold","fontSize":11,"letterSpacing":0.6,"lineHeight":14,"textAlign":"left"}}
+                "FEB"
+              Text {"style":{"color":"#7A5242","fontFamily":"Nunito_800ExtraBold","fontSize":22,"lineHeight":26,"textAlign":"left"}}
+                "28"
+            View {"style":{"flex":1,"gap":2}}
+              Text {"numberOfLines":1,"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                "Cumpleaños de Beto"
+              Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                "28 de febrero · 31 años"
+            View {"style":{"backgroundColor":"#FBE9EF","borderRadius":999,"paddingHorizontal":10,"paddingVertical":4}}
+              Text {"style":{"color":"#D0668A","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                "En 66 días"
+        View
+          View {"accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"flexDirection":"row","gap":12,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+            View {"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderRadius":16,"height":56,"justifyContent":"center","width":52}}
+              Text {"style":{"color":"#937E73","fontFamily":"Nunito_700Bold","fontSize":11,"letterSpacing":0.6,"lineHeight":14,"textAlign":"left"}}
+                "OCT"
+              Text {"style":{"color":"#937E73","fontFamily":"Nunito_800ExtraBold","fontSize":22,"lineHeight":26,"textAlign":"left"}}
+                "1"
+            View {"style":{"flex":1,"gap":2}}
+              Text {"numberOfLines":1,"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                "Mudanza"
+              Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                "1 de octubre de 2026"
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+              "Ya pasó"
+    View {"accessibilityLabel":"Nueva fecha","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"bottom":20,"elevation":6,"height":58,"justifyContent":"center","position":"absolute","right":20,"shadowColor":"#D0668A","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.2,"shadowRadius":14,"width":58}}
+      Drawing lucide-plus 59f407fb
+"
+`;

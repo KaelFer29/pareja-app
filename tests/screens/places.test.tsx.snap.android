@@ -1,0 +1,489 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`map and list a long press on the map starts a place there 1`] = `
+[
+  [
+    {
+      "params": {
+        "lat": "-33.3",
+        "lng": "-70.5",
+      },
+      "pathname": "/places/new",
+    },
+  ],
+  [
+    {
+      "params": {},
+      "pathname": "/places/new",
+    },
+  ],
+]
+`;
+
+exports[`map and list opens a place from its marker and from the list 1`] = `
+[
+  [
+    {
+      "params": {
+        "id": "place-park",
+      },
+      "pathname": "/places/[id]",
+    },
+  ],
+  [
+    {
+      "params": {
+        "id": "place-cafe",
+      },
+      "pathname": "/places/[id]",
+    },
+  ],
+]
+`;
+
+exports[`map and list shows every place on the map and in the list 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"additive"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":16}}
+      View {"style":{"alignItems":"flex-end","flexDirection":"row","gap":16,"paddingBottom":20,"paddingTop":8}}
+        View {"style":{"flex":1}}
+          Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+            "Donde han estado juntos"
+          Text {"accessibilityRole":"header","style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":28,"lineHeight":36,"textAlign":"left"}}
+            "Lugares"
+      View {"style":{"gap":8,"marginBottom":16}}
+        View {"style":{"gap":8}}
+          View {"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderColor":"#EFE4DD","borderRadius":16,"borderWidth":1.5,"flexDirection":"row","gap":8,"paddingHorizontal":12}}
+            Drawing lucide-search 2feccdb9
+            TextInput {"autoCorrect":false,"cursorColor":"#D0668A","placeholder":"Busca una dirección o un lugar","placeholderTextColor":"#937E73","returnKeyType":"search","selectionColor":"#D0668A","style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"paddingVertical":10},"value":""}
+        View {"style":{"backgroundColor":"#F7F0EB","borderRadius":22,"height":260,"overflow":"hidden"}}
+          MapView {"androidView":"texture","compass":false,"doubleTapZoom":true,"dragPan":true,"logo":false,"testID":"map","touchPitch":false,"touchRotate":false,"touchZoom":true}
+            MapCamera {"initialViewState":{"bounds":[-70.6,-33.4,-70.6,-33.39],"padding":{"bottom":60,"left":50,"right":50,"top":60}}}
+            MapMarker {"anchor":"bottom","id":"place-cafe","lngLat":[-70.6,-33.4],"testID":"marker:place-cafe"}
+              View {"accessibilityLabel":"El café","style":{"alignItems":"center"}}
+                View {"style":{"alignItems":"center","backgroundColor":"#D0668A","borderColor":"#FFFFFF","borderRadius":999,"borderWidth":2.5,"elevation":2,"height":30,"justifyContent":"center","shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18,"width":30}}
+                  Drawing lucide-heart 20809f05
+                View {"style":{"borderLeftColor":"transparent","borderLeftWidth":6,"borderRightColor":"transparent","borderRightWidth":6,"borderTopColor":"#D0668A","borderTopWidth":8,"height":0,"marginTop":-2,"width":0}}
+            MapMarker {"anchor":"bottom","id":"place-park","lngLat":[-70.6,-33.39],"testID":"marker:place-park"}
+              View {"accessibilityLabel":"Parque Bicentenario","style":{"alignItems":"center"}}
+                View {"style":{"alignItems":"center","backgroundColor":"#D0668A","borderColor":"#FFFFFF","borderRadius":999,"borderWidth":2.5,"elevation":2,"height":30,"justifyContent":"center","shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18,"width":30}}
+                  Drawing lucide-heart 20809f05
+                View {"style":{"borderLeftColor":"transparent","borderLeftWidth":6,"borderRightColor":"transparent","borderRightWidth":6,"borderTopColor":"#D0668A","borderTopWidth":8,"height":0,"marginTop":-2,"width":0}}
+        Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"center"}}
+          "2 lugares juntos. Mantén presionado el mapa para sumar otro."
+      RCTScrollView {"contentContainerStyle":{"gap":10,"paddingBottom":96},"data":[{"couple_id":"couple-1","created_at":"2026-12-01T12:00:00Z","created_by":"user-ana","id":"place-cafe","latitude":-33.4,"longitude":-70.6,"name":"El café","note":"Primera cita","photo_id":null,"visited_on":"2025-02-14"},{"couple_id":"couple-1","created_at":"2026-12-01T12:00:00Z","created_by":"user-ana","id":"place-park","latitude":-33.39,"longitude":-70.6,"name":"Parque Bicentenario","note":"","photo_id":null,"visited_on":null}],"ListEmptyComponent":{"description":"Guarden los lugares que visitan juntos y los recuerdos de cada uno.","icon":{},"title":"Aún no hay lugares"},"removeClippedSubviews":true,"scrollEventThrottle":0.0001,"showsVerticalScrollIndicator":false,"style":{"flex":1}}
+        View
+          View
+            View {"accessibilityLabel":"El café","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"flexDirection":"row","gap":12,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+              View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":16,"height":42,"justifyContent":"center","width":42}}
+                Drawing lucide-map-pin 070b9624
+              View {"style":{"flex":1,"gap":2}}
+                Text {"numberOfLines":1,"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                  "El café"
+                Text {"numberOfLines":1,"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "14 de febrero de 2025"
+          View
+            View {"accessibilityLabel":"Parque Bicentenario","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"flexDirection":"row","gap":12,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+              View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":16,"height":42,"justifyContent":"center","width":42}}
+                Drawing lucide-map-pin 070b9624
+              View {"style":{"flex":1,"gap":2}}
+                Text {"numberOfLines":1,"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                  "Parque Bicentenario"
+      View {"accessibilityLabel":"Marcar lugar","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"bottom":20,"elevation":6,"height":58,"justifyContent":"center","position":"absolute","right":20,"shadowColor":"#D0668A","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.2,"shadowRadius":14,"width":58}}
+        Drawing lucide-plus 4abf05db
+"
+`;
+
+exports[`map and list without places it centers the map on the phone 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"additive"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":16}}
+      View {"style":{"alignItems":"flex-end","flexDirection":"row","gap":16,"paddingBottom":20,"paddingTop":8}}
+        View {"style":{"flex":1}}
+          Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+            "Donde han estado juntos"
+          Text {"accessibilityRole":"header","style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":28,"lineHeight":36,"textAlign":"left"}}
+            "Lugares"
+      View {"style":{"gap":8,"marginBottom":16}}
+        View {"style":{"gap":8}}
+          View {"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderColor":"#EFE4DD","borderRadius":16,"borderWidth":1.5,"flexDirection":"row","gap":8,"paddingHorizontal":12}}
+            Drawing lucide-search 2feccdb9
+            TextInput {"autoCorrect":false,"cursorColor":"#D0668A","placeholder":"Busca una dirección o un lugar","placeholderTextColor":"#937E73","returnKeyType":"search","selectionColor":"#D0668A","style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"paddingVertical":10},"value":""}
+        View {"style":{"backgroundColor":"#F7F0EB","borderRadius":22,"height":260,"overflow":"hidden"}}
+          MapView {"androidView":"texture","compass":false,"doubleTapZoom":true,"dragPan":true,"logo":false,"testID":"map","touchPitch":false,"touchRotate":false,"touchZoom":true}
+            MapCamera {"initialViewState":{"center":[-60,-20],"zoom":1.6}}
+        Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"center"}}
+          "Mantén presionado el mapa para marcar su primer lugar."
+      RCTScrollView {"contentContainerStyle":{"gap":10,"paddingBottom":96},"ListEmptyComponent":{"description":"Guarden los lugares que visitan juntos y los recuerdos de cada uno.","icon":{},"title":"Aún no hay lugares"},"removeClippedSubviews":true,"scrollEventThrottle":0.0001,"showsVerticalScrollIndicator":false,"style":{"flex":1}}
+        View
+          View {"style":{"alignItems":"center","gap":16,"paddingHorizontal":24,"paddingVertical":32}}
+            View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":72,"justifyContent":"center","width":72}}
+              Drawing lucide-map-pin da1605a0
+            View {"style":{"gap":4,"maxWidth":300}}
+              Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"center"}}
+                "Aún no hay lugares"
+              Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+                "Guarden los lugares que visitan juntos y los recuerdos de cada uno."
+      View {"accessibilityLabel":"Marcar lugar","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"bottom":20,"elevation":6,"height":58,"justifyContent":"center","position":"absolute","right":20,"shadowColor":"#D0668A","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.2,"shadowRadius":14,"width":58}}
+        Drawing lucide-plus 4abf05db
+"
+`;
+
+exports[`place form a loading failure offers to retry 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  View {"style":{"alignItems":"center","gap":16,"paddingHorizontal":24,"paddingVertical":32}}
+    View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":72,"justifyContent":"center","width":72}}
+      Drawing lucide-wifi-off 97640998
+    View {"style":{"gap":4,"maxWidth":300}}
+      Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"center"}}
+        "No se pudo cargar el lugar"
+      Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+        "Revisa tu conexión e inténtalo de nuevo."
+    View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":999,"justifyContent":"center","minHeight":38,"paddingHorizontal":16}}
+      View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+        Text {"style":{"color":"#7A5242","fontFamily":"Nunito_700Bold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+          "Reintentar"
+"
+`;
+
+exports[`place form a search result replaces the name only on a new place 1`] = `
+[
+  "places.update({"name":"El café","note":"Primera cita","latitude":-41.31,"longitude":-72.98,"visited_on":"2025-02-14"}).eq("id", "place-cafe").select().single()",
+]
+`;
+
+exports[`place form a visit cannot be in the future 1`] = `
+{
+  "accentColor": "#D0668A",
+  "display": "default",
+  "is24Hour": undefined,
+  "maximumDate": 2026-12-24T03:00:00.000Z,
+  "minimumDate": undefined,
+  "mode": "date",
+  "value": 2026-12-24T03:00:00.000Z,
+}
+`;
+
+exports[`place form creates a place with date and memory 1`] = `
+[
+  "places.insert({"couple_id":"couple-1","name":"Mirador","note":"Vimos el atardecer","latitude":-33.3,"longitude":-70.5,"visited_on":"2026-12-20"}).select().single()",
+]
+`;
+
+exports[`place form deletes a place only after confirming 1`] = `"Eliminar lugar | El lugar se eliminará para los dos. No se puede deshacer."`;
+
+exports[`place form explains a missing location permission 1`] = `"Sin acceso a tu ubicación | Permite el acceso a la ubicación en los ajustes del teléfono o marca el lugar en el mapa."`;
+
+exports[`place form explains when the location is not available 1`] = `"No se pudo obtener tu ubicación | Revisa que el GPS esté activo e inténtalo de nuevo."`;
+
+exports[`place form keeps the form open when saving fails 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  View {"style":{"flex":1,"paddingBottom":0}}
+    RCTScrollView {"contentContainerStyle":{"gap":16,"paddingBottom":24,"paddingHorizontal":20,"paddingTop":8},"keyboardShouldPersistTaps":"handled","showsVerticalScrollIndicator":false}
+      View
+        View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":16,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+          View {"style":{"gap":8}}
+            View {"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderColor":"#EFE4DD","borderRadius":16,"borderWidth":1.5,"flexDirection":"row","gap":8,"paddingHorizontal":12}}
+              Drawing lucide-search 512a2789
+              TextInput {"autoCorrect":false,"cursorColor":"#D0668A","placeholder":"Busca una dirección o un lugar","placeholderTextColor":"#937E73","returnKeyType":"search","selectionColor":"#D0668A","style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"paddingVertical":10},"value":""}
+          View {"style":{"backgroundColor":"#F7F0EB","borderRadius":22,"height":180,"overflow":"hidden"}}
+            MapView {"androidView":"texture","compass":false,"doubleTapZoom":false,"dragPan":false,"logo":false,"testID":"map","touchPitch":false,"touchRotate":false,"touchZoom":false}
+              MapCamera {"initialViewState":{"center":[-70.6,-33.4],"zoom":14}}
+              MapMarker {"anchor":"bottom","id":"draft","lngLat":[-70.6,-33.4],"testID":"marker:draft"}
+                View {"accessibilityLabel":"El café","style":{"alignItems":"center"}}
+                  View {"style":{"alignItems":"center","backgroundColor":"#D0668A","borderColor":"#FFFFFF","borderRadius":999,"borderWidth":2.5,"elevation":2,"height":30,"justifyContent":"center","shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18,"width":30}}
+                    Drawing lucide-heart 45bb49dd
+                  View {"style":{"borderLeftColor":"transparent","borderLeftWidth":6,"borderRightColor":"transparent","borderRightWidth":6,"borderTopColor":"#D0668A","borderTopWidth":8,"height":0,"marginTop":-2,"width":0}}
+          View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":999,"justifyContent":"center","minHeight":38,"paddingHorizontal":16}}
+            View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+              Drawing lucide-locate-fixed b6b0d416
+              Text {"style":{"color":"#7A5242","fontFamily":"Nunito_700Bold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                "Usar mi ubicación actual"
+        View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":16,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+          View {"style":{"gap":6}}
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+              "Nombre"
+            TextInput {"cursorColor":"#D0668A","maxLength":80,"placeholder":"Por ejemplo, El café de la primera cita","placeholderTextColor":"#937E73","selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"minHeight":52,"paddingHorizontal":16,"paddingVertical":12},"value":"El café"}
+          View {"style":{"gap":6}}
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+              "Cuándo fueron"
+            View {"accessibilityLabel":"Cuándo fueron","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"flexDirection":"row","gap":10,"minHeight":52,"paddingHorizontal":16}}
+              Drawing lucide-calendar-days e610d613
+              Text {"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                "14 de febrero de 2025"
+          View {"style":{"gap":6}}
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+              "Recuerdo"
+            TextInput {"cursorColor":"#D0668A","maxLength":1000,"multiline":true,"placeholder":"Qué hicieron, qué comieron, por qué es especial","placeholderTextColor":"#937E73","selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"minHeight":96,"paddingHorizontal":16,"paddingVertical":12,"textAlignVertical":"top"},"value":"Primera cita"}
+        View {"accessibilityRole":"alert","style":{"alignItems":"flex-start","backgroundColor":"#FBEAE8","borderRadius":16,"flexDirection":"row","gap":8,"padding":12}}
+          Drawing lucide-circle-alert lucide-alert-circle 6cf69fef
+          Text {"style":{"color":"#C2453D","flex":1,"fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+            "No se pudo guardar el lugar. Revisa tu conexión e inténtalo de nuevo."
+        View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"justifyContent":"center","minHeight":52,"paddingHorizontal":24}}
+          View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+            Drawing lucide-check 9a25c8b0
+            Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+              "Guardar"
+        View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#FBEAE8","borderRadius":999,"justifyContent":"center","minHeight":52,"paddingHorizontal":24}}
+          View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+            Drawing lucide-trash lucide-trash-2 7626066e
+            Text {"style":{"color":"#C2453D","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+              "Eliminar lugar"
+"
+`;
+
+exports[`place form shows a place that was deleted 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  View {"style":{"alignItems":"center","gap":16,"paddingHorizontal":24,"paddingVertical":32}}
+    View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":72,"justifyContent":"center","width":72}}
+      Drawing lucide-map-pin-off 1fc6a949
+    View {"style":{"gap":4,"maxWidth":300}}
+      Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"center"}}
+        "Este lugar ya no existe"
+"
+`;
+
+exports[`place form shows a saved place 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  View {"style":{"flex":1,"paddingBottom":0}}
+    RCTScrollView {"contentContainerStyle":{"gap":16,"paddingBottom":24,"paddingHorizontal":20,"paddingTop":8},"keyboardShouldPersistTaps":"handled","showsVerticalScrollIndicator":false}
+      View
+        View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":16,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+          View {"style":{"gap":8}}
+            View {"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderColor":"#EFE4DD","borderRadius":16,"borderWidth":1.5,"flexDirection":"row","gap":8,"paddingHorizontal":12}}
+              Drawing lucide-search 512a2789
+              TextInput {"autoCorrect":false,"cursorColor":"#D0668A","placeholder":"Busca una dirección o un lugar","placeholderTextColor":"#937E73","returnKeyType":"search","selectionColor":"#D0668A","style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"paddingVertical":10},"value":""}
+          View {"style":{"backgroundColor":"#F7F0EB","borderRadius":22,"height":180,"overflow":"hidden"}}
+            MapView {"androidView":"texture","compass":false,"doubleTapZoom":false,"dragPan":false,"logo":false,"testID":"map","touchPitch":false,"touchRotate":false,"touchZoom":false}
+              MapCamera {"initialViewState":{"center":[-70.6,-33.4],"zoom":14}}
+              MapMarker {"anchor":"bottom","id":"draft","lngLat":[-70.6,-33.4],"testID":"marker:draft"}
+                View {"accessibilityLabel":"El café","style":{"alignItems":"center"}}
+                  View {"style":{"alignItems":"center","backgroundColor":"#D0668A","borderColor":"#FFFFFF","borderRadius":999,"borderWidth":2.5,"elevation":2,"height":30,"justifyContent":"center","shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18,"width":30}}
+                    Drawing lucide-heart 45bb49dd
+                  View {"style":{"borderLeftColor":"transparent","borderLeftWidth":6,"borderRightColor":"transparent","borderRightWidth":6,"borderTopColor":"#D0668A","borderTopWidth":8,"height":0,"marginTop":-2,"width":0}}
+          View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":999,"justifyContent":"center","minHeight":38,"paddingHorizontal":16}}
+            View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+              Drawing lucide-locate-fixed b6b0d416
+              Text {"style":{"color":"#7A5242","fontFamily":"Nunito_700Bold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                "Usar mi ubicación actual"
+        View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":16,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+          View {"style":{"gap":6}}
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+              "Nombre"
+            TextInput {"cursorColor":"#D0668A","maxLength":80,"placeholder":"Por ejemplo, El café de la primera cita","placeholderTextColor":"#937E73","selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"minHeight":52,"paddingHorizontal":16,"paddingVertical":12},"value":"El café"}
+          View {"style":{"gap":6}}
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+              "Cuándo fueron"
+            View {"accessibilityLabel":"Cuándo fueron","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"flexDirection":"row","gap":10,"minHeight":52,"paddingHorizontal":16}}
+              Drawing lucide-calendar-days e610d613
+              Text {"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                "14 de febrero de 2025"
+          View {"style":{"gap":6}}
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+              "Recuerdo"
+            TextInput {"cursorColor":"#D0668A","maxLength":1000,"multiline":true,"placeholder":"Qué hicieron, qué comieron, por qué es especial","placeholderTextColor":"#937E73","selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"minHeight":96,"paddingHorizontal":16,"paddingVertical":12,"textAlignVertical":"top"},"value":"Primera cita"}
+        View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"justifyContent":"center","minHeight":52,"paddingHorizontal":24}}
+          View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+            Drawing lucide-check 9a25c8b0
+            Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+              "Guardar"
+        View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#FBEAE8","borderRadius":999,"justifyContent":"center","minHeight":52,"paddingHorizontal":24}}
+          View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+            Drawing lucide-trash lucide-trash-2 7626066e
+            Text {"style":{"color":"#C2453D","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+              "Eliminar lugar"
+"
+`;
+
+exports[`place form tells when a place could not be deleted 1`] = `"No se pudo eliminar el lugar | Revisa tu conexión e inténtalo de nuevo."`;
+
+exports[`place form uses the current location and keeps the name I wrote 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  View {"style":{"flex":1,"paddingBottom":0}}
+    RCTScrollView {"contentContainerStyle":{"gap":16,"paddingBottom":24,"paddingHorizontal":20,"paddingTop":8},"keyboardShouldPersistTaps":"handled","showsVerticalScrollIndicator":false}
+      View
+        View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":16,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+          View {"style":{"gap":8}}
+            View {"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderColor":"#EFE4DD","borderRadius":16,"borderWidth":1.5,"flexDirection":"row","gap":8,"paddingHorizontal":12}}
+              Drawing lucide-search 512a2789
+              TextInput {"autoCorrect":false,"cursorColor":"#D0668A","placeholder":"Busca una dirección o un lugar","placeholderTextColor":"#937E73","returnKeyType":"search","selectionColor":"#D0668A","style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"paddingVertical":10},"value":""}
+          View {"style":{"backgroundColor":"#F7F0EB","borderRadius":22,"height":180,"overflow":"hidden"}}
+            MapView {"androidView":"texture","compass":false,"doubleTapZoom":false,"dragPan":false,"logo":false,"testID":"map","touchPitch":false,"touchRotate":false,"touchZoom":false}
+              MapCamera {"initialViewState":{"center":[-70.66,-33.45],"zoom":14}}
+              MapMarker {"anchor":"bottom","id":"draft","lngLat":[-70.66,-33.45],"testID":"marker:draft"}
+                View {"accessibilityLabel":"Mi plaza","style":{"alignItems":"center"}}
+                  View {"style":{"alignItems":"center","backgroundColor":"#D0668A","borderColor":"#FFFFFF","borderRadius":999,"borderWidth":2.5,"elevation":2,"height":30,"justifyContent":"center","shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18,"width":30}}
+                    Drawing lucide-heart 45bb49dd
+                  View {"style":{"borderLeftColor":"transparent","borderLeftWidth":6,"borderRightColor":"transparent","borderRightWidth":6,"borderTopColor":"#D0668A","borderTopWidth":8,"height":0,"marginTop":-2,"width":0}}
+          View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":999,"justifyContent":"center","minHeight":38,"paddingHorizontal":16}}
+            View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+              Drawing lucide-locate-fixed b6b0d416
+              Text {"style":{"color":"#7A5242","fontFamily":"Nunito_700Bold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                "Usar mi ubicación actual"
+        View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":16,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+          View {"style":{"gap":6}}
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+              "Nombre"
+            TextInput {"cursorColor":"#D0668A","maxLength":80,"placeholder":"Por ejemplo, El café de la primera cita","placeholderTextColor":"#937E73","selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"minHeight":52,"paddingHorizontal":16,"paddingVertical":12},"value":"Mi plaza"}
+          View {"style":{"gap":6}}
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+              "Cuándo fueron"
+            View {"accessibilityLabel":"Cuándo fueron","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"flexDirection":"row","gap":10,"minHeight":52,"paddingHorizontal":16}}
+              Drawing lucide-calendar-days e610d613
+              Text {"style":{"color":"#937E73","flex":1,"fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                "Elige la fecha (opcional)"
+          View {"style":{"gap":6}}
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+              "Recuerdo"
+            TextInput {"cursorColor":"#D0668A","maxLength":1000,"multiline":true,"placeholder":"Qué hicieron, qué comieron, por qué es especial","placeholderTextColor":"#937E73","selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"minHeight":96,"paddingHorizontal":16,"paddingVertical":12,"textAlignVertical":"top"},"value":""}
+        View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"justifyContent":"center","minHeight":52,"paddingHorizontal":24}}
+          View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+            Drawing lucide-check 9a25c8b0
+            Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+              "Guardar"
+"
+`;
+
+exports[`place form uses the current location and keeps the name I wrote 2`] = `
+[
+  "places.insert({"couple_id":"couple-1","name":"Mi plaza","note":"","latitude":-33.45,"longitude":-70.66,"visited_on":null}).select().single()",
+]
+`;
+
+exports[`place form without a location it cannot be saved 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  View {"style":{"flex":1,"paddingBottom":0}}
+    RCTScrollView {"contentContainerStyle":{"gap":16,"paddingBottom":24,"paddingHorizontal":20,"paddingTop":8},"keyboardShouldPersistTaps":"handled","showsVerticalScrollIndicator":false}
+      View
+        View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":16,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+          View {"style":{"gap":8}}
+            View {"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderColor":"#EFE4DD","borderRadius":16,"borderWidth":1.5,"flexDirection":"row","gap":8,"paddingHorizontal":12}}
+              Drawing lucide-search 512a2789
+              TextInput {"autoCorrect":false,"cursorColor":"#D0668A","placeholder":"Busca una dirección o un lugar","placeholderTextColor":"#937E73","returnKeyType":"search","selectionColor":"#D0668A","style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"paddingVertical":10},"value":""}
+          View {"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderRadius":16,"height":180,"justifyContent":"center","padding":24}}
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+              "Busca una dirección o usa tu ubicación actual."
+          View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":999,"justifyContent":"center","minHeight":38,"paddingHorizontal":16}}
+            View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+              Drawing lucide-locate-fixed b6b0d416
+              Text {"style":{"color":"#7A5242","fontFamily":"Nunito_700Bold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                "Usar mi ubicación"
+        View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":16,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+          View {"style":{"gap":6}}
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+              "Nombre"
+            TextInput {"cursorColor":"#D0668A","maxLength":80,"placeholder":"Por ejemplo, El café de la primera cita","placeholderTextColor":"#937E73","selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"minHeight":52,"paddingHorizontal":16,"paddingVertical":12},"value":""}
+          View {"style":{"gap":6}}
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+              "Cuándo fueron"
+            View {"accessibilityLabel":"Cuándo fueron","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"flexDirection":"row","gap":10,"minHeight":52,"paddingHorizontal":16}}
+              Drawing lucide-calendar-days e610d613
+              Text {"style":{"color":"#937E73","flex":1,"fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                "Elige la fecha (opcional)"
+          View {"style":{"gap":6}}
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+              "Recuerdo"
+            TextInput {"cursorColor":"#D0668A","maxLength":1000,"multiline":true,"placeholder":"Qué hicieron, qué comieron, por qué es especial","placeholderTextColor":"#937E73","selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"minHeight":96,"paddingHorizontal":16,"paddingVertical":12,"textAlignVertical":"top"},"value":""}
+        View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":true},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"justifyContent":"center","minHeight":52,"opacity":0.5,"paddingHorizontal":24}}
+          View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+            Drawing lucide-check 9a25c8b0
+            Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+              "Guardar"
+"
+`;
+
+exports[`search a place that is not saved starts the form with its name 1`] = `
+[
+  [
+    {
+      "params": {
+        "lat": "-41.31",
+        "lng": "-72.98",
+        "name": "Costanera 100",
+      },
+      "pathname": "/places/new",
+    },
+  ],
+]
+`;
+
+exports[`search looks near the phone and opens a place that was already saved 1`] = `"https://nominatim.openstreetmap.org/search?q=cafe&format=jsonv2&limit=6&accept-language=es&viewbox=-72.16,-31.950000000000003,-69.16,-34.95"`;
+
+exports[`search looks near the phone and opens a place that was already saved 2`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"additive"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":16}}
+      View {"style":{"alignItems":"flex-end","flexDirection":"row","gap":16,"paddingBottom":20,"paddingTop":8}}
+        View {"style":{"flex":1}}
+          Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+            "Donde han estado juntos"
+          Text {"accessibilityRole":"header","style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":28,"lineHeight":36,"textAlign":"left"}}
+            "Lugares"
+      View {"style":{"gap":8,"marginBottom":16}}
+        View {"style":{"gap":8}}
+          View {"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderColor":"#EFE4DD","borderRadius":16,"borderWidth":1.5,"flexDirection":"row","gap":8,"paddingHorizontal":12}}
+            Drawing lucide-search 2feccdb9
+            TextInput {"autoCorrect":false,"cursorColor":"#D0668A","placeholder":"Busca una dirección o un lugar","placeholderTextColor":"#937E73","returnKeyType":"search","selectionColor":"#D0668A","style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"paddingVertical":10},"value":"cafe"}
+            View {"accessibilityLabel":"Borrar búsqueda","accessibilityRole":"button","accessible":true,"hitSlop":8}
+              Drawing lucide-x 85ab9e4e
+          View {"style":{"backgroundColor":"#FFFFFF","borderColor":"#EFE4DD","borderRadius":16,"borderWidth":1,"overflow":"hidden"}}
+            View {"accessibilityLabel":"Café Central, Café Central, Providencia, Santiago","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","borderBottomColor":"#EFE4DD","borderBottomWidth":0.5,"flexDirection":"row","gap":10,"paddingHorizontal":12,"paddingVertical":10}}
+              Drawing lucide-map-pin a4862320
+              View {"style":{"flex":1,"gap":2}}
+                Text {"numberOfLines":1,"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                  "Café Central"
+                Text {"numberOfLines":2,"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Café Central, Providencia, Santiago"
+            View {"accessibilityLabel":"Costanera 100, Puerto Varas, Los Lagos","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","borderBottomColor":"#EFE4DD","borderBottomWidth":0.5,"flexDirection":"row","gap":10,"paddingHorizontal":12,"paddingVertical":10}}
+              Drawing lucide-map-pin a4862320
+              View {"style":{"flex":1,"gap":2}}
+                Text {"numberOfLines":1,"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                  "Costanera 100"
+                Text {"numberOfLines":2,"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Puerto Varas, Los Lagos"
+        View {"style":{"backgroundColor":"#F7F0EB","borderRadius":22,"height":260,"overflow":"hidden"}}
+          MapView {"androidView":"texture","compass":false,"doubleTapZoom":true,"dragPan":true,"logo":false,"testID":"map","touchPitch":false,"touchRotate":false,"touchZoom":true}
+            MapCamera {"initialViewState":{"bounds":[-70.6,-33.4,-70.6,-33.39],"padding":{"bottom":60,"left":50,"right":50,"top":60}}}
+            MapMarker {"anchor":"bottom","id":"place-cafe","lngLat":[-70.6,-33.4],"testID":"marker:place-cafe"}
+              View {"accessibilityLabel":"El café","style":{"alignItems":"center"}}
+                View {"style":{"alignItems":"center","backgroundColor":"#D0668A","borderColor":"#FFFFFF","borderRadius":999,"borderWidth":2.5,"elevation":2,"height":30,"justifyContent":"center","shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18,"width":30}}
+                  Drawing lucide-heart 20809f05
+                View {"style":{"borderLeftColor":"transparent","borderLeftWidth":6,"borderRightColor":"transparent","borderRightWidth":6,"borderTopColor":"#D0668A","borderTopWidth":8,"height":0,"marginTop":-2,"width":0}}
+            MapMarker {"anchor":"bottom","id":"place-park","lngLat":[-70.6,-33.39],"testID":"marker:place-park"}
+              View {"accessibilityLabel":"Parque Bicentenario","style":{"alignItems":"center"}}
+                View {"style":{"alignItems":"center","backgroundColor":"#D0668A","borderColor":"#FFFFFF","borderRadius":999,"borderWidth":2.5,"elevation":2,"height":30,"justifyContent":"center","shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18,"width":30}}
+                  Drawing lucide-heart 20809f05
+                View {"style":{"borderLeftColor":"transparent","borderLeftWidth":6,"borderRightColor":"transparent","borderRightWidth":6,"borderTopColor":"#D0668A","borderTopWidth":8,"height":0,"marginTop":-2,"width":0}}
+        Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"center"}}
+          "2 lugares juntos. Mantén presionado el mapa para sumar otro."
+      RCTScrollView {"contentContainerStyle":{"gap":10,"paddingBottom":96},"data":[{"couple_id":"couple-1","created_at":"2026-12-01T12:00:00Z","created_by":"user-ana","id":"place-cafe","latitude":-33.4,"longitude":-70.6,"name":"El café","note":"Primera cita","photo_id":null,"visited_on":"2025-02-14"},{"couple_id":"couple-1","created_at":"2026-12-01T12:00:00Z","created_by":"user-ana","id":"place-park","latitude":-33.39,"longitude":-70.6,"name":"Parque Bicentenario","note":"","photo_id":null,"visited_on":null}],"ListEmptyComponent":{"description":"Guarden los lugares que visitan juntos y los recuerdos de cada uno.","icon":{},"title":"Aún no hay lugares"},"removeClippedSubviews":true,"scrollEventThrottle":0.0001,"showsVerticalScrollIndicator":false,"style":{"flex":1}}
+        View
+          View
+            View {"accessibilityLabel":"El café","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"flexDirection":"row","gap":12,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+              View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":16,"height":42,"justifyContent":"center","width":42}}
+                Drawing lucide-map-pin 070b9624
+              View {"style":{"flex":1,"gap":2}}
+                Text {"numberOfLines":1,"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                  "El café"
+                Text {"numberOfLines":1,"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "14 de febrero de 2025"
+          View
+            View {"accessibilityLabel":"Parque Bicentenario","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"flexDirection":"row","gap":12,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+              View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":16,"height":42,"justifyContent":"center","width":42}}
+                Drawing lucide-map-pin 070b9624
+              View {"style":{"flex":1,"gap":2}}
+                Text {"numberOfLines":1,"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                  "Parque Bicentenario"
+      View {"accessibilityLabel":"Marcar lugar","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"bottom":20,"elevation":6,"height":58,"justifyContent":"center","position":"absolute","right":20,"shadowColor":"#D0668A","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.2,"shadowRadius":14,"width":58}}
+        Drawing lucide-plus 4abf05db
+"
+`;

@@ -1,0 +1,724 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`todo board a done one can be recovered from the history 1`] = `
+[
+  "todos.update({"done":false}).eq("id", "todo-done").select().single()",
+]
+`;
+
+exports[`todo board a loading failure offers to retry 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"additive"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":16}}
+      View {"style":{"alignItems":"flex-end","flexDirection":"row","gap":16,"paddingBottom":20,"paddingTop":8}}
+        View {"style":{"flex":1}}
+          Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+            "Lo que tienen por hacer"
+          Text {"accessibilityRole":"header","style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":28,"lineHeight":36,"textAlign":"left"}}
+            "Pendientes"
+      View {"style":{"alignItems":"center","gap":16,"paddingHorizontal":24,"paddingVertical":32}}
+        View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":72,"justifyContent":"center","width":72}}
+          Drawing lucide-wifi-off 446a81c8
+        View {"style":{"gap":4,"maxWidth":300}}
+          Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"center"}}
+            "No se pudieron cargar los pendientes"
+          Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+            "Revisa tu conexión e inténtalo de nuevo."
+        View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":999,"justifyContent":"center","minHeight":38,"paddingHorizontal":16}}
+          View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+            Text {"style":{"color":"#7A5242","fontFamily":"Nunito_700Bold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+              "Reintentar"
+"
+`;
+
+exports[`todo board a tap opens the whole text and a long press opens the editor 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"additive"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":16}}
+      View {"style":{"alignItems":"flex-end","flexDirection":"row","gap":16,"paddingBottom":20,"paddingTop":8}}
+        View {"style":{"flex":1}}
+          Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+            "Lo que tienen por hacer"
+          Text {"accessibilityRole":"header","style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":28,"lineHeight":36,"textAlign":"left"}}
+            "Pendientes"
+      RCTScrollView {"contentContainerStyle":{"gap":24,"paddingBottom":96},"refreshControl":{"colors":["#D0668A"],"refreshing":false,"tintColor":"#D0668A"},"showsVerticalScrollIndicator":false}
+        RCTRefreshControl
+        View
+          View {"style":{"gap":20}}
+            View {"style":{"gap":8}}
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                View {"style":{"backgroundColor":"#74775D","borderRadius":999,"height":10,"width":10}}
+                Text {"numberOfLines":1,"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"left"}}
+                  "De los dos"
+                View {"style":{"backgroundColor":"#EBECE3","borderRadius":999,"paddingHorizontal":10,"paddingVertical":2}}
+                  Text {"style":{"color":"#74775D","fontFamily":"Nunito_800ExtraBold","fontSize":11,"lineHeight":15,"textAlign":"left"}}
+                    "1"
+              View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":8,"padding":20,"paddingVertical":4,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+                View
+                  View {"style":{"alignItems":"center","flexDirection":"row","gap":12,"paddingVertical":10}}
+                    View {"accessibilityLabel":"Marcar como hecho: Pagar la luz","accessibilityRole":"checkbox","accessibilityState":{"checked":false},"accessible":true,"hitSlop":10,"style":{"alignItems":"center","backgroundColor":"#EBECE3","borderColor":"#74775D","borderRadius":999,"borderWidth":2.5,"height":26,"justifyContent":"center","width":26}}
+                    RCTScrollView {"contentContainerStyle":{"paddingHorizontal":8,"paddingVertical":2},"horizontal":true,"showsHorizontalScrollIndicator":false,"style":{"backgroundColor":"#F7F0EB","borderRadius":10,"flex":1}}
+                      View
+                        View {"accessibilityHint":"Vuelve a acortar el texto","accessibilityLabel":"Pagar la luz","accessibilityRole":"button","accessible":true}
+                          Text {"numberOfLines":1,"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                            "Pagar la luz"
+                    View {"style":{"backgroundColor":"#FBEAE8","borderRadius":10,"flexShrink":0,"paddingHorizontal":8,"paddingVertical":2}}
+                      Text {"style":{"color":"#C2453D","fontFamily":"Nunito_800ExtraBold","fontSize":11,"lineHeight":15,"textAlign":"left"}}
+                        "23 dic"
+            View {"style":{"gap":8}}
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                View {"style":{"backgroundColor":"#7A5242","borderRadius":999,"height":10,"width":10}}
+                Text {"numberOfLines":1,"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"left"}}
+                  "Ana"
+                View {"style":{"backgroundColor":"#F2E7E0","borderRadius":999,"paddingHorizontal":10,"paddingVertical":2}}
+                  Text {"style":{"color":"#7A5242","fontFamily":"Nunito_800ExtraBold","fontSize":11,"lineHeight":15,"textAlign":"left"}}
+                    "1"
+              View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":8,"padding":20,"paddingVertical":4,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+                View
+                  View {"style":{"alignItems":"center","flexDirection":"row","gap":12,"paddingVertical":10}}
+                    View {"accessibilityLabel":"Marcar como hecho: Comprar regalos","accessibilityRole":"checkbox","accessibilityState":{"checked":false},"accessible":true,"hitSlop":10,"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderColor":"#7A5242","borderRadius":999,"borderWidth":2.5,"height":26,"justifyContent":"center","width":26}}
+                    View {"accessibilityHint":"Muestra el texto completo","accessibilityLabel":"Comprar regalos","accessibilityRole":"button","accessible":true,"style":{"flex":1,"paddingVertical":2}}
+                      Text {"ellipsizeMode":"tail","numberOfLines":1,"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                        "Comprar regalos"
+                    View {"style":{"backgroundColor":"#FBE9EF","borderRadius":10,"flexShrink":0,"paddingHorizontal":8,"paddingVertical":2}}
+                      Text {"style":{"color":"#B9557A","fontFamily":"Nunito_800ExtraBold","fontSize":11,"lineHeight":15,"textAlign":"left"}}
+                        "Hoy"
+            View {"style":{"gap":8}}
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                View {"style":{"backgroundColor":"#6E9B78","borderRadius":999,"height":10,"width":10}}
+                Text {"numberOfLines":1,"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"left"}}
+                  "Beto"
+                View {"style":{"backgroundColor":"#E4F0E6","borderRadius":999,"paddingHorizontal":10,"paddingVertical":2}}
+                  Text {"style":{"color":"#6E9B78","fontFamily":"Nunito_800ExtraBold","fontSize":11,"lineHeight":15,"textAlign":"left"}}
+                    "1"
+              View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":8,"padding":20,"paddingVertical":4,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+                View
+                  View {"style":{"alignItems":"center","flexDirection":"row","gap":12,"paddingVertical":10}}
+                    View {"accessibilityLabel":"Marcar como hecho: Llamar al gásfiter para que revise el calefont antes de que lleguen las visitas de Año Nuevo","accessibilityRole":"checkbox","accessibilityState":{"checked":false},"accessible":true,"hitSlop":10,"style":{"alignItems":"center","backgroundColor":"#E4F0E6","borderColor":"#6E9B78","borderRadius":999,"borderWidth":2.5,"height":26,"justifyContent":"center","width":26}}
+                    View {"accessibilityHint":"Muestra el texto completo","accessibilityLabel":"Llamar al gásfiter para que revise el calefont antes de que lleguen las visitas de Año Nuevo","accessibilityRole":"button","accessible":true,"style":{"flex":1,"paddingVertical":2}}
+                      Text {"ellipsizeMode":"tail","numberOfLines":1,"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                        "Llamar al gásfiter para que revise el calefont antes de que lleguen las visitas de Año Nuevo"
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":11,"lineHeight":15,"textAlign":"center"}}
+              "Toca un pendiente para leerlo completo. Mantenlo presionado para editarlo."
+          View {"style":{"gap":12}}
+            View {"style":{"alignItems":"center","flexDirection":"row","justifyContent":"space-between","marginBottom":-4,"paddingHorizontal":4}}
+              Text {"accessibilityRole":"header","style":{"color":"#937E73","fontFamily":"Nunito_700Bold","fontSize":12,"letterSpacing":0.8,"lineHeight":16,"textAlign":"left","textTransform":"uppercase"}}
+                "Historial"
+            View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":4,"padding":20,"paddingHorizontal":12,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+              View {"style":{"alignItems":"center","flexDirection":"row"}}
+                View {"accessibilityLabel":"Mes anterior","accessibilityRole":"button","accessibilityState":{"disabled":true,"selected":false},"accessible":true,"hitSlop":6,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderRadius":999,"height":36,"justifyContent":"center","opacity":0.6,"width":36}}
+                  Drawing lucide-chevron-left 6d80bd80
+                Text {"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"center"}}
+                  "Diciembre de 2026"
+                View {"accessibilityLabel":"Mes siguiente","accessibilityRole":"button","accessibilityState":{"disabled":true,"selected":false},"accessible":true,"hitSlop":6,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderRadius":999,"height":36,"justifyContent":"center","opacity":0.6,"width":36}}
+                  Drawing lucide-chevron-right c7d7a978
+              View
+                View {"style":{"alignItems":"flex-start","flexDirection":"row","gap":12,"paddingVertical":8}}
+                  View {"accessibilityLabel":"Desmarcar: Regar las plantas","accessibilityRole":"checkbox","accessibilityState":{"checked":true},"accessible":true,"hitSlop":10,"style":{"alignItems":"center","backgroundColor":"#74775D","borderColor":"#FFFAF7","borderRadius":999,"borderWidth":2.5,"height":26,"justifyContent":"center","width":26}}
+                    Drawing lucide-check 0233b966
+                  View {"style":{"flex":1,"gap":2}}
+                    View {"style":{"flexDirection":"row"}}
+                      View {"accessibilityHint":"Muestra el texto completo","accessibilityLabel":"Regar las plantas","accessibilityRole":"button","accessible":true,"style":{"flex":1,"paddingVertical":2}}
+                        Text {"ellipsizeMode":"tail","numberOfLines":1,"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left","textDecorationLine":"line-through"}}
+                          "Regar las plantas"
+                    Text {"numberOfLines":1,"style":{"color":"#7A5242","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                      "Ana · martes 15"
+      View {"accessibilityLabel":"Nuevo pendiente","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"bottom":20,"elevation":6,"height":58,"justifyContent":"center","position":"absolute","right":20,"shadowColor":"#D0668A","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.2,"shadowRadius":14,"width":58}}
+        Drawing lucide-plus 4abf05db
+"
+`;
+
+exports[`todo board a tap opens the whole text and a long press opens the editor 2`] = `
+[
+  [
+    {
+      "params": {
+        "id": "todo-bill",
+      },
+      "pathname": "/todos/[id]",
+    },
+  ],
+]
+`;
+
+exports[`todo board groups what is pending by owner and shows the history of the month 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"additive"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":16}}
+      View {"style":{"alignItems":"flex-end","flexDirection":"row","gap":16,"paddingBottom":20,"paddingTop":8}}
+        View {"style":{"flex":1}}
+          Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+            "Lo que tienen por hacer"
+          Text {"accessibilityRole":"header","style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":28,"lineHeight":36,"textAlign":"left"}}
+            "Pendientes"
+      RCTScrollView {"contentContainerStyle":{"gap":24,"paddingBottom":96},"refreshControl":{"colors":["#D0668A"],"refreshing":false,"tintColor":"#D0668A"},"showsVerticalScrollIndicator":false}
+        RCTRefreshControl
+        View
+          View {"style":{"gap":20}}
+            View {"style":{"gap":8}}
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                View {"style":{"backgroundColor":"#74775D","borderRadius":999,"height":10,"width":10}}
+                Text {"numberOfLines":1,"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"left"}}
+                  "De los dos"
+                View {"style":{"backgroundColor":"#EBECE3","borderRadius":999,"paddingHorizontal":10,"paddingVertical":2}}
+                  Text {"style":{"color":"#74775D","fontFamily":"Nunito_800ExtraBold","fontSize":11,"lineHeight":15,"textAlign":"left"}}
+                    "1"
+              View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":8,"padding":20,"paddingVertical":4,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+                View
+                  View {"style":{"alignItems":"center","flexDirection":"row","gap":12,"paddingVertical":10}}
+                    View {"accessibilityLabel":"Marcar como hecho: Pagar la luz","accessibilityRole":"checkbox","accessibilityState":{"checked":false},"accessible":true,"hitSlop":10,"style":{"alignItems":"center","backgroundColor":"#EBECE3","borderColor":"#74775D","borderRadius":999,"borderWidth":2.5,"height":26,"justifyContent":"center","width":26}}
+                    View {"accessibilityHint":"Muestra el texto completo","accessibilityLabel":"Pagar la luz","accessibilityRole":"button","accessible":true,"style":{"flex":1,"paddingVertical":2}}
+                      Text {"ellipsizeMode":"tail","numberOfLines":1,"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                        "Pagar la luz"
+                    View {"style":{"backgroundColor":"#FBEAE8","borderRadius":10,"flexShrink":0,"paddingHorizontal":8,"paddingVertical":2}}
+                      Text {"style":{"color":"#C2453D","fontFamily":"Nunito_800ExtraBold","fontSize":11,"lineHeight":15,"textAlign":"left"}}
+                        "23 dic"
+            View {"style":{"gap":8}}
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                View {"style":{"backgroundColor":"#7A5242","borderRadius":999,"height":10,"width":10}}
+                Text {"numberOfLines":1,"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"left"}}
+                  "Ana"
+                View {"style":{"backgroundColor":"#F2E7E0","borderRadius":999,"paddingHorizontal":10,"paddingVertical":2}}
+                  Text {"style":{"color":"#7A5242","fontFamily":"Nunito_800ExtraBold","fontSize":11,"lineHeight":15,"textAlign":"left"}}
+                    "1"
+              View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":8,"padding":20,"paddingVertical":4,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+                View
+                  View {"style":{"alignItems":"center","flexDirection":"row","gap":12,"paddingVertical":10}}
+                    View {"accessibilityLabel":"Marcar como hecho: Comprar regalos","accessibilityRole":"checkbox","accessibilityState":{"checked":false},"accessible":true,"hitSlop":10,"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderColor":"#7A5242","borderRadius":999,"borderWidth":2.5,"height":26,"justifyContent":"center","width":26}}
+                    View {"accessibilityHint":"Muestra el texto completo","accessibilityLabel":"Comprar regalos","accessibilityRole":"button","accessible":true,"style":{"flex":1,"paddingVertical":2}}
+                      Text {"ellipsizeMode":"tail","numberOfLines":1,"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                        "Comprar regalos"
+                    View {"style":{"backgroundColor":"#FBE9EF","borderRadius":10,"flexShrink":0,"paddingHorizontal":8,"paddingVertical":2}}
+                      Text {"style":{"color":"#B9557A","fontFamily":"Nunito_800ExtraBold","fontSize":11,"lineHeight":15,"textAlign":"left"}}
+                        "Hoy"
+            View {"style":{"gap":8}}
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                View {"style":{"backgroundColor":"#6E9B78","borderRadius":999,"height":10,"width":10}}
+                Text {"numberOfLines":1,"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"left"}}
+                  "Beto"
+                View {"style":{"backgroundColor":"#E4F0E6","borderRadius":999,"paddingHorizontal":10,"paddingVertical":2}}
+                  Text {"style":{"color":"#6E9B78","fontFamily":"Nunito_800ExtraBold","fontSize":11,"lineHeight":15,"textAlign":"left"}}
+                    "1"
+              View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":8,"padding":20,"paddingVertical":4,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+                View
+                  View {"style":{"alignItems":"center","flexDirection":"row","gap":12,"paddingVertical":10}}
+                    View {"accessibilityLabel":"Marcar como hecho: Llamar al gásfiter para que revise el calefont antes de que lleguen las visitas de Año Nuevo","accessibilityRole":"checkbox","accessibilityState":{"checked":false},"accessible":true,"hitSlop":10,"style":{"alignItems":"center","backgroundColor":"#E4F0E6","borderColor":"#6E9B78","borderRadius":999,"borderWidth":2.5,"height":26,"justifyContent":"center","width":26}}
+                    View {"accessibilityHint":"Muestra el texto completo","accessibilityLabel":"Llamar al gásfiter para que revise el calefont antes de que lleguen las visitas de Año Nuevo","accessibilityRole":"button","accessible":true,"style":{"flex":1,"paddingVertical":2}}
+                      Text {"ellipsizeMode":"tail","numberOfLines":1,"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                        "Llamar al gásfiter para que revise el calefont antes de que lleguen las visitas de Año Nuevo"
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":11,"lineHeight":15,"textAlign":"center"}}
+              "Toca un pendiente para leerlo completo. Mantenlo presionado para editarlo."
+          View {"style":{"gap":12}}
+            View {"style":{"alignItems":"center","flexDirection":"row","justifyContent":"space-between","marginBottom":-4,"paddingHorizontal":4}}
+              Text {"accessibilityRole":"header","style":{"color":"#937E73","fontFamily":"Nunito_700Bold","fontSize":12,"letterSpacing":0.8,"lineHeight":16,"textAlign":"left","textTransform":"uppercase"}}
+                "Historial"
+            View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":4,"padding":20,"paddingHorizontal":12,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+              View {"style":{"alignItems":"center","flexDirection":"row"}}
+                View {"accessibilityLabel":"Mes anterior","accessibilityRole":"button","accessibilityState":{"disabled":true,"selected":false},"accessible":true,"hitSlop":6,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderRadius":999,"height":36,"justifyContent":"center","opacity":0.6,"width":36}}
+                  Drawing lucide-chevron-left 6d80bd80
+                Text {"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"center"}}
+                  "Diciembre de 2026"
+                View {"accessibilityLabel":"Mes siguiente","accessibilityRole":"button","accessibilityState":{"disabled":true,"selected":false},"accessible":true,"hitSlop":6,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderRadius":999,"height":36,"justifyContent":"center","opacity":0.6,"width":36}}
+                  Drawing lucide-chevron-right c7d7a978
+              View
+                View {"style":{"alignItems":"flex-start","flexDirection":"row","gap":12,"paddingVertical":8}}
+                  View {"accessibilityLabel":"Desmarcar: Regar las plantas","accessibilityRole":"checkbox","accessibilityState":{"checked":true},"accessible":true,"hitSlop":10,"style":{"alignItems":"center","backgroundColor":"#74775D","borderColor":"#FFFAF7","borderRadius":999,"borderWidth":2.5,"height":26,"justifyContent":"center","width":26}}
+                    Drawing lucide-check 0233b966
+                  View {"style":{"flex":1,"gap":2}}
+                    View {"style":{"flexDirection":"row"}}
+                      View {"accessibilityHint":"Muestra el texto completo","accessibilityLabel":"Regar las plantas","accessibilityRole":"button","accessible":true,"style":{"flex":1,"paddingVertical":2}}
+                        Text {"ellipsizeMode":"tail","numberOfLines":1,"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left","textDecorationLine":"line-through"}}
+                          "Regar las plantas"
+                    Text {"numberOfLines":1,"style":{"color":"#7A5242","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                      "Ana · martes 15"
+      View {"accessibilityLabel":"Nuevo pendiente","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"bottom":20,"elevation":6,"height":58,"justifyContent":"center","position":"absolute","right":20,"shadowColor":"#D0668A","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.2,"shadowRadius":14,"width":58}}
+        Drawing lucide-plus 4abf05db
+"
+`;
+
+exports[`todo board invites to write the first one 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"additive"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":16}}
+      View {"style":{"alignItems":"flex-end","flexDirection":"row","gap":16,"paddingBottom":20,"paddingTop":8}}
+        View {"style":{"flex":1}}
+          Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+            "Lo que tienen por hacer"
+          Text {"accessibilityRole":"header","style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":28,"lineHeight":36,"textAlign":"left"}}
+            "Pendientes"
+      RCTScrollView {"contentContainerStyle":{"gap":24,"paddingBottom":96},"refreshControl":{"colors":["#D0668A"],"refreshing":false,"tintColor":"#D0668A"},"showsVerticalScrollIndicator":false}
+        RCTRefreshControl
+        View
+          View {"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderRadius":22,"gap":4,"padding":20,"paddingVertical":24}}
+            Drawing lucide-list-checks b4b7fc4d
+            Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+              "No tienen pendientes"
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"center"}}
+              "Anoten lo que tienen por hacer, juntos o cada uno."
+          View {"style":{"gap":12}}
+            View {"style":{"alignItems":"center","flexDirection":"row","justifyContent":"space-between","marginBottom":-4,"paddingHorizontal":4}}
+              Text {"accessibilityRole":"header","style":{"color":"#937E73","fontFamily":"Nunito_700Bold","fontSize":12,"letterSpacing":0.8,"lineHeight":16,"textAlign":"left","textTransform":"uppercase"}}
+                "Historial"
+            View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":4,"padding":20,"paddingHorizontal":12,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+              View {"style":{"alignItems":"center","flexDirection":"row"}}
+                View {"accessibilityLabel":"Mes anterior","accessibilityRole":"button","accessibilityState":{"disabled":true,"selected":false},"accessible":true,"hitSlop":6,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderRadius":999,"height":36,"justifyContent":"center","opacity":0.6,"width":36}}
+                  Drawing lucide-chevron-left 6d80bd80
+                Text {"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"center"}}
+                  "Diciembre de 2026"
+                View {"accessibilityLabel":"Mes siguiente","accessibilityRole":"button","accessibilityState":{"disabled":true,"selected":false},"accessible":true,"hitSlop":6,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderRadius":999,"height":36,"justifyContent":"center","opacity":0.6,"width":36}}
+                  Drawing lucide-chevron-right c7d7a978
+              Text {"style":{"alignItems":"center","color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"paddingVertical":24,"textAlign":"center"}}
+                "Nada tachado este mes."
+      View {"accessibilityLabel":"Nuevo pendiente","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"bottom":20,"elevation":6,"height":58,"justifyContent":"center","position":"absolute","right":20,"shadowColor":"#D0668A","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.2,"shadowRadius":14,"width":58}}
+        Drawing lucide-plus 4abf05db
+"
+`;
+
+exports[`todo board long lists open and close by pages 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"additive"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":16}}
+      View {"style":{"alignItems":"flex-end","flexDirection":"row","gap":16,"paddingBottom":20,"paddingTop":8}}
+        View {"style":{"flex":1}}
+          Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+            "Lo que tienen por hacer"
+          Text {"accessibilityRole":"header","style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":28,"lineHeight":36,"textAlign":"left"}}
+            "Pendientes"
+      RCTScrollView {"contentContainerStyle":{"gap":24,"paddingBottom":96},"refreshControl":{"colors":["#D0668A"],"refreshing":false,"tintColor":"#D0668A"},"showsVerticalScrollIndicator":false}
+        RCTRefreshControl
+        View
+          View {"style":{"gap":20}}
+            View {"style":{"gap":8}}
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                View {"style":{"backgroundColor":"#74775D","borderRadius":999,"height":10,"width":10}}
+                Text {"numberOfLines":1,"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"left"}}
+                  "De los dos"
+                View {"style":{"backgroundColor":"#EBECE3","borderRadius":999,"paddingHorizontal":10,"paddingVertical":2}}
+                  Text {"style":{"color":"#74775D","fontFamily":"Nunito_800ExtraBold","fontSize":11,"lineHeight":15,"textAlign":"left"}}
+                    "8"
+              View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":8,"padding":20,"paddingVertical":4,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+                View
+                  View {"style":{"alignItems":"center","flexDirection":"row","gap":12,"paddingVertical":10}}
+                    View {"accessibilityLabel":"Marcar como hecho: Pagar la luz","accessibilityRole":"checkbox","accessibilityState":{"checked":false},"accessible":true,"hitSlop":10,"style":{"alignItems":"center","backgroundColor":"#EBECE3","borderColor":"#74775D","borderRadius":999,"borderWidth":2.5,"height":26,"justifyContent":"center","width":26}}
+                    View {"accessibilityHint":"Muestra el texto completo","accessibilityLabel":"Pagar la luz","accessibilityRole":"button","accessible":true,"style":{"flex":1,"paddingVertical":2}}
+                      Text {"ellipsizeMode":"tail","numberOfLines":1,"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                        "Pagar la luz"
+                    View {"style":{"backgroundColor":"#FBEAE8","borderRadius":10,"flexShrink":0,"paddingHorizontal":8,"paddingVertical":2}}
+                      Text {"style":{"color":"#C2453D","fontFamily":"Nunito_800ExtraBold","fontSize":11,"lineHeight":15,"textAlign":"left"}}
+                        "23 dic"
+                View {"style":{"borderTopColor":"#EFE4DD","borderTopWidth":1.5}}
+                  View {"style":{"alignItems":"center","flexDirection":"row","gap":12,"paddingVertical":10}}
+                    View {"accessibilityLabel":"Marcar como hecho: Tarea 1","accessibilityRole":"checkbox","accessibilityState":{"checked":false},"accessible":true,"hitSlop":10,"style":{"alignItems":"center","backgroundColor":"#EBECE3","borderColor":"#74775D","borderRadius":999,"borderWidth":2.5,"height":26,"justifyContent":"center","width":26}}
+                    View {"accessibilityHint":"Muestra el texto completo","accessibilityLabel":"Tarea 1","accessibilityRole":"button","accessible":true,"style":{"flex":1,"paddingVertical":2}}
+                      Text {"ellipsizeMode":"tail","numberOfLines":1,"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                        "Tarea 1"
+                View {"style":{"borderTopColor":"#EFE4DD","borderTopWidth":1.5}}
+                  View {"style":{"alignItems":"center","flexDirection":"row","gap":12,"paddingVertical":10}}
+                    View {"accessibilityLabel":"Marcar como hecho: Tarea 2","accessibilityRole":"checkbox","accessibilityState":{"checked":false},"accessible":true,"hitSlop":10,"style":{"alignItems":"center","backgroundColor":"#EBECE3","borderColor":"#74775D","borderRadius":999,"borderWidth":2.5,"height":26,"justifyContent":"center","width":26}}
+                    View {"accessibilityHint":"Muestra el texto completo","accessibilityLabel":"Tarea 2","accessibilityRole":"button","accessible":true,"style":{"flex":1,"paddingVertical":2}}
+                      Text {"ellipsizeMode":"tail","numberOfLines":1,"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                        "Tarea 2"
+                View {"style":{"borderTopColor":"#EFE4DD","borderTopWidth":1.5}}
+                  View {"style":{"alignItems":"center","flexDirection":"row","gap":12,"paddingVertical":10}}
+                    View {"accessibilityLabel":"Marcar como hecho: Tarea 3","accessibilityRole":"checkbox","accessibilityState":{"checked":false},"accessible":true,"hitSlop":10,"style":{"alignItems":"center","backgroundColor":"#EBECE3","borderColor":"#74775D","borderRadius":999,"borderWidth":2.5,"height":26,"justifyContent":"center","width":26}}
+                    View {"accessibilityHint":"Muestra el texto completo","accessibilityLabel":"Tarea 3","accessibilityRole":"button","accessible":true,"style":{"flex":1,"paddingVertical":2}}
+                      Text {"ellipsizeMode":"tail","numberOfLines":1,"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                        "Tarea 3"
+                View {"style":{"borderTopColor":"#EFE4DD","borderTopWidth":1.5}}
+                  View {"style":{"alignItems":"center","flexDirection":"row","gap":12,"paddingVertical":10}}
+                    View {"accessibilityLabel":"Marcar como hecho: Tarea 4","accessibilityRole":"checkbox","accessibilityState":{"checked":false},"accessible":true,"hitSlop":10,"style":{"alignItems":"center","backgroundColor":"#EBECE3","borderColor":"#74775D","borderRadius":999,"borderWidth":2.5,"height":26,"justifyContent":"center","width":26}}
+                    View {"accessibilityHint":"Muestra el texto completo","accessibilityLabel":"Tarea 4","accessibilityRole":"button","accessible":true,"style":{"flex":1,"paddingVertical":2}}
+                      Text {"ellipsizeMode":"tail","numberOfLines":1,"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                        "Tarea 4"
+                View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"transparent","borderRadius":999,"justifyContent":"center","minHeight":38,"paddingHorizontal":16}}
+                  View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                    Drawing lucide-chevron-down 3d2d0c04
+                    Text {"style":{"color":"#D0668A","fontFamily":"Nunito_700Bold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                      "Ver 3 más"
+            View {"style":{"gap":8}}
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                View {"style":{"backgroundColor":"#7A5242","borderRadius":999,"height":10,"width":10}}
+                Text {"numberOfLines":1,"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"left"}}
+                  "Ana"
+                View {"style":{"backgroundColor":"#F2E7E0","borderRadius":999,"paddingHorizontal":10,"paddingVertical":2}}
+                  Text {"style":{"color":"#7A5242","fontFamily":"Nunito_800ExtraBold","fontSize":11,"lineHeight":15,"textAlign":"left"}}
+                    "1"
+              View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":8,"padding":20,"paddingVertical":4,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+                View
+                  View {"style":{"alignItems":"center","flexDirection":"row","gap":12,"paddingVertical":10}}
+                    View {"accessibilityLabel":"Marcar como hecho: Comprar regalos","accessibilityRole":"checkbox","accessibilityState":{"checked":false},"accessible":true,"hitSlop":10,"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderColor":"#7A5242","borderRadius":999,"borderWidth":2.5,"height":26,"justifyContent":"center","width":26}}
+                    View {"accessibilityHint":"Muestra el texto completo","accessibilityLabel":"Comprar regalos","accessibilityRole":"button","accessible":true,"style":{"flex":1,"paddingVertical":2}}
+                      Text {"ellipsizeMode":"tail","numberOfLines":1,"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                        "Comprar regalos"
+                    View {"style":{"backgroundColor":"#FBE9EF","borderRadius":10,"flexShrink":0,"paddingHorizontal":8,"paddingVertical":2}}
+                      Text {"style":{"color":"#B9557A","fontFamily":"Nunito_800ExtraBold","fontSize":11,"lineHeight":15,"textAlign":"left"}}
+                        "Hoy"
+            View {"style":{"gap":8}}
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                View {"style":{"backgroundColor":"#6E9B78","borderRadius":999,"height":10,"width":10}}
+                Text {"numberOfLines":1,"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"left"}}
+                  "Beto"
+                View {"style":{"backgroundColor":"#E4F0E6","borderRadius":999,"paddingHorizontal":10,"paddingVertical":2}}
+                  Text {"style":{"color":"#6E9B78","fontFamily":"Nunito_800ExtraBold","fontSize":11,"lineHeight":15,"textAlign":"left"}}
+                    "1"
+              View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":8,"padding":20,"paddingVertical":4,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+                View
+                  View {"style":{"alignItems":"center","flexDirection":"row","gap":12,"paddingVertical":10}}
+                    View {"accessibilityLabel":"Marcar como hecho: Llamar al gásfiter para que revise el calefont antes de que lleguen las visitas de Año Nuevo","accessibilityRole":"checkbox","accessibilityState":{"checked":false},"accessible":true,"hitSlop":10,"style":{"alignItems":"center","backgroundColor":"#E4F0E6","borderColor":"#6E9B78","borderRadius":999,"borderWidth":2.5,"height":26,"justifyContent":"center","width":26}}
+                    View {"accessibilityHint":"Muestra el texto completo","accessibilityLabel":"Llamar al gásfiter para que revise el calefont antes de que lleguen las visitas de Año Nuevo","accessibilityRole":"button","accessible":true,"style":{"flex":1,"paddingVertical":2}}
+                      Text {"ellipsizeMode":"tail","numberOfLines":1,"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                        "Llamar al gásfiter para que revise el calefont antes de que lleguen las visitas de Año Nuevo"
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":11,"lineHeight":15,"textAlign":"center"}}
+              "Toca un pendiente para leerlo completo. Mantenlo presionado para editarlo."
+          View {"style":{"gap":12}}
+            View {"style":{"alignItems":"center","flexDirection":"row","justifyContent":"space-between","marginBottom":-4,"paddingHorizontal":4}}
+              Text {"accessibilityRole":"header","style":{"color":"#937E73","fontFamily":"Nunito_700Bold","fontSize":12,"letterSpacing":0.8,"lineHeight":16,"textAlign":"left","textTransform":"uppercase"}}
+                "Historial"
+            View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":4,"padding":20,"paddingHorizontal":12,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+              View {"style":{"alignItems":"center","flexDirection":"row"}}
+                View {"accessibilityLabel":"Mes anterior","accessibilityRole":"button","accessibilityState":{"disabled":true,"selected":false},"accessible":true,"hitSlop":6,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderRadius":999,"height":36,"justifyContent":"center","opacity":0.6,"width":36}}
+                  Drawing lucide-chevron-left 6d80bd80
+                Text {"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"center"}}
+                  "Diciembre de 2026"
+                View {"accessibilityLabel":"Mes siguiente","accessibilityRole":"button","accessibilityState":{"disabled":true,"selected":false},"accessible":true,"hitSlop":6,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderRadius":999,"height":36,"justifyContent":"center","opacity":0.6,"width":36}}
+                  Drawing lucide-chevron-right c7d7a978
+              View
+                View {"style":{"alignItems":"flex-start","flexDirection":"row","gap":12,"paddingVertical":8}}
+                  View {"accessibilityLabel":"Desmarcar: Regar las plantas","accessibilityRole":"checkbox","accessibilityState":{"checked":true},"accessible":true,"hitSlop":10,"style":{"alignItems":"center","backgroundColor":"#74775D","borderColor":"#FFFAF7","borderRadius":999,"borderWidth":2.5,"height":26,"justifyContent":"center","width":26}}
+                    Drawing lucide-check 0233b966
+                  View {"style":{"flex":1,"gap":2}}
+                    View {"style":{"flexDirection":"row"}}
+                      View {"accessibilityHint":"Muestra el texto completo","accessibilityLabel":"Regar las plantas","accessibilityRole":"button","accessible":true,"style":{"flex":1,"paddingVertical":2}}
+                        Text {"ellipsizeMode":"tail","numberOfLines":1,"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left","textDecorationLine":"line-through"}}
+                          "Regar las plantas"
+                    Text {"numberOfLines":1,"style":{"color":"#7A5242","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                      "Ana · martes 15"
+      View {"accessibilityLabel":"Nuevo pendiente","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"bottom":20,"elevation":6,"height":58,"justifyContent":"center","position":"absolute","right":20,"shadowColor":"#D0668A","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.2,"shadowRadius":14,"width":58}}
+        Drawing lucide-plus 4abf05db
+"
+`;
+
+exports[`todo board marking one as done takes it off the list and saves it 1`] = `
+[
+  "todos.update({"done":true}).eq("id", "todo-bill").select().single()",
+]
+`;
+
+exports[`todo board pulling down asks for the list again 1`] = `
+[
+  "todos.select("*").eq("couple_id", "couple-1").eq("done", false).order("due_on", {"nullsFirst":false}).order("created_at")",
+]
+`;
+
+exports[`todo board puts it back when it could not be saved 1`] = `"No se pudo marcar el pendiente | Revisa tu conexión e inténtalo de nuevo."`;
+
+exports[`todo board tells when a done one could not be recovered 1`] = `"No se pudo desmarcar el pendiente | Revisa tu conexión e inténtalo de nuevo."`;
+
+exports[`todo board the history moves by month from the first done one until today 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"additive"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":16}}
+      View {"style":{"alignItems":"flex-end","flexDirection":"row","gap":16,"paddingBottom":20,"paddingTop":8}}
+        View {"style":{"flex":1}}
+          Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+            "Lo que tienen por hacer"
+          Text {"accessibilityRole":"header","style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":28,"lineHeight":36,"textAlign":"left"}}
+            "Pendientes"
+      RCTScrollView {"contentContainerStyle":{"gap":24,"paddingBottom":96},"refreshControl":{"colors":["#D0668A"],"refreshing":false,"tintColor":"#D0668A"},"showsVerticalScrollIndicator":false}
+        RCTRefreshControl
+        View
+          View {"style":{"gap":20}}
+            View {"style":{"gap":8}}
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                View {"style":{"backgroundColor":"#74775D","borderRadius":999,"height":10,"width":10}}
+                Text {"numberOfLines":1,"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"left"}}
+                  "De los dos"
+                View {"style":{"backgroundColor":"#EBECE3","borderRadius":999,"paddingHorizontal":10,"paddingVertical":2}}
+                  Text {"style":{"color":"#74775D","fontFamily":"Nunito_800ExtraBold","fontSize":11,"lineHeight":15,"textAlign":"left"}}
+                    "1"
+              View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":8,"padding":20,"paddingVertical":4,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+                View
+                  View {"style":{"alignItems":"center","flexDirection":"row","gap":12,"paddingVertical":10}}
+                    View {"accessibilityLabel":"Marcar como hecho: Pagar la luz","accessibilityRole":"checkbox","accessibilityState":{"checked":false},"accessible":true,"hitSlop":10,"style":{"alignItems":"center","backgroundColor":"#EBECE3","borderColor":"#74775D","borderRadius":999,"borderWidth":2.5,"height":26,"justifyContent":"center","width":26}}
+                    View {"accessibilityHint":"Muestra el texto completo","accessibilityLabel":"Pagar la luz","accessibilityRole":"button","accessible":true,"style":{"flex":1,"paddingVertical":2}}
+                      Text {"ellipsizeMode":"tail","numberOfLines":1,"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                        "Pagar la luz"
+                    View {"style":{"backgroundColor":"#FBEAE8","borderRadius":10,"flexShrink":0,"paddingHorizontal":8,"paddingVertical":2}}
+                      Text {"style":{"color":"#C2453D","fontFamily":"Nunito_800ExtraBold","fontSize":11,"lineHeight":15,"textAlign":"left"}}
+                        "23 dic"
+            View {"style":{"gap":8}}
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                View {"style":{"backgroundColor":"#7A5242","borderRadius":999,"height":10,"width":10}}
+                Text {"numberOfLines":1,"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"left"}}
+                  "Ana"
+                View {"style":{"backgroundColor":"#F2E7E0","borderRadius":999,"paddingHorizontal":10,"paddingVertical":2}}
+                  Text {"style":{"color":"#7A5242","fontFamily":"Nunito_800ExtraBold","fontSize":11,"lineHeight":15,"textAlign":"left"}}
+                    "1"
+              View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":8,"padding":20,"paddingVertical":4,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+                View
+                  View {"style":{"alignItems":"center","flexDirection":"row","gap":12,"paddingVertical":10}}
+                    View {"accessibilityLabel":"Marcar como hecho: Comprar regalos","accessibilityRole":"checkbox","accessibilityState":{"checked":false},"accessible":true,"hitSlop":10,"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderColor":"#7A5242","borderRadius":999,"borderWidth":2.5,"height":26,"justifyContent":"center","width":26}}
+                    View {"accessibilityHint":"Muestra el texto completo","accessibilityLabel":"Comprar regalos","accessibilityRole":"button","accessible":true,"style":{"flex":1,"paddingVertical":2}}
+                      Text {"ellipsizeMode":"tail","numberOfLines":1,"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                        "Comprar regalos"
+                    View {"style":{"backgroundColor":"#FBE9EF","borderRadius":10,"flexShrink":0,"paddingHorizontal":8,"paddingVertical":2}}
+                      Text {"style":{"color":"#B9557A","fontFamily":"Nunito_800ExtraBold","fontSize":11,"lineHeight":15,"textAlign":"left"}}
+                        "Hoy"
+            View {"style":{"gap":8}}
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                View {"style":{"backgroundColor":"#6E9B78","borderRadius":999,"height":10,"width":10}}
+                Text {"numberOfLines":1,"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"left"}}
+                  "Beto"
+                View {"style":{"backgroundColor":"#E4F0E6","borderRadius":999,"paddingHorizontal":10,"paddingVertical":2}}
+                  Text {"style":{"color":"#6E9B78","fontFamily":"Nunito_800ExtraBold","fontSize":11,"lineHeight":15,"textAlign":"left"}}
+                    "1"
+              View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":8,"padding":20,"paddingVertical":4,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+                View
+                  View {"style":{"alignItems":"center","flexDirection":"row","gap":12,"paddingVertical":10}}
+                    View {"accessibilityLabel":"Marcar como hecho: Llamar al gásfiter para que revise el calefont antes de que lleguen las visitas de Año Nuevo","accessibilityRole":"checkbox","accessibilityState":{"checked":false},"accessible":true,"hitSlop":10,"style":{"alignItems":"center","backgroundColor":"#E4F0E6","borderColor":"#6E9B78","borderRadius":999,"borderWidth":2.5,"height":26,"justifyContent":"center","width":26}}
+                    View {"accessibilityHint":"Muestra el texto completo","accessibilityLabel":"Llamar al gásfiter para que revise el calefont antes de que lleguen las visitas de Año Nuevo","accessibilityRole":"button","accessible":true,"style":{"flex":1,"paddingVertical":2}}
+                      Text {"ellipsizeMode":"tail","numberOfLines":1,"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                        "Llamar al gásfiter para que revise el calefont antes de que lleguen las visitas de Año Nuevo"
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":11,"lineHeight":15,"textAlign":"center"}}
+              "Toca un pendiente para leerlo completo. Mantenlo presionado para editarlo."
+          View {"style":{"gap":12}}
+            View {"style":{"alignItems":"center","flexDirection":"row","justifyContent":"space-between","marginBottom":-4,"paddingHorizontal":4}}
+              Text {"accessibilityRole":"header","style":{"color":"#937E73","fontFamily":"Nunito_700Bold","fontSize":12,"letterSpacing":0.8,"lineHeight":16,"textAlign":"left","textTransform":"uppercase"}}
+                "Historial"
+            View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":4,"padding":20,"paddingHorizontal":12,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+              View {"style":{"alignItems":"center","flexDirection":"row"}}
+                View {"accessibilityLabel":"Mes anterior","accessibilityRole":"button","accessibilityState":{"disabled":true,"selected":false},"accessible":true,"hitSlop":6,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderRadius":999,"height":36,"justifyContent":"center","opacity":0.6,"width":36}}
+                  Drawing lucide-chevron-left 6d80bd80
+                Text {"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"center"}}
+                  "Noviembre de 2026"
+                View {"accessibilityLabel":"Mes siguiente","accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"hitSlop":6,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderRadius":999,"height":36,"justifyContent":"center","width":36}}
+                  Drawing lucide-chevron-right c7d7a978
+              View
+                View {"style":{"alignItems":"flex-start","flexDirection":"row","gap":12,"paddingVertical":8}}
+                  View {"accessibilityLabel":"Desmarcar: Renovar el carnet","accessibilityRole":"checkbox","accessibilityState":{"checked":true},"accessible":true,"hitSlop":10,"style":{"alignItems":"center","backgroundColor":"#74775D","borderColor":"#FFFAF7","borderRadius":999,"borderWidth":2.5,"height":26,"justifyContent":"center","width":26}}
+                    Drawing lucide-check 0233b966
+                  View {"style":{"flex":1,"gap":2}}
+                    View {"style":{"flexDirection":"row"}}
+                      View {"accessibilityHint":"Muestra el texto completo","accessibilityLabel":"Renovar el carnet","accessibilityRole":"button","accessible":true,"style":{"flex":1,"paddingVertical":2}}
+                        Text {"ellipsizeMode":"tail","numberOfLines":1,"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left","textDecorationLine":"line-through"}}
+                          "Renovar el carnet"
+                    Text {"numberOfLines":1,"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                      "Alguien · viernes 20"
+      View {"accessibilityLabel":"Nuevo pendiente","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"bottom":20,"elevation":6,"height":58,"justifyContent":"center","position":"absolute","right":20,"shadowColor":"#D0668A","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.2,"shadowRadius":14,"width":58}}
+        Drawing lucide-plus 4abf05db
+"
+`;
+
+exports[`todo form a loading failure offers to retry 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  View {"style":{"alignItems":"center","gap":16,"paddingHorizontal":24,"paddingVertical":32}}
+    View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":72,"justifyContent":"center","width":72}}
+      Drawing lucide-wifi-off 97640998
+    View {"style":{"gap":4,"maxWidth":300}}
+      Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"center"}}
+        "No se pudo cargar el pendiente"
+      Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+        "Revisa tu conexión e inténtalo de nuevo."
+    View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":999,"justifyContent":"center","minHeight":38,"paddingHorizontal":16}}
+      View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+        Text {"style":{"color":"#7A5242","fontFamily":"Nunito_700Bold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+          "Reintentar"
+"
+`;
+
+exports[`todo form creates one in a single line with owner and date 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  View {"style":{"flex":1,"paddingBottom":0}}
+    RCTScrollView {"contentContainerStyle":{"gap":16,"paddingBottom":24,"paddingHorizontal":20,"paddingTop":8},"keyboardShouldPersistTaps":"handled","showsVerticalScrollIndicator":false}
+      View
+        View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":16,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+          View {"style":{"gap":4}}
+            View {"style":{"gap":6}}
+              Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+                "Pendiente"
+              TextInput {"autoFocus":true,"cursorColor":"#D0668A","maxLength":200,"multiline":true,"placeholder":"Por ejemplo, Pagar la cuenta de la luz","placeholderTextColor":"#937E73","selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"minHeight":52,"paddingHorizontal":16,"paddingVertical":12},"submitBehavior":"blurAndSubmit","value":""}
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":11,"lineHeight":15,"textAlign":"right"}}
+              "0/200"
+          View {"style":{"gap":6}}
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+              "De quién es"
+            View {"style":{"flexDirection":"row","flexWrap":"wrap","gap":8}}
+              View {"accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":true},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderColor":"#D0668A","borderRadius":999,"borderWidth":1.5,"flexDirection":"row","gap":6,"paddingHorizontal":14,"paddingVertical":8}}
+                View {"style":{"backgroundColor":"#74775D","borderRadius":999,"height":8,"width":8}}
+                Text {"style":{"color":"#D0668A","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "De los dos"
+              View {"accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":999,"borderWidth":1.5,"flexDirection":"row","gap":6,"paddingHorizontal":14,"paddingVertical":8}}
+                View {"style":{"backgroundColor":"#7A5242","borderRadius":999,"height":8,"width":8}}
+                Text {"style":{"color":"#7A5242","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Mío"
+              View {"accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":999,"borderWidth":1.5,"flexDirection":"row","gap":6,"paddingHorizontal":14,"paddingVertical":8}}
+                View {"style":{"backgroundColor":"#6E9B78","borderRadius":999,"height":8,"width":8}}
+                Text {"style":{"color":"#7A5242","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "De Beto"
+          View {"style":{"gap":4}}
+            View {"style":{"gap":6}}
+              Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+                "Para cuándo (opcional)"
+              View {"accessibilityLabel":"Para cuándo (opcional)","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"flexDirection":"row","gap":10,"minHeight":52,"paddingHorizontal":16}}
+                Drawing lucide-calendar-days cab8c43b
+                Text {"style":{"color":"#937E73","flex":1,"fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                  "Sin fecha"
+        View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":true},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"justifyContent":"center","minHeight":52,"opacity":0.5,"paddingHorizontal":24}}
+          View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+            Drawing lucide-check 9a25c8b0
+            Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+              "Guardar"
+"
+`;
+
+exports[`todo form creates one in a single line with owner and date 2`] = `
+[
+  "todos.insert({"couple_id":"couple-1","content":"Comprar pan","owner_id":"user-beto","due_on":"2026-12-30"}).select().single()",
+]
+`;
+
+exports[`todo form deletes one only after confirming 1`] = `"Eliminar pendiente | El pendiente se eliminará para los dos. No se puede deshacer."`;
+
+exports[`todo form keeps the form open when saving fails 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  View {"style":{"flex":1,"paddingBottom":0}}
+    RCTScrollView {"contentContainerStyle":{"gap":16,"paddingBottom":24,"paddingHorizontal":20,"paddingTop":8},"keyboardShouldPersistTaps":"handled","showsVerticalScrollIndicator":false}
+      View
+        View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":16,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+          View {"style":{"gap":4}}
+            View {"style":{"gap":6}}
+              Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+                "Pendiente"
+              TextInput {"autoFocus":false,"cursorColor":"#D0668A","maxLength":200,"multiline":true,"placeholder":"Por ejemplo, Pagar la cuenta de la luz","placeholderTextColor":"#937E73","selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"minHeight":52,"paddingHorizontal":16,"paddingVertical":12},"submitBehavior":"blurAndSubmit","value":"Pagar la luz"}
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":11,"lineHeight":15,"textAlign":"right"}}
+              "12/200"
+          View {"style":{"gap":6}}
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+              "De quién es"
+            View {"style":{"flexDirection":"row","flexWrap":"wrap","gap":8}}
+              View {"accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":true},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderColor":"#D0668A","borderRadius":999,"borderWidth":1.5,"flexDirection":"row","gap":6,"paddingHorizontal":14,"paddingVertical":8}}
+                View {"style":{"backgroundColor":"#74775D","borderRadius":999,"height":8,"width":8}}
+                Text {"style":{"color":"#D0668A","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "De los dos"
+              View {"accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":999,"borderWidth":1.5,"flexDirection":"row","gap":6,"paddingHorizontal":14,"paddingVertical":8}}
+                View {"style":{"backgroundColor":"#7A5242","borderRadius":999,"height":8,"width":8}}
+                Text {"style":{"color":"#7A5242","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Mío"
+              View {"accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":999,"borderWidth":1.5,"flexDirection":"row","gap":6,"paddingHorizontal":14,"paddingVertical":8}}
+                View {"style":{"backgroundColor":"#6E9B78","borderRadius":999,"height":8,"width":8}}
+                Text {"style":{"color":"#7A5242","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "De Beto"
+          View {"style":{"gap":4}}
+            View {"style":{"gap":6}}
+              Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+                "Para cuándo (opcional)"
+              View {"accessibilityLabel":"Para cuándo (opcional)","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"flexDirection":"row","gap":10,"minHeight":52,"paddingHorizontal":16}}
+                Drawing lucide-calendar-days cab8c43b
+                Text {"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                  "23 de diciembre de 2026"
+            View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"transparent","borderRadius":999,"justifyContent":"center","minHeight":38,"paddingHorizontal":16}}
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                Drawing lucide-x 4bed82ec
+                Text {"style":{"color":"#D0668A","fontFamily":"Nunito_700Bold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Quitar fecha"
+        View {"accessibilityRole":"alert","style":{"alignItems":"flex-start","backgroundColor":"#FBEAE8","borderRadius":16,"flexDirection":"row","gap":8,"padding":12}}
+          Drawing lucide-circle-alert lucide-alert-circle 6cf69fef
+          Text {"style":{"color":"#C2453D","flex":1,"fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+            "No se pudo guardar el pendiente. Revisa tu conexión e inténtalo de nuevo."
+        View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"justifyContent":"center","minHeight":52,"paddingHorizontal":24}}
+          View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+            Drawing lucide-check 9a25c8b0
+            Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+              "Guardar"
+        View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#FBEAE8","borderRadius":999,"justifyContent":"center","minHeight":52,"paddingHorizontal":24}}
+          View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+            Drawing lucide-trash lucide-trash-2 7626066e
+            Text {"style":{"color":"#C2453D","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+              "Eliminar pendiente"
+"
+`;
+
+exports[`todo form removes the due date 1`] = `
+[
+  "todos.update({"content":"Pagar la luz","owner_id":null,"due_on":null}).eq("id", "todo-bill").select().single()",
+]
+`;
+
+exports[`todo form shows a saved one with its due date 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  View {"style":{"flex":1,"paddingBottom":0}}
+    RCTScrollView {"contentContainerStyle":{"gap":16,"paddingBottom":24,"paddingHorizontal":20,"paddingTop":8},"keyboardShouldPersistTaps":"handled","showsVerticalScrollIndicator":false}
+      View
+        View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":16,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+          View {"style":{"gap":4}}
+            View {"style":{"gap":6}}
+              Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+                "Pendiente"
+              TextInput {"autoFocus":false,"cursorColor":"#D0668A","maxLength":200,"multiline":true,"placeholder":"Por ejemplo, Pagar la cuenta de la luz","placeholderTextColor":"#937E73","selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"minHeight":52,"paddingHorizontal":16,"paddingVertical":12},"submitBehavior":"blurAndSubmit","value":"Pagar la luz"}
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":11,"lineHeight":15,"textAlign":"right"}}
+              "12/200"
+          View {"style":{"gap":6}}
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+              "De quién es"
+            View {"style":{"flexDirection":"row","flexWrap":"wrap","gap":8}}
+              View {"accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":true},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderColor":"#D0668A","borderRadius":999,"borderWidth":1.5,"flexDirection":"row","gap":6,"paddingHorizontal":14,"paddingVertical":8}}
+                View {"style":{"backgroundColor":"#74775D","borderRadius":999,"height":8,"width":8}}
+                Text {"style":{"color":"#D0668A","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "De los dos"
+              View {"accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":999,"borderWidth":1.5,"flexDirection":"row","gap":6,"paddingHorizontal":14,"paddingVertical":8}}
+                View {"style":{"backgroundColor":"#7A5242","borderRadius":999,"height":8,"width":8}}
+                Text {"style":{"color":"#7A5242","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Mío"
+              View {"accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":999,"borderWidth":1.5,"flexDirection":"row","gap":6,"paddingHorizontal":14,"paddingVertical":8}}
+                View {"style":{"backgroundColor":"#6E9B78","borderRadius":999,"height":8,"width":8}}
+                Text {"style":{"color":"#7A5242","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "De Beto"
+          View {"style":{"gap":4}}
+            View {"style":{"gap":6}}
+              Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+                "Para cuándo (opcional)"
+              View {"accessibilityLabel":"Para cuándo (opcional)","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"flexDirection":"row","gap":10,"minHeight":52,"paddingHorizontal":16}}
+                Drawing lucide-calendar-days cab8c43b
+                Text {"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                  "23 de diciembre de 2026"
+            View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"transparent","borderRadius":999,"justifyContent":"center","minHeight":38,"paddingHorizontal":16}}
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                Drawing lucide-x 4bed82ec
+                Text {"style":{"color":"#D0668A","fontFamily":"Nunito_700Bold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Quitar fecha"
+        View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"justifyContent":"center","minHeight":52,"paddingHorizontal":24}}
+          View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+            Drawing lucide-check 9a25c8b0
+            Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+              "Guardar"
+        View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#FBEAE8","borderRadius":999,"justifyContent":"center","minHeight":52,"paddingHorizontal":24}}
+          View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+            Drawing lucide-trash lucide-trash-2 7626066e
+            Text {"style":{"color":"#C2453D","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+              "Eliminar pendiente"
+"
+`;
+
+exports[`todo form shows when it was deleted 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  View {"style":{"alignItems":"center","gap":16,"paddingHorizontal":24,"paddingVertical":32}}
+    View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":72,"justifyContent":"center","width":72}}
+      Drawing lucide-list-x 8832aa79
+    View {"style":{"gap":4,"maxWidth":300}}
+      Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"center"}}
+        "Este pendiente ya no existe"
+"
+`;
+
+exports[`todo form tells when it could not be deleted 1`] = `"No se pudo eliminar el pendiente | Revisa tu conexión e inténtalo de nuevo."`;

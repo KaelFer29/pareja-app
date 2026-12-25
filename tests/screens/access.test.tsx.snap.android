@@ -1,0 +1,616 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`linking the couple a loading failure can be retried 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"additive"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":16}}
+      RCTScrollView {"contentContainerStyle":{"flexGrow":1,"justifyContent":"center","paddingVertical":24},"showsVerticalScrollIndicator":false}
+        View
+          View {"style":{"alignItems":"center","gap":16,"paddingHorizontal":24,"paddingVertical":32}}
+            View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":72,"justifyContent":"center","width":72}}
+              Drawing lucide-wifi-off 97722bb8
+            View {"style":{"gap":4,"maxWidth":300}}
+              Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"center"}}
+                "No se pudo cargar tu información"
+              Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+                "Revisa tu conexión e inténtalo de nuevo."
+            View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"justifyContent":"center","minHeight":52,"paddingHorizontal":24}}
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                  "Reintentar"
+      View {"style":{"paddingBottom":16}}
+        View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"transparent","borderRadius":999,"justifyContent":"center","minHeight":52,"paddingHorizontal":24}}
+          View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+            Drawing lucide-log-out 2b3172e9
+            Text {"style":{"color":"#D0668A","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+              "Cerrar sesión"
+"
+`;
+
+exports[`linking the couple creates the couple or goes to write a code 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"additive"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":16}}
+      RCTScrollView {"contentContainerStyle":{"flexGrow":1,"justifyContent":"center","paddingVertical":24},"showsVerticalScrollIndicator":false}
+        View
+          View {"style":{"gap":32}}
+            View {"style":{"alignItems":"center","gap":16}}
+              View {"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":999,"height":88,"justifyContent":"center","width":88}}
+                View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":64,"justifyContent":"center","width":64}}
+                  Drawing lucide-heart 804a4a9b
+              View {"style":{"gap":4,"maxWidth":300}}
+                Text {"accessibilityRole":"header","style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":28,"lineHeight":36,"textAlign":"center"}}
+                  "Vincula tu pareja"
+                Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+                  "Una persona crea la pareja y comparte el código. La otra lo ingresa para unirse."
+            View {"style":{"gap":12}}
+              View {"accessibilityLabel":"Crear pareja","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"flexDirection":"row","gap":12,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+                View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":16,"height":46,"justifyContent":"center","width":46}}
+                  Drawing lucide-user-plus 0c7caf67
+                View {"style":{"flex":1,"gap":2}}
+                  Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                    "Crear pareja"
+                  Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                    "Recibirás un código para compartir."
+                Drawing lucide-chevron-right 01deb2f0
+              View {"accessibilityLabel":"Tengo un código","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"flexDirection":"row","gap":12,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+                View {"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":16,"height":46,"justifyContent":"center","width":46}}
+                  Drawing lucide-key-round 19561e22
+                View {"style":{"flex":1,"gap":2}}
+                  Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                    "Tengo un código"
+                  Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                    "Únete con el código de tu pareja."
+                Drawing lucide-chevron-right 01deb2f0
+      View {"style":{"paddingBottom":16}}
+        View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"transparent","borderRadius":999,"justifyContent":"center","minHeight":52,"paddingHorizontal":24}}
+          View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+            Drawing lucide-log-out 2b3172e9
+            Text {"style":{"color":"#D0668A","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+              "Cerrar sesión"
+"
+`;
+
+exports[`linking the couple creates the couple or goes to write a code 2`] = `
+[
+  "rpc.create_couple({})",
+]
+`;
+
+exports[`linking the couple explains the failure already_in_couple 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"off"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingBottom":0}}
+      View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":16}}
+        RCTScrollView {"contentContainerStyle":{"flexGrow":1,"paddingVertical":24},"keyboardShouldPersistTaps":"handled"}
+          View
+            View {"style":{"gap":32}}
+              View {"style":{"alignItems":"center","gap":16}}
+                View {"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":999,"height":88,"justifyContent":"center","width":88}}
+                  View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":64,"justifyContent":"center","width":64}}
+                    Drawing lucide-heart d9fb4fd3
+                View {"style":{"gap":4,"maxWidth":300}}
+                  Text {"accessibilityRole":"header","style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":28,"lineHeight":36,"textAlign":"center"}}
+                    "Ingresa el código"
+                  Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+                    "Pídele a tu pareja el código de 6 caracteres que aparece en su app."
+              View {"style":{"gap":16}}
+                TextInput {"accessibilityLabel":"Código de pareja","autoCapitalize":"characters","autoCorrect":false,"autoFocus":true,"cursorColor":"#D0668A","maxLength":6,"placeholder":"ABC123","placeholderTextColor":"#937E73","selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":26,"letterSpacing":10,"lineHeight":32,"minHeight":64,"paddingHorizontal":16,"paddingVertical":12,"textAlign":"center"},"value":"ABC234"}
+                View {"accessibilityRole":"alert","style":{"alignItems":"flex-start","backgroundColor":"#FBEAE8","borderRadius":16,"flexDirection":"row","gap":8,"padding":12}}
+                  Drawing lucide-circle-alert lucide-alert-circle c02c9a4f
+                  Text {"style":{"color":"#C2453D","flex":1,"fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                    "Ya formas parte de una pareja."
+                View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"justifyContent":"center","minHeight":52,"paddingHorizontal":24}}
+                  View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                    Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                      "Unirme"
+"
+`;
+
+exports[`linking the couple explains the failure anything else 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"off"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingBottom":0}}
+      View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":16}}
+        RCTScrollView {"contentContainerStyle":{"flexGrow":1,"paddingVertical":24},"keyboardShouldPersistTaps":"handled"}
+          View
+            View {"style":{"gap":32}}
+              View {"style":{"alignItems":"center","gap":16}}
+                View {"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":999,"height":88,"justifyContent":"center","width":88}}
+                  View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":64,"justifyContent":"center","width":64}}
+                    Drawing lucide-heart d9fb4fd3
+                View {"style":{"gap":4,"maxWidth":300}}
+                  Text {"accessibilityRole":"header","style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":28,"lineHeight":36,"textAlign":"center"}}
+                    "Ingresa el código"
+                  Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+                    "Pídele a tu pareja el código de 6 caracteres que aparece en su app."
+              View {"style":{"gap":16}}
+                TextInput {"accessibilityLabel":"Código de pareja","autoCapitalize":"characters","autoCorrect":false,"autoFocus":true,"cursorColor":"#D0668A","maxLength":6,"placeholder":"ABC123","placeholderTextColor":"#937E73","selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":26,"letterSpacing":10,"lineHeight":32,"minHeight":64,"paddingHorizontal":16,"paddingVertical":12,"textAlign":"center"},"value":"ABC234"}
+                View {"accessibilityRole":"alert","style":{"alignItems":"flex-start","backgroundColor":"#FBEAE8","borderRadius":16,"flexDirection":"row","gap":8,"padding":12}}
+                  Drawing lucide-circle-alert lucide-alert-circle c02c9a4f
+                  Text {"style":{"color":"#C2453D","flex":1,"fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                    "No se pudo completar la acción. Revisa tu conexión e inténtalo de nuevo."
+                View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"justifyContent":"center","minHeight":52,"paddingHorizontal":24}}
+                  View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                    Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                      "Unirme"
+"
+`;
+
+exports[`linking the couple explains the failure couple_full 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"off"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingBottom":0}}
+      View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":16}}
+        RCTScrollView {"contentContainerStyle":{"flexGrow":1,"paddingVertical":24},"keyboardShouldPersistTaps":"handled"}
+          View
+            View {"style":{"gap":32}}
+              View {"style":{"alignItems":"center","gap":16}}
+                View {"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":999,"height":88,"justifyContent":"center","width":88}}
+                  View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":64,"justifyContent":"center","width":64}}
+                    Drawing lucide-heart d9fb4fd3
+                View {"style":{"gap":4,"maxWidth":300}}
+                  Text {"accessibilityRole":"header","style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":28,"lineHeight":36,"textAlign":"center"}}
+                    "Ingresa el código"
+                  Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+                    "Pídele a tu pareja el código de 6 caracteres que aparece en su app."
+              View {"style":{"gap":16}}
+                TextInput {"accessibilityLabel":"Código de pareja","autoCapitalize":"characters","autoCorrect":false,"autoFocus":true,"cursorColor":"#D0668A","maxLength":6,"placeholder":"ABC123","placeholderTextColor":"#937E73","selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":26,"letterSpacing":10,"lineHeight":32,"minHeight":64,"paddingHorizontal":16,"paddingVertical":12,"textAlign":"center"},"value":"ABC234"}
+                View {"accessibilityRole":"alert","style":{"alignItems":"flex-start","backgroundColor":"#FBEAE8","borderRadius":16,"flexDirection":"row","gap":8,"padding":12}}
+                  Drawing lucide-circle-alert lucide-alert-circle c02c9a4f
+                  Text {"style":{"color":"#C2453D","flex":1,"fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                    "Esa pareja ya tiene a sus dos integrantes."
+                View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"justifyContent":"center","minHeight":52,"paddingHorizontal":24}}
+                  View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                    Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                      "Unirme"
+"
+`;
+
+exports[`linking the couple explains the failure invalid_code 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"off"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingBottom":0}}
+      View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":16}}
+        RCTScrollView {"contentContainerStyle":{"flexGrow":1,"paddingVertical":24},"keyboardShouldPersistTaps":"handled"}
+          View
+            View {"style":{"gap":32}}
+              View {"style":{"alignItems":"center","gap":16}}
+                View {"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":999,"height":88,"justifyContent":"center","width":88}}
+                  View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":64,"justifyContent":"center","width":64}}
+                    Drawing lucide-heart d9fb4fd3
+                View {"style":{"gap":4,"maxWidth":300}}
+                  Text {"accessibilityRole":"header","style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":28,"lineHeight":36,"textAlign":"center"}}
+                    "Ingresa el código"
+                  Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+                    "Pídele a tu pareja el código de 6 caracteres que aparece en su app."
+              View {"style":{"gap":16}}
+                TextInput {"accessibilityLabel":"Código de pareja","autoCapitalize":"characters","autoCorrect":false,"autoFocus":true,"cursorColor":"#D0668A","maxLength":6,"placeholder":"ABC123","placeholderTextColor":"#937E73","selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":26,"letterSpacing":10,"lineHeight":32,"minHeight":64,"paddingHorizontal":16,"paddingVertical":12,"textAlign":"center"},"value":"ABC234"}
+                View {"accessibilityRole":"alert","style":{"alignItems":"flex-start","backgroundColor":"#FBEAE8","borderRadius":16,"flexDirection":"row","gap":8,"padding":12}}
+                  Drawing lucide-circle-alert lucide-alert-circle c02c9a4f
+                  Text {"style":{"color":"#C2453D","flex":1,"fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                    "Ese código no existe. Revisa que esté bien escrito."
+                View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"justifyContent":"center","minHeight":52,"paddingHorizontal":24}}
+                  View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                    Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                      "Unirme"
+"
+`;
+
+exports[`linking the couple joins with a complete code in capital letters 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"off"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingBottom":0}}
+      View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":16}}
+        RCTScrollView {"contentContainerStyle":{"flexGrow":1,"paddingVertical":24},"keyboardShouldPersistTaps":"handled"}
+          View
+            View {"style":{"gap":32}}
+              View {"style":{"alignItems":"center","gap":16}}
+                View {"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":999,"height":88,"justifyContent":"center","width":88}}
+                  View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":64,"justifyContent":"center","width":64}}
+                    Drawing lucide-heart d9fb4fd3
+                View {"style":{"gap":4,"maxWidth":300}}
+                  Text {"accessibilityRole":"header","style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":28,"lineHeight":36,"textAlign":"center"}}
+                    "Ingresa el código"
+                  Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+                    "Pídele a tu pareja el código de 6 caracteres que aparece en su app."
+              View {"style":{"gap":16}}
+                TextInput {"accessibilityLabel":"Código de pareja","autoCapitalize":"characters","autoCorrect":false,"autoFocus":true,"cursorColor":"#D0668A","maxLength":6,"placeholder":"ABC123","placeholderTextColor":"#937E73","selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":26,"letterSpacing":10,"lineHeight":32,"minHeight":64,"paddingHorizontal":16,"paddingVertical":12,"textAlign":"center"},"value":""}
+                View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":true},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"justifyContent":"center","minHeight":52,"opacity":0.5,"paddingHorizontal":24}}
+                  View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                    Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                      "Unirme"
+"
+`;
+
+exports[`linking the couple joins with a complete code in capital letters 2`] = `
+[
+  "rpc.join_couple({"code":"ABC234"})",
+]
+`;
+
+exports[`linking the couple shows the code to share while my partner arrives 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"additive"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":16}}
+      RCTScrollView {"contentContainerStyle":{"flexGrow":1,"justifyContent":"center","paddingVertical":24},"showsVerticalScrollIndicator":false}
+        View
+          View {"style":{"gap":24}}
+            View {"style":{"alignItems":"center","gap":16}}
+              View {"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":999,"height":88,"justifyContent":"center","width":88}}
+                View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":64,"justifyContent":"center","width":64}}
+                  Drawing lucide-heart 804a4a9b
+              View {"style":{"gap":4,"maxWidth":300}}
+                Text {"accessibilityRole":"header","style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":28,"lineHeight":36,"textAlign":"center"}}
+                  "Comparte este código"
+                Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+                  "Tu pareja debe crear su cuenta y elegir \\"Tengo un código\\"."
+            View {"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":16,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+              Text {"style":{"color":"#937E73","fontFamily":"Nunito_700Bold","fontSize":12,"letterSpacing":0.8,"lineHeight":16,"textAlign":"left","textTransform":"uppercase"}}
+                "Código de pareja"
+              View {"style":{"flexDirection":"row","gap":6}}
+                View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":10,"height":52,"justifyContent":"center","width":42}}
+                  Text {"selectable":true,"style":{"color":"#7A5242","fontFamily":"Nunito_800ExtraBold","fontSize":24,"lineHeight":30,"textAlign":"left"}}
+                    "A"
+                View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":10,"height":52,"justifyContent":"center","width":42}}
+                  Text {"selectable":true,"style":{"color":"#7A5242","fontFamily":"Nunito_800ExtraBold","fontSize":24,"lineHeight":30,"textAlign":"left"}}
+                    "B"
+                View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":10,"height":52,"justifyContent":"center","width":42}}
+                  Text {"selectable":true,"style":{"color":"#7A5242","fontFamily":"Nunito_800ExtraBold","fontSize":24,"lineHeight":30,"textAlign":"left"}}
+                    "C"
+                View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":10,"height":52,"justifyContent":"center","width":42}}
+                  Text {"selectable":true,"style":{"color":"#7A5242","fontFamily":"Nunito_800ExtraBold","fontSize":24,"lineHeight":30,"textAlign":"left"}}
+                    "2"
+                View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":10,"height":52,"justifyContent":"center","width":42}}
+                  Text {"selectable":true,"style":{"color":"#7A5242","fontFamily":"Nunito_800ExtraBold","fontSize":24,"lineHeight":30,"textAlign":"left"}}
+                    "3"
+                View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":10,"height":52,"justifyContent":"center","width":42}}
+                  Text {"selectable":true,"style":{"color":"#7A5242","fontFamily":"Nunito_800ExtraBold","fontSize":24,"lineHeight":30,"textAlign":"left"}}
+                    "4"
+            View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"justifyContent":"center","minHeight":52,"paddingHorizontal":24}}
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                Drawing lucide-share-2 da8bb8e7
+                Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                  "Compartir código"
+            View {"style":{"alignItems":"center","flexDirection":"row","gap":8,"justifyContent":"center"}}
+              ActivityIndicator {"color":"#D0668A","size":"small"}
+              Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                "Esperando a tu pareja"
+      View {"style":{"paddingBottom":16}}
+        View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"transparent","borderRadius":999,"justifyContent":"center","minHeight":52,"paddingHorizontal":24}}
+          View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+            Drawing lucide-log-out 2b3172e9
+            Text {"style":{"color":"#D0668A","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+              "Cerrar sesión"
+"
+`;
+
+exports[`linking the couple shows the code to share while my partner arrives 2`] = `
+[
+  [
+    {
+      "message": "Únete a nuestra pareja en la app con este código: ABC234",
+    },
+  ],
+]
+`;
+
+exports[`password recovery explains a link that is no longer valid 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"additive"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingBottom":0}}
+      View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":16}}
+        RCTScrollView {"contentContainerStyle":{"flexGrow":1,"gap":32,"justifyContent":"center","paddingVertical":32},"keyboardShouldPersistTaps":"handled","showsVerticalScrollIndicator":false}
+          View
+            View {"style":{"alignItems":"center","gap":16}}
+              View {"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":999,"height":88,"justifyContent":"center","width":88}}
+                View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":64,"justifyContent":"center","width":64}}
+                  Drawing lucide-heart 804a4a9b
+              View {"style":{"gap":4,"maxWidth":300}}
+                Text {"accessibilityRole":"header","style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":28,"lineHeight":36,"textAlign":"center"}}
+                  "Nueva contraseña"
+                Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+                  "Elige una contraseña que solo tú conozcas."
+            View {"style":{"gap":16}}
+              View {"accessibilityRole":"alert","style":{"alignItems":"flex-start","backgroundColor":"#FBEAE8","borderRadius":16,"flexDirection":"row","gap":8,"padding":12}}
+                Drawing lucide-circle-alert lucide-alert-circle 4c994f47
+                Text {"style":{"color":"#C2453D","flex":1,"fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Este enlace no es válido o ya se usó. Pide uno nuevo desde la pantalla de recuperación."
+              RouterLink {"href":"/forgot-password","replace":true,"style":{"color":"#D0668A","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+                "Pedir un enlace nuevo"
+"
+`;
+
+exports[`password recovery saves the new password and opens the home 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"additive"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingBottom":0}}
+      View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":16}}
+        RCTScrollView {"contentContainerStyle":{"flexGrow":1,"gap":32,"justifyContent":"center","paddingVertical":32},"keyboardShouldPersistTaps":"handled","showsVerticalScrollIndicator":false}
+          View
+            View {"style":{"alignItems":"center","gap":16}}
+              View {"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":999,"height":88,"justifyContent":"center","width":88}}
+                View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":64,"justifyContent":"center","width":64}}
+                  Drawing lucide-heart 804a4a9b
+              View {"style":{"gap":4,"maxWidth":300}}
+                Text {"accessibilityRole":"header","style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":28,"lineHeight":36,"textAlign":"center"}}
+                  "Nueva contraseña"
+                Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+                  "Elige una contraseña que solo tú conozcas."
+            View {"style":{"gap":16}}
+              View {"style":{"gap":6}}
+                Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+                  "Nueva contraseña"
+                TextInput {"autoComplete":"new-password","cursorColor":"#D0668A","placeholder":"Al menos 6 caracteres","placeholderTextColor":"#937E73","secureTextEntry":true,"selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"minHeight":52,"paddingHorizontal":16,"paddingVertical":12},"value":""}
+              View {"style":{"gap":6}}
+                Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+                  "Confirmar contraseña"
+                TextInput {"autoComplete":"new-password","cursorColor":"#D0668A","placeholder":"Repite la contraseña","placeholderTextColor":"#937E73","secureTextEntry":true,"selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"minHeight":52,"paddingHorizontal":16,"paddingVertical":12},"value":""}
+              View {"style":{"marginTop":8}}
+                View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":true},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"justifyContent":"center","minHeight":52,"opacity":0.5,"paddingHorizontal":24}}
+                  View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                    Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                      "Guardar contraseña"
+"
+`;
+
+exports[`password recovery saves the new password and opens the home 2`] = `
+[
+  "auth.updateUser([{"password":"secreta1"},null])",
+]
+`;
+
+exports[`password recovery sends the link 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"additive"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingBottom":0}}
+      View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":16}}
+        RCTScrollView {"contentContainerStyle":{"flexGrow":1,"gap":32,"justifyContent":"center","paddingVertical":32},"keyboardShouldPersistTaps":"handled","showsVerticalScrollIndicator":false}
+          View
+            View {"style":{"alignItems":"center","gap":16}}
+              View {"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":999,"height":88,"justifyContent":"center","width":88}}
+                View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":64,"justifyContent":"center","width":64}}
+                  Drawing lucide-heart 804a4a9b
+              View {"style":{"gap":4,"maxWidth":300}}
+                Text {"accessibilityRole":"header","style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":28,"lineHeight":36,"textAlign":"center"}}
+                  "Recuperar acceso"
+                Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+                  "Te ayudamos a elegir una contraseña nueva."
+            View {"style":{"gap":16}}
+              Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                "Escribe el correo de tu cuenta. Te enviaremos un enlace para elegir una contraseña nueva."
+              View {"style":{"gap":6}}
+                Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+                  "Correo"
+                TextInput {"autoCapitalize":"none","autoComplete":"email","cursorColor":"#D0668A","keyboardType":"email-address","placeholder":"tu@correo.com","placeholderTextColor":"#937E73","selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"minHeight":52,"paddingHorizontal":16,"paddingVertical":12},"value":""}
+              View {"style":{"marginTop":8}}
+                View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":true},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"justifyContent":"center","minHeight":52,"opacity":0.5,"paddingHorizontal":24}}
+                  View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                    Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                      "Enviar enlace"
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"marginTop":24,"textAlign":"center"}}
+              "¿Ya la recordaste? "
+              RouterLink {"href":"/sign-in","replace":true,"style":{"color":"#D0668A","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23}}
+                "Volver a entrar"
+"
+`;
+
+exports[`password recovery sends the link 2`] = `
+[
+  "auth.resetPassword(["ana@example.com",{"redirectTo":"https://apbjqfkereibpanqppdu.supabase.co/functions/v1/auth-redirect?next=reset-password"}])",
+]
+`;
+
+exports[`password recovery sends the link 3`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"additive"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingBottom":0}}
+      View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":16}}
+        RCTScrollView {"contentContainerStyle":{"flexGrow":1,"gap":32,"justifyContent":"center","paddingVertical":32},"keyboardShouldPersistTaps":"handled","showsVerticalScrollIndicator":false}
+          View
+            View {"style":{"alignItems":"center","gap":16}}
+              View {"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":999,"height":88,"justifyContent":"center","width":88}}
+                View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":64,"justifyContent":"center","width":64}}
+                  Drawing lucide-heart 804a4a9b
+              View {"style":{"gap":4,"maxWidth":300}}
+                Text {"accessibilityRole":"header","style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":28,"lineHeight":36,"textAlign":"center"}}
+                  "Recuperar acceso"
+                Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+                  "Te ayudamos a elegir una contraseña nueva."
+            View {"style":{"gap":16}}
+              View {"style":{"alignItems":"flex-start","backgroundColor":"#F2E7E0","borderRadius":16,"flexDirection":"row","gap":8,"padding":12}}
+                Drawing lucide-info bb9ffd2d
+                Text {"style":{"color":"#7A5242","flex":1,"fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Te enviamos un correo para restablecer tu contraseña. Abre el enlace desde este teléfono."
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"marginTop":24,"textAlign":"center"}}
+              "¿Ya la recordaste? "
+              RouterLink {"href":"/sign-in","replace":true,"style":{"color":"#D0668A","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23}}
+                "Volver a entrar"
+"
+`;
+
+exports[`sign in explains wrong credentials 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"additive"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingBottom":0}}
+      View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":16}}
+        RCTScrollView {"contentContainerStyle":{"flexGrow":1,"gap":32,"justifyContent":"center","paddingVertical":32},"keyboardShouldPersistTaps":"handled","showsVerticalScrollIndicator":false}
+          View
+            View {"style":{"alignItems":"center","gap":16}}
+              View {"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":999,"height":88,"justifyContent":"center","width":88}}
+                View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":64,"justifyContent":"center","width":64}}
+                  Drawing lucide-heart 804a4a9b
+              View {"style":{"gap":4,"maxWidth":300}}
+                Text {"accessibilityRole":"header","style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":28,"lineHeight":36,"textAlign":"center"}}
+                  "Pareja"
+                Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+                  "Su espacio para compartir lo de todos los días."
+            View {"style":{"gap":16}}
+              View {"style":{"gap":6}}
+                Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+                  "Correo"
+                TextInput {"autoCapitalize":"none","autoComplete":"email","cursorColor":"#D0668A","keyboardType":"email-address","placeholder":"tu@correo.com","placeholderTextColor":"#937E73","selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"minHeight":52,"paddingHorizontal":16,"paddingVertical":12},"value":"ana@example.com"}
+              View {"style":{"gap":6}}
+                Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+                  "Contraseña"
+                TextInput {"autoComplete":"current-password","cursorColor":"#D0668A","placeholder":"Tu contraseña","placeholderTextColor":"#937E73","secureTextEntry":true,"selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"minHeight":52,"paddingHorizontal":16,"paddingVertical":12},"value":"otra"}
+              View {"accessibilityRole":"alert","style":{"alignItems":"flex-start","backgroundColor":"#FBEAE8","borderRadius":16,"flexDirection":"row","gap":8,"padding":12}}
+                Drawing lucide-circle-alert lucide-alert-circle 4c994f47
+                Text {"style":{"color":"#C2453D","flex":1,"fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "El correo o la contraseña no son correctos. Revísalos e inténtalo de nuevo."
+              View {"style":{"marginTop":8}}
+                View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"justifyContent":"center","minHeight":52,"paddingHorizontal":24}}
+                  View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                    Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                      "Entrar"
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"marginTop":24,"textAlign":"center"}}
+              "¿Olvidaste tu contraseña? "
+              RouterLink {"href":"/forgot-password","replace":true,"style":{"color":"#D0668A","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23}}
+                "Recupérala aquí"
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"marginTop":24,"textAlign":"center"}}
+              "¿No tienes cuenta? "
+              RouterLink {"href":"/sign-up","replace":true,"style":{"color":"#D0668A","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23}}
+                "Créala aquí"
+"
+`;
+
+exports[`sign in sends the trimmed email 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"additive"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingBottom":0}}
+      View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":16}}
+        RCTScrollView {"contentContainerStyle":{"flexGrow":1,"gap":32,"justifyContent":"center","paddingVertical":32},"keyboardShouldPersistTaps":"handled","showsVerticalScrollIndicator":false}
+          View
+            View {"style":{"alignItems":"center","gap":16}}
+              View {"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":999,"height":88,"justifyContent":"center","width":88}}
+                View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":64,"justifyContent":"center","width":64}}
+                  Drawing lucide-heart 804a4a9b
+              View {"style":{"gap":4,"maxWidth":300}}
+                Text {"accessibilityRole":"header","style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":28,"lineHeight":36,"textAlign":"center"}}
+                  "Pareja"
+                Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+                  "Su espacio para compartir lo de todos los días."
+            View {"style":{"gap":16}}
+              View {"style":{"gap":6}}
+                Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+                  "Correo"
+                TextInput {"autoCapitalize":"none","autoComplete":"email","cursorColor":"#D0668A","keyboardType":"email-address","placeholder":"tu@correo.com","placeholderTextColor":"#937E73","selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"minHeight":52,"paddingHorizontal":16,"paddingVertical":12},"value":""}
+              View {"style":{"gap":6}}
+                Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+                  "Contraseña"
+                TextInput {"autoComplete":"current-password","cursorColor":"#D0668A","placeholder":"Tu contraseña","placeholderTextColor":"#937E73","secureTextEntry":true,"selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"minHeight":52,"paddingHorizontal":16,"paddingVertical":12},"value":""}
+              View {"style":{"marginTop":8}}
+                View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":true},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"justifyContent":"center","minHeight":52,"opacity":0.5,"paddingHorizontal":24}}
+                  View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                    Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                      "Entrar"
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"marginTop":24,"textAlign":"center"}}
+              "¿Olvidaste tu contraseña? "
+              RouterLink {"href":"/forgot-password","replace":true,"style":{"color":"#D0668A","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23}}
+                "Recupérala aquí"
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"marginTop":24,"textAlign":"center"}}
+              "¿No tienes cuenta? "
+              RouterLink {"href":"/sign-up","replace":true,"style":{"color":"#D0668A","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23}}
+                "Créala aquí"
+"
+`;
+
+exports[`sign in sends the trimmed email 2`] = `
+[
+  "auth.signIn({"email":"ana@example.com","password":"secreta"})",
+]
+`;
+
+exports[`sign up asks to confirm the email 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"additive"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingBottom":0}}
+      View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":16}}
+        RCTScrollView {"contentContainerStyle":{"flexGrow":1,"gap":32,"justifyContent":"center","paddingVertical":32},"keyboardShouldPersistTaps":"handled","showsVerticalScrollIndicator":false}
+          View
+            View {"style":{"alignItems":"center","gap":16}}
+              View {"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":999,"height":88,"justifyContent":"center","width":88}}
+                View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":64,"justifyContent":"center","width":64}}
+                  Drawing lucide-heart 804a4a9b
+              View {"style":{"gap":4,"maxWidth":300}}
+                Text {"accessibilityRole":"header","style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":28,"lineHeight":36,"textAlign":"center"}}
+                  "Crea tu cuenta"
+                Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+                  "Después podrás vincularte con tu pareja."
+            View {"style":{"gap":16}}
+              View {"style":{"gap":6}}
+                Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+                  "Tu nombre"
+                TextInput {"autoComplete":"name","cursorColor":"#D0668A","maxLength":40,"placeholder":"Como te llama tu pareja","placeholderTextColor":"#937E73","selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"minHeight":52,"paddingHorizontal":16,"paddingVertical":12},"value":""}
+              View {"style":{"gap":6}}
+                Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+                  "Correo"
+                TextInput {"autoCapitalize":"none","autoComplete":"email","cursorColor":"#D0668A","keyboardType":"email-address","placeholder":"tu@correo.com","placeholderTextColor":"#937E73","selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"minHeight":52,"paddingHorizontal":16,"paddingVertical":12},"value":""}
+              View {"style":{"gap":6}}
+                Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+                  "Contraseña"
+                TextInput {"autoComplete":"new-password","cursorColor":"#D0668A","placeholder":"Mínimo 6 caracteres","placeholderTextColor":"#937E73","secureTextEntry":true,"selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"minHeight":52,"paddingHorizontal":16,"paddingVertical":12},"value":""}
+              View {"style":{"marginTop":8}}
+                View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":true},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"justifyContent":"center","minHeight":52,"opacity":0.5,"paddingHorizontal":24}}
+                  View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                    Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                      "Crear cuenta"
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"marginTop":24,"textAlign":"center"}}
+              "¿Ya tienes cuenta? "
+              RouterLink {"href":"/sign-in","replace":true,"style":{"color":"#D0668A","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23}}
+                "Inicia sesión"
+"
+`;
+
+exports[`sign up asks to confirm the email 2`] = `
+[
+  "auth.signUp({"email":"ana@example.com","password":"secreta","options":{"data":{"display_name":"Ana"}}})",
+]
+`;
+
+exports[`sign up asks to confirm the email 3`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"additive"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingBottom":0}}
+      View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":16}}
+        RCTScrollView {"contentContainerStyle":{"flexGrow":1,"gap":32,"justifyContent":"center","paddingVertical":32},"keyboardShouldPersistTaps":"handled","showsVerticalScrollIndicator":false}
+          View
+            View {"style":{"alignItems":"center","gap":16}}
+              View {"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":999,"height":88,"justifyContent":"center","width":88}}
+                View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":64,"justifyContent":"center","width":64}}
+                  Drawing lucide-heart 804a4a9b
+              View {"style":{"gap":4,"maxWidth":300}}
+                Text {"accessibilityRole":"header","style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":28,"lineHeight":36,"textAlign":"center"}}
+                  "Crea tu cuenta"
+                Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+                  "Después podrás vincularte con tu pareja."
+            View {"style":{"alignItems":"center","gap":16,"paddingHorizontal":24,"paddingVertical":32}}
+              View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":72,"justifyContent":"center","width":72}}
+                Drawing lucide-mail-check e13aa7b2
+              View {"style":{"gap":4,"maxWidth":300}}
+                Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"center"}}
+                  "Revisa tu correo"
+                Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+                  "Te enviamos un enlace a ana@example.com. Ábrelo para confirmar tu cuenta y luego inicia sesión."
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"marginTop":24,"textAlign":"center"}}
+              "¿Ya tienes cuenta? "
+              RouterLink {"href":"/sign-in","replace":true,"style":{"color":"#D0668A","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23}}
+                "Inicia sesión"
+"
+`;

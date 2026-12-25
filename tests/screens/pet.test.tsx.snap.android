@@ -1,0 +1,758 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`adoption adopts with the trimmed name 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"off"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingBottom":0}}
+      View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":16}}
+        RCTScrollView {"contentContainerStyle":{"alignItems":"center","gap":24,"paddingVertical":24},"keyboardShouldPersistTaps":"handled","showsVerticalScrollIndicator":false}
+          View
+            View {"style":{"height":190,"width":190}}
+              View {"pointerEvents":"none","style":{"bottom":-5.452999999999999,"height":17.137999999999998,"left":34.23800000000001,"position":"absolute","transform":[{"scaleX":1}],"width":121.52399999999999}}
+                Drawing svg 2e8f495c
+              View {"style":{"bottom":0,"height":155.79999999999998,"left":17.10000000000001,"position":"absolute","transform":[{"translateY":0},{"rotate":"-2.5deg"},{"scaleX":1},{"scaleY":1}],"transformOrigin":"bottom","width":155.79999999999998}}
+                Image {"accessibilityIgnoresInvertColors":true,"fadeDuration":0,"resizeMode":"contain","source":{"testUri":"../../../assets/pet/christmas/baby-happy.webp"},"style":{"height":155.79999999999998,"width":155.79999999999998}}
+              View {"pointerEvents":"none","style":{"bottom":0,"left":0,"position":"absolute","right":0,"top":0}}
+                View {"style":{"height":30.400000000000002,"left":117.8,"opacity":0,"position":"absolute","top":26.6,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":30.400000000000002}}
+                  Drawing svg f8c96930
+                View {"style":{"height":22.8,"left":41.8,"opacity":0,"position":"absolute","top":41.8,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":22.8}}
+                  Drawing svg f26e06dc
+                View {"style":{"height":18.240000000000002,"left":91.2,"opacity":0,"position":"absolute","top":7.6000000000000005,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":18.240000000000002}}
+                  Drawing svg d282ecf8
+            View {"style":{"gap":8,"paddingHorizontal":16}}
+              Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":28,"lineHeight":36,"textAlign":"center"}}
+                "Adopten una perrita"
+              Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+                "Es de los dos. Aliméntenla, mímenla y jueguen con ella para que crezca y evolucione."
+            View {"style":{"alignSelf":"stretch","backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":16,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+              View {"style":{"gap":6}}
+                Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
+                  "¿Cómo se va a llamar?"
+                TextInput {"autoCapitalize":"words","cursorColor":"#D0668A","maxLength":24,"placeholder":"Por ejemplo, Copito","placeholderTextColor":"#937E73","selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"minHeight":52,"paddingHorizontal":16,"paddingVertical":12},"value":""}
+              View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":true},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"justifyContent":"center","minHeight":52,"opacity":0.5,"paddingHorizontal":24}}
+                View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                  Drawing lucide-paw-print 70be8d37
+                  Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_700Bold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                    "Adoptar"
+"
+`;
+
+exports[`adoption adopts with the trimmed name 2`] = `
+[
+  "rpc.adopt_pet({"pet_name":"Canela"})",
+]
+`;
+
+exports[`caring Alimentar sends the local day of the phone 1`] = `
+[
+  "rpc.care_for_pet({"action":"feed","local_day":"2026-12-24"})",
+]
+`;
+
+exports[`caring Hacerle mimos a Mili sends the local day of the phone 1`] = `
+[
+  "rpc.care_for_pet({"action":"pet","local_day":"2026-12-24"})",
+]
+`;
+
+exports[`caring Jugar sends the local day of the phone 1`] = `
+[
+  "rpc.care_for_pet({"action":"play","local_day":"2026-12-24"})",
+]
+`;
+
+exports[`caring Mimar sends the local day of the phone 1`] = `
+[
+  "rpc.care_for_pet({"action":"pet","local_day":"2026-12-24"})",
+]
+`;
+
+exports[`caring tells when the pet could not be cared for 1`] = `"No se pudo cuidar a Mili | Revisa tu conexión e inténtalo de nuevo."`;
+
+exports[`name changes the name 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"off"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingBottom":0}}
+      View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":16}}
+        RCTScrollView {"contentContainerStyle":{"gap":16,"paddingBottom":32},"showsVerticalScrollIndicator":false}
+          View
+            View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":22,"gap":8,"padding":20,"paddingVertical":24}}
+              View {"style":{"flexDirection":"row","gap":8}}
+                View {"accessibilityLabel":"Racha de 6 días","style":{"alignItems":"center","backgroundColor":"#FFEEDD","borderColor":"#E8742C","borderRadius":999,"borderWidth":1.5,"flexDirection":"row","gap":4,"paddingHorizontal":10,"paddingVertical":4}}
+                  Drawing lucide-flame 0e0669dc
+                  Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":12,"lineHeight":16,"textAlign":"left"}}
+                    "6 días"
+                View {"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderColor":"transparent","borderRadius":999,"borderWidth":1.5,"flexDirection":"row","gap":4,"paddingHorizontal":10,"paddingVertical":4}}
+                  Text {"style":{"color":"#7A5242","fontFamily":"Nunito_800ExtraBold","fontSize":12,"lineHeight":16,"textAlign":"left"}}
+                    "Nivel 5"
+              View {"style":{"alignItems":"center","alignSelf":"stretch","paddingBottom":4}}
+                View {"style":{"alignItems":"stretch","alignSelf":"stretch","backgroundColor":"#FFFFFF","borderRadius":28,"elevation":2,"gap":12,"paddingHorizontal":16,"paddingVertical":12,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+                  View {"style":{"alignItems":"center"}}
+                    View {"style":{"alignItems":"center","flexDirection":"row","gap":4}}
+                      Drawing lucide-flame ddcdd42c
+                      Text {"style":{"color":"#E8742C","fontFamily":"Nunito_700Bold","fontSize":12,"lineHeight":23,"textAlign":"left"}}
+                        "¡7 días de racha! Mili propone"
+                    Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"center"}}
+                      "Salir por un helado 🍦"
+                  View {"style":{"flexDirection":"row","flexWrap":"wrap","gap":4,"justifyContent":"center"}}
+                    View {"accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":999,"borderWidth":1.5,"flexDirection":"row","gap":6,"paddingHorizontal":14,"paddingVertical":8}}
+                      Text {"style":{"color":"#7A5242","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                        "Hoy"
+                    View {"accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":999,"borderWidth":1.5,"flexDirection":"row","gap":6,"paddingHorizontal":14,"paddingVertical":8}}
+                      Text {"style":{"color":"#7A5242","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                        "Mañana"
+                    View {"accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":999,"borderWidth":1.5,"flexDirection":"row","gap":6,"paddingHorizontal":14,"paddingVertical":8}}
+                      Text {"style":{"color":"#7A5242","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                        "Sáb 26"
+                    View {"accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":999,"borderWidth":1.5,"flexDirection":"row","gap":6,"paddingHorizontal":14,"paddingVertical":8}}
+                      Text {"style":{"color":"#7A5242","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                        "Otro día"
+                  View {"style":{"alignItems":"center","flexDirection":"row","gap":16}}
+                    View {"accessibilityRole":"button","accessibilityState":{"disabled":false},"accessible":true,"hitSlop":8,"style":{"paddingHorizontal":8}}
+                      Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                        "Esta vez no"
+                    View {"style":{"flex":1}}
+                      View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":true},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"justifyContent":"center","minHeight":38,"opacity":0.5,"paddingHorizontal":16}}
+                        View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                          Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_700Bold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                            "Agendar"
+                View {"style":{"backgroundColor":"#FFFFFF","borderBottomRightRadius":4,"height":18,"marginTop":-10,"transform":[{"rotate":"45deg"}],"width":18}}
+              View {"accessibilityLabel":"Hacerle mimos a Mili","accessibilityRole":"button","accessible":true}
+                View {"style":{"height":268.3119140625,"width":357}}
+                  Image {"accessibilityIgnoresInvertColors":true,"fadeDuration":0,"source":{"testUri":"../../../assets/pet/christmas/scene-awake.webp"},"style":{"bottom":54.6,"height":213.7119140625,"left":0,"position":"absolute","width":357}}
+                  View {"style":{"bottom":0,"left":149.1,"position":"absolute"}}
+                    View {"style":{"height":210,"width":210}}
+                      View {"pointerEvents":"none","style":{"bottom":-6.7620000000000005,"height":21.252000000000002,"left":29.651999999999987,"position":"absolute","transform":[{"scaleX":1}],"width":150.69600000000003}}
+                        Drawing svg fada5f95
+                      View {"style":{"bottom":0,"height":193.20000000000002,"left":8.399999999999991,"position":"absolute","transform":[{"translateY":0},{"rotate":"-2.5deg"},{"scaleX":1},{"scaleY":1}],"transformOrigin":"bottom","width":193.20000000000002}}
+                        Image {"accessibilityIgnoresInvertColors":true,"fadeDuration":0,"resizeMode":"contain","source":{"testUri":"../../../assets/pet/christmas/puppy-happy.webp"},"style":{"height":193.20000000000002,"width":193.20000000000002}}
+                      View {"pointerEvents":"none","style":{"bottom":0,"left":0,"position":"absolute","right":0,"top":0}}
+                        View {"style":{"height":33.6,"left":130.2,"opacity":0,"position":"absolute","top":29.400000000000002,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":33.6}}
+                          Drawing svg ff4949e8
+                        View {"style":{"height":25.200000000000003,"left":46.2,"opacity":0,"position":"absolute","top":46.2,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":25.200000000000003}}
+                          Drawing svg 1a3c7972
+                        View {"style":{"height":20.16,"left":100.8,"opacity":0,"position":"absolute","top":8.4,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":20.16}}
+                          Drawing svg 423c3eda
+              View {"style":{"alignItems":"center","alignSelf":"stretch","flexDirection":"row","gap":8}}
+                View {"style":{"flex":1}}
+                  TextInput {"autoCapitalize":"words","autoFocus":true,"cursorColor":"#D0668A","maxLength":24,"placeholderTextColor":"#937E73","returnKeyType":"done","selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"minHeight":52,"paddingHorizontal":16,"paddingVertical":12},"value":"Mili"}
+                View {"accessibilityLabel":"Guardar nombre","accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"hitSlop":6,"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":42,"justifyContent":"center","width":42}}
+                  Drawing lucide-check 1fffc536
+              Text {"style":{"color":"#7A5242","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                "Cachorrita"
+              Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+                "Mili está feliz de tenerlos."
+            View {"style":{"flexDirection":"row","gap":12}}
+              View {"accessibilityLabel":"Alimentar","accessibilityRole":"button","accessibilityState":{"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderColor":"#EFE4DD","borderRadius":22,"borderWidth":1,"flex":1,"gap":4,"paddingVertical":16}}
+                View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":48,"justifyContent":"center","width":48}}
+                  Drawing lucide-cookie 8a76b1dc
+                Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Alimentar"
+              View {"accessibilityLabel":"Mimar","accessibilityRole":"button","accessibilityState":{"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderColor":"#EFE4DD","borderRadius":22,"borderWidth":1,"flex":1,"gap":4,"paddingVertical":16}}
+                View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":48,"justifyContent":"center","width":48}}
+                  Drawing lucide-hand-heart 5596f435
+                Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Mimar"
+              View {"accessibilityLabel":"Jugar","accessibilityRole":"button","accessibilityState":{"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderColor":"#EFE4DD","borderRadius":22,"borderWidth":1,"flex":1,"gap":4,"paddingVertical":16}}
+                View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":48,"justifyContent":"center","width":48}}
+                  Drawing lucide-volleyball c199a4f9
+                Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Jugar"
+            View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":16,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":12}}
+                View {"style":{"backgroundColor":"#F2E7E0","borderRadius":999,"paddingHorizontal":12,"paddingVertical":4}}
+                  Text {"style":{"color":"#7A5242","fontFamily":"Nunito_800ExtraBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                    "Nivel 5"
+                View {"style":{"flex":1}}
+                  View {"accessibilityRole":"progressbar","accessibilityValue":{"max":100,"min":0,"now":50},"style":{"backgroundColor":"#F7F0EB","borderRadius":999,"height":8,"overflow":"hidden"}}
+                    View {"style":{"backgroundColor":"#7A5242","borderRadius":999,"height":"100%","width":"50%"}}
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                Drawing lucide-sparkles lucide-stars 6df43b17
+                Text {"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Evoluciona en el nivel 8."
+              View {"style":{"gap":6}}
+                View {"style":{"alignItems":"center","flexDirection":"row","justifyContent":"space-between"}}
+                  Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                    "Pancita"
+                  Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                    "82%"
+                View {"accessibilityRole":"progressbar","accessibilityValue":{"max":100,"min":0,"now":82},"style":{"backgroundColor":"#F7F0EB","borderRadius":999,"height":10,"overflow":"hidden"}}
+                  View {"style":{"backgroundColor":"#7A5242","borderRadius":999,"height":"100%","width":"82%"}}
+              View {"style":{"gap":6}}
+                View {"style":{"alignItems":"center","flexDirection":"row","justifyContent":"space-between"}}
+                  Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                    "Ánimo"
+                  Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                    "79%"
+                View {"accessibilityRole":"progressbar","accessibilityValue":{"max":100,"min":0,"now":79},"style":{"backgroundColor":"#F7F0EB","borderRadius":999,"height":10,"overflow":"hidden"}}
+                  View {"style":{"backgroundColor":"#D0668A","borderRadius":999,"height":"100%","width":"79%"}}
+            View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":16,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                Drawing lucide-flame c84de38c
+                Text {"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Mañana propone una salida si siguen la racha."
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                Drawing lucide-calendar-heart 154fbb49
+                Text {"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Cada 7 días de racha, Mili les propone una salida."
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                Drawing lucide-trophy 9f1f08e7
+                Text {"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Mejor racha: 12 días."
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"center"}}
+              "Beto le dio de comer a Mili hace 2 h."
+"
+`;
+
+exports[`name changes the name 2`] = `
+[
+  "pets.update({"name":"Canela"}).eq("couple_id", "couple-1").select().single()",
+]
+`;
+
+exports[`name tells when the name could not be changed 1`] = `"No se pudo cambiar el nombre | Revisa tu conexión e inténtalo de nuevo."`;
+
+exports[`outing an outing cannot happen before the streak was reached 1`] = `
+{
+  "accentColor": "#D0668A",
+  "display": "default",
+  "is24Hour": undefined,
+  "maximumDate": undefined,
+  "minimumDate": 2026-12-24T03:00:00.000Z,
+  "mode": "date",
+  "value": 2026-12-27T03:00:00.000Z,
+}
+`;
+
+exports[`outing dismisses the proposal 1`] = `
+[
+  "rpc.dismiss_outing({"outing_id":"outing-icecream"})",
+]
+`;
+
+exports[`outing schedules another day 1`] = `
+[
+  "rpc.schedule_outing({"outing_id":"outing-icecream","outing_day":"2027-01-06"})",
+]
+`;
+
+exports[`outing schedules one of the next days and opens the plan 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"off"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingBottom":0}}
+      View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":16}}
+        RCTScrollView {"contentContainerStyle":{"gap":16,"paddingBottom":32},"showsVerticalScrollIndicator":false}
+          View
+            View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":22,"gap":8,"padding":20,"paddingVertical":24}}
+              View {"style":{"flexDirection":"row","gap":8}}
+                View {"accessibilityLabel":"Racha de 6 días","style":{"alignItems":"center","backgroundColor":"#FFEEDD","borderColor":"#E8742C","borderRadius":999,"borderWidth":1.5,"flexDirection":"row","gap":4,"paddingHorizontal":10,"paddingVertical":4}}
+                  Drawing lucide-flame 0e0669dc
+                  Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":12,"lineHeight":16,"textAlign":"left"}}
+                    "6 días"
+                View {"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderColor":"transparent","borderRadius":999,"borderWidth":1.5,"flexDirection":"row","gap":4,"paddingHorizontal":10,"paddingVertical":4}}
+                  Text {"style":{"color":"#7A5242","fontFamily":"Nunito_800ExtraBold","fontSize":12,"lineHeight":16,"textAlign":"left"}}
+                    "Nivel 5"
+              View {"style":{"alignItems":"center","alignSelf":"stretch","paddingBottom":4}}
+                View {"style":{"alignItems":"stretch","alignSelf":"stretch","backgroundColor":"#FFFFFF","borderRadius":28,"elevation":2,"gap":12,"paddingHorizontal":16,"paddingVertical":12,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+                  View {"style":{"alignItems":"center"}}
+                    View {"style":{"alignItems":"center","flexDirection":"row","gap":4}}
+                      Drawing lucide-flame ddcdd42c
+                      Text {"style":{"color":"#E8742C","fontFamily":"Nunito_700Bold","fontSize":12,"lineHeight":23,"textAlign":"left"}}
+                        "¡7 días de racha! Mili propone"
+                    Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"center"}}
+                      "Salir por un helado 🍦"
+                  View {"style":{"flexDirection":"row","flexWrap":"wrap","gap":4,"justifyContent":"center"}}
+                    View {"accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":999,"borderWidth":1.5,"flexDirection":"row","gap":6,"paddingHorizontal":14,"paddingVertical":8}}
+                      Text {"style":{"color":"#7A5242","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                        "Hoy"
+                    View {"accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":true},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderColor":"#D0668A","borderRadius":999,"borderWidth":1.5,"flexDirection":"row","gap":6,"paddingHorizontal":14,"paddingVertical":8}}
+                      Text {"style":{"color":"#D0668A","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                        "Mañana"
+                    View {"accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":999,"borderWidth":1.5,"flexDirection":"row","gap":6,"paddingHorizontal":14,"paddingVertical":8}}
+                      Text {"style":{"color":"#7A5242","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                        "Sáb 26"
+                    View {"accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":999,"borderWidth":1.5,"flexDirection":"row","gap":6,"paddingHorizontal":14,"paddingVertical":8}}
+                      Text {"style":{"color":"#7A5242","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                        "Otro día"
+                  View {"style":{"alignItems":"center","flexDirection":"row","gap":16}}
+                    View {"accessibilityRole":"button","accessibilityState":{"disabled":false},"accessible":true,"hitSlop":8,"style":{"paddingHorizontal":8}}
+                      Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                        "Esta vez no"
+                    View {"style":{"flex":1}}
+                      View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"justifyContent":"center","minHeight":38,"paddingHorizontal":16}}
+                        View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                          Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_700Bold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                            "Agendar"
+                View {"style":{"backgroundColor":"#FFFFFF","borderBottomRightRadius":4,"height":18,"marginTop":-10,"transform":[{"rotate":"45deg"}],"width":18}}
+              View {"accessibilityLabel":"Hacerle mimos a Mili","accessibilityRole":"button","accessible":true}
+                View {"style":{"height":268.3119140625,"width":357}}
+                  Image {"accessibilityIgnoresInvertColors":true,"fadeDuration":0,"source":{"testUri":"../../../assets/pet/christmas/scene-awake.webp"},"style":{"bottom":54.6,"height":213.7119140625,"left":0,"position":"absolute","width":357}}
+                  View {"style":{"bottom":0,"left":149.1,"position":"absolute"}}
+                    View {"style":{"height":210,"width":210}}
+                      View {"pointerEvents":"none","style":{"bottom":-6.7620000000000005,"height":21.252000000000002,"left":29.651999999999987,"position":"absolute","transform":[{"scaleX":1}],"width":150.69600000000003}}
+                        Drawing svg fada5f95
+                      View {"style":{"bottom":0,"height":193.20000000000002,"left":8.399999999999991,"position":"absolute","transform":[{"translateY":0},{"rotate":"-2.5deg"},{"scaleX":1},{"scaleY":1}],"transformOrigin":"bottom","width":193.20000000000002}}
+                        Image {"accessibilityIgnoresInvertColors":true,"fadeDuration":0,"resizeMode":"contain","source":{"testUri":"../../../assets/pet/christmas/puppy-happy.webp"},"style":{"height":193.20000000000002,"width":193.20000000000002}}
+                      View {"pointerEvents":"none","style":{"bottom":0,"left":0,"position":"absolute","right":0,"top":0}}
+                        View {"style":{"height":33.6,"left":130.2,"opacity":0,"position":"absolute","top":29.400000000000002,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":33.6}}
+                          Drawing svg ff4949e8
+                        View {"style":{"height":25.200000000000003,"left":46.2,"opacity":0,"position":"absolute","top":46.2,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":25.200000000000003}}
+                          Drawing svg 1a3c7972
+                        View {"style":{"height":20.16,"left":100.8,"opacity":0,"position":"absolute","top":8.4,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":20.16}}
+                          Drawing svg 423c3eda
+              View {"accessibilityLabel":"Cambiar nombre","accessibilityRole":"button","accessible":true,"hitSlop":8,"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":28,"lineHeight":36,"textAlign":"left"}}
+                  "Mili"
+                Drawing lucide-pencil e045a027
+              Text {"style":{"color":"#7A5242","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                "Cachorrita"
+              Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+                "Mili está feliz de tenerlos."
+            View {"style":{"flexDirection":"row","gap":12}}
+              View {"accessibilityLabel":"Alimentar","accessibilityRole":"button","accessibilityState":{"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderColor":"#EFE4DD","borderRadius":22,"borderWidth":1,"flex":1,"gap":4,"paddingVertical":16}}
+                View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":48,"justifyContent":"center","width":48}}
+                  Drawing lucide-cookie 8a76b1dc
+                Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Alimentar"
+              View {"accessibilityLabel":"Mimar","accessibilityRole":"button","accessibilityState":{"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderColor":"#EFE4DD","borderRadius":22,"borderWidth":1,"flex":1,"gap":4,"paddingVertical":16}}
+                View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":48,"justifyContent":"center","width":48}}
+                  Drawing lucide-hand-heart 5596f435
+                Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Mimar"
+              View {"accessibilityLabel":"Jugar","accessibilityRole":"button","accessibilityState":{"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderColor":"#EFE4DD","borderRadius":22,"borderWidth":1,"flex":1,"gap":4,"paddingVertical":16}}
+                View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":48,"justifyContent":"center","width":48}}
+                  Drawing lucide-volleyball c199a4f9
+                Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Jugar"
+            View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":16,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":12}}
+                View {"style":{"backgroundColor":"#F2E7E0","borderRadius":999,"paddingHorizontal":12,"paddingVertical":4}}
+                  Text {"style":{"color":"#7A5242","fontFamily":"Nunito_800ExtraBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                    "Nivel 5"
+                View {"style":{"flex":1}}
+                  View {"accessibilityRole":"progressbar","accessibilityValue":{"max":100,"min":0,"now":50},"style":{"backgroundColor":"#F7F0EB","borderRadius":999,"height":8,"overflow":"hidden"}}
+                    View {"style":{"backgroundColor":"#7A5242","borderRadius":999,"height":"100%","width":"50%"}}
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                Drawing lucide-sparkles lucide-stars 6df43b17
+                Text {"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Evoluciona en el nivel 8."
+              View {"style":{"gap":6}}
+                View {"style":{"alignItems":"center","flexDirection":"row","justifyContent":"space-between"}}
+                  Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                    "Pancita"
+                  Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                    "82%"
+                View {"accessibilityRole":"progressbar","accessibilityValue":{"max":100,"min":0,"now":82},"style":{"backgroundColor":"#F7F0EB","borderRadius":999,"height":10,"overflow":"hidden"}}
+                  View {"style":{"backgroundColor":"#7A5242","borderRadius":999,"height":"100%","width":"82%"}}
+              View {"style":{"gap":6}}
+                View {"style":{"alignItems":"center","flexDirection":"row","justifyContent":"space-between"}}
+                  Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                    "Ánimo"
+                  Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                    "79%"
+                View {"accessibilityRole":"progressbar","accessibilityValue":{"max":100,"min":0,"now":79},"style":{"backgroundColor":"#F7F0EB","borderRadius":999,"height":10,"overflow":"hidden"}}
+                  View {"style":{"backgroundColor":"#D0668A","borderRadius":999,"height":"100%","width":"79%"}}
+            View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":16,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                Drawing lucide-flame c84de38c
+                Text {"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Mañana propone una salida si siguen la racha."
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                Drawing lucide-calendar-heart 154fbb49
+                Text {"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Cada 7 días de racha, Mili les propone una salida."
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                Drawing lucide-trophy 9f1f08e7
+                Text {"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Mejor racha: 12 días."
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"center"}}
+              "Beto le dio de comer a Mili hace 2 h."
+"
+`;
+
+exports[`outing schedules one of the next days and opens the plan 2`] = `
+[
+  "rpc.schedule_outing({"outing_id":"outing-icecream","outing_day":"2026-12-25"})",
+]
+`;
+
+exports[`pet screen a loading failure can be retried 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"off"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingBottom":0}}
+      View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":16}}
+        View {"style":{"alignItems":"center","gap":16,"paddingHorizontal":24,"paddingVertical":32}}
+          View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":72,"justifyContent":"center","width":72}}
+            Drawing lucide-wifi-off bb998c50
+          View {"style":{"gap":4,"maxWidth":300}}
+            Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"center"}}
+              "No se pudo cargar la mascota"
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+              "Revisa tu conexión e inténtalo de nuevo."
+          View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderRadius":999,"justifyContent":"center","minHeight":38,"paddingHorizontal":16}}
+            View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+              Text {"style":{"color":"#7A5242","fontFamily":"Nunito_700Bold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                "Reintentar"
+"
+`;
+
+exports[`pet screen shows a grown pet out of season that nobody cared for today 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"off"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingBottom":0}}
+      View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":16}}
+        RCTScrollView {"contentContainerStyle":{"gap":16,"paddingBottom":32},"showsVerticalScrollIndicator":false}
+          View
+            View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":22,"gap":8,"padding":20,"paddingVertical":24}}
+              View {"style":{"flexDirection":"row","gap":8}}
+                View {"accessibilityLabel":"Racha de 1 día","style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderColor":"#E8742C","borderRadius":999,"borderStyle":"dashed","borderWidth":1.5,"flexDirection":"row","gap":4,"paddingHorizontal":10,"paddingVertical":4}}
+                  Drawing lucide-flame 8beaec98
+                  Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":12,"lineHeight":16,"textAlign":"left"}}
+                    "1 día"
+                View {"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderColor":"transparent","borderRadius":999,"borderWidth":1.5,"flexDirection":"row","gap":4,"paddingHorizontal":10,"paddingVertical":4}}
+                  Text {"style":{"color":"#7A5242","fontFamily":"Nunito_800ExtraBold","fontSize":12,"lineHeight":16,"textAlign":"left"}}
+                    "Nivel 10"
+              View {"accessibilityLabel":"Hacerle mimos a Mili","accessibilityRole":"button","accessible":true}
+                View {"style":{"height":210,"width":210}}
+                  View {"pointerEvents":"none","style":{"bottom":-7.3500000000000005,"height":23.1,"left":23.099999999999994,"position":"absolute","transform":[{"scaleX":1}],"width":163.8}}
+                    Drawing svg c4d73fb7
+                  View {"style":{"bottom":0,"height":210,"left":0,"position":"absolute","transform":[{"translateY":0},{"rotate":"-1.5deg"},{"scaleX":1},{"scaleY":1}],"transformOrigin":"bottom","width":210}}
+                    Image {"accessibilityIgnoresInvertColors":true,"fadeDuration":0,"resizeMode":"contain","source":{"testUri":"../../../assets/pet/adult-hungry.webp"},"style":{"height":210,"width":210}}
+                  View {"pointerEvents":"none","style":{"bottom":0,"left":0,"position":"absolute","right":0,"top":0}}
+                    View {"style":{"height":33.6,"left":130.2,"opacity":0,"position":"absolute","top":29.400000000000002,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":33.6}}
+                      Drawing svg afef4cf8
+                    View {"style":{"height":25.200000000000003,"left":46.2,"opacity":0,"position":"absolute","top":46.2,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":25.200000000000003}}
+                      Drawing svg 9e9a9cc2
+                    View {"style":{"height":20.16,"left":100.8,"opacity":0,"position":"absolute","top":8.4,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":20.16}}
+                      Drawing svg bf86df2a
+              View {"accessibilityLabel":"Cambiar nombre","accessibilityRole":"button","accessible":true,"hitSlop":8,"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":28,"lineHeight":36,"textAlign":"left"}}
+                  "Mili"
+                Drawing lucide-pencil e045a027
+              Text {"style":{"color":"#7A5242","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                "Perrita adulta"
+              Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+                "Mili tiene hambre. Denle algo rico."
+            View {"style":{"flexDirection":"row","gap":12}}
+              View {"accessibilityLabel":"Alimentar","accessibilityRole":"button","accessibilityState":{"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderColor":"#EFE4DD","borderRadius":22,"borderWidth":1,"flex":1,"gap":4,"paddingVertical":16}}
+                View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":48,"justifyContent":"center","width":48}}
+                  Drawing lucide-cookie 8a76b1dc
+                Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Alimentar"
+              View {"accessibilityLabel":"Mimar","accessibilityRole":"button","accessibilityState":{"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderColor":"#EFE4DD","borderRadius":22,"borderWidth":1,"flex":1,"gap":4,"paddingVertical":16}}
+                View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":48,"justifyContent":"center","width":48}}
+                  Drawing lucide-hand-heart 5596f435
+                Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Mimar"
+              View {"accessibilityLabel":"Jugar","accessibilityRole":"button","accessibilityState":{"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderColor":"#EFE4DD","borderRadius":22,"borderWidth":1,"flex":1,"gap":4,"paddingVertical":16}}
+                View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":48,"justifyContent":"center","width":48}}
+                  Drawing lucide-volleyball c199a4f9
+                Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Jugar"
+            View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":16,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":12}}
+                View {"style":{"backgroundColor":"#F2E7E0","borderRadius":999,"paddingHorizontal":12,"paddingVertical":4}}
+                  Text {"style":{"color":"#7A5242","fontFamily":"Nunito_800ExtraBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                    "Nivel 10"
+                View {"style":{"flex":1}}
+                  View {"accessibilityRole":"progressbar","accessibilityValue":{"max":100,"min":0,"now":0},"style":{"backgroundColor":"#F7F0EB","borderRadius":999,"height":8,"overflow":"hidden"}}
+                    View {"style":{"backgroundColor":"#7A5242","borderRadius":999,"height":"100%","width":"0%"}}
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                Drawing lucide-sparkles lucide-stars 6df43b17
+                Text {"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Ya es una perrita adulta. ¡Lo lograron!"
+              View {"style":{"gap":6}}
+                View {"style":{"alignItems":"center","flexDirection":"row","justifyContent":"space-between"}}
+                  Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                    "Pancita"
+                  Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                    "16%"
+                View {"accessibilityRole":"progressbar","accessibilityValue":{"max":100,"min":0,"now":16},"style":{"backgroundColor":"#F7F0EB","borderRadius":999,"height":10,"overflow":"hidden"}}
+                  View {"style":{"backgroundColor":"#7A5242","borderRadius":999,"height":"100%","width":"16%"}}
+              View {"style":{"gap":6}}
+                View {"style":{"alignItems":"center","flexDirection":"row","justifyContent":"space-between"}}
+                  Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                    "Ánimo"
+                  Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                    "82%"
+                View {"accessibilityRole":"progressbar","accessibilityValue":{"max":100,"min":0,"now":82},"style":{"backgroundColor":"#F7F0EB","borderRadius":999,"height":10,"overflow":"hidden"}}
+                  View {"style":{"backgroundColor":"#D0668A","borderRadius":999,"height":"100%","width":"82%"}}
+            View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":16,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                Drawing lucide-flame c84de38c
+                Text {"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Cuídenla hoy para no perder la racha de 1 día."
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                Drawing lucide-calendar-heart 154fbb49
+                Text {"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Cada 7 días de racha, Mili les propone una salida."
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                Drawing lucide-trophy 9f1f08e7
+                Text {"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Mejor racha: 1 día."
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"center"}}
+              "Jugaste con Mili hace 1 h."
+"
+`;
+
+exports[`pet screen shows the baby asleep at Christmas night without a streak 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"off"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingBottom":0}}
+      View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":16}}
+        RCTScrollView {"contentContainerStyle":{"gap":16,"paddingBottom":32},"showsVerticalScrollIndicator":false}
+          View
+            View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":22,"gap":8,"padding":20,"paddingVertical":24}}
+              View {"style":{"flexDirection":"row","gap":8}}
+                View {"accessibilityLabel":"Sin racha","style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderColor":"transparent","borderRadius":999,"borderWidth":1.5,"flexDirection":"row","gap":4,"paddingHorizontal":10,"paddingVertical":4}}
+                  Drawing lucide-flame 7680367b
+                  Text {"style":{"color":"#937E73","fontFamily":"Nunito_800ExtraBold","fontSize":12,"lineHeight":16,"textAlign":"left"}}
+                    "Sin racha"
+                View {"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderColor":"transparent","borderRadius":999,"borderWidth":1.5,"flexDirection":"row","gap":4,"paddingHorizontal":10,"paddingVertical":4}}
+                  Text {"style":{"color":"#7A5242","fontFamily":"Nunito_800ExtraBold","fontSize":12,"lineHeight":16,"textAlign":"left"}}
+                    "Nivel 1"
+              View {"accessibilityLabel":"Hacerle mimos a Mili","accessibilityRole":"button","accessible":true}
+                View {"style":{"height":258.685546875,"width":357}}
+                  Image {"accessibilityIgnoresInvertColors":true,"fadeDuration":0,"source":{"testUri":"../../../assets/pet/christmas/scene-asleep-baby.webp"},"style":{"height":258.685546875,"width":357}}
+                  View {"pointerEvents":"none","style":{"height":178.5,"left":132.09,"position":"absolute","top":103.47421875,"width":178.5}}
+                    View {"pointerEvents":"none","style":{"bottom":0,"left":0,"position":"absolute","right":0,"top":0}}
+                      Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_800ExtraBold","fontSize":17.85,"left":117.81,"opacity":0,"position":"absolute","top":39.27,"transform":[{"translateY":0},{"translateX":0},{"scale":0.6}]}}
+                        "z"
+                      Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_800ExtraBold","fontSize":17.85,"left":117.81,"opacity":1,"position":"absolute","top":39.27,"transform":[{"translateY":-17.85},{"translateX":7.140000000000001},{"scale":0.8999999999999999}]}}
+                        "z"
+                      View {"style":{"height":28.560000000000002,"left":110.67,"opacity":0,"position":"absolute","top":24.990000000000002,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":28.560000000000002}}
+                        Drawing svg ef3597fe
+                      View {"style":{"height":21.42,"left":39.27,"opacity":0,"position":"absolute","top":39.27,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":21.42}}
+                        Drawing svg 9e65a8c0
+                      View {"style":{"height":17.136,"left":85.67999999999999,"opacity":0,"position":"absolute","top":7.140000000000001,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":17.136}}
+                        Drawing svg 3907fca4
+              View {"accessibilityLabel":"Cambiar nombre","accessibilityRole":"button","accessible":true,"hitSlop":8,"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":28,"lineHeight":36,"textAlign":"left"}}
+                  "Mili"
+                Drawing lucide-pencil e045a027
+              Text {"style":{"color":"#7A5242","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                "Perrita recién nacida"
+              Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+                "Mili está durmiendo. Shhh."
+            View {"style":{"flexDirection":"row","gap":12}}
+              View {"accessibilityLabel":"Alimentar","accessibilityRole":"button","accessibilityState":{"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderColor":"#EFE4DD","borderRadius":22,"borderWidth":1,"flex":1,"gap":4,"paddingVertical":16}}
+                View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":48,"justifyContent":"center","width":48}}
+                  Drawing lucide-cookie 8a76b1dc
+                Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Alimentar"
+              View {"accessibilityLabel":"Mimar","accessibilityRole":"button","accessibilityState":{"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderColor":"#EFE4DD","borderRadius":22,"borderWidth":1,"flex":1,"gap":4,"paddingVertical":16}}
+                View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":48,"justifyContent":"center","width":48}}
+                  Drawing lucide-hand-heart 5596f435
+                Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Mimar"
+              View {"accessibilityLabel":"Jugar","accessibilityRole":"button","accessibilityState":{"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderColor":"#EFE4DD","borderRadius":22,"borderWidth":1,"flex":1,"gap":4,"paddingVertical":16}}
+                View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":48,"justifyContent":"center","width":48}}
+                  Drawing lucide-volleyball c199a4f9
+                Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Jugar"
+            View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":16,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":12}}
+                View {"style":{"backgroundColor":"#F2E7E0","borderRadius":999,"paddingHorizontal":12,"paddingVertical":4}}
+                  Text {"style":{"color":"#7A5242","fontFamily":"Nunito_800ExtraBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                    "Nivel 1"
+                View {"style":{"flex":1}}
+                  View {"accessibilityRole":"progressbar","accessibilityValue":{"max":100,"min":0,"now":0},"style":{"backgroundColor":"#F7F0EB","borderRadius":999,"height":8,"overflow":"hidden"}}
+                    View {"style":{"backgroundColor":"#7A5242","borderRadius":999,"height":"100%","width":"0%"}}
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                Drawing lucide-sparkles lucide-stars 6df43b17
+                Text {"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Evoluciona en el nivel 4."
+              View {"style":{"gap":6}}
+                View {"style":{"alignItems":"center","flexDirection":"row","justifyContent":"space-between"}}
+                  Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                    "Pancita"
+                  Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                    "83%"
+                View {"accessibilityRole":"progressbar","accessibilityValue":{"max":100,"min":0,"now":83},"style":{"backgroundColor":"#F7F0EB","borderRadius":999,"height":10,"overflow":"hidden"}}
+                  View {"style":{"backgroundColor":"#7A5242","borderRadius":999,"height":"100%","width":"83.33333333333333%"}}
+              View {"style":{"gap":6}}
+                View {"style":{"alignItems":"center","flexDirection":"row","justifyContent":"space-between"}}
+                  Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                    "Ánimo"
+                  Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                    "80%"
+                View {"accessibilityRole":"progressbar","accessibilityValue":{"max":100,"min":0,"now":80},"style":{"backgroundColor":"#F7F0EB","borderRadius":999,"height":10,"overflow":"hidden"}}
+                  View {"style":{"backgroundColor":"#D0668A","borderRadius":999,"height":"100%","width":"80%"}}
+            View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":16,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                Drawing lucide-flame c84de38c
+                Text {"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Cuídenla hoy para empezar una racha."
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                Drawing lucide-calendar-heart 154fbb49
+                Text {"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Cada 7 días de racha, Mili les propone una salida."
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                Drawing lucide-trophy 9f1f08e7
+                Text {"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Mejor racha: 12 días."
+"
+`;
+
+exports[`pet screen shows the pet asleep out of season 1`] = `
+"
+View {"accessibilityLabel":"Hacerle mimos a Mili","accessibilityRole":"button","accessible":true}
+  View {"style":{"height":210,"width":210}}
+    View {"pointerEvents":"none","style":{"bottom":-6.7620000000000005,"height":21.252000000000002,"left":29.651999999999987,"position":"absolute","transform":[{"scaleX":1}],"width":150.69600000000003}}
+      Drawing svg 4ce69875
+    View {"style":{"bottom":0,"height":193.20000000000002,"left":8.399999999999991,"position":"absolute","transform":[{"translateY":0},{"rotate":"-1deg"},{"scaleX":1},{"scaleY":1}],"transformOrigin":"bottom","width":193.20000000000002}}
+      Image {"accessibilityIgnoresInvertColors":true,"fadeDuration":0,"resizeMode":"contain","source":{"testUri":"../../../assets/pet/puppy-sleepy.webp"},"style":{"height":193.20000000000002,"width":193.20000000000002}}
+    View {"pointerEvents":"none","style":{"bottom":0,"left":0,"position":"absolute","right":0,"top":0}}
+      Text {"style":{"color":"#937E73","fontFamily":"Nunito_800ExtraBold","fontSize":21,"left":138.6,"opacity":0,"position":"absolute","top":46.2,"transform":[{"translateY":0},{"translateX":0},{"scale":0.6}]}}
+        "z"
+      Text {"style":{"color":"#937E73","fontFamily":"Nunito_800ExtraBold","fontSize":21,"left":138.6,"opacity":1,"position":"absolute","top":46.2,"transform":[{"translateY":-21},{"translateX":8.4},{"scale":0.8999999999999999}]}}
+        "z"
+      View {"style":{"height":33.6,"left":130.2,"opacity":0,"position":"absolute","top":29.400000000000002,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":33.6}}
+        Drawing svg afef4cf8
+      View {"style":{"height":25.200000000000003,"left":46.2,"opacity":0,"position":"absolute","top":46.2,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":25.200000000000003}}
+        Drawing svg 9e9a9cc2
+      View {"style":{"height":20.16,"left":100.8,"opacity":0,"position":"absolute","top":8.4,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":20.16}}
+        Drawing svg bf86df2a
+"
+`;
+
+exports[`pet screen shows the pet at Christmas with an outing to schedule 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"off"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+    View {"style":{"flex":1,"paddingBottom":0}}
+      View {"style":{"flex":1,"paddingHorizontal":20,"paddingTop":16}}
+        RCTScrollView {"contentContainerStyle":{"gap":16,"paddingBottom":32},"showsVerticalScrollIndicator":false}
+          View
+            View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":22,"gap":8,"padding":20,"paddingVertical":24}}
+              View {"style":{"flexDirection":"row","gap":8}}
+                View {"accessibilityLabel":"Racha de 6 días","style":{"alignItems":"center","backgroundColor":"#FFEEDD","borderColor":"#E8742C","borderRadius":999,"borderWidth":1.5,"flexDirection":"row","gap":4,"paddingHorizontal":10,"paddingVertical":4}}
+                  Drawing lucide-flame 0e0669dc
+                  Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":12,"lineHeight":16,"textAlign":"left"}}
+                    "6 días"
+                View {"style":{"alignItems":"center","backgroundColor":"#F2E7E0","borderColor":"transparent","borderRadius":999,"borderWidth":1.5,"flexDirection":"row","gap":4,"paddingHorizontal":10,"paddingVertical":4}}
+                  Text {"style":{"color":"#7A5242","fontFamily":"Nunito_800ExtraBold","fontSize":12,"lineHeight":16,"textAlign":"left"}}
+                    "Nivel 5"
+              View {"style":{"alignItems":"center","alignSelf":"stretch","paddingBottom":4}}
+                View {"style":{"alignItems":"stretch","alignSelf":"stretch","backgroundColor":"#FFFFFF","borderRadius":28,"elevation":2,"gap":12,"paddingHorizontal":16,"paddingVertical":12,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+                  View {"style":{"alignItems":"center"}}
+                    View {"style":{"alignItems":"center","flexDirection":"row","gap":4}}
+                      Drawing lucide-flame ddcdd42c
+                      Text {"style":{"color":"#E8742C","fontFamily":"Nunito_700Bold","fontSize":12,"lineHeight":23,"textAlign":"left"}}
+                        "¡7 días de racha! Mili propone"
+                    Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"center"}}
+                      "Salir por un helado 🍦"
+                  View {"style":{"flexDirection":"row","flexWrap":"wrap","gap":4,"justifyContent":"center"}}
+                    View {"accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":999,"borderWidth":1.5,"flexDirection":"row","gap":6,"paddingHorizontal":14,"paddingVertical":8}}
+                      Text {"style":{"color":"#7A5242","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                        "Hoy"
+                    View {"accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":999,"borderWidth":1.5,"flexDirection":"row","gap":6,"paddingHorizontal":14,"paddingVertical":8}}
+                      Text {"style":{"color":"#7A5242","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                        "Mañana"
+                    View {"accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":999,"borderWidth":1.5,"flexDirection":"row","gap":6,"paddingHorizontal":14,"paddingVertical":8}}
+                      Text {"style":{"color":"#7A5242","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                        "Sáb 26"
+                    View {"accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":999,"borderWidth":1.5,"flexDirection":"row","gap":6,"paddingHorizontal":14,"paddingVertical":8}}
+                      Text {"style":{"color":"#7A5242","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                        "Otro día"
+                  View {"style":{"alignItems":"center","flexDirection":"row","gap":16}}
+                    View {"accessibilityRole":"button","accessibilityState":{"disabled":false},"accessible":true,"hitSlop":8,"style":{"paddingHorizontal":8}}
+                      Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                        "Esta vez no"
+                    View {"style":{"flex":1}}
+                      View {"accessibilityRole":"button","accessibilityState":{"busy":false,"disabled":true},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"justifyContent":"center","minHeight":38,"opacity":0.5,"paddingHorizontal":16}}
+                        View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                          Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_700Bold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                            "Agendar"
+                View {"style":{"backgroundColor":"#FFFFFF","borderBottomRightRadius":4,"height":18,"marginTop":-10,"transform":[{"rotate":"45deg"}],"width":18}}
+              View {"accessibilityLabel":"Hacerle mimos a Mili","accessibilityRole":"button","accessible":true}
+                View {"style":{"height":268.3119140625,"width":357}}
+                  Image {"accessibilityIgnoresInvertColors":true,"fadeDuration":0,"source":{"testUri":"../../../assets/pet/christmas/scene-awake.webp"},"style":{"bottom":54.6,"height":213.7119140625,"left":0,"position":"absolute","width":357}}
+                  View {"style":{"bottom":0,"left":149.1,"position":"absolute"}}
+                    View {"style":{"height":210,"width":210}}
+                      View {"pointerEvents":"none","style":{"bottom":-6.7620000000000005,"height":21.252000000000002,"left":29.651999999999987,"position":"absolute","transform":[{"scaleX":1}],"width":150.69600000000003}}
+                        Drawing svg fada5f95
+                      View {"style":{"bottom":0,"height":193.20000000000002,"left":8.399999999999991,"position":"absolute","transform":[{"translateY":0},{"rotate":"-2.5deg"},{"scaleX":1},{"scaleY":1}],"transformOrigin":"bottom","width":193.20000000000002}}
+                        Image {"accessibilityIgnoresInvertColors":true,"fadeDuration":0,"resizeMode":"contain","source":{"testUri":"../../../assets/pet/christmas/puppy-happy.webp"},"style":{"height":193.20000000000002,"width":193.20000000000002}}
+                      View {"pointerEvents":"none","style":{"bottom":0,"left":0,"position":"absolute","right":0,"top":0}}
+                        View {"style":{"height":33.6,"left":130.2,"opacity":0,"position":"absolute","top":29.400000000000002,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":33.6}}
+                          Drawing svg ff4949e8
+                        View {"style":{"height":25.200000000000003,"left":46.2,"opacity":0,"position":"absolute","top":46.2,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":25.200000000000003}}
+                          Drawing svg 1a3c7972
+                        View {"style":{"height":20.16,"left":100.8,"opacity":0,"position":"absolute","top":8.4,"transform":[{"translateY":0},{"translateX":0},{"scale":0.4}],"width":20.16}}
+                          Drawing svg 423c3eda
+              View {"accessibilityLabel":"Cambiar nombre","accessibilityRole":"button","accessible":true,"hitSlop":8,"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":28,"lineHeight":36,"textAlign":"left"}}
+                  "Mili"
+                Drawing lucide-pencil e045a027
+              Text {"style":{"color":"#7A5242","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                "Cachorrita"
+              Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+                "Mili está feliz de tenerlos."
+            View {"style":{"flexDirection":"row","gap":12}}
+              View {"accessibilityLabel":"Alimentar","accessibilityRole":"button","accessibilityState":{"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderColor":"#EFE4DD","borderRadius":22,"borderWidth":1,"flex":1,"gap":4,"paddingVertical":16}}
+                View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":48,"justifyContent":"center","width":48}}
+                  Drawing lucide-cookie 8a76b1dc
+                Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Alimentar"
+              View {"accessibilityLabel":"Mimar","accessibilityRole":"button","accessibilityState":{"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderColor":"#EFE4DD","borderRadius":22,"borderWidth":1,"flex":1,"gap":4,"paddingVertical":16}}
+                View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":48,"justifyContent":"center","width":48}}
+                  Drawing lucide-hand-heart 5596f435
+                Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Mimar"
+              View {"accessibilityLabel":"Jugar","accessibilityRole":"button","accessibilityState":{"disabled":false},"accessible":true,"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderColor":"#EFE4DD","borderRadius":22,"borderWidth":1,"flex":1,"gap":4,"paddingVertical":16}}
+                View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":48,"justifyContent":"center","width":48}}
+                  Drawing lucide-volleyball c199a4f9
+                Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Jugar"
+            View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":16,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":12}}
+                View {"style":{"backgroundColor":"#F2E7E0","borderRadius":999,"paddingHorizontal":12,"paddingVertical":4}}
+                  Text {"style":{"color":"#7A5242","fontFamily":"Nunito_800ExtraBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                    "Nivel 5"
+                View {"style":{"flex":1}}
+                  View {"accessibilityRole":"progressbar","accessibilityValue":{"max":100,"min":0,"now":50},"style":{"backgroundColor":"#F7F0EB","borderRadius":999,"height":8,"overflow":"hidden"}}
+                    View {"style":{"backgroundColor":"#7A5242","borderRadius":999,"height":"100%","width":"50%"}}
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                Drawing lucide-sparkles lucide-stars 6df43b17
+                Text {"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Evoluciona en el nivel 8."
+              View {"style":{"gap":6}}
+                View {"style":{"alignItems":"center","flexDirection":"row","justifyContent":"space-between"}}
+                  Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                    "Pancita"
+                  Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                    "82%"
+                View {"accessibilityRole":"progressbar","accessibilityValue":{"max":100,"min":0,"now":82},"style":{"backgroundColor":"#F7F0EB","borderRadius":999,"height":10,"overflow":"hidden"}}
+                  View {"style":{"backgroundColor":"#7A5242","borderRadius":999,"height":"100%","width":"82%"}}
+              View {"style":{"gap":6}}
+                View {"style":{"alignItems":"center","flexDirection":"row","justifyContent":"space-between"}}
+                  Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_600SemiBold","fontSize":16,"lineHeight":23,"textAlign":"left"}}
+                    "Ánimo"
+                  Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                    "79%"
+                View {"accessibilityRole":"progressbar","accessibilityValue":{"max":100,"min":0,"now":79},"style":{"backgroundColor":"#F7F0EB","borderRadius":999,"height":10,"overflow":"hidden"}}
+                  View {"style":{"backgroundColor":"#D0668A","borderRadius":999,"height":"100%","width":"79%"}}
+            View {"style":{"backgroundColor":"#FFFFFF","borderRadius":22,"elevation":2,"gap":16,"padding":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.07,"shadowRadius":18}}
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                Drawing lucide-flame c84de38c
+                Text {"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Mañana propone una salida si siguen la racha."
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                Drawing lucide-calendar-heart 154fbb49
+                Text {"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Cada 7 días de racha, Mili les propone una salida."
+              View {"style":{"alignItems":"center","flexDirection":"row","gap":8}}
+                Drawing lucide-trophy 9f1f08e7
+                Text {"style":{"color":"#3A2A23","flex":1,"fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
+                  "Mejor racha: 12 días."
+            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"center"}}
+              "Beto le dio de comer a Mili hace 2 h."
+"
+`;

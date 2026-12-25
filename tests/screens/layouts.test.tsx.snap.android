@@ -1,0 +1,91 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`app declares its screens and listens to every shared table 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RouterStack {"screenOptions":{"contentStyle":{"backgroundColor":"#FFFAF7","paddingBottom":24},"headerBackButtonDisplayMode":"minimal","headerShadowVisible":false,"headerStyle":{"backgroundColor":"#FFFAF7"},"headerTintColor":"#7A5242","headerTitleStyle":{"color":"#3A2A23","fontFamily":"Nunito_700Bold","fontSize":18}}}
+    RouterScreen {"name":"(tabs)","options":{"contentStyle":{"backgroundColor":"#FFFAF7"},"headerShown":false}}
+    RouterScreen {"name":"photos/new","options":{"presentation":"modal","title":"Nueva foto"}}
+    RouterScreen {"name":"photos/[id]","options":{"contentStyle":{"backgroundColor":"#FFFAF7"},"title":""}}
+    RouterScreen {"name":"notes/new","options":{"title":"Nueva nota"}}
+    RouterScreen {"name":"notes/[id]","options":{"title":"Nota"}}
+    RouterScreen {"name":"dates/index","options":{"title":"Fechas importantes"}}
+    RouterScreen {"name":"dates/new","options":{"title":"Nueva fecha"}}
+    RouterScreen {"name":"dates/[id]","options":{"title":"Fecha"}}
+    RouterScreen {"name":"calendar/new","options":{"title":"Nuevo plan"}}
+    RouterScreen {"name":"calendar/[id]","options":{"title":"Plan"}}
+    RouterScreen {"name":"places/new","options":{"title":"Nuevo lugar"}}
+    RouterScreen {"name":"places/[id]","options":{"title":"Lugar"}}
+    RouterScreen {"name":"pet","options":{"title":"Mascota"}}
+    RouterScreen {"name":"settings","options":{"title":"Ajustes"}}
+    RouterScreen {"name":"todos/new","options":{"title":"Nuevo pendiente"}}
+    RouterScreen {"name":"todos/[id]","options":{"title":"Pendiente"}}
+"
+`;
+
+exports[`app declares its screens and listens to every shared table 2`] = `
+[
+  "couple:couple-1",
+  "events:couple-1",
+  "important_dates:couple-1",
+  "notes:couple-1",
+  "nudges:couple-1",
+  "pets:couple-1",
+  "photos:couple-1",
+  "places:couple-1",
+  "reactions:couple-1",
+  "todos:couple-1",
+]
+`;
+
+exports[`app refreshes the widgets when something they show changes 1`] = `
+[
+  "LatestPhoto",
+  "DaysTogether",
+  "NextDate",
+  "UpcomingPlans",
+  "Pet",
+  "Todos",
+]
+`;
+
+exports[`app registers the phone for notifications 1`] = `
+[
+  "rpc.register_push_token({"new_token":"ExponentPushToken[test]","new_platform":"android"})",
+]
+`;
+
+exports[`groups access 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RouterStack {"screenOptions":{"headerShown":false}}
+"
+`;
+
+exports[`groups linking 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RouterStack {"screenOptions":{"contentStyle":{"backgroundColor":"#FFFAF7"},"headerBackButtonDisplayMode":"minimal","headerShadowVisible":false,"headerStyle":{"backgroundColor":"#FFFAF7"},"headerTintColor":"#7A5242","headerTitle":""}}
+    RouterScreen {"name":"index","options":{"headerShown":false}}
+    RouterScreen {"name":"join"}
+"
+`;
+
+exports[`groups tabs 1`] = `
+"
+RNCSafeAreaProvider {"style":{"flex":1}}
+  RouterTabs {"screenOptions":{"headerShown":false,"sceneStyle":{"backgroundColor":"#FFFAF7"}}}
+    RouterScreen {"name":"index","options":{"title":"Inicio"}}
+      Drawing lucide-house lucide-home 4b3d27ef
+    RouterScreen {"name":"photos","options":{"title":"Fotos"}}
+      Drawing lucide-images f447b278
+    RouterScreen {"name":"notes","options":{"title":"Notas"}}
+      Drawing lucide-notebook-pen 9ad030d8
+    RouterScreen {"name":"todos","options":{"title":"Pendientes"}}
+      Drawing lucide-list-checks b734679b
+    RouterScreen {"name":"calendar","options":{"title":"Calendario"}}
+      Drawing lucide-calendar-days aaeb327b
+    RouterScreen {"name":"places","options":{"title":"Lugares"}}
+      Drawing lucide-map-pinned 9b7a0d7e
+"
+`;

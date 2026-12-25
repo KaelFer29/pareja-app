@@ -1,0 +1,6166 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`DaysTogether fits 160 x 80 1`] = `
+{
+  "children": [
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#937E73",
+            "fontFamily": "Nunito_700Bold",
+            "fontSize": 11,
+            "letterSpacing": 0.1,
+            "text": "JUNTOS",
+          },
+          "type": "TextWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "gravity": 8388611,
+            "orientation": "VERTICAL",
+            "weight": 1,
+          },
+          "type": "LinearLayoutWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "height": 22.5,
+            "svgString": "<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(58 56) rotate(-14) scale(0.9) translate(-50 -48)" fill="#7A5242"/><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(102 64) rotate(14) scale(0.9) translate(-50 -48)" fill="#D0668A" stroke="#FBE9EF" stroke-width="10" stroke-linejoin="round"/></svg>",
+            "width": 30,
+          },
+          "type": "SvgWidget",
+        },
+      ],
+      "props": {
+        "gravity": 8388627,
+        "orientation": "HORIZONTAL",
+        "width": "match_parent",
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "gravity": 8388611,
+        "orientation": "VERTICAL",
+        "weight": 1,
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#7A5242",
+            "fontFamily": "Nunito_800ExtraBold",
+            "fontSize": 45,
+            "maxLines": 1,
+            "text": "678",
+          },
+          "type": "TextWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#D0668A",
+            "fontFamily": "Nunito_700Bold",
+            "fontSize": 14,
+            "text": "días juntos",
+          },
+          "type": "TextWidget",
+        },
+      ],
+      "props": {
+        "gravity": 8388611,
+        "orientation": "VERTICAL",
+        "width": "match_parent",
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "gravity": 8388611,
+        "orientation": "VERTICAL",
+        "weight": 1,
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "allowFontScaling": true,
+        "color": "#937E73",
+        "fontFamily": "Nunito_600SemiBold",
+        "fontSize": 12,
+        "maxLines": 1,
+        "text": "Ana y Beto",
+        "truncate": "END",
+      },
+      "type": "TextWidget",
+    },
+  ],
+  "props": {
+    "backgroundGradient": {
+      "from": "#FBE9EF",
+      "orientation": "TL_BR",
+      "to": "#F2E7E0",
+    },
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "clickAction": "OPEN_APP",
+    "clickActionData": {},
+    "gravity": 8388611,
+    "height": "match_parent",
+    "orientation": "VERTICAL",
+    "padding": {
+      "bottom": 14,
+      "left": 14,
+      "right": 14,
+      "top": 14,
+    },
+    "width": "match_parent",
+  },
+  "type": "LinearLayoutWidget",
+}
+`;
+
+exports[`DaysTogether fits 340 x 180 1`] = `
+{
+  "children": [
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#937E73",
+            "fontFamily": "Nunito_700Bold",
+            "fontSize": 11,
+            "letterSpacing": 0.1,
+            "text": "JUNTOS",
+          },
+          "type": "TextWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "gravity": 8388611,
+            "orientation": "VERTICAL",
+            "weight": 1,
+          },
+          "type": "LinearLayoutWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "height": 22.5,
+            "svgString": "<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(58 56) rotate(-14) scale(0.9) translate(-50 -48)" fill="#7A5242"/><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(102 64) rotate(14) scale(0.9) translate(-50 -48)" fill="#D0668A" stroke="#FBE9EF" stroke-width="10" stroke-linejoin="round"/></svg>",
+            "width": 30,
+          },
+          "type": "SvgWidget",
+        },
+      ],
+      "props": {
+        "gravity": 8388627,
+        "orientation": "HORIZONTAL",
+        "width": "match_parent",
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "gravity": 8388611,
+        "orientation": "VERTICAL",
+        "weight": 1,
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#7A5242",
+            "fontFamily": "Nunito_800ExtraBold",
+            "fontSize": 52,
+            "maxLines": 1,
+            "text": "678",
+          },
+          "type": "TextWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#D0668A",
+            "fontFamily": "Nunito_700Bold",
+            "fontSize": 14,
+            "text": "días juntos",
+          },
+          "type": "TextWidget",
+        },
+      ],
+      "props": {
+        "gravity": 8388611,
+        "orientation": "VERTICAL",
+        "width": "match_parent",
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "gravity": 8388611,
+        "orientation": "VERTICAL",
+        "weight": 1,
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "allowFontScaling": true,
+        "color": "#937E73",
+        "fontFamily": "Nunito_600SemiBold",
+        "fontSize": 12,
+        "maxLines": 1,
+        "text": "Ana y Beto",
+        "truncate": "END",
+      },
+      "type": "TextWidget",
+    },
+  ],
+  "props": {
+    "backgroundGradient": {
+      "from": "#FBE9EF",
+      "orientation": "TL_BR",
+      "to": "#F2E7E0",
+    },
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "clickAction": "OPEN_APP",
+    "clickActionData": {},
+    "gravity": 8388611,
+    "height": "match_parent",
+    "orientation": "VERTICAL",
+    "padding": {
+      "bottom": 14,
+      "left": 14,
+      "right": 14,
+      "top": 14,
+    },
+    "width": "match_parent",
+  },
+  "type": "LinearLayoutWidget",
+}
+`;
+
+exports[`DaysTogether fits 340 x 340 1`] = `
+{
+  "children": [
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#937E73",
+            "fontFamily": "Nunito_700Bold",
+            "fontSize": 11,
+            "letterSpacing": 0.1,
+            "text": "JUNTOS",
+          },
+          "type": "TextWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "gravity": 8388611,
+            "orientation": "VERTICAL",
+            "weight": 1,
+          },
+          "type": "LinearLayoutWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "height": 22.5,
+            "svgString": "<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(58 56) rotate(-14) scale(0.9) translate(-50 -48)" fill="#7A5242"/><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(102 64) rotate(14) scale(0.9) translate(-50 -48)" fill="#D0668A" stroke="#FBE9EF" stroke-width="10" stroke-linejoin="round"/></svg>",
+            "width": 30,
+          },
+          "type": "SvgWidget",
+        },
+      ],
+      "props": {
+        "gravity": 8388627,
+        "orientation": "HORIZONTAL",
+        "width": "match_parent",
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "gravity": 8388611,
+        "orientation": "VERTICAL",
+        "weight": 1,
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#7A5242",
+            "fontFamily": "Nunito_800ExtraBold",
+            "fontSize": 52,
+            "maxLines": 1,
+            "text": "678",
+          },
+          "type": "TextWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#D0668A",
+            "fontFamily": "Nunito_700Bold",
+            "fontSize": 14,
+            "text": "días juntos",
+          },
+          "type": "TextWidget",
+        },
+      ],
+      "props": {
+        "gravity": 8388611,
+        "orientation": "VERTICAL",
+        "width": "match_parent",
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "gravity": 8388611,
+        "orientation": "VERTICAL",
+        "weight": 1,
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "allowFontScaling": true,
+        "color": "#937E73",
+        "fontFamily": "Nunito_600SemiBold",
+        "fontSize": 12,
+        "maxLines": 1,
+        "text": "Ana y Beto",
+        "truncate": "END",
+      },
+      "type": "TextWidget",
+    },
+  ],
+  "props": {
+    "backgroundGradient": {
+      "from": "#FBE9EF",
+      "orientation": "TL_BR",
+      "to": "#F2E7E0",
+    },
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "clickAction": "OPEN_APP",
+    "clickActionData": {},
+    "gravity": 8388611,
+    "height": "match_parent",
+    "orientation": "VERTICAL",
+    "padding": {
+      "bottom": 14,
+      "left": 14,
+      "right": 14,
+      "top": 14,
+    },
+    "width": "match_parent",
+  },
+  "type": "LinearLayoutWidget",
+}
+`;
+
+exports[`DaysTogether has something to say to a couple that just started 1`] = `
+{
+  "children": [
+    {
+      "children": [],
+      "props": {
+        "height": 33,
+        "svgString": "<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(58 56) rotate(-14) scale(0.9) translate(-50 -48)" fill="#7A5242"/><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(102 64) rotate(14) scale(0.9) translate(-50 -48)" fill="#D0668A" stroke="#FBE9EF" stroke-width="10" stroke-linejoin="round"/></svg>",
+        "width": 44,
+      },
+      "type": "SvgWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "allowFontScaling": true,
+        "color": "#3A2A23",
+        "fontFamily": "Nunito_700Bold",
+        "fontSize": 14,
+        "margin": {
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "top": 10,
+        },
+        "maxLines": 2,
+        "text": "¿Desde cuándo están juntos?",
+        "textAlign": "center",
+        "truncate": "END",
+      },
+      "type": "TextWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "allowFontScaling": true,
+        "color": "#937E73",
+        "fontFamily": "Nunito_600SemiBold",
+        "fontSize": 12,
+        "margin": {
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "top": 2,
+        },
+        "maxLines": 2,
+        "text": "Elige la fecha en Pareja.",
+        "textAlign": "center",
+        "truncate": "END",
+      },
+      "type": "TextWidget",
+    },
+  ],
+  "props": {
+    "backgroundGradient": {
+      "from": "#FBE9EF",
+      "orientation": "TL_BR",
+      "to": "#F2E7E0",
+    },
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "clickAction": "OPEN_APP",
+    "clickActionData": {},
+    "gravity": 17,
+    "height": "match_parent",
+    "orientation": "VERTICAL",
+    "padding": {
+      "bottom": 16,
+      "left": 16,
+      "right": 16,
+      "top": 16,
+    },
+    "width": "match_parent",
+  },
+  "type": "LinearLayoutWidget",
+}
+`;
+
+exports[`DaysTogether has something to say without a session 1`] = `
+{
+  "children": [
+    {
+      "children": [],
+      "props": {
+        "height": 33,
+        "svgString": "<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(58 56) rotate(-14) scale(0.9) translate(-50 -48)" fill="#7A5242"/><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(102 64) rotate(14) scale(0.9) translate(-50 -48)" fill="#D0668A" stroke="#FBE9EF" stroke-width="10" stroke-linejoin="round"/></svg>",
+        "width": 44,
+      },
+      "type": "SvgWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "allowFontScaling": true,
+        "color": "#3A2A23",
+        "fontFamily": "Nunito_700Bold",
+        "fontSize": 14,
+        "margin": {
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "top": 10,
+        },
+        "maxLines": 2,
+        "text": "Pareja",
+        "textAlign": "center",
+        "truncate": "END",
+      },
+      "type": "TextWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "allowFontScaling": true,
+        "color": "#937E73",
+        "fontFamily": "Nunito_600SemiBold",
+        "fontSize": 12,
+        "margin": {
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "top": 2,
+        },
+        "maxLines": 2,
+        "text": "Inicia sesión para ver sus días juntos.",
+        "textAlign": "center",
+        "truncate": "END",
+      },
+      "type": "TextWidget",
+    },
+  ],
+  "props": {
+    "backgroundGradient": {
+      "from": "#FBE9EF",
+      "orientation": "TL_BR",
+      "to": "#F2E7E0",
+    },
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "clickAction": "OPEN_APP",
+    "clickActionData": {},
+    "gravity": 17,
+    "height": "match_parent",
+    "orientation": "VERTICAL",
+    "padding": {
+      "bottom": 16,
+      "left": 16,
+      "right": 16,
+      "top": 16,
+    },
+    "width": "match_parent",
+  },
+  "type": "LinearLayoutWidget",
+}
+`;
+
+exports[`LatestPhoto fits 160 x 80 1`] = `
+{
+  "children": [
+    {
+      "children": [],
+      "props": {
+        "image": {
+          "uri": "https://example.supabase.co/couple-1/photo-beach.jpg",
+        },
+        "imageHeight": 80,
+        "imageWidth": 160,
+        "radius": 24,
+        "resizeMode": "cover",
+      },
+      "type": "ImageWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "props": {
+                    "height": 13.440000000000001,
+                    "svgString": "<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(58 56) rotate(-14) scale(0.9) translate(-50 -48)" fill="#7A5242"/><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(102 64) rotate(14) scale(0.9) translate(-50 -48)" fill="#D0668A" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/></svg>",
+                    "width": 17.28,
+                  },
+                  "type": "SvgWidget",
+                },
+              ],
+              "props": {
+                "backgroundColor": "#FFFFFF",
+                "borderRadius": {
+                  "bottomLeft": 12,
+                  "bottomRight": 12,
+                  "topLeft": 12,
+                  "topRight": 12,
+                },
+                "gravity": 17,
+                "height": 24,
+                "orientation": "VERTICAL",
+                "width": 24,
+              },
+              "type": "LinearLayoutWidget",
+            },
+          ],
+          "props": {
+            "gravity": 8388613,
+            "orientation": "VERTICAL",
+            "padding": {
+              "bottom": 8,
+              "left": 8,
+              "right": 8,
+              "top": 8,
+            },
+            "width": "match_parent",
+          },
+          "type": "LinearLayoutWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "gravity": 8388611,
+            "orientation": "VERTICAL",
+            "weight": 1,
+          },
+          "type": "LinearLayoutWidget",
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#d9ffffff",
+                "fontFamily": "Nunito_600SemiBold",
+                "fontSize": 11,
+                "margin": {
+                  "bottom": 0,
+                  "left": 0,
+                  "right": 0,
+                  "top": 0,
+                },
+                "maxLines": 1,
+                "text": "Beto · 20 de diciembre",
+                "truncate": "END",
+              },
+              "type": "TextWidget",
+            },
+          ],
+          "props": {
+            "backgroundGradient": {
+              "from": "#003a2a23",
+              "orientation": "TOP_BOTTOM",
+              "to": "#b83a2a23",
+            },
+            "borderRadius": {
+              "bottomLeft": 24,
+              "bottomRight": 24,
+              "topLeft": 0,
+              "topRight": 0,
+            },
+            "gravity": 8388611,
+            "orientation": "VERTICAL",
+            "padding": {
+              "bottom": 9,
+              "left": 10,
+              "right": 10,
+              "top": 18,
+            },
+            "width": "match_parent",
+          },
+          "type": "LinearLayoutWidget",
+        },
+      ],
+      "props": {
+        "gravity": 8388611,
+        "height": "match_parent",
+        "orientation": "VERTICAL",
+        "width": "match_parent",
+      },
+      "type": "LinearLayoutWidget",
+    },
+  ],
+  "props": {
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "clickAction": "OPEN_URI",
+    "clickActionData": {
+      "uri": "pareja://photos/photo-beach",
+    },
+    "height": "match_parent",
+    "width": "match_parent",
+  },
+  "type": "FrameLayoutWidget",
+}
+`;
+
+exports[`LatestPhoto fits 340 x 180 1`] = `
+{
+  "children": [
+    {
+      "children": [],
+      "props": {
+        "image": {
+          "uri": "https://example.supabase.co/couple-1/photo-beach.jpg",
+        },
+        "imageHeight": 180,
+        "imageWidth": 340,
+        "radius": 24,
+        "resizeMode": "cover",
+      },
+      "type": "ImageWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "props": {
+                    "height": 16.8,
+                    "svgString": "<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(58 56) rotate(-14) scale(0.9) translate(-50 -48)" fill="#7A5242"/><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(102 64) rotate(14) scale(0.9) translate(-50 -48)" fill="#D0668A" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/></svg>",
+                    "width": 21.599999999999998,
+                  },
+                  "type": "SvgWidget",
+                },
+              ],
+              "props": {
+                "backgroundColor": "#FFFFFF",
+                "borderRadius": {
+                  "bottomLeft": 15,
+                  "bottomRight": 15,
+                  "topLeft": 15,
+                  "topRight": 15,
+                },
+                "gravity": 17,
+                "height": 30,
+                "orientation": "VERTICAL",
+                "width": 30,
+              },
+              "type": "LinearLayoutWidget",
+            },
+          ],
+          "props": {
+            "gravity": 8388613,
+            "orientation": "VERTICAL",
+            "padding": {
+              "bottom": 10,
+              "left": 10,
+              "right": 10,
+              "top": 10,
+            },
+            "width": "match_parent",
+          },
+          "type": "LinearLayoutWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "gravity": 8388611,
+            "orientation": "VERTICAL",
+            "weight": 1,
+          },
+          "type": "LinearLayoutWidget",
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#FFFFFF",
+                "fontFamily": "Nunito_700Bold",
+                "fontSize": 14,
+                "maxLines": 2,
+                "text": "En la playa",
+                "truncate": "END",
+              },
+              "type": "TextWidget",
+            },
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#d9ffffff",
+                "fontFamily": "Nunito_600SemiBold",
+                "fontSize": 11,
+                "margin": {
+                  "bottom": 0,
+                  "left": 0,
+                  "right": 0,
+                  "top": 2,
+                },
+                "maxLines": 1,
+                "text": "Beto · 20 de diciembre",
+                "truncate": "END",
+              },
+              "type": "TextWidget",
+            },
+          ],
+          "props": {
+            "backgroundGradient": {
+              "from": "#003a2a23",
+              "orientation": "TOP_BOTTOM",
+              "to": "#b83a2a23",
+            },
+            "borderRadius": {
+              "bottomLeft": 24,
+              "bottomRight": 24,
+              "topLeft": 0,
+              "topRight": 0,
+            },
+            "gravity": 8388611,
+            "orientation": "VERTICAL",
+            "padding": {
+              "bottom": 12,
+              "left": 14,
+              "right": 14,
+              "top": 28,
+            },
+            "width": "match_parent",
+          },
+          "type": "LinearLayoutWidget",
+        },
+      ],
+      "props": {
+        "gravity": 8388611,
+        "height": "match_parent",
+        "orientation": "VERTICAL",
+        "width": "match_parent",
+      },
+      "type": "LinearLayoutWidget",
+    },
+  ],
+  "props": {
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "clickAction": "OPEN_URI",
+    "clickActionData": {
+      "uri": "pareja://photos/photo-beach",
+    },
+    "height": "match_parent",
+    "width": "match_parent",
+  },
+  "type": "FrameLayoutWidget",
+}
+`;
+
+exports[`LatestPhoto fits 340 x 340 1`] = `
+{
+  "children": [
+    {
+      "children": [],
+      "props": {
+        "image": {
+          "uri": "https://example.supabase.co/couple-1/photo-beach.jpg",
+        },
+        "imageHeight": 340,
+        "imageWidth": 340,
+        "radius": 24,
+        "resizeMode": "cover",
+      },
+      "type": "ImageWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "props": {
+                    "height": 16.8,
+                    "svgString": "<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(58 56) rotate(-14) scale(0.9) translate(-50 -48)" fill="#7A5242"/><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(102 64) rotate(14) scale(0.9) translate(-50 -48)" fill="#D0668A" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/></svg>",
+                    "width": 21.599999999999998,
+                  },
+                  "type": "SvgWidget",
+                },
+              ],
+              "props": {
+                "backgroundColor": "#FFFFFF",
+                "borderRadius": {
+                  "bottomLeft": 15,
+                  "bottomRight": 15,
+                  "topLeft": 15,
+                  "topRight": 15,
+                },
+                "gravity": 17,
+                "height": 30,
+                "orientation": "VERTICAL",
+                "width": 30,
+              },
+              "type": "LinearLayoutWidget",
+            },
+          ],
+          "props": {
+            "gravity": 8388613,
+            "orientation": "VERTICAL",
+            "padding": {
+              "bottom": 10,
+              "left": 10,
+              "right": 10,
+              "top": 10,
+            },
+            "width": "match_parent",
+          },
+          "type": "LinearLayoutWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "gravity": 8388611,
+            "orientation": "VERTICAL",
+            "weight": 1,
+          },
+          "type": "LinearLayoutWidget",
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#FFFFFF",
+                "fontFamily": "Nunito_700Bold",
+                "fontSize": 14,
+                "maxLines": 2,
+                "text": "En la playa",
+                "truncate": "END",
+              },
+              "type": "TextWidget",
+            },
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#d9ffffff",
+                "fontFamily": "Nunito_600SemiBold",
+                "fontSize": 11,
+                "margin": {
+                  "bottom": 0,
+                  "left": 0,
+                  "right": 0,
+                  "top": 2,
+                },
+                "maxLines": 1,
+                "text": "Beto · 20 de diciembre",
+                "truncate": "END",
+              },
+              "type": "TextWidget",
+            },
+          ],
+          "props": {
+            "backgroundGradient": {
+              "from": "#003a2a23",
+              "orientation": "TOP_BOTTOM",
+              "to": "#b83a2a23",
+            },
+            "borderRadius": {
+              "bottomLeft": 24,
+              "bottomRight": 24,
+              "topLeft": 0,
+              "topRight": 0,
+            },
+            "gravity": 8388611,
+            "orientation": "VERTICAL",
+            "padding": {
+              "bottom": 12,
+              "left": 14,
+              "right": 14,
+              "top": 28,
+            },
+            "width": "match_parent",
+          },
+          "type": "LinearLayoutWidget",
+        },
+      ],
+      "props": {
+        "gravity": 8388611,
+        "height": "match_parent",
+        "orientation": "VERTICAL",
+        "width": "match_parent",
+      },
+      "type": "LinearLayoutWidget",
+    },
+  ],
+  "props": {
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "clickAction": "OPEN_URI",
+    "clickActionData": {
+      "uri": "pareja://photos/photo-beach",
+    },
+    "height": "match_parent",
+    "width": "match_parent",
+  },
+  "type": "FrameLayoutWidget",
+}
+`;
+
+exports[`LatestPhoto has something to say to a couple that just started 1`] = `
+{
+  "children": [
+    {
+      "children": [],
+      "props": {
+        "height": 33,
+        "svgString": "<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(58 56) rotate(-14) scale(0.9) translate(-50 -48)" fill="#7A5242"/><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(102 64) rotate(14) scale(0.9) translate(-50 -48)" fill="#D0668A" stroke="#FBE9EF" stroke-width="10" stroke-linejoin="round"/></svg>",
+        "width": 44,
+      },
+      "type": "SvgWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "allowFontScaling": true,
+        "color": "#3A2A23",
+        "fontFamily": "Nunito_700Bold",
+        "fontSize": 14,
+        "margin": {
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "top": 10,
+        },
+        "maxLines": 2,
+        "text": "Aún no hay fotos",
+        "textAlign": "center",
+        "truncate": "END",
+      },
+      "type": "TextWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "allowFontScaling": true,
+        "color": "#937E73",
+        "fontFamily": "Nunito_600SemiBold",
+        "fontSize": 12,
+        "margin": {
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "top": 2,
+        },
+        "maxLines": 2,
+        "text": "Comparte la primera desde Pareja.",
+        "textAlign": "center",
+        "truncate": "END",
+      },
+      "type": "TextWidget",
+    },
+  ],
+  "props": {
+    "backgroundGradient": {
+      "from": "#FBE9EF",
+      "orientation": "TL_BR",
+      "to": "#F2E7E0",
+    },
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "clickAction": "OPEN_APP",
+    "clickActionData": {},
+    "gravity": 17,
+    "height": "match_parent",
+    "orientation": "VERTICAL",
+    "padding": {
+      "bottom": 16,
+      "left": 16,
+      "right": 16,
+      "top": 16,
+    },
+    "width": "match_parent",
+  },
+  "type": "LinearLayoutWidget",
+}
+`;
+
+exports[`LatestPhoto has something to say without a session 1`] = `
+{
+  "children": [
+    {
+      "children": [],
+      "props": {
+        "height": 33,
+        "svgString": "<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(58 56) rotate(-14) scale(0.9) translate(-50 -48)" fill="#7A5242"/><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(102 64) rotate(14) scale(0.9) translate(-50 -48)" fill="#D0668A" stroke="#FBE9EF" stroke-width="10" stroke-linejoin="round"/></svg>",
+        "width": 44,
+      },
+      "type": "SvgWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "allowFontScaling": true,
+        "color": "#3A2A23",
+        "fontFamily": "Nunito_700Bold",
+        "fontSize": 14,
+        "margin": {
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "top": 10,
+        },
+        "maxLines": 2,
+        "text": "Aún no hay fotos",
+        "textAlign": "center",
+        "truncate": "END",
+      },
+      "type": "TextWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "allowFontScaling": true,
+        "color": "#937E73",
+        "fontFamily": "Nunito_600SemiBold",
+        "fontSize": 12,
+        "margin": {
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "top": 2,
+        },
+        "maxLines": 2,
+        "text": "Comparte la primera desde Pareja.",
+        "textAlign": "center",
+        "truncate": "END",
+      },
+      "type": "TextWidget",
+    },
+  ],
+  "props": {
+    "backgroundGradient": {
+      "from": "#FBE9EF",
+      "orientation": "TL_BR",
+      "to": "#F2E7E0",
+    },
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "clickAction": "OPEN_APP",
+    "clickActionData": {},
+    "gravity": 17,
+    "height": "match_parent",
+    "orientation": "VERTICAL",
+    "padding": {
+      "bottom": 16,
+      "left": 16,
+      "right": 16,
+      "top": 16,
+    },
+    "width": "match_parent",
+  },
+  "type": "LinearLayoutWidget",
+}
+`;
+
+exports[`NextDate fits 160 x 80 1`] = `
+{
+  "children": [
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#D0668A",
+            "fontFamily": "Nunito_700Bold",
+            "fontSize": 8,
+            "text": "FEB",
+          },
+          "type": "TextWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#7A5242",
+            "fontFamily": "Nunito_800ExtraBold",
+            "fontSize": 14,
+            "text": "14",
+          },
+          "type": "TextWidget",
+        },
+      ],
+      "props": {
+        "backgroundColor": "#F2E7E0",
+        "borderRadius": {
+          "bottomLeft": 17,
+          "bottomRight": 17,
+          "topLeft": 17,
+          "topRight": 17,
+        },
+        "gravity": 17,
+        "height": 34,
+        "orientation": "VERTICAL",
+        "width": 34,
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#3A2A23",
+            "fontFamily": "Nunito_700Bold",
+            "fontSize": 14,
+            "maxLines": 1,
+            "text": "Aniversario",
+            "truncate": "END",
+          },
+          "type": "TextWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#937E73",
+            "fontFamily": "Nunito_600SemiBold",
+            "fontSize": 12,
+            "maxLines": 1,
+            "text": "14 de febrero · 2 años",
+            "truncate": "END",
+          },
+          "type": "TextWidget",
+        },
+      ],
+      "props": {
+        "gravity": 8388611,
+        "margin": {
+          "bottom": 0,
+          "left": 10,
+          "right": 8,
+          "top": 0,
+        },
+        "orientation": "VERTICAL",
+        "weight": 1,
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#D0668A",
+            "fontFamily": "Nunito_700Bold",
+            "fontSize": 12,
+            "text": "En 52 días",
+          },
+          "type": "TextWidget",
+        },
+      ],
+      "props": {
+        "backgroundColor": "#FBE9EF",
+        "borderRadius": {
+          "bottomLeft": 12,
+          "bottomRight": 12,
+          "topLeft": 12,
+          "topRight": 12,
+        },
+        "gravity": 8388611,
+        "orientation": "VERTICAL",
+        "padding": {
+          "bottom": 4,
+          "left": 10,
+          "right": 10,
+          "top": 4,
+        },
+      },
+      "type": "LinearLayoutWidget",
+    },
+  ],
+  "props": {
+    "backgroundColor": "#FFFFFF",
+    "borderRadius": {
+      "bottomLeft": 32,
+      "bottomRight": 32,
+      "topLeft": 32,
+      "topRight": 32,
+    },
+    "clickAction": "OPEN_URI",
+    "clickActionData": {
+      "uri": "pareja://dates/date-anniversary",
+    },
+    "gravity": 8388627,
+    "height": "match_parent",
+    "orientation": "HORIZONTAL",
+    "padding": {
+      "bottom": 0,
+      "left": 8,
+      "right": 8,
+      "top": 0,
+    },
+    "width": "match_parent",
+  },
+  "type": "LinearLayoutWidget",
+}
+`;
+
+exports[`NextDate fits 340 x 180 1`] = `
+{
+  "children": [
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#D0668A",
+            "fontFamily": "Nunito_700Bold",
+            "fontSize": 9,
+            "text": "FEB",
+          },
+          "type": "TextWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#7A5242",
+            "fontFamily": "Nunito_800ExtraBold",
+            "fontSize": 17,
+            "text": "14",
+          },
+          "type": "TextWidget",
+        },
+      ],
+      "props": {
+        "backgroundColor": "#F2E7E0",
+        "borderRadius": {
+          "bottomLeft": 14,
+          "bottomRight": 14,
+          "topLeft": 14,
+          "topRight": 14,
+        },
+        "gravity": 17,
+        "height": 42,
+        "orientation": "VERTICAL",
+        "width": 42,
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#3A2A23",
+            "fontFamily": "Nunito_700Bold",
+            "fontSize": 14,
+            "maxLines": 1,
+            "text": "Aniversario",
+            "truncate": "END",
+          },
+          "type": "TextWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#937E73",
+            "fontFamily": "Nunito_600SemiBold",
+            "fontSize": 12,
+            "maxLines": 1,
+            "text": "14 de febrero · 2 años",
+            "truncate": "END",
+          },
+          "type": "TextWidget",
+        },
+      ],
+      "props": {
+        "gravity": 8388611,
+        "margin": {
+          "bottom": 0,
+          "left": 10,
+          "right": 8,
+          "top": 0,
+        },
+        "orientation": "VERTICAL",
+        "weight": 1,
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#D0668A",
+            "fontFamily": "Nunito_700Bold",
+            "fontSize": 12,
+            "text": "En 52 días",
+          },
+          "type": "TextWidget",
+        },
+      ],
+      "props": {
+        "backgroundColor": "#FBE9EF",
+        "borderRadius": {
+          "bottomLeft": 12,
+          "bottomRight": 12,
+          "topLeft": 12,
+          "topRight": 12,
+        },
+        "gravity": 8388611,
+        "orientation": "VERTICAL",
+        "padding": {
+          "bottom": 4,
+          "left": 10,
+          "right": 10,
+          "top": 4,
+        },
+      },
+      "type": "LinearLayoutWidget",
+    },
+  ],
+  "props": {
+    "backgroundColor": "#FFFFFF",
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "clickAction": "OPEN_URI",
+    "clickActionData": {
+      "uri": "pareja://dates/date-anniversary",
+    },
+    "gravity": 8388627,
+    "height": "match_parent",
+    "orientation": "HORIZONTAL",
+    "padding": {
+      "bottom": 0,
+      "left": 12,
+      "right": 12,
+      "top": 0,
+    },
+    "width": "match_parent",
+  },
+  "type": "LinearLayoutWidget",
+}
+`;
+
+exports[`NextDate fits 340 x 340 1`] = `
+{
+  "children": [
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#D0668A",
+            "fontFamily": "Nunito_700Bold",
+            "fontSize": 9,
+            "text": "FEB",
+          },
+          "type": "TextWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#7A5242",
+            "fontFamily": "Nunito_800ExtraBold",
+            "fontSize": 17,
+            "text": "14",
+          },
+          "type": "TextWidget",
+        },
+      ],
+      "props": {
+        "backgroundColor": "#F2E7E0",
+        "borderRadius": {
+          "bottomLeft": 14,
+          "bottomRight": 14,
+          "topLeft": 14,
+          "topRight": 14,
+        },
+        "gravity": 17,
+        "height": 42,
+        "orientation": "VERTICAL",
+        "width": 42,
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#3A2A23",
+            "fontFamily": "Nunito_700Bold",
+            "fontSize": 14,
+            "maxLines": 1,
+            "text": "Aniversario",
+            "truncate": "END",
+          },
+          "type": "TextWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#937E73",
+            "fontFamily": "Nunito_600SemiBold",
+            "fontSize": 12,
+            "maxLines": 1,
+            "text": "14 de febrero · 2 años",
+            "truncate": "END",
+          },
+          "type": "TextWidget",
+        },
+      ],
+      "props": {
+        "gravity": 8388611,
+        "margin": {
+          "bottom": 0,
+          "left": 10,
+          "right": 8,
+          "top": 0,
+        },
+        "orientation": "VERTICAL",
+        "weight": 1,
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#D0668A",
+            "fontFamily": "Nunito_700Bold",
+            "fontSize": 12,
+            "text": "En 52 días",
+          },
+          "type": "TextWidget",
+        },
+      ],
+      "props": {
+        "backgroundColor": "#FBE9EF",
+        "borderRadius": {
+          "bottomLeft": 12,
+          "bottomRight": 12,
+          "topLeft": 12,
+          "topRight": 12,
+        },
+        "gravity": 8388611,
+        "orientation": "VERTICAL",
+        "padding": {
+          "bottom": 4,
+          "left": 10,
+          "right": 10,
+          "top": 4,
+        },
+      },
+      "type": "LinearLayoutWidget",
+    },
+  ],
+  "props": {
+    "backgroundColor": "#FFFFFF",
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "clickAction": "OPEN_URI",
+    "clickActionData": {
+      "uri": "pareja://dates/date-anniversary",
+    },
+    "gravity": 8388627,
+    "height": "match_parent",
+    "orientation": "HORIZONTAL",
+    "padding": {
+      "bottom": 0,
+      "left": 12,
+      "right": 12,
+      "top": 0,
+    },
+    "width": "match_parent",
+  },
+  "type": "LinearLayoutWidget",
+}
+`;
+
+exports[`NextDate has something to say to a couple that just started 1`] = `
+{
+  "children": [
+    {
+      "children": [],
+      "props": {
+        "height": 27,
+        "svgString": "<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(58 56) rotate(-14) scale(0.9) translate(-50 -48)" fill="#7A5242"/><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(102 64) rotate(14) scale(0.9) translate(-50 -48)" fill="#D0668A" stroke="#FBE9EF" stroke-width="10" stroke-linejoin="round"/></svg>",
+        "width": 36,
+      },
+      "type": "SvgWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#3A2A23",
+            "fontFamily": "Nunito_700Bold",
+            "fontSize": 14,
+            "maxLines": 1,
+            "text": "Sin fechas próximas",
+            "truncate": "END",
+          },
+          "type": "TextWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#937E73",
+            "fontFamily": "Nunito_600SemiBold",
+            "fontSize": 12,
+            "maxLines": 1,
+            "text": "Agrega fechas importantes en Pareja.",
+            "truncate": "END",
+          },
+          "type": "TextWidget",
+        },
+      ],
+      "props": {
+        "gravity": 8388611,
+        "margin": {
+          "bottom": 0,
+          "left": 10,
+          "right": 0,
+          "top": 0,
+        },
+        "orientation": "VERTICAL",
+        "weight": 1,
+      },
+      "type": "LinearLayoutWidget",
+    },
+  ],
+  "props": {
+    "backgroundGradient": {
+      "from": "#FBE9EF",
+      "orientation": "LEFT_RIGHT",
+      "to": "#F2E7E0",
+    },
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "clickAction": "OPEN_APP",
+    "clickActionData": {},
+    "gravity": 8388627,
+    "height": "match_parent",
+    "orientation": "HORIZONTAL",
+    "padding": {
+      "bottom": 0,
+      "left": 14,
+      "right": 14,
+      "top": 0,
+    },
+    "width": "match_parent",
+  },
+  "type": "LinearLayoutWidget",
+}
+`;
+
+exports[`NextDate has something to say without a session 1`] = `
+{
+  "children": [
+    {
+      "children": [],
+      "props": {
+        "height": 27,
+        "svgString": "<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(58 56) rotate(-14) scale(0.9) translate(-50 -48)" fill="#7A5242"/><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(102 64) rotate(14) scale(0.9) translate(-50 -48)" fill="#D0668A" stroke="#FBE9EF" stroke-width="10" stroke-linejoin="round"/></svg>",
+        "width": 36,
+      },
+      "type": "SvgWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#3A2A23",
+            "fontFamily": "Nunito_700Bold",
+            "fontSize": 14,
+            "maxLines": 1,
+            "text": "Sin fechas próximas",
+            "truncate": "END",
+          },
+          "type": "TextWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#937E73",
+            "fontFamily": "Nunito_600SemiBold",
+            "fontSize": 12,
+            "maxLines": 1,
+            "text": "Agrega fechas importantes en Pareja.",
+            "truncate": "END",
+          },
+          "type": "TextWidget",
+        },
+      ],
+      "props": {
+        "gravity": 8388611,
+        "margin": {
+          "bottom": 0,
+          "left": 10,
+          "right": 0,
+          "top": 0,
+        },
+        "orientation": "VERTICAL",
+        "weight": 1,
+      },
+      "type": "LinearLayoutWidget",
+    },
+  ],
+  "props": {
+    "backgroundGradient": {
+      "from": "#FBE9EF",
+      "orientation": "LEFT_RIGHT",
+      "to": "#F2E7E0",
+    },
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "clickAction": "OPEN_APP",
+    "clickActionData": {},
+    "gravity": 8388627,
+    "height": "match_parent",
+    "orientation": "HORIZONTAL",
+    "padding": {
+      "bottom": 0,
+      "left": 14,
+      "right": 14,
+      "top": 0,
+    },
+    "width": "match_parent",
+  },
+  "type": "LinearLayoutWidget",
+}
+`;
+
+exports[`Pet fits 160 x 80 1`] = `
+{
+  "children": [
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#3A2A23",
+            "fontFamily": "Nunito_800ExtraBold",
+            "fontSize": 14,
+            "maxLines": 1,
+            "text": "Mili",
+            "truncate": "END",
+          },
+          "type": "TextWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "gravity": 8388611,
+            "orientation": "VERTICAL",
+            "weight": 1,
+          },
+          "type": "LinearLayoutWidget",
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#FFFFFF",
+                "fontFamily": "Nunito_700Bold",
+                "fontSize": 12,
+                "text": "🔥 6",
+              },
+              "type": "TextWidget",
+            },
+          ],
+          "props": {
+            "backgroundColor": "#D0668A",
+            "borderRadius": {
+              "bottomLeft": 10,
+              "bottomRight": 10,
+              "topLeft": 10,
+              "topRight": 10,
+            },
+            "gravity": 8388627,
+            "orientation": "HORIZONTAL",
+            "padding": {
+              "bottom": 3,
+              "left": 8,
+              "right": 8,
+              "top": 3,
+            },
+          },
+          "type": "LinearLayoutWidget",
+        },
+      ],
+      "props": {
+        "gravity": 8388627,
+        "orientation": "HORIZONTAL",
+        "width": "match_parent",
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "gravity": 8388611,
+        "orientation": "VERTICAL",
+        "weight": 1,
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "image": {
+          "uri": {
+            "testUri": "../../../assets/pet/christmas/puppy-happy.webp",
+          },
+        },
+        "imageHeight": 48,
+        "imageWidth": 48,
+      },
+      "type": "ImageWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "gravity": 8388611,
+        "orientation": "VERTICAL",
+        "weight": 1,
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "allowFontScaling": true,
+        "color": "#937E73",
+        "fontFamily": "Nunito_600SemiBold",
+        "fontSize": 12,
+        "maxLines": 1,
+        "text": "Feliz",
+        "truncate": "END",
+      },
+      "type": "TextWidget",
+    },
+  ],
+  "props": {
+    "backgroundGradient": {
+      "from": "#FBE9EF",
+      "orientation": "TL_BR",
+      "to": "#F2E7E0",
+    },
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "clickAction": "OPEN_URI",
+    "clickActionData": {
+      "uri": "pareja://pet",
+    },
+    "gravity": 1,
+    "height": "match_parent",
+    "orientation": "VERTICAL",
+    "padding": {
+      "bottom": 10,
+      "left": 10,
+      "right": 10,
+      "top": 10,
+    },
+    "width": "match_parent",
+  },
+  "type": "LinearLayoutWidget",
+}
+`;
+
+exports[`Pet fits 340 x 180 1`] = `
+{
+  "children": [
+    {
+      "children": [],
+      "props": {
+        "image": {
+          "uri": {
+            "testUri": "../../../assets/pet/christmas/puppy-happy.webp",
+          },
+        },
+        "imageHeight": 153,
+        "imageWidth": 153,
+      },
+      "type": "ImageWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#3A2A23",
+            "fontFamily": "Nunito_800ExtraBold",
+            "fontSize": 18,
+            "maxLines": 1,
+            "text": "Mili",
+            "truncate": "END",
+          },
+          "type": "TextWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#937E73",
+            "fontFamily": "Nunito_600SemiBold",
+            "fontSize": 13,
+            "maxLines": 1,
+            "text": "Feliz",
+            "truncate": "END",
+          },
+          "type": "TextWidget",
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "props": {
+                    "allowFontScaling": true,
+                    "color": "#FFFFFF",
+                    "fontFamily": "Nunito_700Bold",
+                    "fontSize": 12,
+                    "text": "🔥 6",
+                  },
+                  "type": "TextWidget",
+                },
+              ],
+              "props": {
+                "backgroundColor": "#D0668A",
+                "borderRadius": {
+                  "bottomLeft": 10,
+                  "bottomRight": 10,
+                  "topLeft": 10,
+                  "topRight": 10,
+                },
+                "gravity": 8388627,
+                "orientation": "HORIZONTAL",
+                "padding": {
+                  "bottom": 3,
+                  "left": 8,
+                  "right": 8,
+                  "top": 3,
+                },
+              },
+              "type": "LinearLayoutWidget",
+            },
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#7A5242",
+                "fontFamily": "Nunito_700Bold",
+                "fontSize": 12,
+                "margin": {
+                  "bottom": 0,
+                  "left": 8,
+                  "right": 0,
+                  "top": 0,
+                },
+                "text": "Nivel 5",
+              },
+              "type": "TextWidget",
+            },
+          ],
+          "props": {
+            "gravity": 8388627,
+            "margin": {
+              "bottom": 0,
+              "left": 0,
+              "right": 0,
+              "top": 8,
+            },
+            "orientation": "HORIZONTAL",
+          },
+          "type": "LinearLayoutWidget",
+        },
+      ],
+      "props": {
+        "gravity": 8388611,
+        "margin": {
+          "bottom": 0,
+          "left": 10,
+          "right": 0,
+          "top": 0,
+        },
+        "orientation": "VERTICAL",
+        "weight": 1,
+      },
+      "type": "LinearLayoutWidget",
+    },
+  ],
+  "props": {
+    "backgroundGradient": {
+      "from": "#FBE9EF",
+      "orientation": "TL_BR",
+      "to": "#F2E7E0",
+    },
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "clickAction": "OPEN_URI",
+    "clickActionData": {
+      "uri": "pareja://pet",
+    },
+    "gravity": 8388627,
+    "height": "match_parent",
+    "orientation": "HORIZONTAL",
+    "padding": {
+      "bottom": 0,
+      "left": 12,
+      "right": 12,
+      "top": 0,
+    },
+    "width": "match_parent",
+  },
+  "type": "LinearLayoutWidget",
+}
+`;
+
+exports[`Pet fits 340 x 340 1`] = `
+{
+  "children": [
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#3A2A23",
+            "fontFamily": "Nunito_800ExtraBold",
+            "fontSize": 14,
+            "maxLines": 1,
+            "text": "Mili",
+            "truncate": "END",
+          },
+          "type": "TextWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "gravity": 8388611,
+            "orientation": "VERTICAL",
+            "weight": 1,
+          },
+          "type": "LinearLayoutWidget",
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#FFFFFF",
+                "fontFamily": "Nunito_700Bold",
+                "fontSize": 12,
+                "text": "🔥 6",
+              },
+              "type": "TextWidget",
+            },
+          ],
+          "props": {
+            "backgroundColor": "#D0668A",
+            "borderRadius": {
+              "bottomLeft": 10,
+              "bottomRight": 10,
+              "topLeft": 10,
+              "topRight": 10,
+            },
+            "gravity": 8388627,
+            "orientation": "HORIZONTAL",
+            "padding": {
+              "bottom": 3,
+              "left": 8,
+              "right": 8,
+              "top": 3,
+            },
+          },
+          "type": "LinearLayoutWidget",
+        },
+      ],
+      "props": {
+        "gravity": 8388627,
+        "orientation": "HORIZONTAL",
+        "width": "match_parent",
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "gravity": 8388611,
+        "orientation": "VERTICAL",
+        "weight": 1,
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "image": {
+          "uri": {
+            "testUri": "../../../assets/pet/christmas/puppy-happy.webp",
+          },
+        },
+        "imageHeight": 276,
+        "imageWidth": 276,
+      },
+      "type": "ImageWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "gravity": 8388611,
+        "orientation": "VERTICAL",
+        "weight": 1,
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "allowFontScaling": true,
+        "color": "#937E73",
+        "fontFamily": "Nunito_600SemiBold",
+        "fontSize": 12,
+        "maxLines": 1,
+        "text": "Feliz",
+        "truncate": "END",
+      },
+      "type": "TextWidget",
+    },
+  ],
+  "props": {
+    "backgroundGradient": {
+      "from": "#FBE9EF",
+      "orientation": "TL_BR",
+      "to": "#F2E7E0",
+    },
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "clickAction": "OPEN_URI",
+    "clickActionData": {
+      "uri": "pareja://pet",
+    },
+    "gravity": 1,
+    "height": "match_parent",
+    "orientation": "VERTICAL",
+    "padding": {
+      "bottom": 10,
+      "left": 10,
+      "right": 10,
+      "top": 10,
+    },
+    "width": "match_parent",
+  },
+  "type": "LinearLayoutWidget",
+}
+`;
+
+exports[`Pet has something to say to a couple that just started 1`] = `
+{
+  "children": [
+    {
+      "children": [],
+      "props": {
+        "image": {
+          "uri": {
+            "testUri": "../../../assets/pet/christmas/baby-happy.webp",
+          },
+        },
+        "imageHeight": 124,
+        "imageWidth": 124,
+      },
+      "type": "ImageWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "allowFontScaling": true,
+        "color": "#3A2A23",
+        "fontFamily": "Nunito_700Bold",
+        "fontSize": 13,
+        "margin": {
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "top": 4,
+        },
+        "maxLines": 1,
+        "text": "Adopten una perrita",
+        "truncate": "END",
+      },
+      "type": "TextWidget",
+    },
+  ],
+  "props": {
+    "backgroundGradient": {
+      "from": "#FBE9EF",
+      "orientation": "TL_BR",
+      "to": "#F2E7E0",
+    },
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "clickAction": "OPEN_URI",
+    "clickActionData": {
+      "uri": "pareja://pet",
+    },
+    "gravity": 17,
+    "height": "match_parent",
+    "orientation": "VERTICAL",
+    "padding": {
+      "bottom": 10,
+      "left": 10,
+      "right": 10,
+      "top": 10,
+    },
+    "width": "match_parent",
+  },
+  "type": "LinearLayoutWidget",
+}
+`;
+
+exports[`Pet has something to say without a session 1`] = `
+{
+  "children": [
+    {
+      "children": [],
+      "props": {
+        "image": {
+          "uri": {
+            "testUri": "../../../assets/pet/christmas/baby-happy.webp",
+          },
+        },
+        "imageHeight": 124,
+        "imageWidth": 124,
+      },
+      "type": "ImageWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "allowFontScaling": true,
+        "color": "#3A2A23",
+        "fontFamily": "Nunito_700Bold",
+        "fontSize": 13,
+        "margin": {
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "top": 4,
+        },
+        "maxLines": 1,
+        "text": "Adopten una perrita",
+        "truncate": "END",
+      },
+      "type": "TextWidget",
+    },
+  ],
+  "props": {
+    "backgroundGradient": {
+      "from": "#FBE9EF",
+      "orientation": "TL_BR",
+      "to": "#F2E7E0",
+    },
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "clickAction": "OPEN_URI",
+    "clickActionData": {
+      "uri": "pareja://pet",
+    },
+    "gravity": 17,
+    "height": "match_parent",
+    "orientation": "VERTICAL",
+    "padding": {
+      "bottom": 10,
+      "left": 10,
+      "right": 10,
+      "top": 10,
+    },
+    "width": "match_parent",
+  },
+  "type": "LinearLayoutWidget",
+}
+`;
+
+exports[`Todos fits 160 x 80 1`] = `
+{
+  "children": [
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#B9557A",
+                "fontFamily": "Nunito_800ExtraBold",
+                "fontSize": 12,
+                "maxLines": 1,
+                "text": "¡Les quedan 3!",
+                "truncate": "END",
+              },
+              "type": "TextWidget",
+            },
+          ],
+          "props": {
+            "backgroundColor": "#FFFFFF",
+            "borderRadius": {
+              "bottomLeft": 12,
+              "bottomRight": 12,
+              "topLeft": 12,
+              "topRight": 12,
+            },
+            "gravity": 8388611,
+            "orientation": "VERTICAL",
+            "padding": {
+              "bottom": 3,
+              "left": 8,
+              "right": 8,
+              "top": 3,
+            },
+          },
+          "type": "LinearLayoutWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "image": {
+              "uri": {
+                "testUri": "../../../assets/pet/puppy-todo.webp",
+              },
+            },
+            "imageHeight": 32,
+            "imageWidth": 32,
+            "margin": {
+              "bottom": 0,
+              "left": 0,
+              "right": 0,
+              "top": 2,
+            },
+          },
+          "type": "ImageWidget",
+        },
+      ],
+      "props": {
+        "clickAction": "OPEN_URI",
+        "clickActionData": {
+          "uri": "pareja://todos",
+        },
+        "gravity": 1,
+        "orientation": "VERTICAL",
+        "width": 32,
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "props": {
+                        "backgroundColor": "#EBECE3",
+                        "borderColor": {
+                          "bottom": "#74775D",
+                          "left": "#74775D",
+                          "right": "#74775D",
+                          "top": "#74775D",
+                        },
+                        "borderRadius": {
+                          "bottomLeft": 11,
+                          "bottomRight": 11,
+                          "topLeft": 11,
+                          "topRight": 11,
+                        },
+                        "borderWidth": {
+                          "bottom": 2,
+                          "left": 2,
+                          "right": 2,
+                          "top": 2,
+                        },
+                        "gravity": 8388611,
+                        "height": 22,
+                        "orientation": "VERTICAL",
+                        "width": 22,
+                      },
+                      "type": "LinearLayoutWidget",
+                    },
+                  ],
+                  "props": {
+                    "clickAction": "TOGGLE_TODO",
+                    "clickActionData": {
+                      "id": "todo-bill",
+                    },
+                    "gravity": 8388627,
+                    "height": 40,
+                    "orientation": "VERTICAL",
+                    "width": 32,
+                  },
+                  "type": "LinearLayoutWidget",
+                },
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "props": {
+                            "allowFontScaling": true,
+                            "color": "#3A2A23",
+                            "fontFamily": "Nunito_700Bold",
+                            "fontSize": 13,
+                            "maxLines": 1,
+                            "text": "Pagar la luz",
+                            "textAlign": "center",
+                            "truncate": "END",
+                          },
+                          "type": "TextWidget",
+                        },
+                      ],
+                      "props": {
+                        "gravity": 1,
+                        "orientation": "VERTICAL",
+                        "weight": 1,
+                      },
+                      "type": "LinearLayoutWidget",
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "props": {
+                            "allowFontScaling": true,
+                            "color": "#C2453D",
+                            "fontFamily": "Nunito_800ExtraBold",
+                            "fontSize": 10,
+                            "text": "23 dic",
+                          },
+                          "type": "TextWidget",
+                        },
+                      ],
+                      "props": {
+                        "backgroundColor": "#FBEAE8",
+                        "borderRadius": {
+                          "bottomLeft": 8,
+                          "bottomRight": 8,
+                          "topLeft": 8,
+                          "topRight": 8,
+                        },
+                        "gravity": 8388611,
+                        "margin": {
+                          "bottom": 0,
+                          "left": 6,
+                          "right": 0,
+                          "top": 0,
+                        },
+                        "orientation": "VERTICAL",
+                        "padding": {
+                          "bottom": 2,
+                          "left": 5,
+                          "right": 5,
+                          "top": 2,
+                        },
+                      },
+                      "type": "LinearLayoutWidget",
+                    },
+                  ],
+                  "props": {
+                    "clickAction": "OPEN_URI",
+                    "clickActionData": {
+                      "uri": "pareja://todos",
+                    },
+                    "gravity": 8388627,
+                    "height": 40,
+                    "orientation": "HORIZONTAL",
+                    "weight": 1,
+                  },
+                  "type": "LinearLayoutWidget",
+                },
+              ],
+              "props": {
+                "borderColor": {
+                  "bottom": "#ffffff",
+                  "left": "#ffffff",
+                  "right": "#ffffff",
+                  "top": "#EFE4DD",
+                },
+                "borderWidth": {
+                  "bottom": 0,
+                  "left": 0,
+                  "right": 0,
+                  "top": 0,
+                },
+                "gravity": 8388627,
+                "height": 40,
+                "orientation": "HORIZONTAL",
+                "width": "match_parent",
+              },
+              "type": "LinearLayoutWidget",
+            },
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "props": {
+                        "backgroundColor": "#F2E7E0",
+                        "borderColor": {
+                          "bottom": "#7A5242",
+                          "left": "#7A5242",
+                          "right": "#7A5242",
+                          "top": "#7A5242",
+                        },
+                        "borderRadius": {
+                          "bottomLeft": 11,
+                          "bottomRight": 11,
+                          "topLeft": 11,
+                          "topRight": 11,
+                        },
+                        "borderWidth": {
+                          "bottom": 2,
+                          "left": 2,
+                          "right": 2,
+                          "top": 2,
+                        },
+                        "gravity": 8388611,
+                        "height": 22,
+                        "orientation": "VERTICAL",
+                        "width": 22,
+                      },
+                      "type": "LinearLayoutWidget",
+                    },
+                  ],
+                  "props": {
+                    "clickAction": "TOGGLE_TODO",
+                    "clickActionData": {
+                      "id": "todo-gifts",
+                    },
+                    "gravity": 8388627,
+                    "height": 40,
+                    "orientation": "VERTICAL",
+                    "width": 32,
+                  },
+                  "type": "LinearLayoutWidget",
+                },
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "props": {
+                            "allowFontScaling": true,
+                            "color": "#3A2A23",
+                            "fontFamily": "Nunito_700Bold",
+                            "fontSize": 13,
+                            "maxLines": 1,
+                            "text": "Comprar regalos",
+                            "textAlign": "center",
+                            "truncate": "END",
+                          },
+                          "type": "TextWidget",
+                        },
+                      ],
+                      "props": {
+                        "gravity": 1,
+                        "orientation": "VERTICAL",
+                        "weight": 1,
+                      },
+                      "type": "LinearLayoutWidget",
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "props": {
+                            "allowFontScaling": true,
+                            "color": "#B9557A",
+                            "fontFamily": "Nunito_800ExtraBold",
+                            "fontSize": 10,
+                            "text": "Hoy",
+                          },
+                          "type": "TextWidget",
+                        },
+                      ],
+                      "props": {
+                        "backgroundColor": "#FBE9EF",
+                        "borderRadius": {
+                          "bottomLeft": 8,
+                          "bottomRight": 8,
+                          "topLeft": 8,
+                          "topRight": 8,
+                        },
+                        "gravity": 8388611,
+                        "margin": {
+                          "bottom": 0,
+                          "left": 6,
+                          "right": 0,
+                          "top": 0,
+                        },
+                        "orientation": "VERTICAL",
+                        "padding": {
+                          "bottom": 2,
+                          "left": 5,
+                          "right": 5,
+                          "top": 2,
+                        },
+                      },
+                      "type": "LinearLayoutWidget",
+                    },
+                  ],
+                  "props": {
+                    "clickAction": "OPEN_URI",
+                    "clickActionData": {
+                      "uri": "pareja://todos",
+                    },
+                    "gravity": 8388627,
+                    "height": 40,
+                    "orientation": "HORIZONTAL",
+                    "weight": 1,
+                  },
+                  "type": "LinearLayoutWidget",
+                },
+              ],
+              "props": {
+                "borderColor": {
+                  "bottom": "#ffffff",
+                  "left": "#ffffff",
+                  "right": "#ffffff",
+                  "top": "#EFE4DD",
+                },
+                "borderWidth": {
+                  "bottom": 0,
+                  "left": 0,
+                  "right": 0,
+                  "top": 1,
+                },
+                "gravity": 8388627,
+                "height": 40,
+                "orientation": "HORIZONTAL",
+                "width": "match_parent",
+              },
+              "type": "LinearLayoutWidget",
+            },
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "props": {
+                        "backgroundColor": "#E4F0E6",
+                        "borderColor": {
+                          "bottom": "#6E9B78",
+                          "left": "#6E9B78",
+                          "right": "#6E9B78",
+                          "top": "#6E9B78",
+                        },
+                        "borderRadius": {
+                          "bottomLeft": 11,
+                          "bottomRight": 11,
+                          "topLeft": 11,
+                          "topRight": 11,
+                        },
+                        "borderWidth": {
+                          "bottom": 2,
+                          "left": 2,
+                          "right": 2,
+                          "top": 2,
+                        },
+                        "gravity": 8388611,
+                        "height": 22,
+                        "orientation": "VERTICAL",
+                        "width": 22,
+                      },
+                      "type": "LinearLayoutWidget",
+                    },
+                  ],
+                  "props": {
+                    "clickAction": "TOGGLE_TODO",
+                    "clickActionData": {
+                      "id": "todo-long",
+                    },
+                    "gravity": 8388627,
+                    "height": 40,
+                    "orientation": "VERTICAL",
+                    "width": 32,
+                  },
+                  "type": "LinearLayoutWidget",
+                },
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "props": {
+                            "allowFontScaling": true,
+                            "color": "#3A2A23",
+                            "fontFamily": "Nunito_700Bold",
+                            "fontSize": 13,
+                            "maxLines": 1,
+                            "text": "Llamar al gásfiter para que revise el calefont antes de que lleguen las visitas de Año Nuevo",
+                            "textAlign": "center",
+                            "truncate": "END",
+                          },
+                          "type": "TextWidget",
+                        },
+                      ],
+                      "props": {
+                        "gravity": 1,
+                        "orientation": "VERTICAL",
+                        "weight": 1,
+                      },
+                      "type": "LinearLayoutWidget",
+                    },
+                  ],
+                  "props": {
+                    "clickAction": "OPEN_URI",
+                    "clickActionData": {
+                      "uri": "pareja://todos",
+                    },
+                    "gravity": 8388627,
+                    "height": 40,
+                    "orientation": "HORIZONTAL",
+                    "weight": 1,
+                  },
+                  "type": "LinearLayoutWidget",
+                },
+              ],
+              "props": {
+                "borderColor": {
+                  "bottom": "#ffffff",
+                  "left": "#ffffff",
+                  "right": "#ffffff",
+                  "top": "#EFE4DD",
+                },
+                "borderWidth": {
+                  "bottom": 0,
+                  "left": 0,
+                  "right": 0,
+                  "top": 1,
+                },
+                "gravity": 8388627,
+                "height": 40,
+                "orientation": "HORIZONTAL",
+                "width": "match_parent",
+              },
+              "type": "LinearLayoutWidget",
+            },
+          ],
+          "props": {
+            "height": "match_parent",
+            "width": "match_parent",
+          },
+          "type": "ListWidget",
+        },
+      ],
+      "props": {
+        "backgroundColor": "#FFFFFF",
+        "borderRadius": {
+          "bottomLeft": 18,
+          "bottomRight": 18,
+          "topLeft": 18,
+          "topRight": 18,
+        },
+        "gravity": 8388611,
+        "height": "match_parent",
+        "margin": {
+          "bottom": 0,
+          "left": 8,
+          "right": 0,
+          "top": 0,
+        },
+        "orientation": "VERTICAL",
+        "padding": {
+          "bottom": 8,
+          "left": 8,
+          "right": 8,
+          "top": 8,
+        },
+        "weight": 1,
+      },
+      "type": "LinearLayoutWidget",
+    },
+  ],
+  "props": {
+    "backgroundGradient": {
+      "from": "#FBE9EF",
+      "orientation": "LEFT_RIGHT",
+      "to": "#F2E7E0",
+    },
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "gravity": 8388627,
+    "height": "match_parent",
+    "orientation": "HORIZONTAL",
+    "padding": {
+      "bottom": 12,
+      "left": 8,
+      "right": 12,
+      "top": 12,
+    },
+    "width": "match_parent",
+  },
+  "type": "LinearLayoutWidget",
+}
+`;
+
+exports[`Todos fits 340 x 180 1`] = `
+{
+  "children": [
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#B9557A",
+                "fontFamily": "Nunito_800ExtraBold",
+                "fontSize": 12,
+                "maxLines": 1,
+                "text": "¡Les quedan 3!",
+                "truncate": "END",
+              },
+              "type": "TextWidget",
+            },
+          ],
+          "props": {
+            "backgroundColor": "#FFFFFF",
+            "borderRadius": {
+              "bottomLeft": 12,
+              "bottomRight": 12,
+              "topLeft": 12,
+              "topRight": 12,
+            },
+            "gravity": 8388611,
+            "orientation": "VERTICAL",
+            "padding": {
+              "bottom": 3,
+              "left": 8,
+              "right": 8,
+              "top": 3,
+            },
+          },
+          "type": "LinearLayoutWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "image": {
+              "uri": {
+                "testUri": "../../../assets/pet/puppy-todo.webp",
+              },
+            },
+            "imageHeight": 122,
+            "imageWidth": 122,
+            "margin": {
+              "bottom": 0,
+              "left": 0,
+              "right": 0,
+              "top": 2,
+            },
+          },
+          "type": "ImageWidget",
+        },
+      ],
+      "props": {
+        "clickAction": "OPEN_URI",
+        "clickActionData": {
+          "uri": "pareja://todos",
+        },
+        "gravity": 1,
+        "orientation": "VERTICAL",
+        "width": 122,
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "props": {
+                        "backgroundColor": "#EBECE3",
+                        "borderColor": {
+                          "bottom": "#74775D",
+                          "left": "#74775D",
+                          "right": "#74775D",
+                          "top": "#74775D",
+                        },
+                        "borderRadius": {
+                          "bottomLeft": 11,
+                          "bottomRight": 11,
+                          "topLeft": 11,
+                          "topRight": 11,
+                        },
+                        "borderWidth": {
+                          "bottom": 2,
+                          "left": 2,
+                          "right": 2,
+                          "top": 2,
+                        },
+                        "gravity": 8388611,
+                        "height": 22,
+                        "orientation": "VERTICAL",
+                        "width": 22,
+                      },
+                      "type": "LinearLayoutWidget",
+                    },
+                  ],
+                  "props": {
+                    "clickAction": "TOGGLE_TODO",
+                    "clickActionData": {
+                      "id": "todo-bill",
+                    },
+                    "gravity": 8388627,
+                    "height": 40,
+                    "orientation": "VERTICAL",
+                    "width": 32,
+                  },
+                  "type": "LinearLayoutWidget",
+                },
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "props": {
+                            "allowFontScaling": true,
+                            "color": "#3A2A23",
+                            "fontFamily": "Nunito_700Bold",
+                            "fontSize": 13,
+                            "maxLines": 1,
+                            "text": "Pagar la luz",
+                            "textAlign": "center",
+                            "truncate": "END",
+                          },
+                          "type": "TextWidget",
+                        },
+                      ],
+                      "props": {
+                        "gravity": 1,
+                        "orientation": "VERTICAL",
+                        "weight": 1,
+                      },
+                      "type": "LinearLayoutWidget",
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "props": {
+                            "allowFontScaling": true,
+                            "color": "#C2453D",
+                            "fontFamily": "Nunito_800ExtraBold",
+                            "fontSize": 10,
+                            "text": "23 dic",
+                          },
+                          "type": "TextWidget",
+                        },
+                      ],
+                      "props": {
+                        "backgroundColor": "#FBEAE8",
+                        "borderRadius": {
+                          "bottomLeft": 8,
+                          "bottomRight": 8,
+                          "topLeft": 8,
+                          "topRight": 8,
+                        },
+                        "gravity": 8388611,
+                        "margin": {
+                          "bottom": 0,
+                          "left": 6,
+                          "right": 0,
+                          "top": 0,
+                        },
+                        "orientation": "VERTICAL",
+                        "padding": {
+                          "bottom": 2,
+                          "left": 5,
+                          "right": 5,
+                          "top": 2,
+                        },
+                      },
+                      "type": "LinearLayoutWidget",
+                    },
+                  ],
+                  "props": {
+                    "clickAction": "OPEN_URI",
+                    "clickActionData": {
+                      "uri": "pareja://todos",
+                    },
+                    "gravity": 8388627,
+                    "height": 40,
+                    "orientation": "HORIZONTAL",
+                    "weight": 1,
+                  },
+                  "type": "LinearLayoutWidget",
+                },
+              ],
+              "props": {
+                "borderColor": {
+                  "bottom": "#ffffff",
+                  "left": "#ffffff",
+                  "right": "#ffffff",
+                  "top": "#EFE4DD",
+                },
+                "borderWidth": {
+                  "bottom": 0,
+                  "left": 0,
+                  "right": 0,
+                  "top": 0,
+                },
+                "gravity": 8388627,
+                "height": 40,
+                "orientation": "HORIZONTAL",
+                "width": "match_parent",
+              },
+              "type": "LinearLayoutWidget",
+            },
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "props": {
+                        "backgroundColor": "#F2E7E0",
+                        "borderColor": {
+                          "bottom": "#7A5242",
+                          "left": "#7A5242",
+                          "right": "#7A5242",
+                          "top": "#7A5242",
+                        },
+                        "borderRadius": {
+                          "bottomLeft": 11,
+                          "bottomRight": 11,
+                          "topLeft": 11,
+                          "topRight": 11,
+                        },
+                        "borderWidth": {
+                          "bottom": 2,
+                          "left": 2,
+                          "right": 2,
+                          "top": 2,
+                        },
+                        "gravity": 8388611,
+                        "height": 22,
+                        "orientation": "VERTICAL",
+                        "width": 22,
+                      },
+                      "type": "LinearLayoutWidget",
+                    },
+                  ],
+                  "props": {
+                    "clickAction": "TOGGLE_TODO",
+                    "clickActionData": {
+                      "id": "todo-gifts",
+                    },
+                    "gravity": 8388627,
+                    "height": 40,
+                    "orientation": "VERTICAL",
+                    "width": 32,
+                  },
+                  "type": "LinearLayoutWidget",
+                },
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "props": {
+                            "allowFontScaling": true,
+                            "color": "#3A2A23",
+                            "fontFamily": "Nunito_700Bold",
+                            "fontSize": 13,
+                            "maxLines": 1,
+                            "text": "Comprar regalos",
+                            "textAlign": "center",
+                            "truncate": "END",
+                          },
+                          "type": "TextWidget",
+                        },
+                      ],
+                      "props": {
+                        "gravity": 1,
+                        "orientation": "VERTICAL",
+                        "weight": 1,
+                      },
+                      "type": "LinearLayoutWidget",
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "props": {
+                            "allowFontScaling": true,
+                            "color": "#B9557A",
+                            "fontFamily": "Nunito_800ExtraBold",
+                            "fontSize": 10,
+                            "text": "Hoy",
+                          },
+                          "type": "TextWidget",
+                        },
+                      ],
+                      "props": {
+                        "backgroundColor": "#FBE9EF",
+                        "borderRadius": {
+                          "bottomLeft": 8,
+                          "bottomRight": 8,
+                          "topLeft": 8,
+                          "topRight": 8,
+                        },
+                        "gravity": 8388611,
+                        "margin": {
+                          "bottom": 0,
+                          "left": 6,
+                          "right": 0,
+                          "top": 0,
+                        },
+                        "orientation": "VERTICAL",
+                        "padding": {
+                          "bottom": 2,
+                          "left": 5,
+                          "right": 5,
+                          "top": 2,
+                        },
+                      },
+                      "type": "LinearLayoutWidget",
+                    },
+                  ],
+                  "props": {
+                    "clickAction": "OPEN_URI",
+                    "clickActionData": {
+                      "uri": "pareja://todos",
+                    },
+                    "gravity": 8388627,
+                    "height": 40,
+                    "orientation": "HORIZONTAL",
+                    "weight": 1,
+                  },
+                  "type": "LinearLayoutWidget",
+                },
+              ],
+              "props": {
+                "borderColor": {
+                  "bottom": "#ffffff",
+                  "left": "#ffffff",
+                  "right": "#ffffff",
+                  "top": "#EFE4DD",
+                },
+                "borderWidth": {
+                  "bottom": 0,
+                  "left": 0,
+                  "right": 0,
+                  "top": 1,
+                },
+                "gravity": 8388627,
+                "height": 40,
+                "orientation": "HORIZONTAL",
+                "width": "match_parent",
+              },
+              "type": "LinearLayoutWidget",
+            },
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "props": {
+                        "backgroundColor": "#E4F0E6",
+                        "borderColor": {
+                          "bottom": "#6E9B78",
+                          "left": "#6E9B78",
+                          "right": "#6E9B78",
+                          "top": "#6E9B78",
+                        },
+                        "borderRadius": {
+                          "bottomLeft": 11,
+                          "bottomRight": 11,
+                          "topLeft": 11,
+                          "topRight": 11,
+                        },
+                        "borderWidth": {
+                          "bottom": 2,
+                          "left": 2,
+                          "right": 2,
+                          "top": 2,
+                        },
+                        "gravity": 8388611,
+                        "height": 22,
+                        "orientation": "VERTICAL",
+                        "width": 22,
+                      },
+                      "type": "LinearLayoutWidget",
+                    },
+                  ],
+                  "props": {
+                    "clickAction": "TOGGLE_TODO",
+                    "clickActionData": {
+                      "id": "todo-long",
+                    },
+                    "gravity": 8388627,
+                    "height": 40,
+                    "orientation": "VERTICAL",
+                    "width": 32,
+                  },
+                  "type": "LinearLayoutWidget",
+                },
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "props": {
+                            "allowFontScaling": true,
+                            "color": "#3A2A23",
+                            "fontFamily": "Nunito_700Bold",
+                            "fontSize": 13,
+                            "maxLines": 1,
+                            "text": "Llamar al gásfiter para que revise el calefont antes de que lleguen las visitas de Año Nuevo",
+                            "textAlign": "center",
+                            "truncate": "END",
+                          },
+                          "type": "TextWidget",
+                        },
+                      ],
+                      "props": {
+                        "gravity": 1,
+                        "orientation": "VERTICAL",
+                        "weight": 1,
+                      },
+                      "type": "LinearLayoutWidget",
+                    },
+                  ],
+                  "props": {
+                    "clickAction": "OPEN_URI",
+                    "clickActionData": {
+                      "uri": "pareja://todos",
+                    },
+                    "gravity": 8388627,
+                    "height": 40,
+                    "orientation": "HORIZONTAL",
+                    "weight": 1,
+                  },
+                  "type": "LinearLayoutWidget",
+                },
+              ],
+              "props": {
+                "borderColor": {
+                  "bottom": "#ffffff",
+                  "left": "#ffffff",
+                  "right": "#ffffff",
+                  "top": "#EFE4DD",
+                },
+                "borderWidth": {
+                  "bottom": 0,
+                  "left": 0,
+                  "right": 0,
+                  "top": 1,
+                },
+                "gravity": 8388627,
+                "height": 40,
+                "orientation": "HORIZONTAL",
+                "width": "match_parent",
+              },
+              "type": "LinearLayoutWidget",
+            },
+          ],
+          "props": {
+            "height": "match_parent",
+            "width": "match_parent",
+          },
+          "type": "ListWidget",
+        },
+      ],
+      "props": {
+        "backgroundColor": "#FFFFFF",
+        "borderRadius": {
+          "bottomLeft": 18,
+          "bottomRight": 18,
+          "topLeft": 18,
+          "topRight": 18,
+        },
+        "gravity": 8388611,
+        "height": "match_parent",
+        "margin": {
+          "bottom": 0,
+          "left": 8,
+          "right": 0,
+          "top": 0,
+        },
+        "orientation": "VERTICAL",
+        "padding": {
+          "bottom": 8,
+          "left": 8,
+          "right": 8,
+          "top": 8,
+        },
+        "weight": 1,
+      },
+      "type": "LinearLayoutWidget",
+    },
+  ],
+  "props": {
+    "backgroundGradient": {
+      "from": "#FBE9EF",
+      "orientation": "LEFT_RIGHT",
+      "to": "#F2E7E0",
+    },
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "gravity": 8388627,
+    "height": "match_parent",
+    "orientation": "HORIZONTAL",
+    "padding": {
+      "bottom": 12,
+      "left": 8,
+      "right": 12,
+      "top": 12,
+    },
+    "width": "match_parent",
+  },
+  "type": "LinearLayoutWidget",
+}
+`;
+
+exports[`Todos fits 340 x 340 1`] = `
+{
+  "children": [
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#B9557A",
+                "fontFamily": "Nunito_800ExtraBold",
+                "fontSize": 12,
+                "maxLines": 1,
+                "text": "¡Les quedan 3!",
+                "truncate": "END",
+              },
+              "type": "TextWidget",
+            },
+          ],
+          "props": {
+            "backgroundColor": "#FFFFFF",
+            "borderRadius": {
+              "bottomLeft": 12,
+              "bottomRight": 12,
+              "topLeft": 12,
+              "topRight": 12,
+            },
+            "gravity": 8388611,
+            "orientation": "VERTICAL",
+            "padding": {
+              "bottom": 3,
+              "left": 8,
+              "right": 8,
+              "top": 3,
+            },
+          },
+          "type": "LinearLayoutWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "image": {
+              "uri": {
+                "testUri": "../../../assets/pet/puppy-todo.webp",
+              },
+            },
+            "imageHeight": 122,
+            "imageWidth": 122,
+            "margin": {
+              "bottom": 0,
+              "left": 0,
+              "right": 0,
+              "top": 2,
+            },
+          },
+          "type": "ImageWidget",
+        },
+      ],
+      "props": {
+        "clickAction": "OPEN_URI",
+        "clickActionData": {
+          "uri": "pareja://todos",
+        },
+        "gravity": 1,
+        "orientation": "VERTICAL",
+        "width": 122,
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "props": {
+                        "backgroundColor": "#EBECE3",
+                        "borderColor": {
+                          "bottom": "#74775D",
+                          "left": "#74775D",
+                          "right": "#74775D",
+                          "top": "#74775D",
+                        },
+                        "borderRadius": {
+                          "bottomLeft": 11,
+                          "bottomRight": 11,
+                          "topLeft": 11,
+                          "topRight": 11,
+                        },
+                        "borderWidth": {
+                          "bottom": 2,
+                          "left": 2,
+                          "right": 2,
+                          "top": 2,
+                        },
+                        "gravity": 8388611,
+                        "height": 22,
+                        "orientation": "VERTICAL",
+                        "width": 22,
+                      },
+                      "type": "LinearLayoutWidget",
+                    },
+                  ],
+                  "props": {
+                    "clickAction": "TOGGLE_TODO",
+                    "clickActionData": {
+                      "id": "todo-bill",
+                    },
+                    "gravity": 8388627,
+                    "height": 40,
+                    "orientation": "VERTICAL",
+                    "width": 32,
+                  },
+                  "type": "LinearLayoutWidget",
+                },
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "props": {
+                            "allowFontScaling": true,
+                            "color": "#3A2A23",
+                            "fontFamily": "Nunito_700Bold",
+                            "fontSize": 13,
+                            "maxLines": 1,
+                            "text": "Pagar la luz",
+                            "textAlign": "center",
+                            "truncate": "END",
+                          },
+                          "type": "TextWidget",
+                        },
+                      ],
+                      "props": {
+                        "gravity": 1,
+                        "orientation": "VERTICAL",
+                        "weight": 1,
+                      },
+                      "type": "LinearLayoutWidget",
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "props": {
+                            "allowFontScaling": true,
+                            "color": "#C2453D",
+                            "fontFamily": "Nunito_800ExtraBold",
+                            "fontSize": 10,
+                            "text": "23 dic",
+                          },
+                          "type": "TextWidget",
+                        },
+                      ],
+                      "props": {
+                        "backgroundColor": "#FBEAE8",
+                        "borderRadius": {
+                          "bottomLeft": 8,
+                          "bottomRight": 8,
+                          "topLeft": 8,
+                          "topRight": 8,
+                        },
+                        "gravity": 8388611,
+                        "margin": {
+                          "bottom": 0,
+                          "left": 6,
+                          "right": 0,
+                          "top": 0,
+                        },
+                        "orientation": "VERTICAL",
+                        "padding": {
+                          "bottom": 2,
+                          "left": 5,
+                          "right": 5,
+                          "top": 2,
+                        },
+                      },
+                      "type": "LinearLayoutWidget",
+                    },
+                  ],
+                  "props": {
+                    "clickAction": "OPEN_URI",
+                    "clickActionData": {
+                      "uri": "pareja://todos",
+                    },
+                    "gravity": 8388627,
+                    "height": 40,
+                    "orientation": "HORIZONTAL",
+                    "weight": 1,
+                  },
+                  "type": "LinearLayoutWidget",
+                },
+              ],
+              "props": {
+                "borderColor": {
+                  "bottom": "#ffffff",
+                  "left": "#ffffff",
+                  "right": "#ffffff",
+                  "top": "#EFE4DD",
+                },
+                "borderWidth": {
+                  "bottom": 0,
+                  "left": 0,
+                  "right": 0,
+                  "top": 0,
+                },
+                "gravity": 8388627,
+                "height": 40,
+                "orientation": "HORIZONTAL",
+                "width": "match_parent",
+              },
+              "type": "LinearLayoutWidget",
+            },
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "props": {
+                        "backgroundColor": "#F2E7E0",
+                        "borderColor": {
+                          "bottom": "#7A5242",
+                          "left": "#7A5242",
+                          "right": "#7A5242",
+                          "top": "#7A5242",
+                        },
+                        "borderRadius": {
+                          "bottomLeft": 11,
+                          "bottomRight": 11,
+                          "topLeft": 11,
+                          "topRight": 11,
+                        },
+                        "borderWidth": {
+                          "bottom": 2,
+                          "left": 2,
+                          "right": 2,
+                          "top": 2,
+                        },
+                        "gravity": 8388611,
+                        "height": 22,
+                        "orientation": "VERTICAL",
+                        "width": 22,
+                      },
+                      "type": "LinearLayoutWidget",
+                    },
+                  ],
+                  "props": {
+                    "clickAction": "TOGGLE_TODO",
+                    "clickActionData": {
+                      "id": "todo-gifts",
+                    },
+                    "gravity": 8388627,
+                    "height": 40,
+                    "orientation": "VERTICAL",
+                    "width": 32,
+                  },
+                  "type": "LinearLayoutWidget",
+                },
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "props": {
+                            "allowFontScaling": true,
+                            "color": "#3A2A23",
+                            "fontFamily": "Nunito_700Bold",
+                            "fontSize": 13,
+                            "maxLines": 1,
+                            "text": "Comprar regalos",
+                            "textAlign": "center",
+                            "truncate": "END",
+                          },
+                          "type": "TextWidget",
+                        },
+                      ],
+                      "props": {
+                        "gravity": 1,
+                        "orientation": "VERTICAL",
+                        "weight": 1,
+                      },
+                      "type": "LinearLayoutWidget",
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "props": {
+                            "allowFontScaling": true,
+                            "color": "#B9557A",
+                            "fontFamily": "Nunito_800ExtraBold",
+                            "fontSize": 10,
+                            "text": "Hoy",
+                          },
+                          "type": "TextWidget",
+                        },
+                      ],
+                      "props": {
+                        "backgroundColor": "#FBE9EF",
+                        "borderRadius": {
+                          "bottomLeft": 8,
+                          "bottomRight": 8,
+                          "topLeft": 8,
+                          "topRight": 8,
+                        },
+                        "gravity": 8388611,
+                        "margin": {
+                          "bottom": 0,
+                          "left": 6,
+                          "right": 0,
+                          "top": 0,
+                        },
+                        "orientation": "VERTICAL",
+                        "padding": {
+                          "bottom": 2,
+                          "left": 5,
+                          "right": 5,
+                          "top": 2,
+                        },
+                      },
+                      "type": "LinearLayoutWidget",
+                    },
+                  ],
+                  "props": {
+                    "clickAction": "OPEN_URI",
+                    "clickActionData": {
+                      "uri": "pareja://todos",
+                    },
+                    "gravity": 8388627,
+                    "height": 40,
+                    "orientation": "HORIZONTAL",
+                    "weight": 1,
+                  },
+                  "type": "LinearLayoutWidget",
+                },
+              ],
+              "props": {
+                "borderColor": {
+                  "bottom": "#ffffff",
+                  "left": "#ffffff",
+                  "right": "#ffffff",
+                  "top": "#EFE4DD",
+                },
+                "borderWidth": {
+                  "bottom": 0,
+                  "left": 0,
+                  "right": 0,
+                  "top": 1,
+                },
+                "gravity": 8388627,
+                "height": 40,
+                "orientation": "HORIZONTAL",
+                "width": "match_parent",
+              },
+              "type": "LinearLayoutWidget",
+            },
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "props": {
+                        "backgroundColor": "#E4F0E6",
+                        "borderColor": {
+                          "bottom": "#6E9B78",
+                          "left": "#6E9B78",
+                          "right": "#6E9B78",
+                          "top": "#6E9B78",
+                        },
+                        "borderRadius": {
+                          "bottomLeft": 11,
+                          "bottomRight": 11,
+                          "topLeft": 11,
+                          "topRight": 11,
+                        },
+                        "borderWidth": {
+                          "bottom": 2,
+                          "left": 2,
+                          "right": 2,
+                          "top": 2,
+                        },
+                        "gravity": 8388611,
+                        "height": 22,
+                        "orientation": "VERTICAL",
+                        "width": 22,
+                      },
+                      "type": "LinearLayoutWidget",
+                    },
+                  ],
+                  "props": {
+                    "clickAction": "TOGGLE_TODO",
+                    "clickActionData": {
+                      "id": "todo-long",
+                    },
+                    "gravity": 8388627,
+                    "height": 40,
+                    "orientation": "VERTICAL",
+                    "width": 32,
+                  },
+                  "type": "LinearLayoutWidget",
+                },
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "props": {
+                            "allowFontScaling": true,
+                            "color": "#3A2A23",
+                            "fontFamily": "Nunito_700Bold",
+                            "fontSize": 13,
+                            "maxLines": 1,
+                            "text": "Llamar al gásfiter para que revise el calefont antes de que lleguen las visitas de Año Nuevo",
+                            "textAlign": "center",
+                            "truncate": "END",
+                          },
+                          "type": "TextWidget",
+                        },
+                      ],
+                      "props": {
+                        "gravity": 1,
+                        "orientation": "VERTICAL",
+                        "weight": 1,
+                      },
+                      "type": "LinearLayoutWidget",
+                    },
+                  ],
+                  "props": {
+                    "clickAction": "OPEN_URI",
+                    "clickActionData": {
+                      "uri": "pareja://todos",
+                    },
+                    "gravity": 8388627,
+                    "height": 40,
+                    "orientation": "HORIZONTAL",
+                    "weight": 1,
+                  },
+                  "type": "LinearLayoutWidget",
+                },
+              ],
+              "props": {
+                "borderColor": {
+                  "bottom": "#ffffff",
+                  "left": "#ffffff",
+                  "right": "#ffffff",
+                  "top": "#EFE4DD",
+                },
+                "borderWidth": {
+                  "bottom": 0,
+                  "left": 0,
+                  "right": 0,
+                  "top": 1,
+                },
+                "gravity": 8388627,
+                "height": 40,
+                "orientation": "HORIZONTAL",
+                "width": "match_parent",
+              },
+              "type": "LinearLayoutWidget",
+            },
+          ],
+          "props": {
+            "height": "match_parent",
+            "width": "match_parent",
+          },
+          "type": "ListWidget",
+        },
+      ],
+      "props": {
+        "backgroundColor": "#FFFFFF",
+        "borderRadius": {
+          "bottomLeft": 18,
+          "bottomRight": 18,
+          "topLeft": 18,
+          "topRight": 18,
+        },
+        "gravity": 8388611,
+        "height": "match_parent",
+        "margin": {
+          "bottom": 0,
+          "left": 8,
+          "right": 0,
+          "top": 0,
+        },
+        "orientation": "VERTICAL",
+        "padding": {
+          "bottom": 8,
+          "left": 8,
+          "right": 8,
+          "top": 8,
+        },
+        "weight": 1,
+      },
+      "type": "LinearLayoutWidget",
+    },
+  ],
+  "props": {
+    "backgroundGradient": {
+      "from": "#FBE9EF",
+      "orientation": "LEFT_RIGHT",
+      "to": "#F2E7E0",
+    },
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "gravity": 8388627,
+    "height": "match_parent",
+    "orientation": "HORIZONTAL",
+    "padding": {
+      "bottom": 12,
+      "left": 8,
+      "right": 12,
+      "top": 12,
+    },
+    "width": "match_parent",
+  },
+  "type": "LinearLayoutWidget",
+}
+`;
+
+exports[`Todos has something to say to a couple that just started 1`] = `
+{
+  "children": [
+    {
+      "children": [],
+      "props": {
+        "image": {
+          "uri": {
+            "testUri": "../../../assets/pet/baby-todo-done.webp",
+          },
+        },
+        "imageHeight": 122,
+        "imageWidth": 122,
+      },
+      "type": "ImageWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#B9557A",
+            "fontFamily": "Nunito_800ExtraBold",
+            "fontSize": 14,
+            "maxLines": 1,
+            "text": "¿Anotamos algo?",
+          },
+          "type": "TextWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "backgroundColor": "#EFE4DD",
+            "gravity": 8388611,
+            "height": 1,
+            "margin": {
+              "bottom": 8,
+              "left": 0,
+              "right": 0,
+              "top": 8,
+            },
+            "orientation": "VERTICAL",
+            "width": "match_parent",
+          },
+          "type": "LinearLayoutWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#937E73",
+            "fontFamily": "Nunito_600SemiBold",
+            "fontSize": 12,
+            "maxLines": 2,
+            "text": "Anoten lo que tienen por hacer.",
+            "textAlign": "center",
+            "truncate": "END",
+          },
+          "type": "TextWidget",
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#FFFFFF",
+                "fontFamily": "Nunito_800ExtraBold",
+                "fontSize": 12,
+                "text": "+ Agregar pendiente",
+              },
+              "type": "TextWidget",
+            },
+          ],
+          "props": {
+            "backgroundColor": "#D0668A",
+            "borderRadius": {
+              "bottomLeft": 16,
+              "bottomRight": 16,
+              "topLeft": 16,
+              "topRight": 16,
+            },
+            "clickAction": "OPEN_URI",
+            "clickActionData": {
+              "uri": "pareja://todos/new",
+            },
+            "gravity": 8388611,
+            "margin": {
+              "bottom": 0,
+              "left": 0,
+              "right": 0,
+              "top": 8,
+            },
+            "orientation": "VERTICAL",
+            "padding": {
+              "bottom": 6,
+              "left": 12,
+              "right": 12,
+              "top": 6,
+            },
+          },
+          "type": "LinearLayoutWidget",
+        },
+      ],
+      "props": {
+        "gravity": 1,
+        "margin": {
+          "bottom": 0,
+          "left": 8,
+          "right": 0,
+          "top": 0,
+        },
+        "orientation": "VERTICAL",
+        "weight": 1,
+      },
+      "type": "LinearLayoutWidget",
+    },
+  ],
+  "props": {
+    "backgroundGradient": {
+      "from": "#FBE9EF",
+      "orientation": "LEFT_RIGHT",
+      "to": "#F2E7E0",
+    },
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "clickAction": "OPEN_URI",
+    "clickActionData": {
+      "uri": "pareja://todos",
+    },
+    "gravity": 8388627,
+    "height": "match_parent",
+    "orientation": "HORIZONTAL",
+    "padding": {
+      "bottom": 12,
+      "left": 8,
+      "right": 12,
+      "top": 12,
+    },
+    "width": "match_parent",
+  },
+  "type": "LinearLayoutWidget",
+}
+`;
+
+exports[`Todos has something to say without a session 1`] = `
+{
+  "children": [
+    {
+      "children": [],
+      "props": {
+        "height": 33,
+        "svgString": "<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(58 56) rotate(-14) scale(0.9) translate(-50 -48)" fill="#7A5242"/><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(102 64) rotate(14) scale(0.9) translate(-50 -48)" fill="#D0668A" stroke="#FBE9EF" stroke-width="10" stroke-linejoin="round"/></svg>",
+        "width": 44,
+      },
+      "type": "SvgWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "allowFontScaling": true,
+        "color": "#3A2A23",
+        "fontFamily": "Nunito_700Bold",
+        "fontSize": 14,
+        "margin": {
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "top": 10,
+        },
+        "maxLines": 2,
+        "text": "Pendientes",
+        "textAlign": "center",
+        "truncate": "END",
+      },
+      "type": "TextWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "allowFontScaling": true,
+        "color": "#937E73",
+        "fontFamily": "Nunito_600SemiBold",
+        "fontSize": 12,
+        "margin": {
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "top": 2,
+        },
+        "maxLines": 2,
+        "text": "Abre Pareja para ver sus pendientes.",
+        "textAlign": "center",
+        "truncate": "END",
+      },
+      "type": "TextWidget",
+    },
+  ],
+  "props": {
+    "backgroundGradient": {
+      "from": "#FBE9EF",
+      "orientation": "TL_BR",
+      "to": "#F2E7E0",
+    },
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "clickAction": "OPEN_APP",
+    "clickActionData": {},
+    "gravity": 17,
+    "height": "match_parent",
+    "orientation": "VERTICAL",
+    "padding": {
+      "bottom": 16,
+      "left": 16,
+      "right": 16,
+      "top": 16,
+    },
+    "width": "match_parent",
+  },
+  "type": "LinearLayoutWidget",
+}
+`;
+
+exports[`UpcomingPlans fits 160 x 80 1`] = `
+{
+  "children": [
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "height": 16.5,
+            "svgString": "<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(58 56) rotate(-14) scale(0.9) translate(-50 -48)" fill="#7A5242"/><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(102 64) rotate(14) scale(0.9) translate(-50 -48)" fill="#D0668A" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/></svg>",
+            "width": 22,
+          },
+          "type": "SvgWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#3A2A23",
+            "fontFamily": "Nunito_800ExtraBold",
+            "fontSize": 14,
+            "margin": {
+              "bottom": 0,
+              "left": 6,
+              "right": 0,
+              "top": 0,
+            },
+            "text": "Próximos planes",
+          },
+          "type": "TextWidget",
+        },
+      ],
+      "props": {
+        "clickAction": "OPEN_URI",
+        "clickActionData": {
+          "uri": "pareja://calendar",
+        },
+        "gravity": 8388627,
+        "height": 32,
+        "orientation": "HORIZONTAL",
+        "width": "match_parent",
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#FFFFFF",
+                "fontFamily": "Nunito_700Bold",
+                "fontSize": 8,
+                "text": "DIC",
+              },
+              "type": "TextWidget",
+            },
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#FFFFFF",
+                "fontFamily": "Nunito_800ExtraBold",
+                "fontSize": 15,
+                "text": "24",
+              },
+              "type": "TextWidget",
+            },
+          ],
+          "props": {
+            "backgroundColor": "#D0668A",
+            "borderRadius": {
+              "bottomLeft": 12,
+              "bottomRight": 12,
+              "topLeft": 12,
+              "topRight": 12,
+            },
+            "gravity": 17,
+            "height": 38,
+            "orientation": "VERTICAL",
+            "width": 38,
+          },
+          "type": "LinearLayoutWidget",
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#3A2A23",
+                "fontFamily": "Nunito_700Bold",
+                "fontSize": 13,
+                "maxLines": 1,
+                "text": "Cena de Navidad",
+                "truncate": "END",
+              },
+              "type": "TextWidget",
+            },
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#937E73",
+                "fontFamily": "Nunito_600SemiBold",
+                "fontSize": 11,
+                "maxLines": 1,
+                "text": "Hoy · 21:00 a 23:30",
+                "truncate": "END",
+              },
+              "type": "TextWidget",
+            },
+          ],
+          "props": {
+            "gravity": 8388611,
+            "margin": {
+              "bottom": 0,
+              "left": 10,
+              "right": 0,
+              "top": 0,
+            },
+            "orientation": "VERTICAL",
+            "weight": 1,
+          },
+          "type": "LinearLayoutWidget",
+        },
+      ],
+      "props": {
+        "clickAction": "OPEN_URI",
+        "clickActionData": {
+          "uri": "pareja://calendar/event-dinner",
+        },
+        "gravity": 8388627,
+        "height": 46,
+        "orientation": "HORIZONTAL",
+        "width": "match_parent",
+      },
+      "type": "LinearLayoutWidget",
+    },
+  ],
+  "props": {
+    "backgroundColor": "#FFFFFF",
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "gravity": 8388611,
+    "height": "match_parent",
+    "orientation": "VERTICAL",
+    "padding": {
+      "bottom": 8,
+      "left": 14,
+      "right": 14,
+      "top": 8,
+    },
+    "width": "match_parent",
+  },
+  "type": "LinearLayoutWidget",
+}
+`;
+
+exports[`UpcomingPlans fits 340 x 180 1`] = `
+{
+  "children": [
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "height": 16.5,
+            "svgString": "<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(58 56) rotate(-14) scale(0.9) translate(-50 -48)" fill="#7A5242"/><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(102 64) rotate(14) scale(0.9) translate(-50 -48)" fill="#D0668A" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/></svg>",
+            "width": 22,
+          },
+          "type": "SvgWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#3A2A23",
+            "fontFamily": "Nunito_800ExtraBold",
+            "fontSize": 14,
+            "margin": {
+              "bottom": 0,
+              "left": 6,
+              "right": 0,
+              "top": 0,
+            },
+            "text": "Próximos planes",
+          },
+          "type": "TextWidget",
+        },
+      ],
+      "props": {
+        "clickAction": "OPEN_URI",
+        "clickActionData": {
+          "uri": "pareja://calendar",
+        },
+        "gravity": 8388627,
+        "height": 32,
+        "orientation": "HORIZONTAL",
+        "width": "match_parent",
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#FFFFFF",
+                "fontFamily": "Nunito_700Bold",
+                "fontSize": 8,
+                "text": "DIC",
+              },
+              "type": "TextWidget",
+            },
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#FFFFFF",
+                "fontFamily": "Nunito_800ExtraBold",
+                "fontSize": 15,
+                "text": "24",
+              },
+              "type": "TextWidget",
+            },
+          ],
+          "props": {
+            "backgroundColor": "#D0668A",
+            "borderRadius": {
+              "bottomLeft": 12,
+              "bottomRight": 12,
+              "topLeft": 12,
+              "topRight": 12,
+            },
+            "gravity": 17,
+            "height": 38,
+            "orientation": "VERTICAL",
+            "width": 38,
+          },
+          "type": "LinearLayoutWidget",
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#3A2A23",
+                "fontFamily": "Nunito_700Bold",
+                "fontSize": 13,
+                "maxLines": 1,
+                "text": "Cena de Navidad",
+                "truncate": "END",
+              },
+              "type": "TextWidget",
+            },
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#937E73",
+                "fontFamily": "Nunito_600SemiBold",
+                "fontSize": 11,
+                "maxLines": 1,
+                "text": "Hoy · 21:00 a 23:30",
+                "truncate": "END",
+              },
+              "type": "TextWidget",
+            },
+          ],
+          "props": {
+            "gravity": 8388611,
+            "margin": {
+              "bottom": 0,
+              "left": 10,
+              "right": 0,
+              "top": 0,
+            },
+            "orientation": "VERTICAL",
+            "weight": 1,
+          },
+          "type": "LinearLayoutWidget",
+        },
+      ],
+      "props": {
+        "clickAction": "OPEN_URI",
+        "clickActionData": {
+          "uri": "pareja://calendar/event-dinner",
+        },
+        "gravity": 8388627,
+        "height": 46,
+        "orientation": "HORIZONTAL",
+        "width": "match_parent",
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#D0668A",
+                "fontFamily": "Nunito_700Bold",
+                "fontSize": 8,
+                "text": "DIC",
+              },
+              "type": "TextWidget",
+            },
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#3A2A23",
+                "fontFamily": "Nunito_800ExtraBold",
+                "fontSize": 15,
+                "text": "26",
+              },
+              "type": "TextWidget",
+            },
+          ],
+          "props": {
+            "backgroundColor": "#FBE9EF",
+            "borderRadius": {
+              "bottomLeft": 12,
+              "bottomRight": 12,
+              "topLeft": 12,
+              "topRight": 12,
+            },
+            "gravity": 17,
+            "height": 38,
+            "orientation": "VERTICAL",
+            "width": 38,
+          },
+          "type": "LinearLayoutWidget",
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#3A2A23",
+                "fontFamily": "Nunito_700Bold",
+                "fontSize": 13,
+                "maxLines": 1,
+                "text": "Salir por un helado",
+                "truncate": "END",
+              },
+              "type": "TextWidget",
+            },
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#937E73",
+                "fontFamily": "Nunito_600SemiBold",
+                "fontSize": 11,
+                "maxLines": 1,
+                "text": "Sáb 26 · 🔥 Racha de 7 días",
+                "truncate": "END",
+              },
+              "type": "TextWidget",
+            },
+          ],
+          "props": {
+            "gravity": 8388611,
+            "margin": {
+              "bottom": 0,
+              "left": 10,
+              "right": 0,
+              "top": 0,
+            },
+            "orientation": "VERTICAL",
+            "weight": 1,
+          },
+          "type": "LinearLayoutWidget",
+        },
+      ],
+      "props": {
+        "clickAction": "OPEN_URI",
+        "clickActionData": {
+          "uri": "pareja://calendar/event-outing",
+        },
+        "gravity": 8388627,
+        "height": 46,
+        "orientation": "HORIZONTAL",
+        "width": "match_parent",
+      },
+      "type": "LinearLayoutWidget",
+    },
+  ],
+  "props": {
+    "backgroundColor": "#FFFFFF",
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "gravity": 8388611,
+    "height": "match_parent",
+    "orientation": "VERTICAL",
+    "padding": {
+      "bottom": 8,
+      "left": 14,
+      "right": 14,
+      "top": 8,
+    },
+    "width": "match_parent",
+  },
+  "type": "LinearLayoutWidget",
+}
+`;
+
+exports[`UpcomingPlans fits 340 x 340 1`] = `
+{
+  "children": [
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "height": 16.5,
+            "svgString": "<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(58 56) rotate(-14) scale(0.9) translate(-50 -48)" fill="#7A5242"/><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(102 64) rotate(14) scale(0.9) translate(-50 -48)" fill="#D0668A" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/></svg>",
+            "width": 22,
+          },
+          "type": "SvgWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#3A2A23",
+            "fontFamily": "Nunito_800ExtraBold",
+            "fontSize": 14,
+            "margin": {
+              "bottom": 0,
+              "left": 6,
+              "right": 0,
+              "top": 0,
+            },
+            "text": "Próximos planes",
+          },
+          "type": "TextWidget",
+        },
+      ],
+      "props": {
+        "clickAction": "OPEN_URI",
+        "clickActionData": {
+          "uri": "pareja://calendar",
+        },
+        "gravity": 8388627,
+        "height": 32,
+        "orientation": "HORIZONTAL",
+        "width": "match_parent",
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#FFFFFF",
+                "fontFamily": "Nunito_700Bold",
+                "fontSize": 8,
+                "text": "DIC",
+              },
+              "type": "TextWidget",
+            },
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#FFFFFF",
+                "fontFamily": "Nunito_800ExtraBold",
+                "fontSize": 15,
+                "text": "24",
+              },
+              "type": "TextWidget",
+            },
+          ],
+          "props": {
+            "backgroundColor": "#D0668A",
+            "borderRadius": {
+              "bottomLeft": 12,
+              "bottomRight": 12,
+              "topLeft": 12,
+              "topRight": 12,
+            },
+            "gravity": 17,
+            "height": 38,
+            "orientation": "VERTICAL",
+            "width": 38,
+          },
+          "type": "LinearLayoutWidget",
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#3A2A23",
+                "fontFamily": "Nunito_700Bold",
+                "fontSize": 13,
+                "maxLines": 1,
+                "text": "Cena de Navidad",
+                "truncate": "END",
+              },
+              "type": "TextWidget",
+            },
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#937E73",
+                "fontFamily": "Nunito_600SemiBold",
+                "fontSize": 11,
+                "maxLines": 1,
+                "text": "Hoy · 21:00 a 23:30",
+                "truncate": "END",
+              },
+              "type": "TextWidget",
+            },
+          ],
+          "props": {
+            "gravity": 8388611,
+            "margin": {
+              "bottom": 0,
+              "left": 10,
+              "right": 0,
+              "top": 0,
+            },
+            "orientation": "VERTICAL",
+            "weight": 1,
+          },
+          "type": "LinearLayoutWidget",
+        },
+      ],
+      "props": {
+        "clickAction": "OPEN_URI",
+        "clickActionData": {
+          "uri": "pareja://calendar/event-dinner",
+        },
+        "gravity": 8388627,
+        "height": 46,
+        "orientation": "HORIZONTAL",
+        "width": "match_parent",
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#D0668A",
+                "fontFamily": "Nunito_700Bold",
+                "fontSize": 8,
+                "text": "DIC",
+              },
+              "type": "TextWidget",
+            },
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#3A2A23",
+                "fontFamily": "Nunito_800ExtraBold",
+                "fontSize": 15,
+                "text": "26",
+              },
+              "type": "TextWidget",
+            },
+          ],
+          "props": {
+            "backgroundColor": "#FBE9EF",
+            "borderRadius": {
+              "bottomLeft": 12,
+              "bottomRight": 12,
+              "topLeft": 12,
+              "topRight": 12,
+            },
+            "gravity": 17,
+            "height": 38,
+            "orientation": "VERTICAL",
+            "width": 38,
+          },
+          "type": "LinearLayoutWidget",
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#3A2A23",
+                "fontFamily": "Nunito_700Bold",
+                "fontSize": 13,
+                "maxLines": 1,
+                "text": "Salir por un helado",
+                "truncate": "END",
+              },
+              "type": "TextWidget",
+            },
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#937E73",
+                "fontFamily": "Nunito_600SemiBold",
+                "fontSize": 11,
+                "maxLines": 1,
+                "text": "Sáb 26 · 🔥 Racha de 7 días",
+                "truncate": "END",
+              },
+              "type": "TextWidget",
+            },
+          ],
+          "props": {
+            "gravity": 8388611,
+            "margin": {
+              "bottom": 0,
+              "left": 10,
+              "right": 0,
+              "top": 0,
+            },
+            "orientation": "VERTICAL",
+            "weight": 1,
+          },
+          "type": "LinearLayoutWidget",
+        },
+      ],
+      "props": {
+        "clickAction": "OPEN_URI",
+        "clickActionData": {
+          "uri": "pareja://calendar/event-outing",
+        },
+        "gravity": 8388627,
+        "height": 46,
+        "orientation": "HORIZONTAL",
+        "width": "match_parent",
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#D0668A",
+                "fontFamily": "Nunito_700Bold",
+                "fontSize": 8,
+                "text": "DIC",
+              },
+              "type": "TextWidget",
+            },
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#3A2A23",
+                "fontFamily": "Nunito_800ExtraBold",
+                "fontSize": 15,
+                "text": "28",
+              },
+              "type": "TextWidget",
+            },
+          ],
+          "props": {
+            "backgroundColor": "#FBE9EF",
+            "borderRadius": {
+              "bottomLeft": 12,
+              "bottomRight": 12,
+              "topLeft": 12,
+              "topRight": 12,
+            },
+            "gravity": 17,
+            "height": 38,
+            "orientation": "VERTICAL",
+            "width": 38,
+          },
+          "type": "LinearLayoutWidget",
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#3A2A23",
+                "fontFamily": "Nunito_700Bold",
+                "fontSize": 13,
+                "maxLines": 1,
+                "text": "Viaje al sur",
+                "truncate": "END",
+              },
+              "type": "TextWidget",
+            },
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#937E73",
+                "fontFamily": "Nunito_600SemiBold",
+                "fontSize": 11,
+                "maxLines": 1,
+                "text": "Lun 28 · Todo el día",
+                "truncate": "END",
+              },
+              "type": "TextWidget",
+            },
+          ],
+          "props": {
+            "gravity": 8388611,
+            "margin": {
+              "bottom": 0,
+              "left": 10,
+              "right": 0,
+              "top": 0,
+            },
+            "orientation": "VERTICAL",
+            "weight": 1,
+          },
+          "type": "LinearLayoutWidget",
+        },
+      ],
+      "props": {
+        "clickAction": "OPEN_URI",
+        "clickActionData": {
+          "uri": "pareja://calendar/event-trip",
+        },
+        "gravity": 8388627,
+        "height": 46,
+        "orientation": "HORIZONTAL",
+        "width": "match_parent",
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#D0668A",
+                "fontFamily": "Nunito_700Bold",
+                "fontSize": 8,
+                "text": "FEB",
+              },
+              "type": "TextWidget",
+            },
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#7A5242",
+                "fontFamily": "Nunito_800ExtraBold",
+                "fontSize": 15,
+                "text": "14",
+              },
+              "type": "TextWidget",
+            },
+          ],
+          "props": {
+            "backgroundColor": "#F2E7E0",
+            "borderRadius": {
+              "bottomLeft": 12,
+              "bottomRight": 12,
+              "topLeft": 12,
+              "topRight": 12,
+            },
+            "gravity": 17,
+            "height": 38,
+            "orientation": "VERTICAL",
+            "width": 38,
+          },
+          "type": "LinearLayoutWidget",
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#3A2A23",
+                "fontFamily": "Nunito_700Bold",
+                "fontSize": 13,
+                "maxLines": 1,
+                "text": "Aniversario",
+                "truncate": "END",
+              },
+              "type": "TextWidget",
+            },
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#937E73",
+                "fontFamily": "Nunito_600SemiBold",
+                "fontSize": 11,
+                "maxLines": 1,
+                "text": "Dom 14 · 2 años",
+                "truncate": "END",
+              },
+              "type": "TextWidget",
+            },
+          ],
+          "props": {
+            "gravity": 8388611,
+            "margin": {
+              "bottom": 0,
+              "left": 10,
+              "right": 0,
+              "top": 0,
+            },
+            "orientation": "VERTICAL",
+            "weight": 1,
+          },
+          "type": "LinearLayoutWidget",
+        },
+      ],
+      "props": {
+        "clickAction": "OPEN_URI",
+        "clickActionData": {
+          "uri": "pareja://dates/date-anniversary",
+        },
+        "gravity": 8388627,
+        "height": 46,
+        "orientation": "HORIZONTAL",
+        "width": "match_parent",
+      },
+      "type": "LinearLayoutWidget",
+    },
+  ],
+  "props": {
+    "backgroundColor": "#FFFFFF",
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "gravity": 8388611,
+    "height": "match_parent",
+    "orientation": "VERTICAL",
+    "padding": {
+      "bottom": 8,
+      "left": 14,
+      "right": 14,
+      "top": 8,
+    },
+    "width": "match_parent",
+  },
+  "type": "LinearLayoutWidget",
+}
+`;
+
+exports[`UpcomingPlans has something to say to a couple that just started 1`] = `
+{
+  "children": [
+    {
+      "children": [],
+      "props": {
+        "height": 27,
+        "svgString": "<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(58 56) rotate(-14) scale(0.9) translate(-50 -48)" fill="#7A5242"/><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(102 64) rotate(14) scale(0.9) translate(-50 -48)" fill="#D0668A" stroke="#FBE9EF" stroke-width="10" stroke-linejoin="round"/></svg>",
+        "width": 36,
+      },
+      "type": "SvgWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#3A2A23",
+            "fontFamily": "Nunito_700Bold",
+            "fontSize": 14,
+            "maxLines": 1,
+            "text": "Sin planes próximos",
+            "truncate": "END",
+          },
+          "type": "TextWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#937E73",
+            "fontFamily": "Nunito_600SemiBold",
+            "fontSize": 12,
+            "maxLines": 1,
+            "text": "Agrega un plan en el calendario.",
+            "truncate": "END",
+          },
+          "type": "TextWidget",
+        },
+      ],
+      "props": {
+        "gravity": 8388611,
+        "margin": {
+          "bottom": 0,
+          "left": 10,
+          "right": 0,
+          "top": 0,
+        },
+        "orientation": "VERTICAL",
+        "weight": 1,
+      },
+      "type": "LinearLayoutWidget",
+    },
+  ],
+  "props": {
+    "backgroundGradient": {
+      "from": "#FBE9EF",
+      "orientation": "LEFT_RIGHT",
+      "to": "#F2E7E0",
+    },
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "clickAction": "OPEN_APP",
+    "clickActionData": {},
+    "gravity": 8388627,
+    "height": "match_parent",
+    "orientation": "HORIZONTAL",
+    "padding": {
+      "bottom": 0,
+      "left": 14,
+      "right": 14,
+      "top": 0,
+    },
+    "width": "match_parent",
+  },
+  "type": "LinearLayoutWidget",
+}
+`;
+
+exports[`UpcomingPlans has something to say without a session 1`] = `
+{
+  "children": [
+    {
+      "children": [],
+      "props": {
+        "height": 27,
+        "svgString": "<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(58 56) rotate(-14) scale(0.9) translate(-50 -48)" fill="#7A5242"/><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(102 64) rotate(14) scale(0.9) translate(-50 -48)" fill="#D0668A" stroke="#FBE9EF" stroke-width="10" stroke-linejoin="round"/></svg>",
+        "width": 36,
+      },
+      "type": "SvgWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#3A2A23",
+            "fontFamily": "Nunito_700Bold",
+            "fontSize": 14,
+            "maxLines": 1,
+            "text": "Sin planes próximos",
+            "truncate": "END",
+          },
+          "type": "TextWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#937E73",
+            "fontFamily": "Nunito_600SemiBold",
+            "fontSize": 12,
+            "maxLines": 1,
+            "text": "Agrega un plan en el calendario.",
+            "truncate": "END",
+          },
+          "type": "TextWidget",
+        },
+      ],
+      "props": {
+        "gravity": 8388611,
+        "margin": {
+          "bottom": 0,
+          "left": 10,
+          "right": 0,
+          "top": 0,
+        },
+        "orientation": "VERTICAL",
+        "weight": 1,
+      },
+      "type": "LinearLayoutWidget",
+    },
+  ],
+  "props": {
+    "backgroundGradient": {
+      "from": "#FBE9EF",
+      "orientation": "LEFT_RIGHT",
+      "to": "#F2E7E0",
+    },
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "clickAction": "OPEN_APP",
+    "clickActionData": {},
+    "gravity": 8388627,
+    "height": "match_parent",
+    "orientation": "HORIZONTAL",
+    "padding": {
+      "bottom": 0,
+      "left": 14,
+      "right": 14,
+      "top": 0,
+    },
+    "width": "match_parent",
+  },
+  "type": "LinearLayoutWidget",
+}
+`;
+
+exports[`background task a check marks the todo as done and draws again 1`] = `
+[
+  "todos.update({"done":true}).eq("id", "todo-bill").select().single()",
+]
+`;
+
+exports[`details a date that is today stands out 1`] = `
+{
+  "children": [
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#FFFFFF",
+            "fontFamily": "Nunito_700Bold",
+            "fontSize": 9,
+            "text": "FEB",
+          },
+          "type": "TextWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#FFFFFF",
+            "fontFamily": "Nunito_800ExtraBold",
+            "fontSize": 17,
+            "text": "14",
+          },
+          "type": "TextWidget",
+        },
+      ],
+      "props": {
+        "backgroundColor": "#D0668A",
+        "borderRadius": {
+          "bottomLeft": 14,
+          "bottomRight": 14,
+          "topLeft": 14,
+          "topRight": 14,
+        },
+        "gravity": 17,
+        "height": 42,
+        "orientation": "VERTICAL",
+        "width": 42,
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#3A2A23",
+            "fontFamily": "Nunito_700Bold",
+            "fontSize": 14,
+            "maxLines": 1,
+            "text": "Aniversario",
+            "truncate": "END",
+          },
+          "type": "TextWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#937E73",
+            "fontFamily": "Nunito_600SemiBold",
+            "fontSize": 12,
+            "maxLines": 1,
+            "text": "14 de febrero · 2 años",
+            "truncate": "END",
+          },
+          "type": "TextWidget",
+        },
+      ],
+      "props": {
+        "gravity": 8388611,
+        "margin": {
+          "bottom": 0,
+          "left": 10,
+          "right": 8,
+          "top": 0,
+        },
+        "orientation": "VERTICAL",
+        "weight": 1,
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#FFFFFF",
+            "fontFamily": "Nunito_700Bold",
+            "fontSize": 12,
+            "text": "Hoy",
+          },
+          "type": "TextWidget",
+        },
+      ],
+      "props": {
+        "backgroundColor": "#D0668A",
+        "borderRadius": {
+          "bottomLeft": 12,
+          "bottomRight": 12,
+          "topLeft": 12,
+          "topRight": 12,
+        },
+        "gravity": 8388611,
+        "orientation": "VERTICAL",
+        "padding": {
+          "bottom": 4,
+          "left": 10,
+          "right": 10,
+          "top": 4,
+        },
+      },
+      "type": "LinearLayoutWidget",
+    },
+  ],
+  "props": {
+    "backgroundColor": "#FFFFFF",
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "clickAction": "OPEN_URI",
+    "clickActionData": {
+      "uri": "pareja://dates/date-anniversary",
+    },
+    "gravity": 8388627,
+    "height": "match_parent",
+    "orientation": "HORIZONTAL",
+    "padding": {
+      "bottom": 0,
+      "left": 12,
+      "right": 12,
+      "top": 0,
+    },
+    "width": "match_parent",
+  },
+  "type": "LinearLayoutWidget",
+}
+`;
+
+exports[`details a date that is today stands out 2`] = `
+{
+  "children": [
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#937E73",
+            "fontFamily": "Nunito_700Bold",
+            "fontSize": 11,
+            "letterSpacing": 0.1,
+            "text": "JUNTOS",
+          },
+          "type": "TextWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "gravity": 8388611,
+            "orientation": "VERTICAL",
+            "weight": 1,
+          },
+          "type": "LinearLayoutWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "height": 22.5,
+            "svgString": "<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(58 56) rotate(-14) scale(0.9) translate(-50 -48)" fill="#7A5242"/><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(102 64) rotate(14) scale(0.9) translate(-50 -48)" fill="#D0668A" stroke="#FBE9EF" stroke-width="10" stroke-linejoin="round"/></svg>",
+            "width": 30,
+          },
+          "type": "SvgWidget",
+        },
+      ],
+      "props": {
+        "gravity": 8388627,
+        "orientation": "HORIZONTAL",
+        "width": "match_parent",
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "gravity": 8388611,
+        "orientation": "VERTICAL",
+        "weight": 1,
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#7A5242",
+            "fontFamily": "Nunito_800ExtraBold",
+            "fontSize": 52,
+            "maxLines": 1,
+            "text": "730",
+          },
+          "type": "TextWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#D0668A",
+            "fontFamily": "Nunito_700Bold",
+            "fontSize": 14,
+            "text": "días juntos",
+          },
+          "type": "TextWidget",
+        },
+      ],
+      "props": {
+        "gravity": 8388611,
+        "orientation": "VERTICAL",
+        "width": "match_parent",
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "gravity": 8388611,
+        "orientation": "VERTICAL",
+        "weight": 1,
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "allowFontScaling": true,
+        "color": "#937E73",
+        "fontFamily": "Nunito_600SemiBold",
+        "fontSize": 12,
+        "maxLines": 1,
+        "text": "Ana y Beto",
+        "truncate": "END",
+      },
+      "type": "TextWidget",
+    },
+  ],
+  "props": {
+    "backgroundGradient": {
+      "from": "#FBE9EF",
+      "orientation": "TL_BR",
+      "to": "#F2E7E0",
+    },
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "clickAction": "OPEN_APP",
+    "clickActionData": {},
+    "gravity": 8388611,
+    "height": "match_parent",
+    "orientation": "VERTICAL",
+    "padding": {
+      "bottom": 14,
+      "left": 14,
+      "right": 14,
+      "top": 14,
+    },
+    "width": "match_parent",
+  },
+  "type": "LinearLayoutWidget",
+}
+`;
+
+exports[`details a finished list celebrates what was done this month 1`] = `
+{
+  "children": [
+    {
+      "children": [],
+      "props": {
+        "image": {
+          "uri": {
+            "testUri": "../../../assets/pet/puppy-todo-done.webp",
+          },
+        },
+        "imageHeight": 122,
+        "imageWidth": 122,
+      },
+      "type": "ImageWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#B9557A",
+            "fontFamily": "Nunito_800ExtraBold",
+            "fontSize": 14,
+            "maxLines": 1,
+            "text": "¡Todo listo!",
+          },
+          "type": "TextWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "backgroundColor": "#EFE4DD",
+            "gravity": 8388611,
+            "height": 1,
+            "margin": {
+              "bottom": 8,
+              "left": 0,
+              "right": 0,
+              "top": 8,
+            },
+            "orientation": "VERTICAL",
+            "width": "match_parent",
+          },
+          "type": "LinearLayoutWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#937E73",
+            "fontFamily": "Nunito_600SemiBold",
+            "fontSize": 12,
+            "maxLines": 2,
+            "text": "Este mes tacharon 1 pendiente.",
+            "textAlign": "center",
+            "truncate": "END",
+          },
+          "type": "TextWidget",
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#FFFFFF",
+                "fontFamily": "Nunito_800ExtraBold",
+                "fontSize": 12,
+                "text": "+ Agregar pendiente",
+              },
+              "type": "TextWidget",
+            },
+          ],
+          "props": {
+            "backgroundColor": "#D0668A",
+            "borderRadius": {
+              "bottomLeft": 16,
+              "bottomRight": 16,
+              "topLeft": 16,
+              "topRight": 16,
+            },
+            "clickAction": "OPEN_URI",
+            "clickActionData": {
+              "uri": "pareja://todos/new",
+            },
+            "gravity": 8388611,
+            "margin": {
+              "bottom": 0,
+              "left": 0,
+              "right": 0,
+              "top": 8,
+            },
+            "orientation": "VERTICAL",
+            "padding": {
+              "bottom": 6,
+              "left": 12,
+              "right": 12,
+              "top": 6,
+            },
+          },
+          "type": "LinearLayoutWidget",
+        },
+      ],
+      "props": {
+        "gravity": 1,
+        "margin": {
+          "bottom": 0,
+          "left": 8,
+          "right": 0,
+          "top": 0,
+        },
+        "orientation": "VERTICAL",
+        "weight": 1,
+      },
+      "type": "LinearLayoutWidget",
+    },
+  ],
+  "props": {
+    "backgroundGradient": {
+      "from": "#FBE9EF",
+      "orientation": "LEFT_RIGHT",
+      "to": "#F2E7E0",
+    },
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "clickAction": "OPEN_URI",
+    "clickActionData": {
+      "uri": "pareja://todos",
+    },
+    "gravity": 8388627,
+    "height": "match_parent",
+    "orientation": "HORIZONTAL",
+    "padding": {
+      "bottom": 12,
+      "left": 8,
+      "right": 12,
+      "top": 12,
+    },
+    "width": "match_parent",
+  },
+  "type": "LinearLayoutWidget",
+}
+`;
+
+exports[`details a grown pet out of season that nobody cared for 1`] = `
+{
+  "children": [
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#3A2A23",
+            "fontFamily": "Nunito_800ExtraBold",
+            "fontSize": 14,
+            "maxLines": 1,
+            "text": "Mili",
+            "truncate": "END",
+          },
+          "type": "TextWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "gravity": 8388611,
+            "orientation": "VERTICAL",
+            "weight": 1,
+          },
+          "type": "LinearLayoutWidget",
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#937E73",
+                "fontFamily": "Nunito_700Bold",
+                "fontSize": 12,
+                "text": "🔥 6",
+              },
+              "type": "TextWidget",
+            },
+          ],
+          "props": {
+            "backgroundColor": "#FFFFFF",
+            "borderRadius": {
+              "bottomLeft": 10,
+              "bottomRight": 10,
+              "topLeft": 10,
+              "topRight": 10,
+            },
+            "gravity": 8388627,
+            "orientation": "HORIZONTAL",
+            "padding": {
+              "bottom": 3,
+              "left": 8,
+              "right": 8,
+              "top": 3,
+            },
+          },
+          "type": "LinearLayoutWidget",
+        },
+      ],
+      "props": {
+        "gravity": 8388627,
+        "orientation": "HORIZONTAL",
+        "width": "match_parent",
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "gravity": 8388611,
+        "orientation": "VERTICAL",
+        "weight": 1,
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "image": {
+          "uri": {
+            "testUri": "../../../assets/pet/adult-hungry.webp",
+          },
+        },
+        "imageHeight": 48,
+        "imageWidth": 48,
+      },
+      "type": "ImageWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "gravity": 8388611,
+        "orientation": "VERTICAL",
+        "weight": 1,
+      },
+      "type": "LinearLayoutWidget",
+    },
+    {
+      "children": [],
+      "props": {
+        "allowFontScaling": true,
+        "color": "#937E73",
+        "fontFamily": "Nunito_600SemiBold",
+        "fontSize": 12,
+        "maxLines": 1,
+        "text": "Con hambre",
+        "truncate": "END",
+      },
+      "type": "TextWidget",
+    },
+  ],
+  "props": {
+    "backgroundGradient": {
+      "from": "#FBE9EF",
+      "orientation": "TL_BR",
+      "to": "#F2E7E0",
+    },
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "clickAction": "OPEN_URI",
+    "clickActionData": {
+      "uri": "pareja://pet",
+    },
+    "gravity": 1,
+    "height": "match_parent",
+    "orientation": "VERTICAL",
+    "padding": {
+      "bottom": 10,
+      "left": 10,
+      "right": 10,
+      "top": 10,
+    },
+    "width": "match_parent",
+  },
+  "type": "LinearLayoutWidget",
+}
+`;
+
+exports[`details a grown pet out of season that nobody cared for 2`] = `
+{
+  "children": [
+    {
+      "children": [],
+      "props": {
+        "image": {
+          "uri": {
+            "testUri": "../../../assets/pet/adult-hungry.webp",
+          },
+        },
+        "imageHeight": 153,
+        "imageWidth": 153,
+      },
+      "type": "ImageWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#3A2A23",
+            "fontFamily": "Nunito_800ExtraBold",
+            "fontSize": 18,
+            "maxLines": 1,
+            "text": "Mili",
+            "truncate": "END",
+          },
+          "type": "TextWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "allowFontScaling": true,
+            "color": "#937E73",
+            "fontFamily": "Nunito_600SemiBold",
+            "fontSize": 13,
+            "maxLines": 1,
+            "text": "Con hambre",
+            "truncate": "END",
+          },
+          "type": "TextWidget",
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "props": {
+                    "allowFontScaling": true,
+                    "color": "#937E73",
+                    "fontFamily": "Nunito_700Bold",
+                    "fontSize": 12,
+                    "text": "🔥 6",
+                  },
+                  "type": "TextWidget",
+                },
+              ],
+              "props": {
+                "backgroundColor": "#FFFFFF",
+                "borderRadius": {
+                  "bottomLeft": 10,
+                  "bottomRight": 10,
+                  "topLeft": 10,
+                  "topRight": 10,
+                },
+                "gravity": 8388627,
+                "orientation": "HORIZONTAL",
+                "padding": {
+                  "bottom": 3,
+                  "left": 8,
+                  "right": 8,
+                  "top": 3,
+                },
+              },
+              "type": "LinearLayoutWidget",
+            },
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#7A5242",
+                "fontFamily": "Nunito_700Bold",
+                "fontSize": 12,
+                "margin": {
+                  "bottom": 0,
+                  "left": 8,
+                  "right": 0,
+                  "top": 0,
+                },
+                "text": "Nivel 10",
+              },
+              "type": "TextWidget",
+            },
+          ],
+          "props": {
+            "gravity": 8388627,
+            "margin": {
+              "bottom": 0,
+              "left": 0,
+              "right": 0,
+              "top": 8,
+            },
+            "orientation": "HORIZONTAL",
+          },
+          "type": "LinearLayoutWidget",
+        },
+      ],
+      "props": {
+        "gravity": 8388611,
+        "margin": {
+          "bottom": 0,
+          "left": 10,
+          "right": 0,
+          "top": 0,
+        },
+        "orientation": "VERTICAL",
+        "weight": 1,
+      },
+      "type": "LinearLayoutWidget",
+    },
+  ],
+  "props": {
+    "backgroundGradient": {
+      "from": "#FBE9EF",
+      "orientation": "TL_BR",
+      "to": "#F2E7E0",
+    },
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "clickAction": "OPEN_URI",
+    "clickActionData": {
+      "uri": "pareja://pet",
+    },
+    "gravity": 8388627,
+    "height": "match_parent",
+    "orientation": "HORIZONTAL",
+    "padding": {
+      "bottom": 0,
+      "left": 12,
+      "right": 12,
+      "top": 0,
+    },
+    "width": "match_parent",
+  },
+  "type": "LinearLayoutWidget",
+}
+`;
+
+exports[`details a photo without description shows its day 1`] = `
+{
+  "children": [
+    {
+      "children": [],
+      "props": {
+        "image": {
+          "uri": "https://example.supabase.co/couple-1/photo-plain.jpg",
+        },
+        "imageHeight": 180,
+        "imageWidth": 340,
+        "radius": 24,
+        "resizeMode": "cover",
+      },
+      "type": "ImageWidget",
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "props": {
+                    "height": 16.8,
+                    "svgString": "<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(58 56) rotate(-14) scale(0.9) translate(-50 -48)" fill="#7A5242"/><path d="M50 90 C47 88 6 63 6 33 C6 18 17 7 31 7 C39 7 46 11 50 18 C54 11 61 7 69 7 C83 7 94 18 94 33 C94 63 53 88 50 90 Z" transform="translate(102 64) rotate(14) scale(0.9) translate(-50 -48)" fill="#D0668A" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/></svg>",
+                    "width": 21.599999999999998,
+                  },
+                  "type": "SvgWidget",
+                },
+              ],
+              "props": {
+                "backgroundColor": "#FFFFFF",
+                "borderRadius": {
+                  "bottomLeft": 15,
+                  "bottomRight": 15,
+                  "topLeft": 15,
+                  "topRight": 15,
+                },
+                "gravity": 17,
+                "height": 30,
+                "orientation": "VERTICAL",
+                "width": 30,
+              },
+              "type": "LinearLayoutWidget",
+            },
+          ],
+          "props": {
+            "gravity": 8388613,
+            "orientation": "VERTICAL",
+            "padding": {
+              "bottom": 10,
+              "left": 10,
+              "right": 10,
+              "top": 10,
+            },
+            "width": "match_parent",
+          },
+          "type": "LinearLayoutWidget",
+        },
+        {
+          "children": [],
+          "props": {
+            "gravity": 8388611,
+            "orientation": "VERTICAL",
+            "weight": 1,
+          },
+          "type": "LinearLayoutWidget",
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "props": {
+                "allowFontScaling": true,
+                "color": "#d9ffffff",
+                "fontFamily": "Nunito_600SemiBold",
+                "fontSize": 11,
+                "margin": {
+                  "bottom": 0,
+                  "left": 0,
+                  "right": 0,
+                  "top": 0,
+                },
+                "maxLines": 1,
+                "text": "18 de noviembre",
+                "truncate": "END",
+              },
+              "type": "TextWidget",
+            },
+          ],
+          "props": {
+            "backgroundGradient": {
+              "from": "#003a2a23",
+              "orientation": "TOP_BOTTOM",
+              "to": "#b83a2a23",
+            },
+            "borderRadius": {
+              "bottomLeft": 24,
+              "bottomRight": 24,
+              "topLeft": 0,
+              "topRight": 0,
+            },
+            "gravity": 8388611,
+            "orientation": "VERTICAL",
+            "padding": {
+              "bottom": 12,
+              "left": 14,
+              "right": 14,
+              "top": 28,
+            },
+            "width": "match_parent",
+          },
+          "type": "LinearLayoutWidget",
+        },
+      ],
+      "props": {
+        "gravity": 8388611,
+        "height": "match_parent",
+        "orientation": "VERTICAL",
+        "width": "match_parent",
+      },
+      "type": "LinearLayoutWidget",
+    },
+  ],
+  "props": {
+    "borderRadius": {
+      "bottomLeft": 24,
+      "bottomRight": 24,
+      "topLeft": 24,
+      "topRight": 24,
+    },
+    "clickAction": "OPEN_URI",
+    "clickActionData": {
+      "uri": "pareja://photos/photo-plain",
+    },
+    "height": "match_parent",
+    "width": "match_parent",
+  },
+  "type": "FrameLayoutWidget",
+}
+`;
+
+exports[`details asks the server only for what it shows 1`] = `
+[
+  "couples.select("started_on, members:couple_members(user_id, profile:profiles(display_name))").maybeSingle()",
+  "photos.select("id, storage_path, caption, created_at, uploaded_by").order("created_at", {"ascending":false}).limit(1).maybeSingle()",
+  "storage.photos.createSignedUrls(["couple-1/photo-beach.jpg"])",
+  "couples.select("started_on, members:couple_members(user_id, profile:profiles(display_name))").maybeSingle()",
+  "important_dates.select("id, title, date, repeats_yearly")",
+  "events.select("id, title, starts_on, ends_on, start_time, end_time, outing_streak").or("ends_on.gte.2026-12-24,starts_on.gte.2026-12-24").lte("starts_on", "2027-02-22")",
+  "important_dates.select("id, title, date, repeats_yearly")",
+  "pets.select("couple_id, name, created_at").maybeSingle()",
+  "pets.select("*").maybeSingle()",
+  "couple_members.select("user_id, joined_at, profile:profiles(display_name, color)")",
+  "todos.select("id, content, owner_id, due_on", {"count":"exact"}).eq("done", false).order("due_on", {"nullsFirst":false}).order("created_at").limit(30)",
+  "pets.select("*").maybeSingle()",
+  "todos.select("id", {"count":"exact","head":true}).eq("done", true).gte("done_at", "2026-12-01T03:00:00.000Z")",
+]
+`;
