@@ -65,6 +65,13 @@ describe('details', () => {
     expect(await draw('Pet')).toMatchSnapshot();
   });
 
+  test('the pet wears its New Year dress until the year ends', async () => {
+    jest.setSystemTime(new Date('2026-12-31T15:00:00-03:00'));
+    expect(JSON.stringify(await draw('Pet'))).toContain('assets/pet/new-year/puppy-');
+    jest.setSystemTime(new Date('2027-01-01T15:00:00-03:00'));
+    expect(JSON.stringify(await draw('Pet'))).toContain('assets/pet/puppy-');
+  });
+
   test('a photo without description shows its day', async () => {
     arrangeDatabase((database) => {
       database.photos = [{ ...database.photos[1], uploaded_by: null }];

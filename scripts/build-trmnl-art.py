@@ -3,7 +3,11 @@ from pathlib import Path
 from PIL import Image, ImageEnhance
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCES = {'': ROOT / 'assets/pet', 'christmas-': ROOT / 'assets/pet/christmas'}
+SOURCES = {
+    '': ROOT / 'assets/pet',
+    'christmas-': ROOT / 'assets/pet/christmas',
+    'new-year-': ROOT / 'assets/pet/new-year',
+}
 OUTPUT = ROOT / 'supabase/functions/trmnl-feed/art'
 STAGES = ['baby', 'puppy', 'adult']
 MOODS = ['happy', 'calm', 'hungry', 'lonely', 'sleepy']

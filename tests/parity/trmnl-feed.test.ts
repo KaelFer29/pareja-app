@@ -2,7 +2,8 @@ import { buildUpcoming } from '@/features/calendar/upcoming';
 import type { Tables } from '@/shared/lib/database.types';
 import type { AgendaEvent } from '@/shared/utils/agenda';
 import { daysBetween, parseDay } from '@/shared/utils/date';
-import { getPetStats, isChristmasSeason, stageLabel, withPetBirthday } from '@/shared/utils/pet';
+import { getPetStats, stageLabel, withPetBirthday } from '@/shared/utils/pet';
+import { petSeason } from '@/shared/utils/pet-season';
 
 import { toLocal } from '../../supabase/functions/trmnl-feed/clock';
 import { AGENDA_DAYS, upcomingDates } from '../../supabase/functions/trmnl-feed/dates';
@@ -10,6 +11,7 @@ import {
   getPetStats as getFeedPetStats,
   petBirthdays as getFeedPetBirthdays,
 } from '../../supabase/functions/trmnl-feed/pet';
+import { petSeason as getFeedPetSeason } from '../../supabase/functions/trmnl-feed/season';
 import { eventRow, importantDateRow, petRow } from '../support/database';
 
 const HOUR_MS = 3_600_000;
@@ -97,14 +99,9 @@ test('the next plans are the same for more than a year', () => {
   }
 });
 
-test('December starts and ends at the same moment', () => {
-  for (const moment of [
-    '2026-12-01T02:59:00Z',
-    '2026-12-01T03:00:00Z',
-    '2027-01-01T02:59:00Z',
-    '2027-01-01T03:00:00Z',
-  ]) {
-    const now = new Date(moment);
-    expect(toLocal(now).month === 12).toBe(isChristmasSeason(now));
+test('every season starts and ends at the same hour', () => {
+  for (let hour = 0; hour < HOURS_CHECKED; hour++) {
+    const now = new Date(Date.UTC(2026, 10, 28) + hour * HOUR_MS);
+    expect(getFeedPetSeason(toLocal(now).day)).toBe(petSeason(now));
   }
 });
