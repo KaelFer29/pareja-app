@@ -76,10 +76,6 @@ export function toChileDate(isoDate: string) {
   return parseDay(toChileDay(isoDate));
 }
 
-export function chileMonth(date: Date) {
-  return Number(date.toLocaleString('en-US', { timeZone: CHILE_TZ, month: 'numeric' }));
-}
-
 export function startOfToday() {
   const now = new Date();
   return new Date(now.getFullYear(), now.getMonth(), now.getDate());

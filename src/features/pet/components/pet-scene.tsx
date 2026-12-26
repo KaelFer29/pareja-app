@@ -8,7 +8,7 @@ import {
   CHRISTMAS_AWAKE_SET_ASPECT,
 } from '@/shared/lib/pet-art';
 import { colors, spacing } from '@/shared/theme';
-import { isChristmasSeason } from '@/shared/utils/pet';
+import { petSeason } from '@/shared/utils/pet-season';
 
 import type { PetMood, PetStage } from '../types';
 import { PetAvatar, type PetAvatarHandle } from './pet-avatar';
@@ -30,7 +30,7 @@ type PetSceneProps = {
 export function PetScene({ mood, stage, size, now, ref }: PetSceneProps) {
   const window = useWindowDimensions();
 
-  if (!isChristmasSeason(now)) {
+  if (petSeason(now) !== 'christmas') {
     return <PetAvatar ref={ref} mood={mood} stage={stage} size={size} now={now} />;
   }
 

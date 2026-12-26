@@ -1,7 +1,6 @@
 import {
   addDays,
   addMonths,
-  chileMonth,
   dateToTime,
   daysBetween,
   formatChileDateTime,
@@ -54,8 +53,6 @@ describe('days without time', () => {
 describe('moments in Chile', () => {
   test('belong to the Chilean day even when it is already tomorrow in UTC', () => {
     expect(toChileDay(LATE_NIGHT_UTC)).toBe('2026-12-24');
-    expect(chileMonth(new Date('2027-01-01T02:59:00Z'))).toBe(12);
-    expect(chileMonth(new Date('2027-01-01T03:00:00Z'))).toBe(1);
   });
 
   test('are written with their Chilean hour', () => {

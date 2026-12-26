@@ -51,6 +51,21 @@ describe('pet screen', () => {
     expect(view.outline()).toMatchSnapshot();
   });
 
+  test.each([
+    ['baby', 0, '2026-12-25T00:00:00-03:00', 'sleepy'],
+    ['baby', 0, '2026-12-25T15:00:00-03:00', 'happy'],
+    ['puppy', 300, '2026-12-28T15:00:00-03:00', 'happy'],
+    ['adult', 700, '2026-12-31T21:00:00-03:00', 'happy'],
+    ['adult', 700, '2026-12-31T23:59:00-03:00', 'sleepy'],
+  ])('dresses the %s for New Year without the Christmas set', async (stage, xp, moment, mood) => {
+    jest.setSystemTime(new Date(moment));
+    arrangePet({ xp, updated_at: new Date(moment).toISOString() });
+    const view = await renderScreen(PetScreen);
+    const scene = view.outline('Hacerle mimos a Mili');
+    expect(scene).toContain(`assets/pet/new-year/${stage}-${mood}.webp`);
+    expect(scene).not.toContain('christmas');
+  });
+
   test('shows the pet asleep out of season', async () => {
     jest.setSystemTime(new Date('2026-07-10T05:00:00-04:00'));
     arrangePet({ last_care_on: '2026-07-09', updated_at: '2026-07-10T08:00:00Z' });

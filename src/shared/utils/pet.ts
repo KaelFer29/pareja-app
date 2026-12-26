@@ -1,7 +1,7 @@
 import type { Tables } from '@/shared/lib/database.types';
 
 import type { AgendaSpecial } from './agenda';
-import { addDays, chileMonth, toChileDay, toDay } from './date';
+import { addDays, toChileDay, toDay } from './date';
 
 export type PetMood = 'happy' | 'calm' | 'hungry' | 'lonely' | 'sleepy';
 
@@ -41,8 +41,6 @@ export function stageLabel(stage: PetStage) {
   return STAGES.find((item) => item.stage === stage)?.label ?? 'Perrita';
 }
 
-const DECEMBER = 12;
-
 type BirthdayPet = Pick<Tables<'pets'>, 'couple_id' | 'name' | 'created_at'>;
 
 export function withPetBirthday(
@@ -60,10 +58,6 @@ export function withPetBirthday(
       repeats_yearly: true,
     },
   ];
-}
-
-export function isChristmasSeason(now = new Date()) {
-  return chileMonth(now) === DECEMBER;
 }
 
 function clamp(value: number) {

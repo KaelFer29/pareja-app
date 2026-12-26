@@ -3,7 +3,6 @@ const DAY_MS = 86_400_000;
 
 export type LocalMoment = {
   day: string;
-  month: number;
   hour: number;
   time: string;
   iso: string;
@@ -46,7 +45,6 @@ export function toLocal(instant: Date): LocalMoment {
 
   return {
     day: date,
-    month,
     hour,
     time: `${parts.hour}:${parts.minute}`,
     iso: `${date}T${parts.hour}:${parts.minute}:${parts.second}${formatOffset(offset)}`,

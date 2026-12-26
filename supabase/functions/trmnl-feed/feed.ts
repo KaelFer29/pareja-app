@@ -12,9 +12,9 @@ import {
   type PetRow,
   type PetStage,
 } from './pet.ts';
+import { PET_SEASONS, petSeason, type PetSeason } from './season.ts';
 
 const NEXT_DATES_LIMIT = 3;
-const DECEMBER = 12;
 export const UNKNOWN_ACTOR = 'Alguien';
 
 export type Member = {
@@ -65,13 +65,13 @@ export type Feed = {
   next_dates: UpcomingDate[];
 };
 
-function artName(stage: PetStage, mood: PetMood, christmas: boolean) {
-  return `${christmas ? 'christmas-' : ''}${stage}-${mood}.png`;
+function artName(stage: PetStage, mood: PetMood, season: PetSeason | null) {
+  return `${season ? `${season}-` : ''}${stage}-${mood}.png`;
 }
 
 export const ART_FILES = new Set(
-  [false, true].flatMap((christmas) =>
-    PET_STAGES.flatMap((stage) => PET_MOODS.map((mood) => artName(stage, mood, christmas))),
+  [null, ...PET_SEASONS].flatMap((season) =>
+    PET_STAGES.flatMap((stage) => PET_MOODS.map((mood) => artName(stage, mood, season))),
   ),
 );
 
@@ -89,7 +89,6 @@ function lastCareOf(pet: PetRow, members: Member[], local: LocalMoment): LastCar
 
 function feedPet(input: FeedInput, pet: PetRow, local: LocalMoment): FeedPet {
   const stats = getPetStats(pet, input.now, local);
-  const christmas = local.month === DECEMBER;
   return {
     name: pet.name,
     stage: stats.stage,
@@ -101,7 +100,7 @@ function feedPet(input: FeedInput, pet: PetRow, local: LocalMoment): FeedPet {
     happiness: stats.happiness,
     streak: stats.streak,
     cared_today: stats.caredToday,
-    image_url: `${input.artBaseUrl}/${artName(stats.stage, stats.mood, christmas)}`,
+    image_url: `${input.artBaseUrl}/${artName(stats.stage, stats.mood, petSeason(local.day))}`,
     last_care: lastCareOf(pet, input.members, local),
   };
 }

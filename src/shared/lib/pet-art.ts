@@ -1,6 +1,7 @@
 import type { ImageRequireSource } from 'react-native';
 
-import { isChristmasSeason, type PetMood, type PetStage } from '@/shared/utils/pet';
+import type { PetMood, PetStage } from '@/shared/utils/pet';
+import { petSeason, type PetSeason } from '@/shared/utils/pet-season';
 
 type PetArt = Record<PetStage, Record<PetMood, ImageRequireSource>>;
 
@@ -52,6 +53,35 @@ const CHRISTMAS_PET_ART: PetArt = {
   },
 };
 
+const NEW_YEAR_PET_ART: PetArt = {
+  baby: {
+    happy: require('../../../assets/pet/new-year/baby-happy.webp'),
+    calm: require('../../../assets/pet/new-year/baby-calm.webp'),
+    hungry: require('../../../assets/pet/new-year/baby-hungry.webp'),
+    lonely: require('../../../assets/pet/new-year/baby-lonely.webp'),
+    sleepy: require('../../../assets/pet/new-year/baby-sleepy.webp'),
+  },
+  puppy: {
+    happy: require('../../../assets/pet/new-year/puppy-happy.webp'),
+    calm: require('../../../assets/pet/new-year/puppy-calm.webp'),
+    hungry: require('../../../assets/pet/new-year/puppy-hungry.webp'),
+    lonely: require('../../../assets/pet/new-year/puppy-lonely.webp'),
+    sleepy: require('../../../assets/pet/new-year/puppy-sleepy.webp'),
+  },
+  adult: {
+    happy: require('../../../assets/pet/new-year/adult-happy.webp'),
+    calm: require('../../../assets/pet/new-year/adult-calm.webp'),
+    hungry: require('../../../assets/pet/new-year/adult-hungry.webp'),
+    lonely: require('../../../assets/pet/new-year/adult-lonely.webp'),
+    sleepy: require('../../../assets/pet/new-year/adult-sleepy.webp'),
+  },
+};
+
+const SEASONAL_PET_ART: Record<PetSeason, PetArt> = {
+  christmas: CHRISTMAS_PET_ART,
+  'new-year': NEW_YEAR_PET_ART,
+};
+
 export const CHRISTMAS_AWAKE_SET: ImageRequireSource = require('../../../assets/pet/christmas/scene-awake.webp');
 
 export const CHRISTMAS_AWAKE_SET_ASPECT = 1024 / 613;
@@ -84,7 +114,8 @@ export function petTodoArt(stage: PetStage, hasPending: boolean) {
 }
 
 export function petArt(stage: PetStage, mood: PetMood, now = new Date()) {
-  const art = isChristmasSeason(now) ? CHRISTMAS_PET_ART : PET_ART;
+  const season = petSeason(now);
+  const art = season ? SEASONAL_PET_ART[season] : PET_ART;
   return art[stage][mood];
 }
 

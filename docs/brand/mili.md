@@ -6,7 +6,7 @@ Esta ficha es la referencia para todo el arte nuevo: otras especies, accesorios,
 
 ## Imágenes de referencia
 
-Las imágenes base de `assets/pet/` son la referencia oficial. Las de `assets/pet/christmas/` no, porque todavía se van a pulir.
+Las imágenes base de `assets/pet/` son la referencia oficial. Las de `assets/pet/christmas/` y `assets/pet/new-year/` no, porque son arte de temporada.
 
 - `baby-*.webp`, `puppy-*.webp` y `adult-*.webp`, en los estados `happy`, `calm`, `hungry`, `lonely` y `sleepy`.
 - `docs/brand/mili-turnaround-puppy.png`: la cachorrita de frente, en tres cuartos, de perfil y de espalda. En el perfil la cabeza quedó algo más pequeña que en el frente. Ante la duda, manda la vista de frente.

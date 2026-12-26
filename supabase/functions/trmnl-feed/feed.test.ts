@@ -79,15 +79,23 @@ Deno.test('a streak without care yesterday or today shows zero', () => {
   assertEquals(pet?.cared_today, false);
 });
 
-Deno.test('the image is the Christmas art in December and the base art otherwise', () => {
-  assertEquals(buildFeed(input()).pet?.image_url, `${ART_BASE}/christmas-adult-happy.png`);
-  const november = buildFeed(
-    input({
-      now: new Date('2026-11-14T18:42:00Z'),
-      pet: petRow({ last_care_on: '2026-11-14', updated_at: '2026-11-14T16:42:00Z' }),
-    }),
-  );
-  assertEquals(november.pet?.image_url, `${ART_BASE}/adult-happy.png`);
+Deno.test('the image follows the season of the Santiago day', () => {
+  for (const [day, art] of [
+    ['2026-11-30', 'adult-happy'],
+    ['2026-12-01', 'christmas-adult-happy'],
+    ['2026-12-24', 'christmas-adult-happy'],
+    ['2026-12-25', 'new-year-adult-happy'],
+    ['2026-12-31', 'new-year-adult-happy'],
+    ['2027-01-01', 'adult-happy'],
+  ]) {
+    const feed = buildFeed(
+      input({
+        now: new Date(`${day}T18:42:00Z`),
+        pet: petRow({ last_care_on: day, updated_at: `${day}T16:42:00Z` }),
+      }),
+    );
+    assertEquals(feed.pet?.image_url, `${ART_BASE}/${art}.png`);
+  }
 });
 
 Deno.test('last care names who cared, what they did and when in Santiago time', () => {
@@ -234,9 +242,10 @@ Deno.test('missing data comes back as null or empty', () => {
   assertEquals(feed.next_dates, []);
 });
 
-Deno.test('art files cover every stage and mood in both seasons', () => {
-  assertEquals(ART_FILES.size, 30);
+Deno.test('art files cover every stage and mood in every season', () => {
+  assertEquals(ART_FILES.size, 45);
   assertEquals(ART_FILES.has('christmas-baby-sleepy.png'), true);
+  assertEquals(ART_FILES.has('new-year-adult-calm.png'), true);
   assertEquals(ART_FILES.has('puppy-calm.png'), true);
 });
 

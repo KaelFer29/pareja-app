@@ -1,7 +1,7 @@
 ---
 paths:
   - "src/features/widget/**"
-  - "src/shared/utils/{agenda,occurrence,pet}.ts"
+  - "src/shared/utils/{agenda,occurrence,pet,pet-season}.ts"
   - "src/shared/lib/pet-art.ts"
   - "supabase/functions/trmnl-feed/**"
   - "trmnl/**"
@@ -13,6 +13,7 @@ paths:
 ## Mascota
 
 - El desgaste de la mascota se calcula desde `updated_at`, en la app y en `care_for_pet`, sin `pg_cron`.
+- Las fechas de cada temporada están en `src/shared/utils/pet-season.ts`. Una temporada nueva suma ahí sus fechas, su carpeta en `assets/pet`, su arte en `pet-art.ts` y en `build-trmnl-art.py`, y la misma fecha en `season.ts` de `trmnl-feed`.
 
 ## Widgets
 
@@ -27,6 +28,6 @@ paths:
 
 ## TRMNL
 
-- El plugin (`trmnl/` y la Edge Function `trmnl-feed`) repite en Deno el desgaste, la etapa y el ánimo de `src/shared/utils/pet.ts` y la agenda de `occurrence.ts` y `agenda.ts`, porque Deno no puede importar `src/`.
+- El plugin (`trmnl/` y la Edge Function `trmnl-feed`) repite en Deno el desgaste, la etapa y el ánimo de `src/shared/utils/pet.ts`, las temporadas de `pet-season.ts` y la agenda de `occurrence.ts` y `agenda.ts`, porque Deno no puede importar `src/`.
 - `tests/parity` compara ambas versiones. Si cambia esa lógica, se actualizan las dos y se despliega la función.
 - Si cambia el arte de `assets/pet`, se corre `python3 scripts/build-trmnl-art.py`.
