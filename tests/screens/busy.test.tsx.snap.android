@@ -48,27 +48,30 @@ RNCSafeAreaProvider {"style":{"flex":1}}
 exports[`deleting a photo shows that it is busy 1`] = `
 "
 RNCSafeAreaProvider {"style":{"flex":1}}
-  RNCSafeAreaView {"edges":{"bottom":"additive","left":"additive","right":"additive","top":"off"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"additive","left":"additive","right":"additive","top":"off"},"style":{"backgroundColor":"#EADCD1","flex":1}}
     View {"style":{"flex":1,"paddingBottom":0}}
       RCTScrollView {"contentContainerStyle":{"flexGrow":1,"paddingBottom":24},"keyboardShouldPersistTaps":"handled","showsVerticalScrollIndicator":false}
         View
           View {"style":{"alignItems":"center","justifyContent":"center","paddingHorizontal":20,"paddingTop":16}}
-            View {"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderRadius":4,"elevation":6,"padding":14,"paddingBottom":8,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.2,"shadowRadius":14}}
-              View {"accessibilityLabel":"Ver foto en pantalla completa","accessibilityRole":"imagebutton","accessible":true}
-                ViewManagerAdapter_ExpoImage {"backgroundColor":-528149,"borderRadius":2,"containerViewRef":{"current":null},"contentFit":"cover","contentPosition":{"left":"50%","top":"50%"},"height":511.5,"sfEffect":null,"source":[{"cacheKey":"couple-1/photo-beach.jpg","uri":"https://example.supabase.co/couple-1/photo-beach.jpg"}],"style":{"borderRadius":2,"height":511.5,"width":682},"symbolSize":null,"symbolWeight":null,"transition":{"duration":150},"width":682}
-              Text {"style":{"color":"#3A2A23","fontFamily":"Caveat_600SemiBold","fontSize":26,"lineHeight":34,"marginTop":8,"maxWidth":682,"paddingHorizontal":4,"textAlign":"center"}}
-                "En la playa "
-          View {"style":{"gap":2,"paddingHorizontal":20,"paddingTop":16}}
-            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
-              "Compartida por Beto"
-            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
-              "20 de diciembre de 2026 a las 17:00"
-          View {"style":{"alignItems":"center","flexDirection":"row","gap":8,"justifyContent":"flex-start","paddingBottom":8,"paddingHorizontal":20,"paddingTop":8}}
-            View {"accessibilityLabel":"Editar descripción","accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"hitSlop":6,"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":42,"justifyContent":"center","width":42}}
-              Drawing lucide-pencil cf085d83
-            View {"accessibilityLabel":"Descargar foto","accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"hitSlop":6,"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":42,"justifyContent":"center","width":42}}
-              Drawing lucide-download ac699682
-            ActivityIndicator {"color":"#C2453D"}
+            View {"style":{"backgroundColor":"#FFFFFF","borderRadius":4,"elevation":3,"padding":14,"paddingBottom":8,"shadowColor":"#5C3D2E","shadowOffset":{"height":4,"width":0},"shadowOpacity":0.14,"shadowRadius":8,"transform":[{"rotate":"-1.2deg"}]}}
+              View
+                View {"accessibilityLabel":"Ver foto en pantalla completa","accessibilityRole":"imagebutton","accessible":true}
+                  ViewManagerAdapter_ExpoImage {"backgroundColor":-528149,"borderRadius":2,"containerViewRef":{"current":null},"contentFit":"cover","contentPosition":{"left":"50%","top":"50%"},"height":511.5,"sfEffect":null,"source":[{"cacheKey":"couple-1/photo-beach.jpg","uri":"https://example.supabase.co/couple-1/photo-beach.jpg"}],"style":{"borderRadius":2,"height":511.5,"width":682},"symbolSize":null,"symbolWeight":null,"transition":{"duration":150},"width":682}
+                View {"pointerEvents":"none","style":{"bottom":-8,"position":"absolute","right":-14}}
+                  View {"accessibilityElementsHidden":true,"importantForAccessibility":"no-hide-descendants","pointerEvents":"none","style":{"flexDirection":"row"}}
+                    View {"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderRadius":999,"elevation":6,"height":46,"justifyContent":"center","marginLeft":-4,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.2,"shadowRadius":14,"transform":[{"rotate":"-9deg"}],"width":46}}
+                      Text {"style":{"color":"#3A2A23","fontSize":26,"lineHeight":32,"textAlign":"left"}}
+                        "😍"
+              View {"style":{"width":682}}
+                View {"style":{"alignItems":"baseline","flexDirection":"row","gap":8,"justifyContent":"space-between","paddingHorizontal":4,"paddingTop":4}}
+                  Text {"style":{"color":"#3A2A23","flexShrink":1,"fontFamily":"Caveat_600SemiBold","fontSize":26,"lineHeight":34,"textAlign":"left"}}
+                    "En la playa "
+                  Text {"numberOfLines":1,"style":{"color":"#7A5242","flexShrink":0,"fontFamily":"Nunito_800ExtraBold","fontSize":12,"lineHeight":16,"textAlign":"left"}}
+                    "20 dic"
+              View {"pointerEvents":"none","style":{"alignSelf":"center","backgroundColor":"#6E9B78","borderRadius":2,"height":24,"opacity":0.8,"overflow":"hidden","position":"absolute","top":-12,"transform":[{"rotate":"-3deg"}],"width":88}}
+                Drawing svg 497298ab
+          Text {"style":{"color":"#7A5242","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"paddingHorizontal":20,"paddingTop":24,"textAlign":"center"}}
+            "La pegó Beto el 20 de diciembre de 2026 a las 17:00"
           View {"style":{"paddingHorizontal":20,"paddingTop":16}}
             View {"style":{"gap":8}}
               View {"style":{"backgroundColor":"#FFFFFF","borderColor":"#EFE4DD","borderRadius":999,"borderWidth":1,"flexDirection":"row","gap":4,"justifyContent":"space-between","padding":6}}
@@ -90,8 +93,19 @@ RNCSafeAreaProvider {"style":{"flex":1}}
                 View {"accessibilityLabel":"Reaccionar 👏","accessibilityRole":"button","accessibilityState":{"selected":false},"accessible":true,"hitSlop":4,"style":{"alignItems":"center","borderColor":"transparent","borderRadius":999,"borderWidth":2,"height":44,"justifyContent":"center","width":44}}
                   Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":22,"lineHeight":28,"textAlign":"left"}}
                     "👏"
-              Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"center"}}
+              Text {"style":{"color":"#7A5242","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"center"}}
                 "Beto reaccionó 😍"
+          View {"style":{"marginTop":"auto"}}
+            View {"style":{"flexDirection":"row","paddingHorizontal":20,"paddingTop":16}}
+              View {"accessibilityLabel":"Editar descripción","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","flex":1,"gap":4,"justifyContent":"center","minHeight":48}}
+                Drawing lucide-pencil 9da3d1d6
+                Text {"style":{"color":"#7A5242","fontFamily":"Nunito_800ExtraBold","fontSize":12,"lineHeight":16,"textAlign":"left"}}
+                  "Editar"
+              View {"accessibilityLabel":"Descargar foto","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","flex":1,"gap":4,"justifyContent":"center","minHeight":48}}
+                Drawing lucide-download 6fafb679
+                Text {"style":{"color":"#7A5242","fontFamily":"Nunito_800ExtraBold","fontSize":12,"lineHeight":16,"textAlign":"left"}}
+                  "Descargar"
+              ActivityIndicator {"color":"#A93A33","style":{"alignItems":"center","flex":1,"gap":4,"justifyContent":"center","minHeight":48}}
 "
 `;
 
@@ -180,27 +194,30 @@ RNCSafeAreaProvider {"style":{"flex":1}}
 exports[`downloading a photo shows that it is busy 1`] = `
 "
 RNCSafeAreaProvider {"style":{"flex":1}}
-  RNCSafeAreaView {"edges":{"bottom":"additive","left":"additive","right":"additive","top":"off"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"additive","left":"additive","right":"additive","top":"off"},"style":{"backgroundColor":"#EADCD1","flex":1}}
     View {"style":{"flex":1,"paddingBottom":0}}
       RCTScrollView {"contentContainerStyle":{"flexGrow":1,"paddingBottom":24},"keyboardShouldPersistTaps":"handled","showsVerticalScrollIndicator":false}
         View
           View {"style":{"alignItems":"center","justifyContent":"center","paddingHorizontal":20,"paddingTop":16}}
-            View {"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderRadius":4,"elevation":6,"padding":14,"paddingBottom":8,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.2,"shadowRadius":14}}
-              View {"accessibilityLabel":"Ver foto en pantalla completa","accessibilityRole":"imagebutton","accessible":true}
-                ViewManagerAdapter_ExpoImage {"backgroundColor":-528149,"borderRadius":2,"containerViewRef":{"current":null},"contentFit":"cover","contentPosition":{"left":"50%","top":"50%"},"height":511.5,"sfEffect":null,"source":[{"cacheKey":"couple-1/photo-beach.jpg","uri":"https://example.supabase.co/couple-1/photo-beach.jpg"}],"style":{"borderRadius":2,"height":511.5,"width":682},"symbolSize":null,"symbolWeight":null,"transition":{"duration":150},"width":682}
-              Text {"style":{"color":"#3A2A23","fontFamily":"Caveat_600SemiBold","fontSize":26,"lineHeight":34,"marginTop":8,"maxWidth":682,"paddingHorizontal":4,"textAlign":"center"}}
-                "En la playa "
-          View {"style":{"gap":2,"paddingHorizontal":20,"paddingTop":16}}
-            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
-              "Compartida por Beto"
-            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
-              "20 de diciembre de 2026 a las 17:00"
-          View {"style":{"alignItems":"center","flexDirection":"row","gap":8,"justifyContent":"flex-start","paddingBottom":8,"paddingHorizontal":20,"paddingTop":8}}
-            View {"accessibilityLabel":"Editar descripción","accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"hitSlop":6,"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":42,"justifyContent":"center","width":42}}
-              Drawing lucide-pencil cf085d83
-            ActivityIndicator {"color":"#D0668A"}
-            View {"accessibilityLabel":"Eliminar foto","accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"hitSlop":6,"style":{"alignItems":"center","backgroundColor":"#FBEAE8","borderRadius":999,"height":42,"justifyContent":"center","width":42}}
-              Drawing lucide-trash lucide-trash-2 9745dfbb
+            View {"style":{"backgroundColor":"#FFFFFF","borderRadius":4,"elevation":3,"padding":14,"paddingBottom":8,"shadowColor":"#5C3D2E","shadowOffset":{"height":4,"width":0},"shadowOpacity":0.14,"shadowRadius":8,"transform":[{"rotate":"-1.2deg"}]}}
+              View
+                View {"accessibilityLabel":"Ver foto en pantalla completa","accessibilityRole":"imagebutton","accessible":true}
+                  ViewManagerAdapter_ExpoImage {"backgroundColor":-528149,"borderRadius":2,"containerViewRef":{"current":null},"contentFit":"cover","contentPosition":{"left":"50%","top":"50%"},"height":511.5,"sfEffect":null,"source":[{"cacheKey":"couple-1/photo-beach.jpg","uri":"https://example.supabase.co/couple-1/photo-beach.jpg"}],"style":{"borderRadius":2,"height":511.5,"width":682},"symbolSize":null,"symbolWeight":null,"transition":{"duration":150},"width":682}
+                View {"pointerEvents":"none","style":{"bottom":-8,"position":"absolute","right":-14}}
+                  View {"accessibilityElementsHidden":true,"importantForAccessibility":"no-hide-descendants","pointerEvents":"none","style":{"flexDirection":"row"}}
+                    View {"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderRadius":999,"elevation":6,"height":46,"justifyContent":"center","marginLeft":-4,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.2,"shadowRadius":14,"transform":[{"rotate":"-9deg"}],"width":46}}
+                      Text {"style":{"color":"#3A2A23","fontSize":26,"lineHeight":32,"textAlign":"left"}}
+                        "😍"
+              View {"style":{"width":682}}
+                View {"style":{"alignItems":"baseline","flexDirection":"row","gap":8,"justifyContent":"space-between","paddingHorizontal":4,"paddingTop":4}}
+                  Text {"style":{"color":"#3A2A23","flexShrink":1,"fontFamily":"Caveat_600SemiBold","fontSize":26,"lineHeight":34,"textAlign":"left"}}
+                    "En la playa "
+                  Text {"numberOfLines":1,"style":{"color":"#7A5242","flexShrink":0,"fontFamily":"Nunito_800ExtraBold","fontSize":12,"lineHeight":16,"textAlign":"left"}}
+                    "20 dic"
+              View {"pointerEvents":"none","style":{"alignSelf":"center","backgroundColor":"#6E9B78","borderRadius":2,"height":24,"opacity":0.8,"overflow":"hidden","position":"absolute","top":-12,"transform":[{"rotate":"-3deg"}],"width":88}}
+                Drawing svg 497298ab
+          Text {"style":{"color":"#7A5242","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"paddingHorizontal":20,"paddingTop":24,"textAlign":"center"}}
+            "La pegó Beto el 20 de diciembre de 2026 a las 17:00"
           View {"style":{"paddingHorizontal":20,"paddingTop":16}}
             View {"style":{"gap":8}}
               View {"style":{"backgroundColor":"#FFFFFF","borderColor":"#EFE4DD","borderRadius":999,"borderWidth":1,"flexDirection":"row","gap":4,"justifyContent":"space-between","padding":6}}
@@ -222,8 +239,19 @@ RNCSafeAreaProvider {"style":{"flex":1}}
                 View {"accessibilityLabel":"Reaccionar 👏","accessibilityRole":"button","accessibilityState":{"selected":false},"accessible":true,"hitSlop":4,"style":{"alignItems":"center","borderColor":"transparent","borderRadius":999,"borderWidth":2,"height":44,"justifyContent":"center","width":44}}
                   Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":22,"lineHeight":28,"textAlign":"left"}}
                     "👏"
-              Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"center"}}
+              Text {"style":{"color":"#7A5242","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"center"}}
                 "Beto reaccionó 😍"
+          View {"style":{"marginTop":"auto"}}
+            View {"style":{"flexDirection":"row","paddingHorizontal":20,"paddingTop":16}}
+              View {"accessibilityLabel":"Editar descripción","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","flex":1,"gap":4,"justifyContent":"center","minHeight":48}}
+                Drawing lucide-pencil 9da3d1d6
+                Text {"style":{"color":"#7A5242","fontFamily":"Nunito_800ExtraBold","fontSize":12,"lineHeight":16,"textAlign":"left"}}
+                  "Editar"
+              ActivityIndicator {"color":"#7A5242","style":{"alignItems":"center","flex":1,"gap":4,"justifyContent":"center","minHeight":48}}
+              View {"accessibilityLabel":"Eliminar foto","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","flex":1,"gap":4,"justifyContent":"center","minHeight":48}}
+                Drawing lucide-trash lucide-trash-2 ec30c56b
+                Text {"style":{"color":"#A93A33","fontFamily":"Nunito_800ExtraBold","fontSize":12,"lineHeight":16,"textAlign":"left"}}
+                  "Eliminar"
 "
 `;
 
@@ -455,55 +483,44 @@ RNCSafeAreaProvider {"style":{"flex":1}}
 exports[`saving a description shows that it is busy 1`] = `
 "
 RNCSafeAreaProvider {"style":{"flex":1}}
-  RNCSafeAreaView {"edges":{"bottom":"additive","left":"additive","right":"additive","top":"off"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"additive","left":"additive","right":"additive","top":"off"},"style":{"backgroundColor":"#EADCD1","flex":1}}
     View {"style":{"flex":1,"paddingBottom":0}}
       RCTScrollView {"contentContainerStyle":{"flexGrow":1,"paddingBottom":24},"keyboardShouldPersistTaps":"handled","showsVerticalScrollIndicator":false}
         View
           View {"style":{"alignItems":"center","justifyContent":"center","paddingHorizontal":20,"paddingTop":16}}
-            View {"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderRadius":4,"elevation":6,"padding":14,"paddingBottom":8,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.2,"shadowRadius":14}}
-              View {"accessibilityLabel":"Ver foto en pantalla completa","accessibilityRole":"imagebutton","accessible":true}
-                ViewManagerAdapter_ExpoImage {"backgroundColor":-528149,"borderRadius":2,"containerViewRef":{"current":null},"contentFit":"cover","contentPosition":{"left":"50%","top":"50%"},"height":511.5,"sfEffect":null,"source":[{"cacheKey":"couple-1/photo-beach.jpg","uri":"https://example.supabase.co/couple-1/photo-beach.jpg"}],"style":{"borderRadius":2,"height":511.5,"width":682},"symbolSize":null,"symbolWeight":null,"transition":{"duration":150},"width":682}
-          View {"style":{"gap":2,"paddingHorizontal":20,"paddingTop":16}}
-            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
-              "Compartida por Beto"
-            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
-              "20 de diciembre de 2026 a las 17:00"
-          View {"style":{"alignItems":"center","flexDirection":"row","gap":8,"justifyContent":"flex-start","paddingBottom":8,"paddingHorizontal":20,"paddingTop":8}}
-            View {"accessibilityLabel":"Cancelar edición","accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"hitSlop":6,"style":{"alignItems":"center","backgroundColor":"#F7F0EB","borderRadius":999,"height":42,"justifyContent":"center","width":42}}
-              Drawing lucide-x 0ce4cbb3
-            ActivityIndicator {"color":"#D0668A"}
-            View {"accessibilityLabel":"Descargar foto","accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"hitSlop":6,"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":42,"justifyContent":"center","width":42}}
-              Drawing lucide-download ac699682
-            View {"accessibilityLabel":"Eliminar foto","accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"hitSlop":6,"style":{"alignItems":"center","backgroundColor":"#FBEAE8","borderRadius":999,"height":42,"justifyContent":"center","width":42}}
-              Drawing lucide-trash lucide-trash-2 9745dfbb
-          View {"style":{"gap":8,"paddingHorizontal":20}}
+            View {"style":{"backgroundColor":"#FFFFFF","borderRadius":4,"elevation":3,"padding":14,"paddingBottom":8,"shadowColor":"#5C3D2E","shadowOffset":{"height":4,"width":0},"shadowOpacity":0.14,"shadowRadius":8,"transform":[{"rotate":"-1.2deg"}]}}
+              View
+                View {"accessibilityLabel":"Ver foto en pantalla completa","accessibilityRole":"imagebutton","accessible":true}
+                  ViewManagerAdapter_ExpoImage {"backgroundColor":-528149,"borderRadius":2,"containerViewRef":{"current":null},"contentFit":"cover","contentPosition":{"left":"50%","top":"50%"},"height":511.5,"sfEffect":null,"source":[{"cacheKey":"couple-1/photo-beach.jpg","uri":"https://example.supabase.co/couple-1/photo-beach.jpg"}],"style":{"borderRadius":2,"height":511.5,"width":682},"symbolSize":null,"symbolWeight":null,"transition":{"duration":150},"width":682}
+                View {"pointerEvents":"none","style":{"bottom":-8,"position":"absolute","right":-14}}
+                  View {"accessibilityElementsHidden":true,"importantForAccessibility":"no-hide-descendants","pointerEvents":"none","style":{"flexDirection":"row"}}
+                    View {"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderRadius":999,"elevation":6,"height":46,"justifyContent":"center","marginLeft":-4,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.2,"shadowRadius":14,"transform":[{"rotate":"-9deg"}],"width":46}}
+                      Text {"style":{"color":"#3A2A23","fontSize":26,"lineHeight":32,"textAlign":"left"}}
+                        "😍"
+              View {"pointerEvents":"none","style":{"alignSelf":"center","backgroundColor":"#6E9B78","borderRadius":2,"height":24,"opacity":0.8,"overflow":"hidden","position":"absolute","top":-12,"transform":[{"rotate":"-3deg"}],"width":88}}
+                Drawing svg 497298ab
+          Text {"style":{"color":"#7A5242","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"paddingHorizontal":20,"paddingTop":24,"textAlign":"center"}}
+            "La pegó Beto el 20 de diciembre de 2026 a las 17:00"
+          View
+            View {"style":{"flexDirection":"row","paddingHorizontal":20,"paddingTop":16}}
+              View {"accessibilityLabel":"Cancelar edición","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","flex":1,"gap":4,"justifyContent":"center","minHeight":48}}
+                Drawing lucide-x a575b6f5
+                Text {"style":{"color":"#7A5242","fontFamily":"Nunito_800ExtraBold","fontSize":12,"lineHeight":16,"textAlign":"left"}}
+                  "Cancelar"
+              ActivityIndicator {"color":"#7A5242","style":{"alignItems":"center","flex":1,"gap":4,"justifyContent":"center","minHeight":48}}
+              View {"accessibilityLabel":"Descargar foto","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","flex":1,"gap":4,"justifyContent":"center","minHeight":48}}
+                Drawing lucide-download 6fafb679
+                Text {"style":{"color":"#7A5242","fontFamily":"Nunito_800ExtraBold","fontSize":12,"lineHeight":16,"textAlign":"left"}}
+                  "Descargar"
+              View {"accessibilityLabel":"Eliminar foto","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","flex":1,"gap":4,"justifyContent":"center","minHeight":48}}
+                Drawing lucide-trash lucide-trash-2 ec30c56b
+                Text {"style":{"color":"#A93A33","fontFamily":"Nunito_800ExtraBold","fontSize":12,"lineHeight":16,"textAlign":"left"}}
+                  "Eliminar"
+          View {"style":{"backgroundColor":"#FFFAF7","borderRadius":16,"gap":8,"marginHorizontal":20,"marginTop":16,"padding":16}}
             View {"style":{"gap":6}}
               Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"marginLeft":4,"textAlign":"left"}}
                 "Descripción"
               TextInput {"autoFocus":true,"cursorColor":"#D0668A","maxLength":300,"multiline":true,"placeholder":"Cuéntale algo sobre esta foto (opcional)","placeholderTextColor":"#937E73","selectionColor":"#D0668A","style":{"backgroundColor":"#F7F0EB","borderColor":"#F7F0EB","borderRadius":16,"borderWidth":1.5,"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"minHeight":96,"paddingHorizontal":16,"paddingVertical":12,"textAlignVertical":"top"},"value":"En la playa"}
-          View {"style":{"paddingHorizontal":20,"paddingTop":16}}
-            View {"style":{"gap":8}}
-              View {"style":{"backgroundColor":"#FFFFFF","borderColor":"#EFE4DD","borderRadius":999,"borderWidth":1,"flexDirection":"row","gap":4,"justifyContent":"space-between","padding":6}}
-                View {"accessibilityLabel":"Reaccionar ❤️","accessibilityRole":"button","accessibilityState":{"selected":false},"accessible":true,"hitSlop":4,"style":{"alignItems":"center","borderColor":"transparent","borderRadius":999,"borderWidth":2,"height":44,"justifyContent":"center","width":44}}
-                  Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":22,"lineHeight":28,"textAlign":"left"}}
-                    "❤️"
-                View {"accessibilityLabel":"Reaccionar 🥰","accessibilityRole":"button","accessibilityState":{"selected":false},"accessible":true,"hitSlop":4,"style":{"alignItems":"center","borderColor":"transparent","borderRadius":999,"borderWidth":2,"height":44,"justifyContent":"center","width":44}}
-                  Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":22,"lineHeight":28,"textAlign":"left"}}
-                    "🥰"
-                View {"accessibilityLabel":"Reaccionar 😂","accessibilityRole":"button","accessibilityState":{"selected":false},"accessible":true,"hitSlop":4,"style":{"alignItems":"center","borderColor":"transparent","borderRadius":999,"borderWidth":2,"height":44,"justifyContent":"center","width":44}}
-                  Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":22,"lineHeight":28,"textAlign":"left"}}
-                    "😂"
-                View {"accessibilityLabel":"Reaccionar 🥹","accessibilityRole":"button","accessibilityState":{"selected":false},"accessible":true,"hitSlop":4,"style":{"alignItems":"center","borderColor":"transparent","borderRadius":999,"borderWidth":2,"height":44,"justifyContent":"center","width":44}}
-                  Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":22,"lineHeight":28,"textAlign":"left"}}
-                    "🥹"
-                View {"accessibilityLabel":"Reaccionar 🔥","accessibilityRole":"button","accessibilityState":{"selected":false},"accessible":true,"hitSlop":4,"style":{"alignItems":"center","borderColor":"transparent","borderRadius":999,"borderWidth":2,"height":44,"justifyContent":"center","width":44}}
-                  Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":22,"lineHeight":28,"textAlign":"left"}}
-                    "🔥"
-                View {"accessibilityLabel":"Reaccionar 👏","accessibilityRole":"button","accessibilityState":{"selected":false},"accessible":true,"hitSlop":4,"style":{"alignItems":"center","borderColor":"transparent","borderRadius":999,"borderWidth":2,"height":44,"justifyContent":"center","width":44}}
-                  Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":22,"lineHeight":28,"textAlign":"left"}}
-                    "👏"
-              Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"center"}}
-                "Beto reaccionó 😍"
 "
 `;
 

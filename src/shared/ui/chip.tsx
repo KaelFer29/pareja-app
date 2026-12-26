@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { colors, radius, spacing, typography } from '@/shared/theme';
@@ -10,6 +11,7 @@ type ChipProps = {
   label: string;
   emoji?: string;
   dotColor?: string;
+  mark?: ReactNode;
   selected?: boolean;
   disabled?: boolean;
   onPress: () => void;
@@ -19,6 +21,7 @@ export function Chip({
   label,
   emoji,
   dotColor,
+  mark,
   selected = false,
   disabled = false,
   onPress,
@@ -33,6 +36,7 @@ export function Chip({
     >
       {emoji && <Text style={styles.emoji}>{emoji}</Text>}
       {dotColor && <View style={[styles.dot, { backgroundColor: dotColor }]} />}
+      {mark}
       <Text variant="caption" style={selected ? styles.selectedLabel : styles.label}>
         {label}
       </Text>

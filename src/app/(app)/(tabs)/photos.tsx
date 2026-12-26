@@ -6,11 +6,11 @@ import { Screen } from '@/shared/ui/screen';
 
 export default function PhotosScreen() {
   const { userId } = useAuth();
-  const { couple } = useCouple();
+  const { couple, people } = useCouple();
 
   return (
     <Screen title="Fotos" subtitle="Sus momentos juntos">
-      {couple && <PhotoGrid coupleId={couple.id} userId={userId} />}
+      {couple && <PhotoGrid coupleId={couple.id} userId={userId} people={people} />}
       <AddPhotoButton />
     </Screen>
   );

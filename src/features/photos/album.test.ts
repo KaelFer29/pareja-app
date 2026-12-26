@@ -1,8 +1,25 @@
 import { buildAlbum, visiblePhotos } from './album';
 import type { Photo } from './types';
 
-function photo(id: string, created_at: string, uploaded_by = 'ana') {
-  return { id, created_at, uploaded_by } as Photo;
+const SQUARE = { width: 100, height: 100, images: [{}] };
+const WIDE = { width: 1600, height: 1200, images: [{}] };
+
+function photo(id: string, created_at: string, uploaded_by = 'ana', shape: object = SQUARE) {
+  return { id, created_at, uploaded_by, ...shape } as Photo;
+}
+
+function layout(photos: Photo[]) {
+  return buildAlbum(photos).map((item) => {
+    if (item.kind === 'month') return item.label;
+    if (item.kind === 'featured') return `[${item.photo.id}]`;
+    return item.photos.map(({ id }) => id).join('+');
+  });
+}
+
+function decemberPhotos(shapes: Record<string, object>) {
+  return Object.entries(shapes).map(([id, shape]) =>
+    photo(id, '2026-12-20T12:00:00Z', 'ana', shape),
+  );
 }
 
 test('groups by month and starts a new row with each one', () => {
@@ -12,11 +29,31 @@ test('groups by month and starts a new row with each one', () => {
     photo('c', '2026-12-18T12:00:00Z'),
     photo('d', '2026-11-18T12:00:00Z'),
   ];
-  const summary = buildAlbum(photos).map((item) =>
-    item.kind === 'month' ? item.label : item.photos.map(({ id }) => id).join('+'),
-  );
-  expect(summary).toEqual(['Diciembre de 2026', 'a+b', 'c', 'Noviembre de 2026', 'd']);
+  expect(layout(photos)).toEqual(['Diciembre de 2026', 'a+b', 'c', 'Noviembre de 2026', 'd']);
   expect(buildAlbum([])).toEqual([]);
+});
+
+test('a wide photo gets its own row, with two rows of pairs before the next one', () => {
+  const photos = decemberPhotos({
+    a: WIDE,
+    b: WIDE,
+    c: SQUARE,
+    d: SQUARE,
+    e: SQUARE,
+    f: WIDE,
+    g: WIDE,
+  });
+  expect(layout(photos)).toEqual(['Diciembre de 2026', '[a]', 'b+c', 'd+e', '[f]', 'g']);
+});
+
+test('a wide photo never leaves another one alone nor changes the order', () => {
+  const photos = decemberPhotos({ a: SQUARE, b: WIDE, c: SQUARE });
+  expect(layout(photos)).toEqual(['Diciembre de 2026', 'a+b', 'c']);
+});
+
+test('a collage is not featured even when its cover is wide', () => {
+  const photos = decemberPhotos({ a: { ...WIDE, images: [{}, {}] } });
+  expect(layout(photos)).toEqual(['Diciembre de 2026', 'a']);
 });
 
 test('the same month of another year is another group', () => {

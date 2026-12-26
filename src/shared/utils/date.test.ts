@@ -10,6 +10,7 @@ import {
   formatDay,
   formatDayWithoutYear,
   formatLongDate,
+  formatDayShort,
   formatMonthShort,
   formatMonthYear,
   formatRelative,
@@ -74,6 +75,7 @@ describe('labels', () => {
     expect(formatMonthYear(day)).toBe('Diciembre de 2026');
     expect(formatDayWithoutYear(day)).toBe('24 de diciembre');
     expect(formatMonthShort(day)).toBe('DIC');
+    expect(formatDayShort(day)).toBe('24 dic');
   });
 
   test.each([

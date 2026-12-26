@@ -158,7 +158,7 @@ describe('photo viewer', () => {
       photos.push(photoRow({ id: 'photo-orphan', uploaded_by }));
     });
     const view = await renderScreen(PhotoScreen, { id: 'photo-orphan' });
-    expect(view.getByText(/Compartida por Alguien/)).toBeOnTheScreen();
+    expect(view.getByText(/La pegó Alguien/)).toBeOnTheScreen();
   });
 
   test.each([
@@ -192,6 +192,13 @@ describe('photo viewer', () => {
     await press('Guardar descripción');
     expect(recordedCalls('photos.update')).toMatchSnapshot();
     expect(view.queryByLabelText('Guardar descripción')).toBeNull();
+  });
+
+  test('keeps the save button above the field, where the keyboard does not cover it', async () => {
+    const view = await renderScreen(PhotoScreen, { id: 'photo-beach' });
+    await press('Editar descripción');
+    const [beforeField] = view.outline().split('TextInput');
+    expect(beforeField).toContain('Guardar descripción');
   });
 
   test('cancels the edition and recovers the description', async () => {

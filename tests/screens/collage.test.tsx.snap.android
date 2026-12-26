@@ -3,35 +3,34 @@
 exports[`a shared collage opens with all its photos in order 1`] = `
 "
 RNCSafeAreaProvider {"style":{"flex":1}}
-  RNCSafeAreaView {"edges":{"bottom":"additive","left":"additive","right":"additive","top":"off"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
+  RNCSafeAreaView {"edges":{"bottom":"additive","left":"additive","right":"additive","top":"off"},"style":{"backgroundColor":"#EADCD1","flex":1}}
     View {"style":{"flex":1,"paddingBottom":0}}
       RCTScrollView {"contentContainerStyle":{"flexGrow":1,"paddingBottom":24},"keyboardShouldPersistTaps":"handled","showsVerticalScrollIndicator":false}
         View
           View {"style":{"alignItems":"center","justifyContent":"center","paddingHorizontal":20,"paddingTop":16}}
-            View {"style":{"alignItems":"center","backgroundColor":"#FFFFFF","borderRadius":4,"elevation":6,"padding":14,"paddingBottom":8,"shadowColor":"#5C3D2E","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.2,"shadowRadius":14}}
-              View {"style":{"gap":4,"height":640.3199999999999,"width":640.3199999999999}}
-                View {"style":{"flex":1,"flexDirection":"row","gap":4}}
-                  View {"accessibilityLabel":"Ver foto 1 de 3 en pantalla completa","accessibilityRole":"imagebutton","accessible":true,"style":{"flex":1}}
-                    ViewManagerAdapter_ExpoImage {"backgroundColor":-528149,"borderRadius":2,"containerViewRef":{"current":null},"contentFit":"cover","contentPosition":{"left":"50%","top":"50%"},"flex":1,"recyclingKey":"couple-1/photo-hill.jpg","sfEffect":null,"source":[{"cacheKey":"couple-1/photo-hill.jpg","uri":"https://example.supabase.co/couple-1/photo-hill.jpg"}],"style":{"borderRadius":2,"flex":1},"symbolSize":null,"symbolWeight":null,"transition":{"duration":150}}
-                View {"style":{"flex":1,"flexDirection":"row","gap":4}}
-                  View {"accessibilityLabel":"Ver foto 2 de 3 en pantalla completa","accessibilityRole":"imagebutton","accessible":true,"style":{"flex":1}}
-                    ViewManagerAdapter_ExpoImage {"backgroundColor":-528149,"borderRadius":2,"containerViewRef":{"current":null},"contentFit":"cover","contentPosition":{"left":"50%","top":"50%"},"flex":1,"recyclingKey":"couple-1/photo-hill-2.jpg","sfEffect":null,"source":[{"cacheKey":"couple-1/photo-hill-2.jpg","uri":"https://example.supabase.co/couple-1/photo-hill-2.jpg"}],"style":{"borderRadius":2,"flex":1},"symbolSize":null,"symbolWeight":null,"transition":{"duration":150}}
-                  View {"accessibilityLabel":"Ver foto 3 de 3 en pantalla completa","accessibilityRole":"imagebutton","accessible":true,"style":{"flex":1}}
-                    ViewManagerAdapter_ExpoImage {"backgroundColor":-528149,"borderRadius":2,"containerViewRef":{"current":null},"contentFit":"cover","contentPosition":{"left":"50%","top":"50%"},"flex":1,"recyclingKey":"couple-1/photo-hill-3.jpg","sfEffect":null,"source":[{"cacheKey":"couple-1/photo-hill-3.jpg","uri":"https://example.supabase.co/couple-1/photo-hill-3.jpg"}],"style":{"borderRadius":2,"flex":1},"symbolSize":null,"symbolWeight":null,"transition":{"duration":150}}
-              Text {"style":{"color":"#3A2A23","fontFamily":"Caveat_600SemiBold","fontSize":26,"lineHeight":34,"marginTop":8,"maxWidth":640.3199999999999,"paddingHorizontal":4,"textAlign":"center"}}
-                "Salida al cerro "
-          View {"style":{"gap":2,"paddingHorizontal":20,"paddingTop":16}}
-            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
-              "Compartido por Beto"
-            Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"left"}}
-              "20 de diciembre de 2026 a las 17:00"
-          View {"style":{"alignItems":"center","flexDirection":"row","gap":8,"justifyContent":"flex-start","paddingBottom":8,"paddingHorizontal":20,"paddingTop":8}}
-            View {"accessibilityLabel":"Editar descripción","accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"hitSlop":6,"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":42,"justifyContent":"center","width":42}}
-              Drawing lucide-pencil cf085d83
-            View {"accessibilityLabel":"Descargar fotos","accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"hitSlop":6,"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":42,"justifyContent":"center","width":42}}
-              Drawing lucide-download ac699682
-            View {"accessibilityLabel":"Eliminar collage","accessibilityRole":"button","accessibilityState":{"disabled":false,"selected":false},"accessible":true,"hitSlop":6,"style":{"alignItems":"center","backgroundColor":"#FBEAE8","borderRadius":999,"height":42,"justifyContent":"center","width":42}}
-              Drawing lucide-trash lucide-trash-2 9745dfbb
+            View {"style":{"backgroundColor":"#FFFFFF","borderRadius":4,"elevation":3,"padding":14,"paddingBottom":8,"shadowColor":"#5C3D2E","shadowOffset":{"height":4,"width":0},"shadowOpacity":0.14,"shadowRadius":8,"transform":[{"rotate":"-1.2deg"}]}}
+              View
+                View {"style":{"gap":4,"height":640.3199999999999,"width":640.3199999999999}}
+                  View {"style":{"flex":1,"flexDirection":"row","gap":4}}
+                    View {"accessibilityLabel":"Ver foto 1 de 3 en pantalla completa","accessibilityRole":"imagebutton","accessible":true,"style":{"flex":1}}
+                      ViewManagerAdapter_ExpoImage {"backgroundColor":-528149,"borderRadius":2,"containerViewRef":{"current":null},"contentFit":"cover","contentPosition":{"left":"50%","top":"50%"},"flex":1,"recyclingKey":"couple-1/photo-hill.jpg","sfEffect":null,"source":[{"cacheKey":"couple-1/photo-hill.jpg","uri":"https://example.supabase.co/couple-1/photo-hill.jpg"}],"style":{"borderRadius":2,"flex":1},"symbolSize":null,"symbolWeight":null,"transition":{"duration":150}}
+                  View {"style":{"flex":1,"flexDirection":"row","gap":4}}
+                    View {"accessibilityLabel":"Ver foto 2 de 3 en pantalla completa","accessibilityRole":"imagebutton","accessible":true,"style":{"flex":1}}
+                      ViewManagerAdapter_ExpoImage {"backgroundColor":-528149,"borderRadius":2,"containerViewRef":{"current":null},"contentFit":"cover","contentPosition":{"left":"50%","top":"50%"},"flex":1,"recyclingKey":"couple-1/photo-hill-2.jpg","sfEffect":null,"source":[{"cacheKey":"couple-1/photo-hill-2.jpg","uri":"https://example.supabase.co/couple-1/photo-hill-2.jpg"}],"style":{"borderRadius":2,"flex":1},"symbolSize":null,"symbolWeight":null,"transition":{"duration":150}}
+                    View {"accessibilityLabel":"Ver foto 3 de 3 en pantalla completa","accessibilityRole":"imagebutton","accessible":true,"style":{"flex":1}}
+                      ViewManagerAdapter_ExpoImage {"backgroundColor":-528149,"borderRadius":2,"containerViewRef":{"current":null},"contentFit":"cover","contentPosition":{"left":"50%","top":"50%"},"flex":1,"recyclingKey":"couple-1/photo-hill-3.jpg","sfEffect":null,"source":[{"cacheKey":"couple-1/photo-hill-3.jpg","uri":"https://example.supabase.co/couple-1/photo-hill-3.jpg"}],"style":{"borderRadius":2,"flex":1},"symbolSize":null,"symbolWeight":null,"transition":{"duration":150}}
+                View {"pointerEvents":"none","style":{"bottom":-8,"position":"absolute","right":-14}}
+                  View {"accessibilityElementsHidden":true,"importantForAccessibility":"no-hide-descendants","pointerEvents":"none","style":{"flexDirection":"row"}}
+              View {"style":{"width":640.3199999999999}}
+                View {"style":{"alignItems":"baseline","flexDirection":"row","gap":8,"justifyContent":"space-between","paddingHorizontal":4,"paddingTop":4}}
+                  Text {"style":{"color":"#3A2A23","flexShrink":1,"fontFamily":"Caveat_600SemiBold","fontSize":26,"lineHeight":34,"textAlign":"left"}}
+                    "Salida al cerro "
+                  Text {"numberOfLines":1,"style":{"color":"#7A5242","flexShrink":0,"fontFamily":"Nunito_800ExtraBold","fontSize":12,"lineHeight":16,"textAlign":"left"}}
+                    "20 dic"
+              View {"pointerEvents":"none","style":{"alignSelf":"center","backgroundColor":"#6E9B78","borderRadius":2,"height":24,"opacity":0.8,"overflow":"hidden","position":"absolute","top":-12,"transform":[{"rotate":"-3deg"}],"width":88}}
+                Drawing svg 497298ab
+          Text {"style":{"color":"#7A5242","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"paddingHorizontal":20,"paddingTop":24,"textAlign":"center"}}
+            "Lo pegó Beto el 20 de diciembre de 2026 a las 17:00"
           View {"style":{"paddingHorizontal":20,"paddingTop":16}}
             View {"style":{"gap":8}}
               View {"style":{"backgroundColor":"#FFFFFF","borderColor":"#EFE4DD","borderRadius":999,"borderWidth":1,"flexDirection":"row","gap":4,"justifyContent":"space-between","padding":6}}
@@ -53,25 +52,44 @@ RNCSafeAreaProvider {"style":{"flex":1}}
                 View {"accessibilityLabel":"Reaccionar 👏","accessibilityRole":"button","accessibilityState":{"selected":false},"accessible":true,"hitSlop":4,"style":{"alignItems":"center","borderColor":"transparent","borderRadius":999,"borderWidth":2,"height":44,"justifyContent":"center","width":44}}
                   Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":22,"lineHeight":28,"textAlign":"left"}}
                     "👏"
-              Text {"style":{"color":"#937E73","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"center"}}
+              Text {"style":{"color":"#7A5242","fontFamily":"Nunito_600SemiBold","fontSize":13,"lineHeight":18,"textAlign":"center"}}
                 "Toca un emoji para reaccionar"
+          View {"style":{"marginTop":"auto"}}
+            View {"style":{"flexDirection":"row","paddingHorizontal":20,"paddingTop":16}}
+              View {"accessibilityLabel":"Editar descripción","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","flex":1,"gap":4,"justifyContent":"center","minHeight":48}}
+                Drawing lucide-pencil 9da3d1d6
+                Text {"style":{"color":"#7A5242","fontFamily":"Nunito_800ExtraBold","fontSize":12,"lineHeight":16,"textAlign":"left"}}
+                  "Editar"
+              View {"accessibilityLabel":"Descargar fotos","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","flex":1,"gap":4,"justifyContent":"center","minHeight":48}}
+                Drawing lucide-download 6fafb679
+                Text {"style":{"color":"#7A5242","fontFamily":"Nunito_800ExtraBold","fontSize":12,"lineHeight":16,"textAlign":"left"}}
+                  "Descargar"
+              View {"accessibilityLabel":"Eliminar collage","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","flex":1,"gap":4,"justifyContent":"center","minHeight":48}}
+                Drawing lucide-trash lucide-trash-2 ec30c56b
+                Text {"style":{"color":"#A93A33","fontFamily":"Nunito_800ExtraBold","fontSize":12,"lineHeight":16,"textAlign":"left"}}
+                  "Eliminar"
 "
 `;
 
 exports[`a shared collage takes the place of one photo in the album 1`] = `
 "
-View {"accessibilityLabel":"Salida al cerro","accessibilityRole":"imagebutton","accessible":true,"style":{"backgroundColor":"#FFFFFF","borderRadius":4,"elevation":3,"padding":8,"paddingBottom":8,"shadowColor":"#5C3D2E","shadowOffset":{"height":4,"width":0},"shadowOpacity":0.14,"shadowRadius":8,"transform":[{"rotate":"-0.8deg"}],"width":347}}
-  View {"style":{"gap":4,"height":331,"width":331}}
-    View {"style":{"flex":1,"flexDirection":"row","gap":4}}
-      View {"style":{"flex":1}}
-        ViewManagerAdapter_ExpoImage {"backgroundColor":-528149,"borderRadius":2,"containerViewRef":{"current":null},"contentFit":"cover","contentPosition":{"left":"50%","top":"50%"},"flex":1,"recyclingKey":"couple-1/photo-hill.jpg","sfEffect":null,"source":[{"cacheKey":"couple-1/photo-hill.jpg","uri":"https://example.supabase.co/couple-1/photo-hill.jpg"}],"style":{"borderRadius":2,"flex":1},"symbolSize":null,"symbolWeight":null,"transition":{"duration":150}}
-    View {"style":{"flex":1,"flexDirection":"row","gap":4}}
-      View {"style":{"flex":1}}
-        ViewManagerAdapter_ExpoImage {"backgroundColor":-528149,"borderRadius":2,"containerViewRef":{"current":null},"contentFit":"cover","contentPosition":{"left":"50%","top":"50%"},"flex":1,"recyclingKey":"couple-1/photo-hill-2.jpg","sfEffect":null,"source":[{"cacheKey":"couple-1/photo-hill-2.jpg","uri":"https://example.supabase.co/couple-1/photo-hill-2.jpg"}],"style":{"borderRadius":2,"flex":1},"symbolSize":null,"symbolWeight":null,"transition":{"duration":150}}
-      View {"style":{"flex":1}}
-        ViewManagerAdapter_ExpoImage {"backgroundColor":-528149,"borderRadius":2,"containerViewRef":{"current":null},"contentFit":"cover","contentPosition":{"left":"50%","top":"50%"},"flex":1,"recyclingKey":"couple-1/photo-hill-3.jpg","sfEffect":null,"source":[{"cacheKey":"couple-1/photo-hill-3.jpg","uri":"https://example.supabase.co/couple-1/photo-hill-3.jpg"}],"style":{"borderRadius":2,"flex":1},"symbolSize":null,"symbolWeight":null,"transition":{"duration":150}}
-  Text {"numberOfLines":1,"style":{"color":"#3A2A23","fontFamily":"Caveat_600SemiBold","fontSize":20,"lineHeight":28,"marginTop":4,"paddingHorizontal":4,"textAlign":"center"}}
-    "Salida al cerro "
+View {"accessibilityLabel":"Salida al cerro","accessibilityRole":"imagebutton","accessible":true,"style":{"width":347}}
+  View
+    View {"style":{"backgroundColor":"#F7F0EB","borderRadius":4,"bottom":0,"elevation":3,"left":0,"position":"absolute","right":0,"shadowColor":"#5C3D2E","shadowOffset":{"height":4,"width":0},"shadowOpacity":0.14,"shadowRadius":8,"top":0,"transform":[{"rotate":"6deg"}]}}
+    View {"style":{"backgroundColor":"#FFFAF7","borderRadius":4,"bottom":0,"elevation":3,"left":0,"position":"absolute","right":0,"shadowColor":"#5C3D2E","shadowOffset":{"height":4,"width":0},"shadowOpacity":0.14,"shadowRadius":8,"top":0,"transform":[{"rotate":"-4deg"}]}}
+    View {"style":{"backgroundColor":"#FFFFFF","borderRadius":4,"elevation":3,"padding":8,"paddingBottom":8,"shadowColor":"#5C3D2E","shadowOffset":{"height":4,"width":0},"shadowOpacity":0.14,"shadowRadius":8,"transform":[{"rotate":"-0.8deg"}]}}
+      View
+        ViewManagerAdapter_ExpoImage {"backgroundColor":-528149,"borderRadius":2,"containerViewRef":{"current":null},"contentFit":"cover","contentPosition":{"left":"50%","top":"50%"},"height":331,"recyclingKey":"photo-hill","sfEffect":null,"source":[{"cacheKey":"couple-1/photo-hill.jpg","uri":"https://example.supabase.co/couple-1/photo-hill.jpg"}],"style":{"borderRadius":2,"height":331,"width":331},"symbolSize":null,"symbolWeight":null,"transition":{"duration":150},"width":331}
+        View {"style":{"backgroundColor":"rgba(58, 42, 35, 0.82)","borderRadius":999,"bottom":8,"paddingHorizontal":8,"paddingVertical":2,"position":"absolute","right":8}}
+          Text {"style":{"color":"#FFFFFF","fontFamily":"Nunito_800ExtraBold","fontSize":12,"lineHeight":16,"textAlign":"left"}}
+            "3 fotos"
+      View {"style":{"paddingHorizontal":4,"paddingTop":4}}
+        Text {"numberOfLines":1,"style":{"color":"#3A2A23","fontFamily":"Caveat_600SemiBold","fontSize":20,"lineHeight":28,"textAlign":"left"}}
+          "Salida al cerro "
+        Text {"numberOfLines":1,"style":{"color":"#7A5242","flexShrink":0,"fontFamily":"Nunito_800ExtraBold","fontSize":12,"lineHeight":16,"textAlign":"left"}}
+          "20 dic"
+      View {"pointerEvents":"none","style":{"alignSelf":"center","backgroundColor":"#6E9B78","borderRadius":2,"height":18,"opacity":0.8,"overflow":"hidden","position":"absolute","top":-8,"transform":[{"rotate":"-4deg"}],"width":58}}
+        Drawing svg 37a4b2f4
 "
 `;
 

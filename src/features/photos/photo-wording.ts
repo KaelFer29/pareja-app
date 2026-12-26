@@ -1,3 +1,5 @@
+import { formatChileDateTime } from '@/shared/utils/date';
+import { withEditedMark } from '@/shared/utils/edited-mark';
 import type { ItemName } from '@/shared/utils/item-name';
 
 import { isCollage } from './collage';
@@ -5,24 +7,30 @@ import type { Photo } from './types';
 
 type PhotoWording = {
   item: ItemName;
-  shared: string;
+  pronoun: string;
   download: string;
 };
 
 const PHOTO: PhotoWording = {
   item: { article: 'la', noun: 'foto' },
-  shared: 'Compartida',
+  pronoun: 'La',
   download: 'Descargar foto',
 };
 
 const COLLAGE: PhotoWording = {
   item: { article: 'el', noun: 'collage' },
-  shared: 'Compartido',
+  pronoun: 'Lo',
   download: 'Descargar fotos',
 };
 
 export function photoWording(photo: Photo) {
   return isCollage(photo) ? COLLAGE : PHOTO;
+}
+
+export function pastedBy(photo: Photo, author: { name: string; isMe: boolean }) {
+  const action = author.isMe ? 'pegaste tú' : `pegó ${author.name}`;
+  const line = `${photoWording(photo).pronoun} ${action} el ${formatChileDateTime(photo.created_at)}`;
+  return withEditedMark(line, photo);
 }
 
 export function albumLabel({ caption, images }: Photo) {
