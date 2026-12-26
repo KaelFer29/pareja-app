@@ -27,7 +27,7 @@ export function AlbumFilters({ value, people, onChange }: AlbumFiltersProps) {
         <Chip
           key={option}
           label={label}
-          mark={owner && <WashiTape tape={personTape(people, owner.id)} width={18} height={10} />}
+          mark={owner && <WashiTape tape={personTape(people, owner.id)} size="mark" />}
           selected={value === option}
           onPress={() => onChange(option)}
         />

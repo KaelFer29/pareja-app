@@ -1,107 +1,66 @@
-import * as Haptics from 'expo-haptics';
-import { router } from 'expo-router';
-import { Pin } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
-import Sortable from 'react-native-sortables';
 
-import { colors, noteColors, radius, spacing, typography } from '@/shared/theme';
-import { Icon } from '@/shared/ui/icon';
+import { noteColors, spacing } from '@/shared/theme';
 import { Text } from '@/shared/ui/text';
-import { formatChileDateTimeShort } from '@/shared/utils/date';
-import { withEditedMark } from '@/shared/utils/edited-mark';
+import { WashiTape } from '@/shared/ui/washi-tape';
 import { withGlyphRoom } from '@/shared/utils/handwriting';
+import type { Tape } from '@/shared/utils/person-tape';
 import { tiltFor } from '@/shared/utils/tilt';
 
 import { noteColorOf } from '../colors';
+import { noteText } from '../note-text';
 import type { Note } from '../types';
+import { NoteSheet } from './note-sheet';
 
-const NOTE_HEIGHT = 168;
+const NOTE_HEIGHT = 178;
+const TITLE_LINES = 2;
+const TITLE_LINES_WITHOUT_BODY = 4;
 
 type StickyNoteProps = {
   note: Note;
   authorName: string;
+  tape: Tape;
 };
 
-export function StickyNote({ note, authorName }: StickyNoteProps) {
-  const palette = noteColors[noteColorOf(note)];
-  const title = note.title || note.content.split('\n')[0];
-  const body = note.title ? note.content : note.content.split('\n').slice(1).join('\n');
+export function StickyNote({ note, authorName, tape }: StickyNoteProps) {
+  const { title, body } = noteText(note);
 
   return (
-    <Sortable.Touchable
-      accessible
-      accessibilityRole="button"
-      accessibilityLabel={title}
-      onTap={() => {
-        Haptics.selectionAsync();
-        router.push({ pathname: '/notes/[id]', params: { id: note.id } });
-      }}
-      style={[
-        styles.note,
-        { backgroundColor: palette.paper, transform: [{ rotate: tiltFor(note.id) }] },
-      ]}
-    >
-      {note.pinned ? (
-        <View style={styles.pin}>
-          <Icon icon={Pin} size={16} color={colors.primary} fill={colors.primarySoft} />
-        </View>
-      ) : (
-        <View style={styles.tape} />
-      )}
-      <Text style={[styles.title, { color: palette.ink }]} numberOfLines={2}>
+    <NoteSheet note={note} authorName={authorName} tilt={tiltFor(note.id)} style={styles.note}>
+      <WashiTape tape={tape} size="small" tilt="-4deg" style={styles.tape} />
+      <Text
+        variant="noteTitle"
+        numberOfLines={body === '' ? TITLE_LINES_WITHOUT_BODY : TITLE_LINES}
+        style={{ color: noteColors[noteColorOf(note)].ink }}
+      >
         {withGlyphRoom(title)}
       </Text>
-      <View style={styles.bodyArea}>
-        {body.trim() !== '' && (
-          <Text style={styles.body} numberOfLines={3}>
-            {withGlyphRoom(body.trim())}
+      <View style={styles.body}>
+        {body !== '' && (
+          <Text variant="noteBody" numberOfLines={3}>
+            {withGlyphRoom(body)}
           </Text>
         )}
       </View>
-      <Text style={[styles.meta, { color: palette.ink }]} numberOfLines={1}>
-        {authorName} · {withEditedMark(formatChileDateTimeShort(note.created_at), note)}
-      </Text>
-    </Sortable.Touchable>
+    </NoteSheet>
   );
 }
 
 const styles = StyleSheet.create({
   note: {
     height: NOTE_HEIGHT,
-    gap: spacing.xxs,
-    paddingTop: spacing.md,
-    paddingBottom: spacing.sm,
+    gap: spacing.xs,
+    paddingTop: spacing.md + spacing.xs,
+    paddingBottom: spacing.sm + spacing.xxs,
     paddingHorizontal: spacing.sm + spacing.xs,
-    borderRadius: radius.sm / 2,
-  },
-  pin: {
-    position: 'absolute',
-    top: -spacing.sm,
-    right: spacing.sm,
   },
   tape: {
     position: 'absolute',
     top: -spacing.sm,
     alignSelf: 'center',
-    width: 44,
-    height: 14,
-    borderRadius: radius.hairline,
-    backgroundColor: colors.tape,
-    transform: [{ rotate: '-4deg' }],
-  },
-  title: {
-    ...typography.noteTitle,
-  },
-  bodyArea: {
-    flex: 1,
-    overflow: 'hidden',
   },
   body: {
-    ...typography.noteBody,
-    color: colors.text,
-  },
-  meta: {
-    ...typography.micro,
-    opacity: 0.7,
+    flex: 1,
+    overflow: 'hidden',
   },
 });

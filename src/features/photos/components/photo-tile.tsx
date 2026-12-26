@@ -51,11 +51,11 @@ export function PhotoTile({ photo, width, tape, isFeatured = false }: PhotoTileP
       <PhotoCaption photo={photo} isLarge={isFeatured} numberOfLines={1} />
       {isFeatured ? (
         <>
-          <WashiTape tape={tape} width={74} height={21} tilt="-9deg" style={styles.leftTape} />
-          <WashiTape tape={tape} width={74} height={21} tilt="7deg" style={styles.rightTape} />
+          <WashiTape tape={tape} size="medium" tilt="-9deg" style={styles.leftTape} />
+          <WashiTape tape={tape} size="medium" tilt="7deg" style={styles.rightTape} />
         </>
       ) : (
-        <WashiTape tape={tape} width={58} height={18} tilt="-4deg" style={styles.topTape} />
+        <WashiTape tape={tape} size="small" tilt="-4deg" style={styles.topTape} />
       )}
     </Polaroid>
   );

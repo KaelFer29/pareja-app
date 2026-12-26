@@ -114,12 +114,12 @@ export const typography = {
   },
   noteTitle: {
     fontFamily: fonts.handBold,
-    fontSize: 20,
-    lineHeight: 24,
+    fontSize: 23,
+    lineHeight: 25,
   },
   noteBody: {
     fontFamily: fonts.hand,
-    fontSize: 17,
+    fontSize: 18,
     lineHeight: 21,
   },
   noteEditorTitle: {

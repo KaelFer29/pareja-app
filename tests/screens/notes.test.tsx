@@ -19,16 +19,31 @@ import { renderScreen, settle } from '../support/render-screen';
 
 const REPLY = 'Escribe una respuesta';
 
-async function dropInOrder(ids: string[]) {
-  const data = ids.map((id) => noteRow({ id, pinned: id === 'note-groceries' }));
-  fireEvent(screen.getByTestId('sortable-grid'), 'dragEnd', { data });
+const PINNED_COLUMNS = 1;
+const LOOSE_COLUMNS = 2;
+
+async function dropInOrder(ids: string[], columns = LOOSE_COLUMNS) {
+  const data = ids.map((id) => noteRow({ id, pinned: columns === PINNED_COLUMNS }));
+  const group = screen
+    .getAllByTestId('sortable-grid')
+    .find((grid) => grid.props.columns === columns);
+  fireEvent(group!, 'dragEnd', { data });
   await settle();
 }
 
 describe('note board', () => {
-  test('shows the notes in two columns with author and date', async () => {
+  test('shows the pinned notes across and the others in two columns', async () => {
     const view = await renderScreen(NotesScreen);
     expect(view.outline()).toMatchSnapshot();
+  });
+
+  test('a note without title uses the whole paper for its text', async () => {
+    arrangeDatabase(({ notes }) => {
+      notes.push(noteRow({ id: 'note-long', title: 'Con texto', pinned: false, position: 3 }));
+    });
+    const view = await renderScreen(NotesScreen);
+    expect(view.getByText(/Te quiero mucho/).props.numberOfLines).toBe(4);
+    expect(view.getByText(/Con texto/).props.numberOfLines).toBe(2);
   });
 
   test('invites to write the first one', async () => {
@@ -75,13 +90,23 @@ describe('note board', () => {
       notes.push(noteRow({ id: 'note-third', title: 'Tercera', pinned: false, position: 3 }));
     });
     await renderScreen(NotesScreen);
-    await dropInOrder(['note-third', 'note-groceries', 'note-love']);
+    await dropInOrder(['note-third', 'note-love']);
     expect(recordedCalls('rpc.reorder_notes')).toMatchSnapshot();
+  });
+
+  test('ordering the pinned ones leaves the others after them', async () => {
+    arrangeDatabase(({ notes }) => {
+      notes.push(noteRow({ id: 'note-third', title: 'Tercera', pinned: true, position: 3 }));
+    });
+    await renderScreen(NotesScreen);
+    await dropInOrder(['note-third', 'note-groceries'], PINNED_COLUMNS);
+    const [call] = recordedCalls('rpc.reorder_notes');
+    expect(call).toContain('["note-third","note-groceries","note-love"]');
   });
 
   test('dropping a note where it was saves nothing', async () => {
     await renderScreen(NotesScreen);
-    await dropInOrder(['note-love', 'note-groceries']);
+    await dropInOrder(['note-love']);
     expect(recordedCalls('rpc')).toEqual([]);
   });
 
@@ -91,7 +116,7 @@ describe('note board', () => {
       notes.push(noteRow({ id: 'note-third', title: 'Tercera', pinned: false, position: 3 }));
     });
     await renderScreen(NotesScreen);
-    await dropInOrder(['note-groceries', 'note-third', 'note-love']);
+    await dropInOrder(['note-third', 'note-love']);
     expect(lastAlertText()).toMatchSnapshot();
   });
 });
@@ -268,7 +293,7 @@ test('tells that the order could not be saved even if the board is gone', async 
     notes.push(noteRow({ id: 'note-third', title: 'Tercera', pinned: false, position: 3 }));
   });
   const view = await renderScreen(NotesScreen);
-  await dropInOrder(['note-third', 'note-groceries', 'note-love']);
+  await dropInOrder(['note-third', 'note-love']);
   expect(recordedCalls('rpc.reorder_notes')).toHaveLength(1);
   failNext('notes.select');
   await pullToRefresh();

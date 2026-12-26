@@ -35,3 +35,5 @@ paths:
 
 - El calendario tiene su propia vista de mes. No se usa `react-native-calendars` porque sus dependencias son antiguas.
 - El mapa usa MapLibre con OpenFreeMap y la búsqueda usa Nominatim, sin cuenta de Google. No funciona en Expo Go ni en web (`src/features/places/native.web.ts`).
+- La cinta de una foto o una nota dice quién la pegó: lleva el color de esa persona, con rayas si es mía y puntos si es de mi pareja, para no depender solo del color.
+- El papel, la cinta y la letra a mano son para los recuerdos: Fotos y Notas. Pendientes, Calendario y Ajustes no los usan, porque se consultan rápido.

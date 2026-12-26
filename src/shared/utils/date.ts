@@ -26,15 +26,6 @@ const CHILE_DATE_TIME: Intl.DateTimeFormatOptions = {
   hour12: false,
 };
 
-const CHILE_DATE_TIME_SHORT: Intl.DateTimeFormatOptions = {
-  timeZone: CHILE_TZ,
-  day: 'numeric',
-  month: 'short',
-  hour: '2-digit',
-  minute: '2-digit',
-  hour12: false,
-};
-
 export function formatLongDate(isoDate: string) {
   return new Date(isoDate).toLocaleDateString('es', CHILE_LONG_DATE);
 }
@@ -49,10 +40,6 @@ export function formatChileWeekdayDay(isoDate: string) {
     weekday: 'long',
     day: 'numeric',
   });
-}
-
-export function formatChileDateTimeShort(isoDate: string) {
-  return new Date(isoDate).toLocaleString('es-CL', CHILE_DATE_TIME_SHORT).replace('.', '');
 }
 
 export function formatRelative(isoDate: string, now = new Date()) {

@@ -5,15 +5,23 @@ import { colors, radius } from '@/shared/theme';
 import type { Tape } from '@/shared/utils/person-tape';
 import { tapePatternPath } from '@/shared/utils/tape-pattern';
 
+const SIZES = {
+  mark: { width: 18, height: 10 },
+  small: { width: 58, height: 18 },
+  medium: { width: 74, height: 21 },
+  large: { width: 88, height: 24 },
+} as const;
+
 type WashiTapeProps = {
   tape: Tape;
-  width: number;
-  height: number;
+  size: keyof typeof SIZES;
   tilt?: string;
   style?: StyleProp<ViewStyle>;
 };
 
-export function WashiTape({ tape, width, height, tilt = '0deg', style }: WashiTapeProps) {
+export function WashiTape({ tape, size, tilt = '0deg', style }: WashiTapeProps) {
+  const { width, height } = SIZES[size];
+
   return (
     <View
       pointerEvents="none"
@@ -24,7 +32,7 @@ export function WashiTape({ tape, width, height, tilt = '0deg', style }: WashiTa
       ]}
     >
       <Svg width={width} height={height}>
-        <Path d={tapePatternPath(tape.pattern, { width, height })} fill={colors.tapePattern} />
+        <Path d={tapePatternPath(tape.pattern, SIZES[size])} fill={colors.tapePattern} />
       </Svg>
     </View>
   );

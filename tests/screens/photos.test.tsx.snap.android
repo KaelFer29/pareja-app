@@ -253,8 +253,8 @@ RNCSafeAreaProvider {"style":{"flex":1}}
                       Image {"accessibilityIgnoresInvertColors":true,"source":{"testUri":"../../../assets/pet/christmas/adult-happy.webp"},"style":{"height":212,"width":212}}
                     Text {"style":{"color":"#3A2A23","fontFamily":"Caveat_700Bold","fontSize":26,"lineHeight":30,"paddingTop":8,"textAlign":"center"}}
                       "Aún no hay fotos "
-                    View {"pointerEvents":"none","style":{"alignSelf":"center","backgroundColor":"#7A5242","borderRadius":2,"height":23,"opacity":0.8,"overflow":"hidden","position":"absolute","top":-8,"transform":[{"rotate":"-4deg"}],"width":82}}
-                      Drawing svg e815c2a8
+                    View {"pointerEvents":"none","style":{"alignSelf":"center","backgroundColor":"#7A5242","borderRadius":2,"height":24,"opacity":0.8,"overflow":"hidden","position":"absolute","top":-8,"transform":[{"rotate":"-4deg"}],"width":88}}
+                      Drawing svg 92de89ba
                 Text {"style":{"color":"#7A5242","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"maxWidth":280,"textAlign":"center"}}
                   "Sube la primera con el botón + y tu pareja la verá al instante."
       View {"accessibilityLabel":"Agregar foto","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"bottom":20,"elevation":6,"height":58,"justifyContent":"center","position":"absolute","right":20,"shadowColor":"#D0668A","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.2,"shadowRadius":14,"width":58}}
