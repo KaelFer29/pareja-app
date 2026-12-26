@@ -71,6 +71,7 @@
     "emulator": "bash scripts/start-android-emulator.sh",
     "android:build": "bash scripts/build-android-emulator.sh",
     "start:emulator": "bash -c \"bash scripts/start-android-emulator.sh && expo start --dev-client --port 8081\"",
+    "start:demo": "bash scripts/start-demo.sh",
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
