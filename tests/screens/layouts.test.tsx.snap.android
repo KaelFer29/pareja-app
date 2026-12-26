@@ -6,7 +6,7 @@ RNCSafeAreaProvider {"style":{"flex":1}}
   RouterStack {"screenOptions":{"contentStyle":{"backgroundColor":"#FFFAF7","paddingBottom":24},"headerBackButtonDisplayMode":"minimal","headerShadowVisible":false,"headerStyle":{"backgroundColor":"#FFFAF7"},"headerTintColor":"#7A5242","headerTitleStyle":{"color":"#3A2A23","fontFamily":"Nunito_700Bold","fontSize":18}}}
     RouterScreen {"name":"(tabs)","options":{"contentStyle":{"backgroundColor":"#FFFAF7"},"headerShown":false}}
     RouterScreen {"name":"photos/new","options":{"presentation":"modal","title":"Nueva foto"}}
-    RouterScreen {"name":"photos/[id]","options":{"contentStyle":{"backgroundColor":"#FFFAF7"},"title":""}}
+    RouterScreen {"name":"photos/[id]","options":{"contentStyle":{"backgroundColor":"#EADCD1"},"headerStyle":{"backgroundColor":"#EADCD1"},"title":""}}
     RouterScreen {"name":"notes/new","options":{"title":"Nueva nota"}}
     RouterScreen {"name":"notes/[id]","options":{"title":"Nota"}}
     RouterScreen {"name":"dates/index","options":{"title":"Fechas importantes"}}

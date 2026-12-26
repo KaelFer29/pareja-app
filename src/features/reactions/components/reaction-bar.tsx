@@ -1,3 +1,4 @@
+import type { ComponentProps } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { colors, radius, spacing } from '@/shared/theme';
@@ -12,9 +13,15 @@ type ReactionBarProps = {
   target: ReactionTarget;
   userId: string;
   partnerName: string;
+  summaryTone?: ComponentProps<typeof Text>['tone'];
 };
 
-export function ReactionBar({ target, userId, partnerName }: ReactionBarProps) {
+export function ReactionBar({
+  target,
+  userId,
+  partnerName,
+  summaryTone = 'muted',
+}: ReactionBarProps) {
   const reactions = useReactions(target);
   const changeReaction = useChangeReaction(userId);
   const mine = reactions.data?.find((reaction) => reaction.user_id === userId);
@@ -62,7 +69,7 @@ export function ReactionBar({ target, userId, partnerName }: ReactionBarProps) {
           );
         })}
       </View>
-      <Text variant="caption" tone="muted" align="center">
+      <Text variant="caption" tone={summaryTone} align="center">
         {summary || 'Toca un emoji para reaccionar'}
       </Text>
     </View>

@@ -28,6 +28,8 @@ export const unstable_settings = {
 
 const CONTENT_WITHOUT_BOTTOM_INSET = { backgroundColor: colors.background };
 
+const ALBUM_PAGE = { backgroundColor: colors.albumPage };
+
 function useLiveChanges(coupleId: string | undefined) {
   usePhotosRealtime(coupleId);
   useNotesRealtime(coupleId);
@@ -86,7 +88,7 @@ export default function AppLayout() {
         <Stack.Screen name="photos/new" options={{ title: 'Nueva foto', presentation: 'modal' }} />
         <Stack.Screen
           name="photos/[id]"
-          options={{ title: '', contentStyle: CONTENT_WITHOUT_BOTTOM_INSET }}
+          options={{ title: '', headerStyle: ALBUM_PAGE, contentStyle: ALBUM_PAGE }}
         />
         <Stack.Screen name="notes/new" options={{ title: 'Nueva nota' }} />
         <Stack.Screen name="notes/[id]" options={{ title: 'Nota' }} />

@@ -2,17 +2,16 @@ import { useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { colors, spacing } from '@/shared/theme';
+import { colors, radius, spacing } from '@/shared/theme';
 import { FormKeyboardAvoiding } from '@/shared/ui/form-keyboard-avoiding';
 import { Notice } from '@/shared/ui/notice';
 import { SCREEN_PADDING } from '@/shared/ui/screen';
 import { Text } from '@/shared/ui/text';
 import { TextArea } from '@/shared/ui/text-area';
-import { formatChileDateTime } from '@/shared/utils/date';
-import { withEditedMark } from '@/shared/utils/edited-mark';
 import { failureMessage } from '@/shared/utils/failure-message';
+import type { Tape } from '@/shared/utils/person-tape';
 
-import { captionPlaceholder, photoWording } from '../photo-wording';
+import { captionPlaceholder, pastedBy } from '../photo-wording';
 import type { Photo } from '../types';
 import { useCaptionEditor } from '../use-caption-editor';
 import { PhotoActions } from './photo-actions';
@@ -21,11 +20,13 @@ import { PhotoLightbox } from './photo-lightbox';
 
 type PhotoViewerProps = {
   photo: Photo;
-  authorName: string;
+  author: { name: string; isMe: boolean };
+  tape: Tape;
+  stickers?: ReactNode;
   footer?: ReactNode;
 };
 
-export function PhotoViewer({ photo, authorName, footer }: PhotoViewerProps) {
+export function PhotoViewer({ photo, author, tape, stickers, footer }: PhotoViewerProps) {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [shownIndex, setShownIndex] = useState(0);
   const shownImage = photo.images[shownIndex] ?? photo.images[0];
@@ -44,18 +45,23 @@ export function PhotoViewer({ photo, authorName, footer }: PhotoViewerProps) {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          <PhotoFrame photo={photo} showsCaption={!editor.isEditing} onPressImage={openImage} />
+          <PhotoFrame
+            photo={photo}
+            tape={tape}
+            stickers={stickers}
+            showsCaption={!editor.isEditing}
+            onPressImage={openImage}
+          />
 
-          <View style={styles.meta}>
-            <Text variant="caption" tone="muted">
-              {photoWording(photo).shared} por {authorName}
-            </Text>
-            <Text variant="caption" tone="muted">
-              {withEditedMark(formatChileDateTime(photo.created_at), photo)}
-            </Text>
+          <Text variant="caption" tone="accent" align="center" style={styles.meta}>
+            {pastedBy(photo, author)}
+          </Text>
+
+          {!editor.isEditing && <View style={styles.footer}>{footer}</View>}
+
+          <View style={!editor.isEditing && styles.bottom}>
+            <PhotoActions photo={photo} editor={editor} />
           </View>
-
-          <PhotoActions photo={photo} editor={editor} />
 
           {editor.isEditing && (
             <View style={styles.editor}>
@@ -72,8 +78,6 @@ export function PhotoViewer({ photo, authorName, footer }: PhotoViewerProps) {
               )}
             </View>
           )}
-
-          {footer && <View style={styles.footer}>{footer}</View>}
         </ScrollView>
       </FormKeyboardAvoiding>
       <PhotoLightbox
@@ -89,19 +93,25 @@ export function PhotoViewer({ photo, authorName, footer }: PhotoViewerProps) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.background,
+    backgroundColor: colors.albumPage,
   },
   scroll: {
     flexGrow: 1,
     paddingBottom: spacing.lg,
   },
   meta: {
-    gap: spacing.xxs,
     paddingHorizontal: SCREEN_PADDING,
-    paddingTop: spacing.md,
+    paddingTop: spacing.lg,
+  },
+  bottom: {
+    marginTop: 'auto',
   },
   editor: {
-    paddingHorizontal: SCREEN_PADDING,
+    marginHorizontal: SCREEN_PADDING,
+    marginTop: spacing.md,
+    padding: spacing.md,
+    borderRadius: radius.md,
+    backgroundColor: colors.background,
     gap: spacing.sm,
   },
   footer: {

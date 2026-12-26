@@ -112,6 +112,10 @@ export function formatDayWithoutYear(date: Date) {
   return date.toLocaleDateString('es', { day: 'numeric', month: 'long' });
 }
 
+export function formatDayShort(date: Date) {
+  return date.toLocaleDateString('es', { day: 'numeric', month: 'short' }).replace('.', '');
+}
+
 export function formatWeekday(date: Date) {
   return capitalize(
     date.toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' }),
