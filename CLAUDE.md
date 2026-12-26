@@ -26,6 +26,7 @@ npm run format
 npx expo install <paquete>   # siempre así para agregar dependencias
 npm run web                  # revisar pantallas en el navegador
 npm run start:emulator       # emulador Android más Metro (skill emulador-android)
+npm run start:demo           # lo mismo con datos inventados, sin tocar el Supabase real
 npm run start:tunnel         # development build en teléfonos físicos, que no llegan a la IP de WSL
 npm run db:push -- --yes
 npm run db:types

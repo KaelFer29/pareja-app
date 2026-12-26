@@ -129,6 +129,18 @@ module.exports = defineConfig([
     },
   },
   {
+    files: ['tests/demo/**/*.js'],
+    languageOptions: {
+      globals: {
+        __dirname: 'readonly',
+        Buffer: 'readonly',
+        expect: 'readonly',
+        process: 'readonly',
+        test: 'readonly',
+      },
+    },
+  },
+  {
     files: ['src/features/*/native.ts'],
     rules: { '@typescript-eslint/no-require-imports': 'off' },
   },

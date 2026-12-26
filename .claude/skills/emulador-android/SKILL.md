@@ -20,6 +20,7 @@ Es la forma principal de probar cambios en Android. La web sirve para iterar rá
 npm run emulator             # abre el AVD de Windows desde WSL y espera a que arranque
 npm run android:build        # compila para x86_64 e instala el development build, sin EAS
 npm run start:emulator       # emulador más Metro en la IP de WSL, sin túnel
+npm run start:demo           # emulador, Metro y un Supabase simulado con datos inventados
 npm run start:go             # túnel en modo Expo Go
 ```
 
@@ -36,7 +37,17 @@ npm run start:go             # túnel en modo Expo Go
 - Nunca levantar Metro con `CI=1`, porque deja de vigilar los archivos y sirve código viejo.
 - Abrir la app sin el aviso del menú de Expo: `adb shell am start -n com.kaelfernandez.pareja/.MainActivity -a android.intent.action.VIEW -d "'exp+pareja-app://expo-development-client/?url=http%3A%2F%2F<IP>%3A8081&disableOnboarding=1'"`, con la IP de `hostname -I`.
 - Ver la pantalla con `adb exec-out screencap -p > captura.png` y sus textos con `adb shell uiautomator dump`. Los errores de JavaScript salen en la terminal de Metro y los nativos en `adb logcat`.
-- La app usa el Supabase real. Lo que se haga con una cuenta real le llega a la pareja, con notificación incluida. Para probar, usar cuentas de prueba y eliminarlas al terminar.
+- Para revisar pantallas se usa `npm run start:demo`. Con `start:emulator` la app usa el Supabase real, y lo que se haga con una cuenta real le llega a la pareja, con notificación incluida.
+
+## Modo demo
+
+`npm run start:demo` levanta `tests/demo/server.js` y crea un `.env.development.local` que le gana a `.env.local`. Al cerrar con Ctrl + C lo borra. No hay que crear otro a mano.
+
+- La primera vez se entra con cualquier correo y contraseña. La sesión real queda guardada aparte y vuelve con `start:emulator`.
+- Los datos viven en memoria: se puede crear, editar, ordenar y borrar, y todo vuelve al inicio al reiniciar.
+- No hay Realtime ni avisos. Las funciones de la base que faltan responden vacío, y se agregan en `tests/demo/rpc.ts`.
+- Las filas salen de `tests/support/database.ts`, igual que en las pruebas. Las fotos y notas de muestra están en `tests/demo/sample-data.ts`.
+- Los widgets del emulador muestran los datos de muestra hasta abrir la app con los reales.
 
 ## Probar la versión de producción
 
@@ -51,6 +62,8 @@ Un enlace con la app cerrada por Android se prueba así: abrirla por el ícono, 
 
 ## Problemas conocidos
 
+- El emulador queda `offline` por minutos: se dañó su estado guardado. `adb emu kill` y arrancarlo en frío (Cold Boot Now o `-no-snapshot-load`).
+- "Unable to load script" al abrir después de cerrar la app: el primer intento busca Metro en `10.0.2.2`. Se toca "Go home" y luego Pareja en "Recently opened".
 - Sin red después de `adb reboot`, aunque aparezca el ícono de Wi-Fi: `adb shell svc wifi disable` y luego `enable`. Sin red los widgets quedan vacíos.
 - El lanzador deja de recibir toques si se presiona inicio mientras una app se abre desde un widget. Se arregla reiniciando el emulador.
 - En Inicio y en la mascota, `uiautomator dump` tarda unos 30 segundos por la animación. Ahí se usan capturas de pantalla.
