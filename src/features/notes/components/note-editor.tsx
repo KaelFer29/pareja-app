@@ -12,6 +12,7 @@ import { Text } from '@/shared/ui/text';
 import { formatChileDateTime } from '@/shared/utils/date';
 import { withEditedMark } from '@/shared/utils/edited-mark';
 import { failureMessage } from '@/shared/utils/failure-message';
+import type { Tape } from '@/shared/utils/person-tape';
 
 import { noteColorOf } from '../colors';
 import { useCreateNote, useUpdateNote } from '../hooks';
@@ -22,11 +23,12 @@ import { NotePaper } from './note-paper';
 
 type NoteEditorProps = {
   coupleId: string;
+  tape: Tape;
   note?: Note;
   footer?: ReactNode;
 };
 
-export function NoteEditor({ coupleId, note, footer }: NoteEditorProps) {
+export function NoteEditor({ coupleId, tape, note, footer }: NoteEditorProps) {
   const insets = useSafeAreaInsets();
   const [title, setTitle] = useState(note?.title ?? '');
   const [content, setContent] = useState(note?.content ?? '');
@@ -56,6 +58,7 @@ export function NoteEditor({ coupleId, note, footer }: NoteEditorProps) {
         <ColorSwatches value={color} onChange={setColor} />
         <NotePaper
           color={color}
+          tape={tape}
           title={title}
           content={content}
           isNew={!note}

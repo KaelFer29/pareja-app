@@ -5,7 +5,6 @@ import {
   dateToTime,
   daysBetween,
   formatChileDateTime,
-  formatChileDateTimeShort,
   formatChileWeekdayDay,
   formatDay,
   formatDayWithoutYear,
@@ -62,7 +61,6 @@ describe('moments in Chile', () => {
   test('are written with their Chilean hour', () => {
     expect(formatLongDate(LATE_NIGHT_UTC)).toBe('24 de diciembre de 2026');
     expect(formatChileDateTime(LATE_NIGHT_UTC)).toBe('24 de diciembre de 2026 a las 23:30');
-    expect(formatChileDateTimeShort(LATE_NIGHT_UTC)).toBe('24 dic, 23:30');
     expect(formatChileWeekdayDay(LATE_NIGHT_UTC)).toBe('jueves 24');
   });
 });

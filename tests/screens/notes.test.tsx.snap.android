@@ -11,14 +11,17 @@ RNCSafeAreaProvider {"style":{"flex":1}}
             "Lo que no quieren olvidar"
           Text {"accessibilityRole":"header","style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":28,"lineHeight":36,"textAlign":"left"}}
             "Notas"
-      View {"style":{"alignItems":"center","gap":16,"paddingHorizontal":24,"paddingVertical":32}}
-        View {"style":{"alignItems":"center","backgroundColor":"#FBE9EF","borderRadius":999,"height":72,"justifyContent":"center","width":72}}
-          Drawing lucide-notebook-pen d5c7c3d9
-        View {"style":{"gap":4,"maxWidth":300}}
-          Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_700Bold","fontSize":19,"lineHeight":26,"textAlign":"center"}}
-            "Aún no hay notas"
-          Text {"style":{"color":"#937E73","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"center"}}
-            "Pega la primera con el botón + para compartirla con tu pareja."
+      View {"style":{"flex":1,"marginHorizontal":-20}}
+        Drawing svg 4c5fb63f
+        View {"style":{"alignItems":"center","gap":16,"paddingTop":32}}
+          View {"style":{"backgroundColor":"#FFF1B8","borderBottomRightRadius":28,"borderRadius":5,"elevation":3,"gap":8,"paddingBottom":24,"paddingHorizontal":24,"paddingTop":32,"shadowColor":"#5C3D2E","shadowOffset":{"height":4,"width":0},"shadowOpacity":0.14,"shadowRadius":8,"transform":[{"rotate":"-1.6deg"}],"width":290}}
+            View {"pointerEvents":"none","style":{"alignSelf":"center","backgroundColor":"#7A5242","borderRadius":2,"height":24,"opacity":0.8,"overflow":"hidden","position":"absolute","top":-12,"transform":[{"rotate":"-4deg"}],"width":88}}
+              Drawing svg 1bbda35a
+            Text {"style":{"color":"#7A5A12","fontFamily":"Caveat_700Bold","fontSize":26,"lineHeight":30,"textAlign":"center"}}
+              "Aún no hay notas "
+            Text {"style":{"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":23,"textAlign":"center"}}
+              "Pega la primera con el botón + para compartirla con tu pareja."
+          Image {"accessibilityIgnoresInvertColors":true,"source":{"testUri":"../../../assets/pet/adult-todo.webp"},"style":{"height":250,"width":250}}
       View {"accessibilityLabel":"Nueva nota","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"bottom":20,"elevation":6,"height":58,"justifyContent":"center","position":"absolute","right":20,"shadowColor":"#D0668A","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.2,"shadowRadius":14,"width":58}}
         Drawing lucide-plus 4abf05db
 "
@@ -52,7 +55,7 @@ exports[`note board pulling down asks for the notes again 1`] = `
 ]
 `;
 
-exports[`note board shows the notes in two columns with author and date 1`] = `
+exports[`note board shows the pinned notes across and the others in two columns 1`] = `
 "
 RNCSafeAreaProvider {"style":{"flex":1}}
   RNCSafeAreaView {"edges":{"bottom":"off","left":"additive","right":"additive","top":"additive"},"style":{"backgroundColor":"#FFFAF7","flex":1}}
@@ -63,28 +66,35 @@ RNCSafeAreaProvider {"style":{"flex":1}}
             "Lo que no quieren olvidar"
           Text {"accessibilityRole":"header","style":{"color":"#3A2A23","fontFamily":"Nunito_800ExtraBold","fontSize":28,"lineHeight":36,"textAlign":"left"}}
             "Notas"
-      RNGestureHandlerRootView {"style":{"flex":1}}
-        RCTScrollView {"contentContainerStyle":{"paddingBottom":96,"paddingTop":16},"refreshControl":{"colors":["#D0668A"],"refreshing":false,"tintColor":"#D0668A"},"scrollEventThrottle":0.0001,"showsVerticalScrollIndicator":false}
-          RCTRefreshControl
-          View
-            SortableGrid {"columns":2,"testID":"sortable-grid"}
-              View {"accessibilityLabel":"Compras","accessibilityRole":"button","accessible":true,"style":{"backgroundColor":"#D8F1E2","borderRadius":5,"gap":2,"height":168,"paddingBottom":8,"paddingHorizontal":12,"paddingTop":16,"transform":[{"rotate":"-0.8deg"}]}}
-                View {"style":{"position":"absolute","right":8,"top":-8}}
-                  Drawing lucide-pin 5f1bfcc1
-                Text {"numberOfLines":2,"style":{"color":"#2F6B4B","fontFamily":"Caveat_700Bold","fontSize":20,"lineHeight":24,"textAlign":"left"}}
-                  "Compras "
-                View {"style":{"flex":1,"overflow":"hidden"}}
-                  Text {"numberOfLines":3,"style":{"color":"#3A2A23","fontFamily":"Caveat_600SemiBold","fontSize":17,"lineHeight":21,"textAlign":"left"}}
-                    "Pan\\nPalta "
-                Text {"numberOfLines":1,"style":{"color":"#2F6B4B","fontFamily":"Nunito_400Regular","fontSize":11,"lineHeight":15,"opacity":0.7,"textAlign":"left"}}
-                  "Beto · 20 dic, 12:00 · editada"
-              View {"accessibilityLabel":"Te quiero mucho","accessibilityRole":"button","accessible":true,"style":{"backgroundColor":"#FFDCE7","borderRadius":5,"gap":2,"height":168,"paddingBottom":8,"paddingHorizontal":12,"paddingTop":16,"transform":[{"rotate":"1.1deg"}]}}
-                View {"style":{"alignSelf":"center","backgroundColor":"rgba(255, 255, 255, 0.55)","borderRadius":2,"height":14,"position":"absolute","top":-8,"transform":[{"rotate":"-4deg"}],"width":44}}
-                Text {"numberOfLines":2,"style":{"color":"#9A3D5E","fontFamily":"Caveat_700Bold","fontSize":20,"lineHeight":24,"textAlign":"left"}}
-                  "Te quiero mucho "
-                View {"style":{"flex":1,"overflow":"hidden"}}
-                Text {"numberOfLines":1,"style":{"color":"#9A3D5E","fontFamily":"Nunito_400Regular","fontSize":11,"lineHeight":15,"opacity":0.7,"textAlign":"left"}}
-                  "Ana · 22 dic, 12:00"
+      View {"style":{"flex":1,"marginHorizontal":-20}}
+        Drawing svg 4c5fb63f
+        RNGestureHandlerRootView {"style":{"flex":1}}
+          RCTScrollView {"contentContainerStyle":{"gap":28,"paddingBottom":96,"paddingHorizontal":20,"paddingTop":24},"refreshControl":{"colors":["#D0668A"],"refreshing":false,"tintColor":"#D0668A"},"scrollEventThrottle":0.0001,"showsVerticalScrollIndicator":false}
+            RCTRefreshControl
+            View
+              SortableGrid {"columns":1,"testID":"sortable-grid"}
+                View {"accessibilityLabel":"Compras","accessibilityRole":"button","accessible":true,"style":{"backgroundColor":"#D8F1E2","borderBottomRightRadius":28,"borderRadius":5,"elevation":3,"gap":4,"paddingBottom":12,"paddingHorizontal":20,"paddingTop":24,"shadowColor":"#5C3D2E","shadowOffset":{"height":4,"width":0},"shadowOpacity":0.14,"shadowRadius":8,"transform":[{"rotate":"-0.8deg"}]}}
+                  Drawing svg 88d53109
+                  Text {"numberOfLines":1,"style":{"color":"#2F6B4B","fontFamily":"Caveat_700Bold","fontSize":26,"lineHeight":30,"textAlign":"left"}}
+                    "Compras "
+                  View {"style":{"marginBottom":4,"overflow":"hidden"}}
+                    View {"style":{"bottom":0,"left":0,"position":"absolute","right":0,"top":0}}
+                      View {"style":{"borderBottomColor":"#2F6B4B2E","borderBottomWidth":1,"height":28}}
+                      View {"style":{"borderBottomColor":"#2F6B4B2E","borderBottomWidth":1,"height":28}}
+                      View {"style":{"borderBottomColor":"#2F6B4B2E","borderBottomWidth":1,"height":28}}
+                    Text {"numberOfLines":3,"style":{"color":"#3A2A23","fontFamily":"Caveat_600SemiBold","fontSize":20,"lineHeight":28,"textAlign":"left"}}
+                      "Pan\\nPalta "
+                  Text {"numberOfLines":1,"style":{"color":"#2F6B4B","fontFamily":"Nunito_800ExtraBold","fontSize":12,"lineHeight":16,"textAlign":"left"}}
+                    "Beto · 20 dic · editada"
+              SortableGrid {"columns":2,"testID":"sortable-grid"}
+                View {"accessibilityLabel":"Te quiero mucho","accessibilityRole":"button","accessible":true,"style":{"backgroundColor":"#FFDCE7","borderBottomRightRadius":28,"borderRadius":5,"elevation":3,"gap":4,"height":178,"paddingBottom":10,"paddingHorizontal":12,"paddingTop":20,"shadowColor":"#5C3D2E","shadowOffset":{"height":4,"width":0},"shadowOpacity":0.14,"shadowRadius":8,"transform":[{"rotate":"1.1deg"}]}}
+                  View {"pointerEvents":"none","style":{"alignSelf":"center","backgroundColor":"#7A5242","borderRadius":2,"height":18,"opacity":0.8,"overflow":"hidden","position":"absolute","top":-8,"transform":[{"rotate":"-4deg"}],"width":58}}
+                    Drawing svg 05840d09
+                  Text {"numberOfLines":4,"style":{"color":"#9A3D5E","fontFamily":"Caveat_700Bold","fontSize":23,"lineHeight":25,"textAlign":"left"}}
+                    "Te quiero mucho "
+                  View {"style":{"flex":1,"overflow":"hidden"}}
+                  Text {"numberOfLines":1,"style":{"color":"#9A3D5E","fontFamily":"Nunito_800ExtraBold","fontSize":12,"lineHeight":16,"textAlign":"left"}}
+                    "Ana · 22 dic"
       View {"accessibilityLabel":"Nueva nota","accessibilityRole":"button","accessible":true,"style":{"alignItems":"center","backgroundColor":"#D0668A","borderRadius":999,"bottom":20,"elevation":6,"height":58,"justifyContent":"center","position":"absolute","right":20,"shadowColor":"#D0668A","shadowOffset":{"height":6,"width":0},"shadowOpacity":0.2,"shadowRadius":14,"width":58}}
         Drawing lucide-plus 4abf05db
 "
@@ -124,8 +134,9 @@ RNCSafeAreaProvider {"style":{"flex":1}}
           View {"accessibilityLabel":"Menta","accessibilityRole":"button","accessibilityState":{"selected":false},"accessible":true,"hitSlop":4,"style":{"alignItems":"center","backgroundColor":"#D8F1E2","borderColor":"transparent","borderRadius":999,"borderWidth":2,"height":34,"justifyContent":"center","width":34}}
           View {"accessibilityLabel":"Lila","accessibilityRole":"button","accessibilityState":{"selected":false},"accessible":true,"hitSlop":4,"style":{"alignItems":"center","backgroundColor":"#E7DFFA","borderColor":"transparent","borderRadius":999,"borderWidth":2,"height":34,"justifyContent":"center","width":34}}
           View {"accessibilityLabel":"Celeste","accessibilityRole":"button","accessibilityState":{"selected":false},"accessible":true,"hitSlop":4,"style":{"alignItems":"center","backgroundColor":"#D9ECFB","borderColor":"transparent","borderRadius":999,"borderWidth":2,"height":34,"justifyContent":"center","width":34}}
-        View {"style":{"backgroundColor":"#FFF1B8","borderBottomRightRadius":28,"borderRadius":5,"elevation":3,"marginTop":8,"paddingBottom":20,"paddingHorizontal":20,"paddingTop":24,"shadowColor":"#5C3D2E","shadowOffset":{"height":5,"width":0},"shadowOpacity":0.12,"shadowRadius":10}}
-          View {"style":{"alignSelf":"center","backgroundColor":"rgba(255, 255, 255, 0.6)","borderRadius":2,"height":22,"position":"absolute","top":-10,"transform":[{"rotate":"-3deg"}],"width":80}}
+        View {"style":{"backgroundColor":"#FFF1B8","borderBottomRightRadius":28,"borderRadius":5,"elevation":3,"marginTop":8,"paddingBottom":20,"paddingHorizontal":20,"paddingTop":24,"shadowColor":"#5C3D2E","shadowOffset":{"height":4,"width":0},"shadowOpacity":0.14,"shadowRadius":8}}
+          View {"pointerEvents":"none","style":{"alignSelf":"center","backgroundColor":"#7A5242","borderRadius":2,"height":24,"opacity":0.8,"overflow":"hidden","position":"absolute","top":-12,"transform":[{"rotate":"-3deg"}],"width":88}}
+            Drawing svg 1b0a5732
           TextInput {"cursorColor":"#7A5A12","maxLength":120,"placeholder":"Título","placeholderTextColor":"#7A5A1280","selectionColor":"#7A5A12","style":{"color":"#7A5A12","fontFamily":"Caveat_700Bold","fontSize":30,"lineHeight":36,"paddingVertical":4},"value":""}
           View {"style":{"backgroundColor":"#7A5A1233","height":1,"marginVertical":8}}
           TextInput {"autoFocus":true,"cursorColor":"#7A5A12","maxLength":10000,"multiline":true,"placeholder":"Escribe tu nota","placeholderTextColor":"#7A5A1280","selectionColor":"#7A5A12","style":{"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":25,"minHeight":260,"paddingVertical":4,"textAlignVertical":"top"},"value":""}
@@ -177,8 +188,9 @@ RNCSafeAreaProvider {"style":{"flex":1}}
             Drawing lucide-check 6cd7b602
           View {"accessibilityLabel":"Lila","accessibilityRole":"button","accessibilityState":{"selected":false},"accessible":true,"hitSlop":4,"style":{"alignItems":"center","backgroundColor":"#E7DFFA","borderColor":"transparent","borderRadius":999,"borderWidth":2,"height":34,"justifyContent":"center","width":34}}
           View {"accessibilityLabel":"Celeste","accessibilityRole":"button","accessibilityState":{"selected":false},"accessible":true,"hitSlop":4,"style":{"alignItems":"center","backgroundColor":"#D9ECFB","borderColor":"transparent","borderRadius":999,"borderWidth":2,"height":34,"justifyContent":"center","width":34}}
-        View {"style":{"backgroundColor":"#D8F1E2","borderBottomRightRadius":28,"borderRadius":5,"elevation":3,"marginTop":8,"paddingBottom":20,"paddingHorizontal":20,"paddingTop":24,"shadowColor":"#5C3D2E","shadowOffset":{"height":5,"width":0},"shadowOpacity":0.12,"shadowRadius":10}}
-          View {"style":{"alignSelf":"center","backgroundColor":"rgba(255, 255, 255, 0.6)","borderRadius":2,"height":22,"position":"absolute","top":-10,"transform":[{"rotate":"-3deg"}],"width":80}}
+        View {"style":{"backgroundColor":"#D8F1E2","borderBottomRightRadius":28,"borderRadius":5,"elevation":3,"marginTop":8,"paddingBottom":20,"paddingHorizontal":20,"paddingTop":24,"shadowColor":"#5C3D2E","shadowOffset":{"height":4,"width":0},"shadowOpacity":0.14,"shadowRadius":8}}
+          View {"pointerEvents":"none","style":{"alignSelf":"center","backgroundColor":"#6E9B78","borderRadius":2,"height":24,"opacity":0.8,"overflow":"hidden","position":"absolute","top":-12,"transform":[{"rotate":"-3deg"}],"width":88}}
+            Drawing svg 5021dddb
           TextInput {"cursorColor":"#2F6B4B","maxLength":120,"placeholder":"Título","placeholderTextColor":"#2F6B4B80","selectionColor":"#2F6B4B","style":{"color":"#2F6B4B","fontFamily":"Caveat_700Bold","fontSize":30,"lineHeight":36,"paddingVertical":4},"value":"Compras"}
           View {"style":{"backgroundColor":"#2F6B4B33","height":1,"marginVertical":8}}
           TextInput {"autoFocus":false,"cursorColor":"#2F6B4B","maxLength":10000,"multiline":true,"placeholder":"Escribe tu nota","placeholderTextColor":"#2F6B4B80","selectionColor":"#2F6B4B","style":{"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":25,"minHeight":260,"paddingVertical":4,"textAlignVertical":"top"},"value":"Pan\\nPalta"}
@@ -293,8 +305,9 @@ RNCSafeAreaProvider {"style":{"flex":1}}
             Drawing lucide-check 6cd7b602
           View {"accessibilityLabel":"Lila","accessibilityRole":"button","accessibilityState":{"selected":false},"accessible":true,"hitSlop":4,"style":{"alignItems":"center","backgroundColor":"#E7DFFA","borderColor":"transparent","borderRadius":999,"borderWidth":2,"height":34,"justifyContent":"center","width":34}}
           View {"accessibilityLabel":"Celeste","accessibilityRole":"button","accessibilityState":{"selected":false},"accessible":true,"hitSlop":4,"style":{"alignItems":"center","backgroundColor":"#D9ECFB","borderColor":"transparent","borderRadius":999,"borderWidth":2,"height":34,"justifyContent":"center","width":34}}
-        View {"style":{"backgroundColor":"#D8F1E2","borderBottomRightRadius":28,"borderRadius":5,"elevation":3,"marginTop":8,"paddingBottom":20,"paddingHorizontal":20,"paddingTop":24,"shadowColor":"#5C3D2E","shadowOffset":{"height":5,"width":0},"shadowOpacity":0.12,"shadowRadius":10}}
-          View {"style":{"alignSelf":"center","backgroundColor":"rgba(255, 255, 255, 0.6)","borderRadius":2,"height":22,"position":"absolute","top":-10,"transform":[{"rotate":"-3deg"}],"width":80}}
+        View {"style":{"backgroundColor":"#D8F1E2","borderBottomRightRadius":28,"borderRadius":5,"elevation":3,"marginTop":8,"paddingBottom":20,"paddingHorizontal":20,"paddingTop":24,"shadowColor":"#5C3D2E","shadowOffset":{"height":4,"width":0},"shadowOpacity":0.14,"shadowRadius":8}}
+          View {"pointerEvents":"none","style":{"alignSelf":"center","backgroundColor":"#6E9B78","borderRadius":2,"height":24,"opacity":0.8,"overflow":"hidden","position":"absolute","top":-12,"transform":[{"rotate":"-3deg"}],"width":88}}
+            Drawing svg 5021dddb
           TextInput {"cursorColor":"#2F6B4B","maxLength":120,"placeholder":"Título","placeholderTextColor":"#2F6B4B80","selectionColor":"#2F6B4B","style":{"color":"#2F6B4B","fontFamily":"Caveat_700Bold","fontSize":30,"lineHeight":36,"paddingVertical":4},"value":"Compras"}
           View {"style":{"backgroundColor":"#2F6B4B33","height":1,"marginVertical":8}}
           TextInput {"autoFocus":false,"cursorColor":"#2F6B4B","maxLength":10000,"multiline":true,"placeholder":"Escribe tu nota","placeholderTextColor":"#2F6B4B80","selectionColor":"#2F6B4B","style":{"color":"#3A2A23","fontFamily":"Nunito_400Regular","fontSize":16,"lineHeight":25,"minHeight":260,"paddingVertical":4,"textAlignVertical":"top"},"value":"Pan\\nPalta"}

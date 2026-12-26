@@ -1,12 +1,17 @@
 import { StyleSheet, TextInput, View } from 'react-native';
 
-import { colors, noteColors, radius, spacing, typography, type NoteColor } from '@/shared/theme';
+import { colors, noteColors, spacing, typography, type NoteColor } from '@/shared/theme';
+import { WashiTape } from '@/shared/ui/washi-tape';
+import type { Tape } from '@/shared/utils/person-tape';
+
+import { sheetStyle } from '../sheet-style';
 
 const PLACEHOLDER_ALPHA = '80';
 const SEPARATOR_ALPHA = '33';
 
 type NotePaperProps = {
   color: NoteColor;
+  tape: Tape;
   title: string;
   content: string;
   isNew: boolean;
@@ -16,6 +21,7 @@ type NotePaperProps = {
 
 export function NotePaper({
   color,
+  tape,
   title,
   content,
   isNew,
@@ -31,7 +37,7 @@ export function NotePaper({
 
   return (
     <View style={[styles.paper, { backgroundColor: paper }]}>
-      <View style={styles.tape} />
+      <WashiTape tape={tape} size="large" tilt="-3deg" style={styles.tape} />
       <TextInput
         {...inkProps}
         placeholder="Título"
@@ -57,27 +63,16 @@ export function NotePaper({
 
 const styles = StyleSheet.create({
   paper: {
+    ...sheetStyle,
     marginTop: spacing.sm,
-    borderRadius: radius.sm / 2,
-    borderBottomRightRadius: radius.xl,
     paddingTop: spacing.lg,
     paddingBottom: spacing.md + spacing.xs,
     paddingHorizontal: spacing.md + spacing.xs,
-    shadowColor: colors.shadow,
-    shadowOpacity: 0.12,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 5 },
-    elevation: 3,
   },
   tape: {
     position: 'absolute',
-    top: -10,
+    top: -(spacing.sm + spacing.xs),
     alignSelf: 'center',
-    width: 80,
-    height: 22,
-    borderRadius: radius.hairline,
-    backgroundColor: colors.wideTape,
-    transform: [{ rotate: '-3deg' }],
   },
   title: {
     ...typography.noteEditorTitle,

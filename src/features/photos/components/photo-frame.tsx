@@ -68,7 +68,7 @@ export function PhotoFrame({ photo, tape, stickers, showsCaption, onPressImage }
             <PhotoCaption photo={photo} isLarge />
           </View>
         )}
-        <WashiTape tape={tape} width={88} height={24} tilt="-3deg" style={styles.tape} />
+        <WashiTape tape={tape} size="large" tilt="-3deg" style={styles.tape} />
       </Polaroid>
     </View>
   );

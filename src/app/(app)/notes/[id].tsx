@@ -12,12 +12,13 @@ import { ReactionBar } from '@/features/reactions/components/reaction-bar';
 import { spacing } from '@/shared/theme';
 import { FormKeyboardAvoiding } from '@/shared/ui/form-keyboard-avoiding';
 import { ItemState } from '@/shared/ui/query-state';
+import { personTape } from '@/shared/utils/person-tape';
 
 export default function NoteScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   useDismissNotificationsForPath(id ? `/notes/${id}` : undefined);
   const { userId } = useAuth();
-  const { partnerName } = useCouple();
+  const { partnerName, people } = useCouple();
   const query = useNote(id);
 
   return (
@@ -30,6 +31,7 @@ export default function NoteScreen() {
         <FormKeyboardAvoiding>
           <NoteEditor
             coupleId={note.couple_id}
+            tape={personTape(people, note.author_id)}
             note={note}
             footer={
               <View style={styles.footer}>

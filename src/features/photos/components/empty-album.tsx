@@ -29,7 +29,7 @@ export function EmptyAlbum({ tape }: { tape: Tape }) {
           <Text variant="handHeading" align="center" style={styles.title}>
             {withGlyphRoom('Aún no hay fotos')}
           </Text>
-          <WashiTape tape={tape} width={82} height={23} tilt="-4deg" style={styles.tape} />
+          <WashiTape tape={tape} size="large" tilt="-4deg" style={styles.tape} />
         </Polaroid>
       </PaperPile>
       <Text tone="accent" align="center" style={styles.hint}>
